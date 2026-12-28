@@ -1,8 +1,13 @@
 // js/map.js — Mapa Vetorial Editorial em SVG com projeção em pixels reais (#map-geo vs #map-overlay), curvas Bézier (Q) com halo/setas, marcadores Ícones/Iniciais/Pontos e pinch-to-zoom
 
 import {
-  SUBPLACES, GEO_LAND, GEO_ISLANDS, GEO_LAKES, GEO_RIVERS, SEA_LABELS, CAMERAS
+  SUBPLACES, SEA_LABELS, CAMERAS
 } from '../data/geography.js';
+import {
+  WORLD_LAND, WORLD_LAKES, WORLD_RIVERS,
+  TERRAIN_FERTILE, TERRAIN_DESERT, TERRAIN_MOUNTAINS, MOUNTAIN_RIDGES,
+  ANCIENT_ROADS, HISTORICAL_REGIONS, CAPITAL_SUBPLACES
+} from '../data/world-map.js';
 import { ROLE_ICONS } from '../data/characters.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -124,6 +129,9 @@ export class AtlasMapView {
     const shadow = el('filter', { id: 'marker-shadow', x: '-40%', y: '-40%', width: '180%', height: '180%' }, defs);
     el('feDropShadow', { dx: '0', dy: '1.4', stdDeviation: '1.6', 'flood-color': '#120d08', 'flood-opacity': '0.24' }, shadow);
 
+    const terrainBlur = el('filter', { id: 'terrain-blur', x: '-15%', y: '-15%', width: '130%', height: '130%' }, defs);
+    el('feGaussianBlur', { stdDeviation: '2.6' }, terrainBlur);
+
     el('rect', { x: 0, y: 0, width: '100%', height: '100%', fill: 'url(#atlas-sea-grad)' }, this.svg);
 
     // CAMADA 1: #map-geo — recebe translate(tx,ty) scale(k) com non-scaling-stroke
@@ -139,71 +147,122 @@ export class AtlasMapView {
 
   _buildGeoBase() {
     const g = this.gGeo;
-    // Grade geográfica sutil
+    const flatRingToD = (ring) => {
+      if (!ring || ring.length < 6) return '';
+      let d = '';
+      for (let i = 0; i < ring.length; i += 2) {
+        const [x, y] = lonLatToWorld(ring[i], ring[i + 1]);
+        d += `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
+      }
+      return d + 'Z';
+    };
+    const flatLineToD = (line) => {
+      if (!line || line.length < 4) return '';
+      let d = '';
+      for (let i = 0; i < line.length; i += 2) {
+        const [x, y] = lonLatToWorld(line[i], line[i + 1]);
+        d += `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
+      }
+      return d;
+    };
+
+    let landPathD = '';
+    for (const poly of WORLD_LAND) {
+      for (const ring of poly) {
+        landPathD += flatRingToD(ring);
+      }
+    }
+
+    // ClipPath dentro de #map-geo para escalar junto com os continentes
+    const geoDefs = el('defs', {}, g);
+    const landClip = el('clipPath', { id: 'map-land-clip' }, geoDefs);
+    el('path', { d: landPathD, 'clip-rule': 'evenodd' }, landClip);
+
+    // Grade geográfica sutil (5°)
     const gGrid = el('g', { class: 'map-grid' }, g);
-    for (let lng = -5; lng <= 65; lng += 5) {
-      const [x1, y1] = lonLatToWorld(lng, 12);
-      const [x2, y2] = lonLatToWorld(lng, 56);
-      el('line', { x1, y1, x2, y2, stroke: 'var(--map-grid)', 'stroke-width': 0.6, 'stroke-opacity': 0.26, 'vector-effect': 'non-scaling-stroke' }, gGrid);
+    for (let lng = -5; lng <= 60; lng += 5) {
+      const [x1, y1] = lonLatToWorld(lng, 14);
+      const [x2, y2] = lonLatToWorld(lng, 52);
+      el('line', { x1, y1, x2, y2, stroke: 'var(--map-grid)', 'stroke-width': 0.6, 'stroke-opacity': 0.24, 'vector-effect': 'non-scaling-stroke' }, gGrid);
     }
-    for (let lat = 14; lat <= 54; lat += 4) {
-      const [x1, y1] = lonLatToWorld(-8, lat);
-      const [x2, y2] = lonLatToWorld(68, lat);
-      el('line', { x1, y1, x2, y2, stroke: 'var(--map-grid)', 'stroke-width': 0.6, 'stroke-opacity': 0.26, 'vector-effect': 'non-scaling-stroke' }, gGrid);
+    for (let lat = 15; lat <= 50; lat += 5) {
+      const [x1, y1] = lonLatToWorld(-6, lat);
+      const [x2, y2] = lonLatToWorld(62, lat);
+      el('line', { x1, y1, x2, y2, stroke: 'var(--map-grid)', 'stroke-width': 0.6, 'stroke-opacity': 0.24, 'vector-effect': 'non-scaling-stroke' }, gGrid);
     }
 
-    const polyToPath = (pts) => pts.map(([lng, lat], i) => {
-      const [x, y] = lonLatToWorld(lng, lat);
-      return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
-    }).join(' ') + ' Z';
-
-    // Batimetria costeira dupla (aparência de prancha cartográfica impressa)
+    // Batimetria costeira em 3 faixas translúcidas (Natural Earth 1:10m)
     const gHalo = el('g', { class: 'map-coast-halo' }, g);
-    for (const poly of [...GEO_LAND, ...GEO_ISLANDS]) {
-      const pd = polyToPath(poly);
+    for (const [sw, op] of [[15, 0.14], [7.5, 0.24], [3, 0.48]]) {
       el('path', {
-        d: pd, fill: 'none',
-        stroke: 'var(--map-coast-halo)', 'stroke-width': 11, 'stroke-opacity': 0.28, 'stroke-linejoin': 'round',
-        'vector-effect': 'non-scaling-stroke'
-      }, gHalo);
-      el('path', {
-        d: pd, fill: 'none',
-        stroke: 'var(--map-coast-halo)', 'stroke-width': 4.2, 'stroke-opacity': 0.56, 'stroke-linejoin': 'round',
-        'vector-effect': 'non-scaling-stroke'
+        d: landPathD, fill: 'none',
+        stroke: 'var(--map-coast-halo)', 'stroke-width': sw, 'stroke-opacity': op,
+        'stroke-linejoin': 'round', 'vector-effect': 'non-scaling-stroke'
       }, gHalo);
     }
 
-    // Massas de terra e ilhas (pergaminho editorial)
+    // Massas de terra e ilhas reais (Natural Earth 1:10m)
     const gLand = el('g', { class: 'map-land' }, g);
-    for (const poly of [...GEO_LAND, ...GEO_ISLANDS]) {
+    el('path', {
+      d: landPathD, fill: 'var(--map-land)', 'fill-rule': 'evenodd', stroke: 'none'
+    }, gLand);
+
+    // Relevo físico e biomas recortados exatamente pela costa real
+    const gTerrain = el('g', { class: 'map-terrain', 'clip-path': 'url(#map-land-clip)' }, g);
+    for (const ring of TERRAIN_DESERT) {
+      el('path', { d: flatRingToD(ring), fill: 'var(--map-desert)', 'fill-opacity': 0.62, filter: 'url(#terrain-blur)' }, gTerrain);
+    }
+    for (const ring of TERRAIN_FERTILE) {
+      el('path', { d: flatRingToD(ring), fill: 'var(--map-fertile)', 'fill-opacity': 0.52, filter: 'url(#terrain-blur)' }, gTerrain);
+    }
+    for (const ring of TERRAIN_MOUNTAINS) {
+      el('path', { d: flatRingToD(ring), fill: 'var(--map-mountain)', 'fill-opacity': 0.56, filter: 'url(#terrain-blur)' }, gTerrain);
+    }
+    for (const ridge of MOUNTAIN_RIDGES) {
       el('path', {
-        d: polyToPath(poly), fill: 'var(--map-land)',
-        stroke: 'var(--map-land-stroke)', 'stroke-width': 1.15, 'stroke-linejoin': 'round',
-        'vector-effect': 'non-scaling-stroke'
-      }, gLand);
+        d: flatLineToD(ridge), fill: 'none',
+        stroke: 'var(--map-ridge)', 'stroke-width': 1.15, 'stroke-opacity': 0.42,
+        'stroke-dasharray': '4 3', 'stroke-linecap': 'round', 'vector-effect': 'non-scaling-stroke'
+      }, gTerrain);
     }
 
-    // Lagos interiores (Mar da Galileia & Mar Morto)
-    const gLakes = el('g', { class: 'map-lakes' }, g);
-    for (const lake of GEO_LAKES) {
-      el('path', {
-        d: polyToPath(lake.coords), fill: 'var(--map-lake)',
-        stroke: 'var(--map-river)', 'stroke-width': 0.9, 'vector-effect': 'non-scaling-stroke'
-      }, gLakes);
+    // Linha de costa nítida desenhada por cima do relevo
+    el('path', {
+      d: landPathD, fill: 'none',
+      stroke: 'var(--map-land-stroke)', 'stroke-width': 1.0, 'stroke-linejoin': 'round',
+      'vector-effect': 'non-scaling-stroke'
+    }, gLand);
+
+    // Estradas antigas (exibidas progressivamente conforme zoom regional)
+    this.gRoads = el('g', { class: 'map-ancient-roads', 'clip-path': 'url(#map-land-clip)' }, g);
+    for (const road of ANCIENT_ROADS) {
+      const p = el('path', {
+        d: flatLineToD(road.coords), fill: 'none',
+        stroke: 'var(--map-road)', 'stroke-width': 1.15, 'stroke-opacity': 0.5,
+        'stroke-dasharray': '2.5 3.5', 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        'vector-effect': 'non-scaling-stroke', 'data-min-zoom': road.minZoom
+      }, this.gRoads);
+      el('title', {}, p).textContent = road.name;
     }
 
-    // Rios bíblicos com contraste suavizado (para nunca competirem com as curvas de rotas)
+    // Rios reais (Natural Earth 1:10m + Jordão, Delta do Nilo, Yarmuk, Jaboque)
     const gRivers = el('g', { class: 'map-rivers' }, g);
-    for (const river of GEO_RIVERS) {
-      const d = river.coords.map(([lng, lat], i) => {
-        const [x, y] = lonLatToWorld(lng, lat);
-        return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
-      }).join(' ');
+    for (const river of WORLD_RIVERS) {
       el('path', {
-        d, fill: 'none', stroke: 'var(--map-river)', 'stroke-width': 1.35,
-        'stroke-opacity': 0.62, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        d: flatLineToD(river.line), fill: 'none', stroke: 'var(--map-river)', 'stroke-width': 1.25,
+        'stroke-opacity': 0.68, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
         'vector-effect': 'non-scaling-stroke'
       }, gRivers);
+    }
+
+    // Lagos interiores reais (Mar da Galileia, Mar Morto com Lisã, lagos da Anatólia e Egito)
+    const gLakes = el('g', { class: 'map-lakes' }, g);
+    for (const lake of WORLD_LAKES) {
+      el('path', {
+        d: flatRingToD(lake.ring), fill: 'var(--map-lake)',
+        stroke: 'var(--map-river)', 'stroke-width': 0.85, 'stroke-linejoin': 'round',
+        'vector-effect': 'non-scaling-stroke'
+      }, gLakes);
     }
 
     this.geoBuilt = true;
@@ -414,7 +473,14 @@ export class AtlasMapView {
     const g = this.gOverlay;
     g.innerHTML = '';
 
-    // 1) Rótulos de mares (em pixels reais, tamanho fixo)
+    // Atualizar visibilidade das estradas antigas conforme o zoom atual
+    if (this.gRoads) {
+      this.gRoads.querySelectorAll('path[data-min-zoom]').forEach(node => {
+        node.style.display = this.k >= Number(node.dataset.minZoom) ? '' : 'none';
+      });
+    }
+
+    // 1) Rótulos de mares e regiões históricas (em pixels reais, escalonados por zoom)
     const gSeas = el('g', { class: 'map-sea-labels', 'pointer-events': 'none' }, g);
     for (const s of SEA_LABELS) {
       if (this.k < s.minZoom) continue;
@@ -422,6 +488,18 @@ export class AtlasMapView {
       if (sx < -60 || sx > width + 60 || sy < -30 || sy > height + 30) continue;
       const t = el('text', { x: sx, y: sy, 'text-anchor': 'middle', class: 'sea-label' }, gSeas);
       t.textContent = s.name;
+    }
+
+    const gRegions = el('g', { class: 'map-region-labels', 'pointer-events': 'none' }, g);
+    for (const r of HISTORICAL_REGIONS) {
+      if (this.k < r.minZoom || this.k > r.maxZoom) continue;
+      const [rx, ry] = this.lonLatToScreen(r.lng, r.lat);
+      if (rx < -40 || rx > width + 40 || ry < 24 || ry > height - 24) continue;
+      const t = el('text', {
+        x: rx, y: ry, 'text-anchor': 'middle',
+        class: `region-label ${r.tier === 'macro' ? 'is-macro' : ''}`
+      }, gRegions);
+      t.textContent = r.name;
     }
 
     // Agrupar eventos visíveis por personagem
@@ -559,16 +637,25 @@ export class AtlasMapView {
       }, gCities);
 
       // Hit-area 44x44px
+      const isCapital = CAPITAL_SUBPLACES.has(key);
       el('circle', { cx: sx, cy: sy, r: 22, fill: 'transparent', class: 'hit-area' }, gCity);
-      el('circle', {
-        cx: sx, cy: sy, r: isFiltered ? 5.2 : 3.5,
-        fill: isFiltered ? '#d97706' : '#574c3f',
-        stroke: 'var(--tl-bg)', 'stroke-width': 1.5
-      }, gCity);
+      if (isCapital && !isFiltered) {
+        el('circle', {
+          cx: sx, cy: sy, r: 4.8,
+          fill: 'var(--tl-bg)', stroke: 'var(--city-ink)', 'stroke-width': 1.2
+        }, gCity);
+        el('circle', { cx: sx, cy: sy, r: 2.1, fill: 'var(--city-ink)' }, gCity);
+      } else {
+        el('circle', {
+          cx: sx, cy: sy, r: isFiltered ? 5.2 : 3.0,
+          fill: isFiltered ? '#d97706' : '#574c3f',
+          stroke: 'var(--tl-bg)', 'stroke-width': 1.4
+        }, gCity);
+      }
 
       // Checar colisão de bounding box do rótulo em pixels
       const shortName = sp.name.split(' (')[0];
-      const estW = shortName.length * 6.4 + 10;
+      const estW = shortName.length * (isCapital ? 6.8 : 6.2) + 10;
       const estH = 15;
       const box = { x1: sx + 7, y1: sy - 11, x2: sx + 7 + estW, y2: sy - 11 + estH };
       const collides = placedBoxes.some(b => !(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2));
@@ -576,8 +663,8 @@ export class AtlasMapView {
       if (!collides || isFiltered || this.k > 4.2) {
         placedBoxes.push(box);
         const lbl = el('text', {
-          x: sx + 8, y: sy + 3.5,
-          class: `city-label ${isFiltered ? 'is-active' : ''}`
+          x: sx + (isCapital ? 9 : 7), y: sy + 3.5,
+          class: `city-label ${isCapital ? 'is-capital' : ''} ${isFiltered ? 'is-active' : ''}`
         }, gCity);
         lbl.textContent = shortName;
       }
@@ -774,9 +861,45 @@ export class AtlasMapView {
       }
     }
 
-    // 5) Rosa dos ventos cartográfica fina de 4 pontas no canto inferior direito
+    // 5) Instrumentos cartográficos: coordenadas de borda, barra de escala dinâmica (km) e rosa dos ventos
+    const gCoords = el('g', { class: 'map-coord-labels', 'pointer-events': 'none' }, g);
+    for (let lat = 15; lat <= 50; lat += 5) {
+      const [, sy] = this.lonLatToScreen(WORLD_MIN_LNG, lat);
+      if (sy < 68 || sy > height - 48) continue;
+      const cLbl = el('text', { x: 8, y: sy - 3, class: 'map-coord-label' }, gCoords);
+      cLbl.textContent = `${lat}°N`;
+    }
+    for (let lng = 10; lng <= 55; lng += 5) {
+      const [sx] = this.lonLatToScreen(lng, WORLD_MIN_LAT);
+      if (sx < 140 || sx > width - 160) continue;
+      const cLbl = el('text', { x: sx + 3, y: height - 8, class: 'map-coord-label' }, gCoords);
+      cLbl.textContent = `${lng}°E`;
+    }
+
+    // Barra de escala dinâmica em km na latitude central visível
+    const centerLat = Math.max(15, Math.min(50, WORLD_MAX_LAT - ((height / 2 - this.ty) / this.k) * ((WORLD_MAX_LAT - WORLD_MIN_LAT) / WORLD_H)));
+    const kmPerWorldUnit = (111.32 * Math.cos((centerLat * Math.PI) / 180) * (WORLD_MAX_LNG - WORLD_MIN_LNG)) / WORLD_W;
+    const kmPerPx = kmPerWorldUnit / this.k;
+    const targetKm = kmPerPx * 92;
+    const scaleSteps = [5, 10, 20, 50, 100, 200, 500, 1000];
+    const scaleKm = scaleSteps.find(s => s >= targetKm * 0.65) || 1000;
+    const barPx = Math.max(36, Math.min(130, scaleKm / kmPerPx));
+    const bx2 = width - 58;
+    const bx1 = bx2 - barPx;
+    const by = height - 20;
+    if (bx1 > 130) {
+      const gScale = el('g', { class: 'map-scale-bar', 'pointer-events': 'none' }, g);
+      el('line', { x1: bx1, y1: by, x2: bx2, y2: by, stroke: 'var(--city-ink)', 'stroke-width': 1.4, 'stroke-opacity': 0.72 }, gScale);
+      el('line', { x1: bx1, y1: by - 4, x2: bx1, y2: by + 2, stroke: 'var(--city-ink)', 'stroke-width': 1.3, 'stroke-opacity': 0.72 }, gScale);
+      el('line', { x1: bx2, y1: by - 4, x2: bx2, y2: by + 2, stroke: 'var(--city-ink)', 'stroke-width': 1.3, 'stroke-opacity': 0.72 }, gScale);
+      const t0 = el('text', { x: bx1, y: by - 6, 'text-anchor': 'start', class: 'map-scale-text' }, gScale);
+      t0.textContent = '0';
+      const t1 = el('text', { x: bx2, y: by - 6, 'text-anchor': 'end', class: 'map-scale-text' }, gScale);
+      t1.textContent = `${scaleKm} km`;
+    }
+
     const rx = width - 30, ry = height - 30;
-    const gRose = el('g', { class: 'compass-rose', 'pointer-events': 'none', opacity: 0.62 }, g);
+    const gRose = el('g', { class: 'compass-rose', 'pointer-events': 'none', opacity: 0.66 }, g);
     el('circle', { cx: rx, cy: ry, r: 14, fill: 'var(--tl-bg)', 'fill-opacity': 0.78, stroke: '#8c7d68', 'stroke-width': 0.9 }, gRose);
     el('line', { x1: rx - 9.5, y1: ry, x2: rx + 9.5, y2: ry, stroke: '#8c7d68', 'stroke-width': 0.8 }, gRose);
     el('path', { d: `M ${rx} ${ry - 10.5} L ${rx + 3} ${ry} L ${rx} ${ry - 1.8} L ${rx - 3} ${ry} Z`, fill: '#8c2f14' }, gRose);

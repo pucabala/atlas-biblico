@@ -47,7 +47,14 @@ export const CARD_THEMES = {
       '--map-river': '#84a6b5',
       '--route-halo': '#f6efe0',
       '--city-halo': '#f6efe0',
-      '--city-ink': '#2f261d'
+      '--city-ink': '#2f261d',
+      '--map-fertile': '#cbd6b8',
+      '--map-desert': '#ead8b8',
+      '--map-mountain': '#cfc0a8',
+      '--map-ridge': '#8a7860',
+      '--map-road': '#9e6b43',
+      '--map-region-ink': '#6a5a47',
+      '--map-coord-ink': '#7d6f5d'
     }
   },
   dark: {
@@ -96,7 +103,14 @@ export const CARD_THEMES = {
       '--map-river': '#496f80',
       '--route-halo': '#1a1612',
       '--city-halo': '#1a1612',
-      '--city-ink': '#ede3d2'
+      '--city-ink': '#ede3d2',
+      '--map-fertile': '#273626',
+      '--map-desert': '#3b2f21',
+      '--map-mountain': '#41372c',
+      '--map-ridge': '#87755f',
+      '--map-road': '#b48450',
+      '--map-region-ink': '#9c8c77',
+      '--map-coord-ink': '#847563'
     }
   }
 };
@@ -190,7 +204,12 @@ function rasterizeSvgElement(svgEl, theme = 'light') {
         'intertest-label': `font-family:sans-serif;font-size:10.5px;font-style:italic;fill:${palette.intertestLabel};`,
         'world-label': `font-family:sans-serif;font-size:9.5px;font-weight:700;fill:${palette.worldLabel};paint-order:stroke;stroke:${varsMap['--tl-bg']};stroke-width:2.5px;`,
         'enc-count': `font-family:sans-serif;font-size:9.5px;font-weight:800;fill:${palette.encCount};`,
-        'compass-n': `font-family:sans-serif;font-size:9px;font-weight:800;fill:${palette.compassN};`
+        'compass-n': `font-family:sans-serif;font-size:9px;font-weight:800;fill:${palette.compassN};`,
+        'region-label': `font-family:Georgia,serif;font-size:9.5px;font-weight:600;letter-spacing:1.5px;fill:${varsMap['--map-region-ink']};font-style:italic;opacity:0.72;`,
+        'region-label.is-macro': `font-family:Georgia,serif;font-size:10.5px;font-weight:600;letter-spacing:2px;fill:${varsMap['--map-region-ink']};font-style:italic;opacity:0.68;`,
+        'city-label.is-capital': `font-family:sans-serif;font-size:11.5px;font-weight:700;fill:${palette.cityInk};paint-order:stroke;stroke:${palette.cityHalo};stroke-width:3px;stroke-linejoin:round;`,
+        'map-coord-label': `font-family:sans-serif;font-size:9px;font-weight:600;fill:${varsMap['--map-coord-ink']};opacity:0.72;`,
+        'map-scale-text': `font-family:sans-serif;font-size:9px;font-weight:700;fill:${palette.cityInk};opacity:0.78;paint-order:stroke;stroke:${varsMap['--tl-bg']};stroke-width:2px;`
       };
       for (const [selector, css] of Object.entries(textStyles)) {
         clone.querySelectorAll(`.${selector}`).forEach(node => {

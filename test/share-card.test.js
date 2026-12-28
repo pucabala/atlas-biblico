@@ -18,7 +18,14 @@ const REQUIRED_SVG_TOKENS = [
   '--map-river',
   '--route-halo',
   '--city-halo',
-  '--city-ink'
+  '--city-ink',
+  '--map-fertile',
+  '--map-desert',
+  '--map-mountain',
+  '--map-ridge',
+  '--map-road',
+  '--map-region-ink',
+  '--map-coord-ink'
 ];
 
 test('CARD_THEMES defines complete distinct light and dark SVG palettes', () => {

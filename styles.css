@@ -37,6 +37,13 @@
   --route-halo: #f6efe0;
   --city-halo: #f6efe0;
   --city-ink: #2f261d;
+  --map-fertile: #cbd6b8;
+  --map-desert: #ead8b8;
+  --map-mountain: #cfc0a8;
+  --map-ridge: #8a7860;
+  --map-road: #9e6b43;
+  --map-region-ink: #6a5a47;
+  --map-coord-ink: #7d6f5d;
 }
 
 :root[data-theme="dark"] {
@@ -72,6 +79,13 @@
   --route-halo: #1a1612;
   --city-halo: #1a1612;
   --city-ink: #ede3d2;
+  --map-fertile: #273626;
+  --map-desert: #3b2f21;
+  --map-mountain: #41372c;
+  --map-ridge: #87755f;
+  --map-road: #b48450;
+  --map-region-ink: #9c8c77;
+  --map-coord-ink: #847563;
 }
 
 :root[data-theme="dark"] .btn-accent { color: #191208; }
@@ -712,6 +726,39 @@ html, body {
 .name-pill-text { font-size: 10px; font-weight: 700; fill: #fffdf8; pointer-events: none; }
 .cluster-text { font-size: 10px; font-weight: 800; fill: #fef3c7; pointer-events: none; }
 .compass-n { font-size: 9px; font-weight: 800; fill: #9a3412; }
+.region-label {
+  font-family: var(--font-serif);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  fill: var(--map-region-ink);
+  opacity: 0.72;
+  font-style: italic;
+  paint-order: stroke;
+  stroke: var(--map-land);
+  stroke-width: 2px;
+  stroke-opacity: 0.55;
+  pointer-events: none;
+}
+.region-label.is-macro { font-size: 10.5px; letter-spacing: 0.2em; opacity: 0.68; }
+.city-label.is-capital { font-size: 11.5px; font-weight: 700; }
+.map-coord-label {
+  font-size: 9px;
+  font-weight: 600;
+  fill: var(--map-coord-ink);
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
+}
+.map-scale-text {
+  font-size: 9px;
+  font-weight: 700;
+  fill: var(--city-ink);
+  opacity: 0.78;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke;
+  stroke: var(--tl-bg);
+  stroke-width: 2px;
+}
 
 @keyframes pulseRing {
   0% { stroke-opacity: 0.95; }

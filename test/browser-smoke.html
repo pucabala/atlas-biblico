@@ -529,6 +529,17 @@
       );
       check(!sdDoc.querySelector('#filter-drawer').textContent.includes('Omnibox'), 'Gaveta de filtros usa linguagem natural sem jargão Omnibox');
 
+      // 16) Cartografia vetorial real Natural Earth 1:10m, relevo físico, regiões e escala dinâmica
+      const landPath = sdDoc.querySelector('#map-geo .map-land path');
+      check(Boolean(landPath && (landPath.getAttribute('d') || '').length > 5000), 'Mapa renderiza costas reais de alta resolução (Natural Earth)');
+      check(
+        Boolean(sdDoc.querySelector('#map-geo .map-terrain')) &&
+        Boolean(sdDoc.querySelector('#map-geo .map-ancient-roads')) &&
+        Boolean(sdDoc.querySelector('#map-svg .map-scale-bar')) &&
+        sdDoc.querySelectorAll('#map-svg .region-label').length >= 3,
+        'Mapa exibe relevo físico, estradas antigas, barra de escala em km e regiões históricas'
+      );
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }
