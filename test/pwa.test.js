@@ -12,6 +12,12 @@ test('PWA manifest uses the application icon and install metadata', async () => 
   assert.ok(manifest.icons.some(icon =>
     icon.src === './icon.svg' && icon.purpose.includes('maskable')
   ));
+  assert.ok(manifest.icons.some(icon =>
+    icon.src === './icon-192.png' && icon.sizes === '192x192' && icon.type === 'image/png'
+  ));
+  assert.ok(manifest.icons.some(icon =>
+    icon.src === './icon-512.png' && icon.sizes === '512x512' && icon.type === 'image/png'
+  ));
 });
 
 test('service worker precaches every app-shell module and data file', async () => {
@@ -20,7 +26,10 @@ test('service worker precaches every app-shell module and data file', async () =
     './index.html',
     './styles.css',
     './manifest.webmanifest',
-    './icon.svg'
+    './icon.svg',
+    './icon-192.png',
+    './icon-512.png',
+    './apple-touch-icon.png'
   ];
 
   for (const dir of ['data', 'js']) {
@@ -42,6 +51,9 @@ test('index exposes PWA install, offline status, and update surfaces', async () 
 
   assert.match(html, /manifest\.webmanifest/);
   assert.match(html, /name="theme-color"/);
+  assert.match(html, /name="apple-mobile-web-app-capable"/);
+  assert.match(html, /apple-touch-icon\.png/);
+  assert.match(html, /id="btn-install"/);
   assert.match(html, /id="pwa-status"/);
   assert.match(html, /id="pwa-update"/);
   assert.match(html, /id="pwa-update-apply"/);

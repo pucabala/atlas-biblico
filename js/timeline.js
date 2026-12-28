@@ -44,6 +44,8 @@ export class TimelineView {
     this.dragging = false;
     this.dragStartX = 0;
     this.dragStartPan = 0;
+    this.pointers = new Map();
+    this.pinchStart = null;
     this.lastRenderArgs = null;
     this.yearMapper = null;
     this.margin = { top: 52, right: 28, bottom: 26, left: 146 };
@@ -71,26 +73,64 @@ export class TimelineView {
     this.svg.addEventListener('pointerdown', (e) => {
       if (e.target.closest('[data-clickable="1"]')) return;
       if (e.button !== 0 && e.pointerType === 'mouse') return;
-      this.dragging = true;
-      this.dragStartX = e.clientX;
-      this.dragStartPan = this.panX;
-      this.svg.classList.add('is-dragging');
+      this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       try { this.svg.setPointerCapture(e.pointerId); } catch (_) {}
+
+      if (this.pointers.size === 1) {
+        this.dragging = true;
+        this.dragStartX = e.clientX;
+        this.dragStartPan = this.panX;
+        this.pinchStart = null;
+        this.svg.classList.add('is-dragging');
+      } else if (this.pointers.size === 2 && this.lastRenderArgs) {
+        const pts = Array.from(this.pointers.values());
+        const rect = this.svg.getBoundingClientRect();
+        const plotW = Math.max(200, rect.width - this.margin.left - this.margin.right);
+        const midX = (pts[0].x + pts[1].x) / 2 - rect.left - this.margin.left;
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+        this.pinchStart = {
+          dist,
+          zoom: this.zoom,
+          ratio: (midX - this.panX) / (plotW * this.zoom)
+        };
+        this.dragging = false;
+      }
     });
 
     this.svg.addEventListener('pointermove', (e) => {
-      if (!this.dragging || !this.lastRenderArgs) return;
+      if (!this.pointers.has(e.pointerId) || !this.lastRenderArgs) return;
+      this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       const rect = this.svg.getBoundingClientRect();
       const plotW = Math.max(200, rect.width - this.margin.left - this.margin.right);
-      this.panX = this.dragStartPan + (e.clientX - this.dragStartX);
-      this._clampPan(plotW);
-      this.render(this.lastRenderArgs);
+
+      if (this.pointers.size === 2 && this.pinchStart) {
+        const pts = Array.from(this.pointers.values());
+        const midX = (pts[0].x + pts[1].x) / 2 - rect.left - this.margin.left;
+        const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+        const newZoom = Math.min(12, Math.max(1, this.pinchStart.zoom * (dist / this.pinchStart.dist)));
+        this.zoom = newZoom;
+        this.panX = midX - this.pinchStart.ratio * (plotW * newZoom);
+        this._clampPan(plotW);
+        this.render(this.lastRenderArgs);
+      } else if (this.pointers.size === 1 && this.dragging) {
+        this.panX = this.dragStartPan + (e.clientX - this.dragStartX);
+        this._clampPan(plotW);
+        this.render(this.lastRenderArgs);
+      }
     });
 
-    const endDrag = () => {
-      if (!this.dragging) return;
-      this.dragging = false;
-      this.svg.classList.remove('is-dragging');
+    const endDrag = (e) => {
+      this.pointers.delete(e.pointerId);
+      if (this.pointers.size < 2) this.pinchStart = null;
+      if (this.pointers.size === 1) {
+        const remaining = Array.from(this.pointers.values())[0];
+        this.dragging = true;
+        this.dragStartX = remaining.x;
+        this.dragStartPan = this.panX;
+      } else if (this.pointers.size === 0) {
+        this.dragging = false;
+        this.svg.classList.remove('is-dragging');
+      }
     };
     this.svg.addEventListener('pointerup', endDrag);
     this.svg.addEventListener('pointercancel', endDrag);

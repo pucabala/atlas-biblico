@@ -2,12 +2,29 @@ export function initPwa() {
   const status = document.getElementById('pwa-status');
   const updateBanner = document.getElementById('pwa-update');
   const updateButton = document.getElementById('pwa-update-apply');
+  const installButton = document.getElementById('btn-install');
+
+  let wasOffline = false;
+  let onlineToastTimer = null;
 
   function updateConnectionStatus() {
     if (!status) return;
+    if (onlineToastTimer) {
+      clearTimeout(onlineToastTimer);
+      onlineToastTimer = null;
+    }
     if (!navigator.onLine) {
-      status.textContent = 'Modo offline';
+      wasOffline = true;
+      status.textContent = 'Modo offline · dados em cache';
       status.hidden = false;
+    } else if (wasOffline) {
+      wasOffline = false;
+      status.textContent = 'Conexão restabelecida';
+      status.hidden = false;
+      onlineToastTimer = setTimeout(() => {
+        status.hidden = true;
+        onlineToastTimer = null;
+      }, 2500);
     } else {
       status.hidden = true;
     }
@@ -16,6 +33,32 @@ export function initPwa() {
   window.addEventListener('online', updateConnectionStatus);
   window.addEventListener('offline', updateConnectionStatus);
   updateConnectionStatus();
+
+  const isStandalone = window.matchMedia?.('(display-mode: standalone)').matches
+    || window.navigator.standalone === true;
+  let deferredPrompt = null;
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    if (isStandalone) return;
+    deferredPrompt = event;
+    if (installButton) installButton.hidden = false;
+  });
+
+  installButton?.addEventListener('click', async () => {
+    if (!deferredPrompt) return;
+    installButton.hidden = true;
+    deferredPrompt.prompt();
+    try {
+      await deferredPrompt.userChoice;
+    } catch (_) {}
+    deferredPrompt = null;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    if (installButton) installButton.hidden = true;
+  });
 
   if (!('serviceWorker' in navigator) ||
       !window.isSecureContext ||

@@ -208,7 +208,9 @@ export class AtlasMapView {
 
   _clampTransform() {
     const { width, height } = this._viewport();
-    this.k = Math.max(0.55, Math.min(18, this.k));
+    const fitK = Math.min((width * 0.88) / WORLD_W, (height * 0.88) / WORLD_H);
+    const minK = Math.max(0.22, Math.min(0.55, fitK));
+    this.k = Math.max(minK, Math.min(18, this.k));
     const mapW = WORLD_W * this.k;
     const mapH = WORLD_H * this.k;
     const padX = Math.max(80, width * 0.25);
@@ -279,7 +281,9 @@ export class AtlasMapView {
   zoomBy(factor) {
     const { width, height } = this._viewport();
     const cx = width / 2, cy = height / 2;
-    const newK = Math.max(0.55, Math.min(18, this.k * factor));
+    const fitK = Math.min((width * 0.88) / WORLD_W, (height * 0.88) / WORLD_H);
+    const minK = Math.max(0.22, Math.min(0.55, fitK));
+    const newK = Math.max(minK, Math.min(18, this.k * factor));
     const wx = (cx - this.tx) / this.k;
     const wy = (cy - this.ty) / this.k;
     const targetTx = cx - wx * newK;
@@ -296,7 +300,10 @@ export class AtlasMapView {
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
       const factor = e.deltaY < 0 ? 1.2 : 0.84;
-      const newK = Math.max(0.55, Math.min(18, this.k * factor));
+      const { width, height } = this._viewport();
+      const fitK = Math.min((width * 0.88) / WORLD_W, (height * 0.88) / WORLD_H);
+      const minK = Math.max(0.22, Math.min(0.55, fitK));
+      const newK = Math.max(minK, Math.min(18, this.k * factor));
       const wx = (mx - this.tx) / this.k;
       const wy = (my - this.ty) / this.k;
       this.k = newK;
@@ -343,7 +350,10 @@ export class AtlasMapView {
         const midX = (pts[0].x + pts[1].x) / 2 - rect.left;
         const midY = (pts[0].y + pts[1].y) / 2 - rect.top;
         const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
-        const newK = Math.max(0.55, Math.min(18, this.pinchStart.k * (dist / this.pinchStart.dist)));
+        const { width, height } = this._viewport();
+        const fitK = Math.min((width * 0.88) / WORLD_W, (height * 0.88) / WORLD_H);
+        const minK = Math.max(0.22, Math.min(0.55, fitK));
+        const newK = Math.max(minK, Math.min(18, this.pinchStart.k * (dist / this.pinchStart.dist)));
         this.k = newK;
         this.tx = midX - this.pinchStart.wx * newK;
         this.ty = midY - this.pinchStart.wy * newK;

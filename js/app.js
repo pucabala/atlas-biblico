@@ -93,7 +93,19 @@ function renderAll() {
   renderActiveTags();
   renderStepper(visibleEvents);
   renderPanelBody(data);
+  renderSheetSummary(visibleEvents);
   syncCharCountLabel();
+}
+
+function renderSheetSummary(visibleEvents) {
+  const el = $('sheet-summary');
+  if (!el) return;
+  const ev = visibleEvents.find(e => e.key === state.selectedEventKey);
+  if (ev) {
+    el.textContent = `${ev.charShort}: ${ev.title} (${formatYear(ev.year)})`;
+  } else {
+    el.textContent = `Detalhes · ${visibleEvents.length} marcos · toque ou arraste`;
+  }
 }
 
 function renderScrubberReadout() {
@@ -1191,8 +1203,74 @@ function bindEvents() {
     renderAll();
     tabs[nextIndex].focus();
   });
-  $('sheet-handle').addEventListener('click', () => {
-    setSheetMode(state.sheetMode === 'expanded' ? 'peek' : 'expanded');
+  let sheetDrag = null;
+  let sheetDragMoved = false;
+  const sheetHandle = $('sheet-handle');
+  const detailPanel = $('detail-panel');
+
+  sheetHandle.addEventListener('pointerdown', (e) => {
+    if (window.innerWidth > 900) return;
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    sheetDrag = {
+      pointerId: e.pointerId,
+      startY: e.clientY,
+      startHeight: detailPanel.getBoundingClientRect().height,
+      moved: false
+    };
+    sheetDragMoved = false;
+    try { sheetHandle.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+
+  sheetHandle.addEventListener('pointermove', (e) => {
+    if (!sheetDrag || e.pointerId !== sheetDrag.pointerId) return;
+    const dy = e.clientY - sheetDrag.startY;
+    if (!sheetDrag.moved && Math.abs(dy) > 6) {
+      sheetDrag.moved = true;
+      detailPanel.classList.add('is-dragging-sheet');
+    }
+    if (!sheetDrag.moved) return;
+    const maxH = Math.round(window.innerHeight * 0.82);
+    const minH = 44;
+    const nextH = Math.max(minH, Math.min(maxH, sheetDrag.startHeight - dy));
+    detailPanel.style.height = `${nextH}px`;
+  });
+
+  const endSheetDrag = (e) => {
+    if (!sheetDrag || e.pointerId !== sheetDrag.pointerId) return;
+    const dy = e.clientY - sheetDrag.startY;
+    const wasMoved = sheetDrag.moved;
+    sheetDrag = null;
+    detailPanel.classList.remove('is-dragging-sheet');
+    detailPanel.style.height = '';
+    if (!wasMoved || Math.abs(dy) <= 24) return;
+    sheetDragMoved = true;
+    if (dy < -24) {
+      if (state.sheetMode === 'collapsed') {
+        setSheetMode(Math.abs(dy) >= 120 ? 'expanded' : 'peek');
+      } else {
+        setSheetMode('expanded');
+      }
+    } else {
+      if (state.sheetMode === 'expanded') {
+        setSheetMode(dy >= 120 ? 'collapsed' : 'peek');
+      } else {
+        setSheetMode('collapsed');
+      }
+    }
+  };
+  sheetHandle.addEventListener('pointerup', endSheetDrag);
+  sheetHandle.addEventListener('pointercancel', endSheetDrag);
+
+  sheetHandle.addEventListener('click', () => {
+    if (sheetDragMoved) {
+      sheetDragMoved = false;
+      return;
+    }
+    if (state.sheetMode === 'expanded') {
+      setSheetMode(window.innerWidth <= 900 ? 'collapsed' : 'peek');
+    } else {
+      setSheetMode('expanded');
+    }
   });
   $('btn-close-panel').addEventListener('click', () => {
     if (window.innerWidth <= 900) {
@@ -1263,10 +1341,23 @@ function bindEvents() {
   });
   $('btn-close-legend').addEventListener('click', closeLegend);
 
-  // Compartilhar cena (URL Hash)
+  // Compartilhar cena (URL Hash + Web Share API no mobile)
   $('btn-share').addEventListener('click', async () => {
     updateUrlHash();
     const url = window.location.href;
+    const isCoarsePointer = window.matchMedia?.('(pointer: coarse)').matches;
+    if (navigator.share && !navigator.webdriver && isCoarsePointer) {
+      try {
+        await navigator.share({
+          title: document.title,
+          text: 'Confira esta cena no Atlas Cronológico & Geográfico da Bíblia',
+          url
+        });
+        return;
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+      }
+    }
     try {
       await navigator.clipboard.writeText(url);
       showToast('Link desta cena copiado!');
@@ -1397,7 +1488,10 @@ function init() {
     syncCameraButtons();
 
     // Restaurar cena da URL se existir; caso contrário inicia em Bíblia Completa (Âncoras)
-    restoreFromUrlHash();
+    const restored = restoreFromUrlHash();
+    if (!restored && window.innerWidth <= 900) {
+      setSheetMode('collapsed');
+    }
     mapView.setCamera(state.activeCamera, false);
     renderAll();
 

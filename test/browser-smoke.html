@@ -37,6 +37,9 @@
       check(doc.querySelector('#startup-error')?.getAttribute('role') === 'alert', 'Diagnóstico de inicialização está acessível');
       check(doc.querySelector('link[rel="manifest"]')?.getAttribute('href') === './manifest.webmanifest', 'Manifesto PWA está instalado');
       check(doc.querySelector('meta[name="theme-color"]')?.content === '#7a3b1f', 'Tema da aplicação está configurado');
+      check(doc.querySelector('meta[name="apple-mobile-web-app-capable"]')?.content === 'yes', 'Meta tag iOS standalone configurada');
+      check(doc.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href') === './apple-touch-icon.png', 'Ícone Apple Touch PNG configurado');
+      check(Boolean(doc.querySelector('#btn-install')?.hidden), 'Botão de instalação PWA presente e inicialmente oculto');
       check(app.__ATLAS_AUDIT__?.ok, 'Autoauditoria passou');
       check(doc.querySelectorAll('#timeline-svg .tl-node').length > 0, 'Linha do tempo renderizou eventos');
       check(doc.querySelectorAll('#map-svg .route-curve').length > 0, 'Mapa renderizou rotas');
@@ -161,6 +164,19 @@
       await loadFrame(mobile);
       const mobileDoc = mobile.contentDocument;
       check(mobile.contentWindow.innerWidth <= 900, 'Viewport móvel ativou o layout responsivo');
+      check(mobileDoc.querySelector('#detail-panel').classList.contains('is-collapsed'), 'Bottom sheet inicia recolhido no mobile para exibir o mapa');
+      check(mobileDoc.documentElement.scrollWidth <= 390, 'Sem overflow horizontal em 390px');
+      const mTlRect = mobileDoc.querySelector('#timeline-stage').getBoundingClientRect();
+      const mMapRect = mobileDoc.querySelector('#map-stage').getBoundingClientRect();
+      check(mTlRect.height >= 140 && mMapRect.height >= 140, 'Linha do tempo e mapa têm altura mínima visível em 390x844');
+      const camRect = mobileDoc.querySelector('#map-cameras').getBoundingClientRect();
+      const modesRect = mobileDoc.querySelector('.map-modes').getBoundingClientRect();
+      check(camRect.bottom <= modesRect.top + 1, 'Controles de câmera e modos do mapa não se sobrepõem em 390px');
+      const mFirstNode = mobileDoc.querySelector('#timeline-svg .tl-node');
+      mFirstNode.focus();
+      mFirstNode.dispatchEvent(new mobile.contentWindow.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      check(mobileDoc.querySelector('#detail-panel').classList.contains('is-peek'), 'Selecionar evento no mobile eleva o sheet para peek');
+      check(mobileDoc.querySelector('#sheet-summary').textContent.includes('('), 'Resumo do sheet exibe o evento selecionado');
       mobileDoc.querySelector('#sheet-handle').click();
       check(
         !mobileDoc.querySelector('#detail-panel').classList.contains('is-peek')
@@ -168,8 +184,34 @@
         'Painel móvel pode ser expandido'
       );
       check(mobileDoc.querySelector('#sheet-handle').getAttribute('aria-expanded') === 'true', 'Painel móvel expõe o estado expandido');
+      mobileDoc.querySelector('#sheet-handle').click();
+      check(mobileDoc.querySelector('#detail-panel').classList.contains('is-collapsed'), 'Segundo toque no handle recolhe o painel móvel');
       mobileDoc.querySelector('#btn-filters').click();
       check(!mobileDoc.querySelector('#filter-drawer').hidden, 'Gaveta de filtros abre em viewport móvel');
+
+      const smallMobile = document.createElement('iframe');
+      smallMobile.style.width = '360px';
+      smallMobile.style.height = '740px';
+      smallMobile.src = '../index.html';
+      document.body.appendChild(smallMobile);
+      await loadFrame(smallMobile);
+      const smallDoc = smallMobile.contentDocument;
+      check(smallDoc.documentElement.scrollWidth <= 360, 'Sem overflow horizontal em 360px');
+      const sCamRect = smallDoc.querySelector('#map-cameras').getBoundingClientRect();
+      const sModesRect = smallDoc.querySelector('.map-modes').getBoundingClientRect();
+      check(sCamRect.bottom <= sModesRect.top + 1, 'Controles do mapa não se sobrepõem em 360px');
+
+      const landscape = document.createElement('iframe');
+      landscape.style.width = '844px';
+      landscape.style.height = '390px';
+      landscape.src = '../index.html';
+      document.body.appendChild(landscape);
+      await loadFrame(landscape);
+      const landDoc = landscape.contentDocument;
+      check(landDoc.documentElement.scrollWidth <= 844, 'Sem overflow horizontal em paisagem 844x390');
+      const lTlRect = landDoc.querySelector('#timeline-stage').getBoundingClientRect();
+      const lMapRect = landDoc.querySelector('#map-stage').getBoundingClientRect();
+      check(lMapRect.left > lTlRect.left, 'Em paisagem móvel linha do tempo e mapa ficam lado a lado');
 
       const regressionFrame = document.createElement('iframe');
       regressionFrame.src = '../index.html';
