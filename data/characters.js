@@ -590,7 +590,7 @@ export const CHARACTERS = [
     ]
   },
   {
-    id: 'priscila_aquila', name: 'Priscila & Áquila', short: 'Priscila & Áq.', initials: 'PA', testament: 'nt',
+    id: 'priscila_aquila', name: 'Priscila & Áquila', short: 'Priscila & Áq.', initials: 'PÁ', testament: 'nt',
     role: 'missao', icon: 'tent', color: '#9333ea', anchor: false,
     corpus: ['atos', 'epistolas'],
     bio: 'Casal fabricante de tendas expulso de Roma; mentores de Apolo e pilares em Corinto, Éfeso e Roma.',

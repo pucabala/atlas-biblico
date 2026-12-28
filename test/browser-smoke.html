@@ -171,6 +171,77 @@
       mobileDoc.querySelector('#btn-filters').click();
       check(!mobileDoc.querySelector('#filter-drawer').hidden, 'Gaveta de filtros abre em viewport móvel');
 
+      const regressionFrame = document.createElement('iframe');
+      regressionFrame.src = '../index.html';
+      document.body.appendChild(regressionFrame);
+      await loadFrame(regressionFrame);
+      const regWin = regressionFrame.contentWindow;
+      const regDoc = regressionFrame.contentDocument;
+
+      // 1) NT exibe polos de Moabe (João Batista) e Neguebe (Filipe)
+      regDoc.querySelector('#testament-seg [data-val="nt"]').click();
+      regDoc.querySelector('#btn-filters').click();
+      regDoc.querySelector('#btn-chars-all').click();
+      regDoc.querySelector('#btn-close-drawer').click();
+      check(
+        Boolean(regDoc.querySelector('#timeline-svg .tl-y-row[data-place-id="moabe"]')) &&
+        Boolean(regDoc.querySelector('#timeline-svg .tl-y-row[data-place-id="neguebe"]')),
+        'Novo Testamento exibe Moabe e Neguebe na linha do tempo'
+      );
+
+      // 2) Omnibox sobre era restrita expande o domínio e exibe Paulo
+      regDoc.querySelector('#testament-seg [data-val="all"]').click();
+      const patriarchsEra = Array.from(regDoc.querySelectorAll('#era-buttons .era-btn'))
+        .find(btn => btn.textContent.trim() === 'Patriarcas');
+      check(Boolean(patriarchsEra), 'Botão da era Patriarcas existe');
+      patriarchsEra.click();
+      regDoc.querySelector('#btn-filters').click();
+      const omni = regDoc.querySelector('#omnibox-input');
+      omni.value = 'Paulo';
+      omni.dispatchEvent(new regWin.Event('input', { bubbles: true }));
+      const pauloOmni = regDoc.querySelector('[data-omni-char="paulo"]');
+      check(Boolean(pauloOmni), 'Omnibox encontrou Paulo');
+      pauloOmni.click();
+      check(
+        regDoc.querySelector('#empty-state').hidden &&
+        regDoc.querySelector('#panel-body').textContent.includes('Paulo'),
+        'Omnibox expande a era restrita e exibe o personagem selecionado'
+      );
+
+      // 3) Scrubber move marcador do personagem selecionado no mapa (ex.: Paulo em 61 d.C. -> Roma)
+      const regSlider = regDoc.querySelector('#year-slider');
+      regSlider.value = '61';
+      regSlider.dispatchEvent(new regWin.Event('input', { bubbles: true }));
+      const pauloMarkerTitle = Array.from(regDoc.querySelectorAll('#map-svg .map-marker title'))
+        .find(t => t.textContent.includes('Paulo (Saulo)'));
+      check(
+        Boolean(pauloMarkerTitle && pauloMarkerTitle.textContent.includes('Roma')),
+        'Marcador do personagem selecionado acompanha o scrubber até Roma'
+      );
+
+      // 4) Roteiro restaura filtros de papel e viewMode ao sair
+      regDoc.querySelector('#view-seg [data-val="timeline"]').click();
+      regDoc.querySelector('#btn-filters').click();
+      const firstRoleChip = regDoc.querySelector('#role-chips button');
+      const expectedRoleText = firstRoleChip.textContent;
+      firstRoleChip.click();
+      regDoc.querySelector('#btn-close-drawer').click();
+      regDoc.querySelector('#btn-tours').click();
+      regDoc.querySelector('#tours-list [data-tour-id]').click();
+      regDoc.querySelector('#tour-exit').click();
+      check(
+        regDoc.querySelector('#workspace').dataset.view === 'timeline' &&
+        regDoc.querySelector('#role-chips .is-active')?.textContent === expectedRoleText,
+        'Sair do roteiro restaura filtro de papel e modo de visualização'
+      );
+
+      // 5) Autoauditoria não gera falso positivo em estado vazio
+      regDoc.querySelector('#btn-filters').click();
+      regDoc.querySelector('#btn-chars-none').click();
+      check(!regDoc.querySelector('#empty-state').hidden, 'Estado vazio ativo para teste de auditoria');
+      regDoc.querySelector('#audit-badge').click();
+      check(regWin.__ATLAS_AUDIT__?.ok === true, 'Autoauditoria permanece OK no estado vazio');
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }

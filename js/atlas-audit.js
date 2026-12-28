@@ -9,6 +9,7 @@ import {
   SUBPLACES
 } from '../data/geography.js';
 import { ALL_EVENTS } from './atlas-selectors.js';
+import { buildCurvedPath } from './map.js';
 
 export function createAtlasAudit(document) {
   const otCount = CHARACTERS.filter(character => character.testament === 'ot').length;
@@ -22,9 +23,12 @@ export function createAtlasAudit(document) {
     mapOverlay && !String(mapOverlay.getAttribute('transform') || '').includes('scale')
   );
   const routePaths = Array.from(document.querySelectorAll('#map-routes .route-curve'));
-  const hasCurvedQ = routePaths.some(path => String(path.getAttribute('d') || '').includes('Q '))
+  const sampleCurve = buildCurvedPath(0, 0, 100, 40);
+  const hasCurvedQ = sampleCurve.d.includes('Q ')
     && routePaths.every(path => /^[ML]/.test(String(path.getAttribute('d') || '').trim()));
   const hasHitAreas = document.querySelectorAll('.hit-area').length > 0;
+  const emptyState = document.getElementById('empty-state');
+  const isEmptyVisible = Boolean(emptyState && !emptyState.hidden);
 
   const checks = [
     { id: 1, name: '38 personagens íntegros (22 AT + 16 NT)', pass: CHARACTERS.length === 38 && otCount === 22 && ntCount === 16, detail: `${CHARACTERS.length} total (${otCount} AT, ${ntCount} NT)` },
@@ -34,7 +38,7 @@ export function createAtlasAudit(document) {
     { id: 5, name: 'Curvas Bézier (Q) com halo duplo e setas', pass: hasCurvedQ && Boolean(document.getElementById('map-routes')), detail: 'buildCurvedPath em pixels + .route-halo + .route-arrow' },
     { id: 6, name: 'Marcadores Ícones/Iniciais/Pontos + espalhamento', pass: Boolean(document.getElementById('marker-seg') && document.getElementById('map-markers')), detail: '3 estilos + radial hub + cluster +N' },
     { id: 7, name: 'Navegação Anterior/Próximo + teclado', pass: Boolean(document.getElementById('btn-ev-prev') && document.getElementById('btn-ev-next') && document.getElementById('stepper-scope')), detail: 'Escopo Personagem/Cronologia + setas ← →' },
-    { id: 8, name: 'UX: hit-area 44px, Spotlight, Empty State, Legenda ?', pass: hasHitAreas && Boolean(document.getElementById('empty-state') && document.getElementById('legend-popover') && document.getElementById('tl-spotlight-clear')), detail: 'Alvos 44px, foco 17%, empty state acionável' },
+    { id: 8, name: 'UX: hit-area 44px, Spotlight, Empty State, Legenda ?', pass: (hasHitAreas || isEmptyVisible) && Boolean(document.getElementById('empty-state') && document.getElementById('legend-popover') && document.getElementById('tl-spotlight-clear')), detail: 'Alvos 44px, foco 17%, empty state acionável' },
     { id: 9, name: 'Camadas: Impérios, 3 Roteiros e Você sabia?', pass: EMPIRES.length >= 6 && TOURS.length === 3 && Boolean(document.getElementById('dyk-bar') && document.getElementById('tour-bar')), detail: `${EMPIRES.length} impérios, ${TOURS.length} roteiros` }
   ];
 

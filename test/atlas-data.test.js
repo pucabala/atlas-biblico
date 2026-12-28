@@ -88,6 +88,10 @@ test('characters and events have valid metadata and geography references', () =>
         event.place,
         `${character.id} event "${event.title}" subplace must belong to its place`
       );
+      assert.ok(
+        PLACE_MAP[event.place].testaments.includes(character.testament),
+        `${character.id} event "${event.title}" place ${event.place} must include testament ${character.testament}`
+      );
     }
   }
 });
@@ -98,6 +102,12 @@ test('encounters refer to existing characters and consistent places', () => {
     assert.ok(PLACE_MAP[encounter.place], `${encounter.id} must refer to a known place`);
     assert.ok(SUBPLACES[encounter.subplace], `${encounter.id} must refer to a known subplace`);
     assert.equal(SUBPLACES[encounter.subplace].place, encounter.place, `${encounter.id} subplace must belong to its place`);
+    if (encounter.testament) {
+      assert.ok(
+        PLACE_MAP[encounter.place].testaments.includes(encounter.testament),
+        `${encounter.id} place ${encounter.place} must include testament ${encounter.testament}`
+      );
+    }
     assert.ok(encounter.chars.length >= 2, `${encounter.id} must include at least two characters`);
     assert.equal(new Set(encounter.chars).size, encounter.chars.length, `${encounter.id} must not repeat characters`);
     for (const characterId of encounter.chars) {

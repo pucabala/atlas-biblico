@@ -219,6 +219,7 @@ export class AtlasMapView {
 
   _applyTransformAndRedraw() {
     this._clampTransform();
+    if (this.k < 1.8 && this.expandedClusterKey) this.expandedClusterKey = null;
     this.gGeo.setAttribute('transform', `translate(${this.tx.toFixed(2)}, ${this.ty.toFixed(2)}) scale(${this.k.toFixed(4)})`);
     if (this.lastRenderArgs) this._renderOverlay(this.lastRenderArgs);
   }
@@ -241,6 +242,7 @@ export class AtlasMapView {
   }
 
   setCamera(cameraId, animate = true) {
+    this.expandedClusterKey = null;
     const cam = CAMERAS[cameraId] || CAMERAS.panoramic;
     const { width, height } = this._viewport();
     const [wx1, wy1] = lonLatToWorld(cam.minLng, cam.maxLat);
@@ -526,10 +528,10 @@ export class AtlasMapView {
       const evs = (eventsByChar.get(ch.id) || []).slice().sort((a, b) => a.year - b.year);
       if (!evs.length) continue;
 
-      // Encontrar evento mais recente <= currentYear (ou o selecionado se for deste personagem)
+      // Encontrar evento mais recente <= currentYear (ou o selecionado se coincidir com o ano atual)
       let activeEv = null;
       const selectedEv = evs.find(e => e.key === selectedEventKey);
-      if (selectedEv) {
+      if (selectedEv && Math.round(selectedEv.year) === Math.round(currentYear)) {
         activeEv = selectedEv;
       } else {
         for (const ev of evs) {

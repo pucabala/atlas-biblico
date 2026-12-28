@@ -1,23 +1,39 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
+import { readFile, mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join, resolve, extname } from 'node:path';
+import { isAbsolute, join, relative, resolve, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8'
+  '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml',
+  '.webmanifest': 'application/manifest+json'
 };
+
+function resolveChromeBin() {
+  if (process.env.CHROME_BIN) return process.env.CHROME_BIN;
+  if (process.platform === 'win32') {
+    const candidates = [
+      'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+      'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe'
+    ];
+    const found = candidates.find(candidate => existsSync(candidate));
+    if (found) return found;
+  }
+  return 'google-chrome';
+}
 
 const server = createServer(async (request, response) => {
   const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
   const file = resolve(root, `.${pathname}`);
-  if (!file.startsWith(`${root}/`)) {
+  const rel = relative(root, file);
+  if (!rel || rel.startsWith('..') || isAbsolute(rel)) {
     response.writeHead(403).end();
     return;
   }
@@ -40,7 +56,7 @@ try {
     server.listen(0, '127.0.0.1', resolveListen);
   });
   const { port } = server.address();
-  const chrome = process.env.CHROME_BIN || 'google-chrome';
+  const chrome = resolveChromeBin();
   browser = spawn(chrome, [
     '--headless=new',
     '--no-sandbox',

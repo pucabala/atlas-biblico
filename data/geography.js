@@ -35,8 +35,8 @@ export const REGIONS = [
 export const PLACES = [
   { id: 'egito', name: 'Egito', region: 'africa', testaments: ['ot', 'nt'], lat: 30.10, lng: 31.30, label: 'Egito (Gósen / Mênfis)' },
   { id: 'sinai', name: 'Sinai / Midiã', region: 'africa', testaments: ['ot'], lat: 28.54, lng: 33.97, label: 'Deserto do Sinai / Horebe' },
-  { id: 'moabe', name: 'Moabe / Transjordânia', region: 'transjordan', testaments: ['ot'], lat: 31.76, lng: 35.73, label: 'Moabe / Monte Nebo' },
-  { id: 'neguebe', name: 'Neguebe / Filístia', region: 'transjordan', testaments: ['ot'], lat: 31.25, lng: 34.79, label: 'Berseba / Filístia' },
+  { id: 'moabe', name: 'Moabe / Transjordânia', region: 'transjordan', testaments: ['ot', 'nt'], lat: 31.76, lng: 35.73, label: 'Moabe / Monte Nebo' },
+  { id: 'neguebe', name: 'Neguebe / Filístia', region: 'transjordan', testaments: ['ot', 'nt'], lat: 31.25, lng: 34.79, label: 'Berseba / Filístia' },
   { id: 'hebrom_belem', name: 'Hebrom / Belém', region: 'judea', testaments: ['ot', 'nt'], lat: 31.70, lng: 35.20, label: 'Hebrom e Belém (Judeia Sul)' },
   { id: 'deserto_judeia', name: 'Deserto da Judeia / Jordão', region: 'judea', testaments: ['ot', 'nt'], lat: 31.86, lng: 35.46, label: 'Jericó / Rio Jordão' },
   { id: 'jerusalem', name: 'Jerusalém', region: 'judea', testaments: ['ot', 'nt'], lat: 31.78, lng: 35.23, label: 'Jerusalém (Sião)' },

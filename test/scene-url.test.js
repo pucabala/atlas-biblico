@@ -73,3 +73,9 @@ test('empty hashes are not treated as scenes and empty character selection is pr
   const restored = deserializeSceneHash('#t=nt&c=&y=30');
   assert.deepEqual(restored.selectedChars, new Set());
 });
+
+test('legacy links for non-anchor characters include the character to preserve the event', () => {
+  const restored = deserializeSceneHash('#t=ot&e=rute%3A%3A0&y=-1120');
+  assert.equal(restored.selectedEventKey, 'rute::0');
+  assert.equal(restored.selectedChars.has('rute'), true);
+});

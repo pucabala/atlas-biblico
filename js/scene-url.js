@@ -101,6 +101,14 @@ export function deserializeSceneHash(hash) {
   const availableCorpus = testament === 'all' ? [...CORPUS_LIST.ot, ...CORPUS_LIST.nt] : CORPUS_LIST[testament];
   const place = PLACE_MAP[placeFilter];
   const eventCharacter = CHAR_MAP[selectedEventCharacter];
+  if (
+    !params.has('c') &&
+    EVENT_KEYS.has(selectedEventKey) &&
+    eventCharacter &&
+    (testament === 'all' || eventCharacter.testament === testament)
+  ) {
+    selectedChars.add(selectedEventCharacter);
+  }
 
   const scene = {
     testament,

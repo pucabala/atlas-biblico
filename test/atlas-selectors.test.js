@@ -81,3 +81,17 @@ test('stepper returns the selected character sequence or chronological ordering'
     events.slice().sort((a, b) => a.year - b.year || a.charName.localeCompare(b.charName))
   );
 });
+
+test('NT activePlaces includes moabe and neguebe for John the Baptist and Philip', () => {
+  const state = createAtlasState();
+  state.testament = 'nt';
+  state.selectedChars = new Set(['joao_batista', 'filipe']);
+  state.domainMin = -6;
+  state.domainMax = 98;
+
+  const result = getFilteredData(state);
+  const activePlaceIds = new Set(result.activePlaces.map(place => place.id));
+  assert.ok(activePlaceIds.has('moabe'));
+  assert.ok(activePlaceIds.has('neguebe'));
+  assert.ok(result.visibleEvents.every(event => activePlaceIds.has(event.place)));
+});

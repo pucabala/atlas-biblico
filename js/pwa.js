@@ -4,6 +4,7 @@ export function initPwa() {
   const updateButton = document.getElementById('pwa-update-apply');
 
   function updateConnectionStatus() {
+    if (!status) return;
     if (!navigator.onLine) {
       status.textContent = 'Modo offline';
       status.hidden = false;
@@ -25,29 +26,29 @@ export function initPwa() {
   let waitingWorker = null;
   let refreshing = false;
 
-  navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((error) => {
-    console.error('Falha ao registrar Service Worker:', error);
-  });
-
-  navigator.serviceWorker.ready.then((registration) => {
-    registration.addEventListener('updatefound', () => {
-      const worker = registration.installing;
-      if (!worker) return;
-      worker.addEventListener('statechange', () => {
-        if (worker.state === 'installed' &&
-            navigator.serviceWorker.controller &&
-            waitingWorker !== worker) {
-          waitingWorker = worker;
-          updateBanner.hidden = false;
-        }
+  navigator.serviceWorker.register('./sw.js', { scope: './' })
+    .then((registration) => {
+      registration.addEventListener('updatefound', () => {
+        const worker = registration.installing;
+        if (!worker) return;
+        worker.addEventListener('statechange', () => {
+          if (worker.state === 'installed' &&
+              navigator.serviceWorker.controller &&
+              waitingWorker !== worker) {
+            waitingWorker = worker;
+            if (updateBanner) updateBanner.hidden = false;
+          }
+        });
       });
-    });
 
-    if (registration.waiting) {
-      waitingWorker = registration.waiting;
-      updateBanner.hidden = false;
-    }
-  });
+      if (registration.waiting) {
+        waitingWorker = registration.waiting;
+        if (updateBanner) updateBanner.hidden = false;
+      }
+    })
+    .catch((error) => {
+      console.error('Falha ao registrar Service Worker:', error);
+    });
 
   updateButton?.addEventListener('click', () => {
     if (waitingWorker) waitingWorker.postMessage({ type: 'SKIP_WAITING' });

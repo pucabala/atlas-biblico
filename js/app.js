@@ -13,7 +13,7 @@ import { createAtlasState } from './atlas-state.js';
 import { ALL_EVENTS, CO_PRESENCE, getFilteredData, getStepperList, testamentChars } from './atlas-selectors.js';
 import { createAtlasAudit } from './atlas-audit.js';
 import { initPwa } from './pwa.js';
-import { classifyEventContent } from './content-quality.js';
+import { classifyEventContent, getMethodologyText } from './content-quality.js';
 import { recordStartupError } from './diagnostics.js';
 
 // ======================== UTILITÁRIOS ========================
@@ -233,7 +233,8 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
     const copresent = ALL_EVENTS.filter(other =>
       other.charId !== ev.charId &&
       other.place === ev.place &&
-      Math.abs(other.year - ev.year) <= 3
+      Math.abs(other.year - ev.year) <= 3 &&
+      (state.includeTradition || (other.source !== 'tradition' && !other.dashed))
     );
     const uniqueCo = [];
     const seenCo = new Set();
@@ -292,7 +293,7 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
       btn.addEventListener('click', () => {
         const target = ALL_EVENTS.find(e => e.key === btn.dataset.coEv);
         if (target) {
-          state.selectedChars.add(target.charId);
+          ensureEventVisible(target);
           refreshDrawerChips();
           selectEventByKey(target.key, true);
         }
@@ -405,6 +406,39 @@ function triggerPulse(key) {
     state.pulseKey = null;
     renderAll();
   }, 3600);
+}
+
+function ensureEventVisible(ev) {
+  if (!ev) return;
+  if (state.testament !== 'all' && state.testament !== ev.testament) {
+    setTestament('all', true);
+  }
+  state.selectedChars.add(ev.charId);
+  if (ev.source === 'tradition' || ev.dashed) {
+    state.includeTradition = true;
+    $('tradition-toggle').checked = true;
+  }
+  if (ev.year < state.domainMin || ev.year > state.domainMax) {
+    const baseEra = ERAS[state.testament][0];
+    state.eraId = baseEra.id;
+    state.domainMin = baseEra.start;
+    state.domainMax = baseEra.end;
+    timelineView.resetZoom();
+    renderEraButtons();
+  }
+  const ch = CHAR_MAP[ev.charId];
+  if (state.roleFilter && ch && ch.role !== state.roleFilter) state.roleFilter = '';
+  if (state.corpusFilter && ch && !ch.corpus.includes(state.corpusFilter)) state.corpusFilter = '';
+  if (state.placeFilter && state.placeFilter !== ev.place) state.placeFilter = '';
+  if (state.regionFilter && PLACE_MAP[ev.place]?.region !== state.regionFilter) state.regionFilter = '';
+  if (
+    state.connectionCharId &&
+    state.connectionCharId !== ev.charId &&
+    !CO_PRESENCE.get(state.connectionCharId)?.has(ev.charId)
+  ) {
+    state.connectionCharId = '';
+    $('connection-select').value = '';
+  }
 }
 
 function togglePlaceFilter(placeId) {
@@ -696,13 +730,19 @@ function handleOmnibox(raw) {
     btn.addEventListener('click', () => {
       const ch = CHAR_MAP[btn.dataset.omniChar];
       if (!ch) return;
-      if (state.testament !== 'all' && state.testament !== ch.testament) setTestament('all', true);
-      state.selectedChars.add(ch.id);
-      state.spotlightCharId = ch.id;
       const firstEv = ALL_EVENTS.find(e => e.charId === ch.id);
+      if (firstEv) {
+        ensureEventVisible(firstEv);
+      } else {
+        if (state.testament !== 'all' && state.testament !== ch.testament) setTestament('all', true);
+        state.selectedChars.add(ch.id);
+      }
+      state.spotlightCharId = ch.id;
       if (firstEv) {
         triggerPulse(firstEv.key);
         selectEventByKey(firstEv.key, true);
+      } else {
+        renderAll();
       }
       closeDrawer();
       refreshDrawerChips();
@@ -713,9 +753,7 @@ function handleOmnibox(raw) {
     btn.addEventListener('click', () => {
       const ev = ALL_EVENTS.find(e => e.key === btn.dataset.omniEv);
       if (!ev) return;
-      if (state.testament !== 'all' && state.testament !== ev.testament) setTestament('all', true);
-      state.selectedChars.add(ev.charId);
-      if (ev.source === 'tradition') { state.includeTradition = true; $('tradition-toggle').checked = true; }
+      ensureEventVisible(ev);
       triggerPulse(ev.key);
       closeDrawer();
       refreshDrawerChips();
@@ -728,8 +766,10 @@ function handleOmnibox(raw) {
       const p = PLACE_MAP[btn.dataset.omniPlace];
       if (!p) return;
       if (state.testament !== 'all' && !p.testaments.includes(state.testament)) setTestament('all', true);
+      if (state.regionFilter && state.regionFilter !== p.region) state.regionFilter = '';
       state.placeFilter = p.id;
       closeDrawer();
+      refreshDrawerChips();
       renderAll();
     });
   });
@@ -749,6 +789,10 @@ function applyDyk() {
   state.currentYear = item.year;
   state.activeCamera = item.camera;
   const ev = ALL_EVENTS.find(e => e.charId === item.selectChar && e.year === item.selectYear);
+  if (ev && (ev.source === 'tradition' || ev.dashed)) {
+    state.includeTradition = true;
+    $('tradition-toggle').checked = true;
+  }
   refreshDrawerChips();
   mapView.setCamera(item.camera, true);
   syncCameraButtons();
@@ -775,7 +819,13 @@ function startTour(tourId, stepIdx = 0) {
     activeCamera: state.activeCamera,
     placeFilter: state.placeFilter,
     spotlightCharId: state.spotlightCharId,
-    selectedEventKey: state.selectedEventKey
+    selectedEventKey: state.selectedEventKey,
+    roleFilter: state.roleFilter,
+    corpusFilter: state.corpusFilter,
+    regionFilter: state.regionFilter,
+    connectionCharId: state.connectionCharId,
+    includeTradition: state.includeTradition,
+    viewMode: state.viewMode
   };
   state.activeTour = { tour, stepIdx: 0, savedSnapshot };
   hideOverlay('tours-modal', false);
@@ -830,6 +880,16 @@ function exitTour() {
   state.placeFilter = snap.placeFilter;
   state.spotlightCharId = snap.spotlightCharId;
   state.selectedEventKey = snap.selectedEventKey;
+  state.roleFilter = snap.roleFilter;
+  state.corpusFilter = snap.corpusFilter;
+  state.regionFilter = snap.regionFilter;
+  state.connectionCharId = snap.connectionCharId;
+  state.includeTradition = snap.includeTradition;
+  state.viewMode = snap.viewMode;
+  $('tradition-toggle').checked = snap.includeTradition;
+  $('connection-select').value = snap.connectionCharId;
+  $('workspace').dataset.view = snap.viewMode;
+  syncSegmented('view-seg', snap.viewMode);
   renderEraButtons();
   refreshDrawerChips();
   mapView.setCamera(snap.activeCamera, true);
@@ -1321,6 +1381,8 @@ function init() {
     });
 
     bindEvents();
+    const methodologyEl = document.querySelector('[data-methodology-text]');
+    if (methodologyEl) methodologyEl.textContent = getMethodologyText();
     renderDyk();
     renderEraButtons();
     refreshDrawerChips();

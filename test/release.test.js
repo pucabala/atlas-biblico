@@ -27,6 +27,9 @@ test('main branch has an explicit GitHub Pages deployment workflow', async () =>
   const pages = await readFile(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8');
 
   assert.match(pages, /branches: \[main\]/);
+  assert.match(pages, /needs: validate/);
+  assert.match(pages, /npm run test:browser/);
+  assert.match(pages, /path: dist/);
   assert.match(pages, /actions\/upload-pages-artifact@v3/);
   assert.match(pages, /actions\/deploy-pages@v4/);
 });

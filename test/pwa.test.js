@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 
 test('PWA manifest uses the application icon and install metadata', async () => {
   const manifest = JSON.parse(await readFile(new URL('../manifest.webmanifest', import.meta.url), 'utf8'));
@@ -20,15 +20,15 @@ test('service worker precaches every app-shell module and data file', async () =
     './index.html',
     './styles.css',
     './manifest.webmanifest',
-    './icon.svg',
-    './data/characters.js',
-    './data/geography.js',
-    './js/app.js',
-    './js/map.js',
-    './js/scene-url.js',
-    './js/timeline.js',
-    './js/pwa.js'
+    './icon.svg'
   ];
+
+  for (const dir of ['data', 'js']) {
+    const entries = await readdir(new URL(`../${dir}/`, import.meta.url));
+    for (const file of entries) {
+      if (file.endsWith('.js')) requiredPaths.push(`./${dir}/${file}`);
+    }
+  }
 
   for (const path of requiredPaths) {
     assert.match(source, new RegExp(path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), `${path} must be precached`);

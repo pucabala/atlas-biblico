@@ -127,9 +127,12 @@ export class TimelineView {
     const plotW = Math.max(200, rect.width - this.margin.left - this.margin.right);
     const baseT = this.yearMapper.yearToNorm(year);
     const contentW = plotW * this.zoom;
+    const prevPanX = this.panX;
     this.panX = plotW / 2 - baseT * contentW;
     this._clampPan(plotW);
-    this.render(this.lastRenderArgs);
+    if (Math.abs(this.panX - prevPanX) > 0.01) {
+      this.render(this.lastRenderArgs);
+    }
   }
 
   _buildYearMapper(scaleMode, domainMin, domainMax, events) {

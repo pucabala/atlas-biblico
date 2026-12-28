@@ -103,11 +103,13 @@ export function getFilteredData(state) {
 
   const usedPlaceIds = new Set(visibleEvents.map(event => event.place));
   let activePlaces = PLACES.filter((place) => {
-    if (state.testament !== 'all' && !place.testaments.includes(state.testament)) return false;
     if (state.regionFilter && place.region !== state.regionFilter) return false;
     if (state.placeFilter && place.id !== state.placeFilter) return false;
-    if (state.testament === 'all' && usedPlaceIds.size > 0 && !usedPlaceIds.has(place.id)) return false;
-    return true;
+    if (state.testament === 'all') {
+      if (usedPlaceIds.size > 0 && !usedPlaceIds.has(place.id)) return false;
+      return true;
+    }
+    return place.testaments.includes(state.testament) || usedPlaceIds.has(place.id);
   });
   if (!activePlaces.length && usedPlaceIds.size > 0) {
     activePlaces = PLACES.filter(place => usedPlaceIds.has(place.id));
