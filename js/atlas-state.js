@@ -10,6 +10,8 @@ import { PRESETS } from '../data/geography.js';
  * @property {number} domainMax
  * @property {Set<string>} selectedChars
  * @property {boolean} includeTradition
+ * @property {boolean} showWorldContext
+ * @property {?string} selectedWorldEventId
  * @property {string} roleFilter
  * @property {string} corpusFilter
  * @property {string} regionFilter
@@ -38,10 +40,12 @@ export function createAtlasState() {
     viewMode: 'split',
     scaleMode: 'events',
     eraId: 'all_bible',
-    domainMin: -2010,
+    domainMin: -2600,
     domainMax: 98,
     selectedChars: new Set(PRESETS.all[0].chars),
     includeTradition: true,
+    showWorldContext: false,
+    selectedWorldEventId: null,
     roleFilter: '',
     corpusFilter: '',
     regionFilter: '',

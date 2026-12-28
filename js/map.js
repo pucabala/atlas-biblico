@@ -389,7 +389,8 @@ export class AtlasMapView {
     const {
       visibleChars, visibleEvents, currentYear,
       routeMode, markerStyle, placeFilter,
-      selectedEventKey, spotlightCharId, pulseKey
+      selectedEventKey, spotlightCharId, pulseKey,
+      activeTour
     } = args;
 
     const { width, height } = this._viewport();
@@ -530,6 +531,81 @@ export class AtlasMapView {
         e.stopPropagation();
         this.cb.onPlaceClick(sp.place);
       });
+    }
+
+    // 3b) Trilha dourada dedicada quando um Roteiro Guiado está ativo
+    if (activeTour?.tour?.steps?.length) {
+      const gTour = el('g', { id: 'map-tour-overlay' }, g);
+      const upto = Math.min(activeTour.stepIdx, activeTour.tour.steps.length - 1);
+      const steps = activeTour.tour.steps;
+
+      for (let i = 1; i <= upto; i++) {
+        const spA = SUBPLACES[steps[i - 1].subplace];
+        const spB = SUBPLACES[steps[i].subplace];
+        if (!spA || !spB || steps[i - 1].subplace === steps[i].subplace) continue;
+        const [x1, y1] = this.lonLatToScreen(spA.lng, spA.lat);
+        const [x2, y2] = this.lonLatToScreen(spB.lng, spB.lat);
+        const { d, midX, midY, angle } = buildCurvedPath(x1, y1, x2, y2, i % 2 === 0 ? 1 : -1, 0);
+        el('path', {
+          d, fill: 'none', stroke: '#fffbeb', 'stroke-width': 6,
+          'stroke-opacity': 0.85, 'stroke-linecap': 'round'
+        }, gTour);
+        el('path', {
+          d, fill: 'none', stroke: '#b45309', 'stroke-width': 3,
+          'stroke-dasharray': '7 4', 'stroke-linecap': 'round',
+          class: 'tour-route-curve'
+        }, gTour);
+        if (Math.hypot(x2 - x1, y2 - y1) > 28) {
+          el('path', {
+            d: 'M -5.5 -4 L 3 0 L -5.5 4 Z',
+            fill: '#b45309', stroke: '#fffbeb', 'stroke-width': 0.9,
+            transform: `translate(${midX.toFixed(1)}, ${midY.toFixed(1)}) rotate(${angle.toFixed(1)})`
+          }, gTour);
+        }
+      }
+
+      const seenPos = new Map();
+      for (let i = 0; i <= upto; i++) {
+        const step = steps[i];
+        const sp = SUBPLACES[step.subplace];
+        if (!sp) continue;
+        const [sx, sy] = this.lonLatToScreen(sp.lng, sp.lat);
+        const isCurrent = i === upto;
+        const count = seenPos.get(step.subplace) || 0;
+        seenPos.set(step.subplace, count + 1);
+        const px = sx + (count * 12);
+        const py = sy - (count * 8);
+
+        if (isCurrent) {
+          el('circle', {
+            cx: px, cy: py, r: 17, fill: 'none',
+            stroke: '#d97706', 'stroke-width': 2.5, class: 'pulse-ring'
+          }, gTour);
+        }
+        el('circle', {
+          cx: px, cy: py, r: isCurrent ? 11.5 : 9,
+          fill: isCurrent ? '#92400e' : '#f59e0b',
+          stroke: '#fffbeb', 'stroke-width': 2
+        }, gTour);
+        const num = el('text', {
+          x: px, y: py + 3.5, 'text-anchor': 'middle',
+          class: 'tour-pin-num'
+        }, gTour);
+        num.textContent = String(i + 1);
+
+        if (isCurrent) {
+          const shortLbl = sp.name.split(' (')[0];
+          const pw = shortLbl.length * 6.4 + 14;
+          el('rect', {
+            x: px - pw / 2, y: py - 31, width: pw, height: 16, rx: 8,
+            fill: '#292118', 'fill-opacity': 0.92, stroke: '#f59e0b', 'stroke-width': 1
+          }, gTour);
+          const lbl = el('text', {
+            x: px, y: py - 19.5, 'text-anchor': 'middle', class: 'name-pill-text'
+          }, gTour);
+          lbl.textContent = shortLbl;
+        }
+      }
     }
 
     // 4) Posição atual dos personagens no ano do Scrubber + espalhamento radial & cluster +N

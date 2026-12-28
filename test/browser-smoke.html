@@ -103,7 +103,7 @@
       check(nextEvent && nextEvent !== firstEvent, 'Navegação avançou para outro evento');
       doc.querySelector('#btn-share').click();
       const sharedScene = new URLSearchParams(app.location.hash.slice(1));
-      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 38, 'Botão de compartilhar inclui a seleção atual');
+      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 57, 'Botão de compartilhar inclui a seleção atual');
       check(sharedScene.has('scale') && sharedScene.has('min') && sharedScene.has('max'), 'Link compartilhado inclui escala e período');
 
       doc.querySelector('#tab-details').focus();
@@ -234,8 +234,8 @@
       // 2) Omnibox sobre era restrita expande o domínio e exibe Paulo
       regDoc.querySelector('#testament-seg [data-val="all"]').click();
       const patriarchsEra = Array.from(regDoc.querySelectorAll('#era-buttons .era-btn'))
-        .find(btn => btn.textContent.trim() === 'Patriarcas');
-      check(Boolean(patriarchsEra), 'Botão da era Patriarcas existe');
+        .find(btn => btn.textContent.trim() === 'Origens & Patriarcas');
+      check(Boolean(patriarchsEra), 'Botão da era Origens & Patriarcas existe');
       patriarchsEra.click();
       regDoc.querySelector('#btn-filters').click();
       const omni = regDoc.querySelector('#omnibox-input');
@@ -283,6 +283,51 @@
       check(!regDoc.querySelector('#empty-state').hidden, 'Estado vazio ativo para teste de auditoria');
       regDoc.querySelector('#audit-badge').click();
       check(regWin.__ATLAS_AUDIT__?.ok === true, 'Autoauditoria permanece OK no estado vazio');
+
+      // 6) Novos roteiros temáticos (9 no total) + trilha no mapa
+      regDoc.querySelector('#btn-close-audit').click();
+      regDoc.querySelector('#btn-close-drawer').click();
+      regDoc.querySelector('#btn-tours').click();
+      check(regDoc.querySelectorAll('#tours-list .tour-choice').length === 9, 'Modal exibe 9 roteiros guiados');
+      regDoc.querySelector('[data-tour-id="tour_seven_churches"]').click();
+      regDoc.querySelector('#tour-next').click();
+      regDoc.querySelector('#tour-next').click();
+      check(
+        Boolean(regDoc.querySelector('#map-tour-overlay')) &&
+        regDoc.querySelector('#tour-step-badge').textContent === '3 / 8',
+        'Roteiro das 7 Igrejas renderiza trilha e pino no mapa'
+      );
+      regDoc.querySelector('#tour-exit').click();
+      check(!regDoc.querySelector('#map-tour-overlay'), 'Sair do roteiro remove trilha dourada do mapa');
+
+      regDoc.querySelector('#btn-tours').click();
+      regDoc.querySelector('[data-tour-id="tour_women"]').click();
+      check(regDoc.querySelector('#tour-step-badge').textContent === '1 / 9', 'Roteiro Mulheres da Bíblia inicia corretamente');
+      regDoc.querySelector('#tour-exit').click();
+
+      // 7) Camada opcional de Contexto Histórico Mundial
+      regDoc.querySelector('#btn-filters').click();
+      const worldToggle = regDoc.querySelector('#world-context-toggle');
+      worldToggle.checked = true;
+      worldToggle.dispatchEvent(new regWin.Event('change', { bubbles: true }));
+      regDoc.querySelector('#btn-close-drawer').click();
+      check(regDoc.querySelectorAll('#timeline-svg .tl-world-node').length > 0, 'Contexto Histórico Mundial renderiza marcos na linha do tempo');
+      const firstWorld = regDoc.querySelector('#timeline-svg .tl-world-node');
+      firstWorld.focus();
+      firstWorld.dispatchEvent(new regWin.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      check(regDoc.querySelector('#panel-body').textContent.includes('Contexto Mundial'), 'Clicar em marco mundial exibe detalhes');
+      regDoc.querySelector('#btn-share').click();
+      check(new URLSearchParams(regWin.location.hash.slice(1)).get('world') === '1', 'Link compartilhado preserva world=1');
+
+      const worldLink = document.createElement('iframe');
+      worldLink.src = '../index.html#t=all&world=1&y=-753';
+      document.body.appendChild(worldLink);
+      await loadFrame(worldLink);
+      check(
+        worldLink.contentDocument.querySelector('#world-context-toggle').checked === true &&
+        worldLink.contentDocument.querySelectorAll('#timeline-svg .tl-world-node').length > 0,
+        'Deep-link restaura camada de Contexto Histórico Mundial'
+      );
 
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');

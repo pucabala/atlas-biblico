@@ -17,7 +17,8 @@ import {
   PLACES,
   PRESETS,
   REGIONS,
-  SUBPLACES
+  SUBPLACES,
+  WORLD_EVENTS
 } from '../data/geography.js';
 
 function assertUniqueIds(items, label) {
@@ -33,10 +34,25 @@ function assertValidCoordinates(item, label) {
 }
 
 test('catalog sizes match the published atlas scope', () => {
-  assert.equal(CHARACTERS.length, 38);
-  assert.equal(CHARACTERS.filter(({ testament }) => testament === 'ot').length, 22);
-  assert.equal(CHARACTERS.filter(({ testament }) => testament === 'nt').length, 16);
+  assert.equal(CHARACTERS.length, 57);
+  assert.equal(CHARACTERS.filter(({ testament }) => testament === 'ot').length, 33);
+  assert.equal(CHARACTERS.filter(({ testament }) => testament === 'nt').length, 24);
   assert.equal(PLACES.length, 23);
+  assert.equal(TOURS.length, 9);
+});
+
+test('characters have unique initials', () => {
+  const initials = CHARACTERS.map(({ initials }) => initials);
+  assert.equal(new Set(initials).size, initials.length, 'character initials must be unique');
+});
+
+test('world context events have unique IDs and valid metadata', () => {
+  assert.ok(WORLD_EVENTS.length >= 8);
+  assertUniqueIds(WORLD_EVENTS, 'world events');
+  for (const item of WORLD_EVENTS) {
+    assert.ok(Number.isFinite(item.year), `${item.id} year must be finite`);
+    assert.ok(item.title && item.short && item.region && item.desc, `${item.id} metadata must be complete`);
+  }
 });
 
 test('primary catalogs have unique IDs and matching lookup maps', () => {

@@ -63,6 +63,7 @@ export function serializeSceneHash(state) {
   if (state.placeFilter) params.set('p', state.placeFilter);
   if (state.connectionCharId) params.set('conn', state.connectionCharId);
   if (state.spotlightCharId) params.set('focus', state.spotlightCharId);
+  if (state.showWorldContext) params.set('world', '1');
   if (state.activeTour) {
     params.set('tour', state.activeTour.tour.id);
     params.set('tourStep', String(state.activeTour.stepIdx));
@@ -83,7 +84,7 @@ export function deserializeSceneHash(hash) {
   const min = integerValue(params.get('min'));
   const max = integerValue(params.get('max'));
   const hasValidCustomDomain = min !== null && max !== null
-    && min >= -2010 && max <= 100 && min < max;
+    && min >= -2600 && max <= 100 && min < max;
   const domainMin = hasValidCustomDomain ? min : (era || defaultEra).start;
   const domainMax = hasValidCustomDomain ? max : (era || defaultEra).end;
   const currentYear = integerValue(params.get('y'));
@@ -119,6 +120,7 @@ export function deserializeSceneHash(hash) {
     eraId: era && era.start === domainMin && era.end === domainMax ? era.id : '',
     selectedChars,
     includeTradition: params.get('trad') !== '0',
+    showWorldContext: params.get('world') === '1',
     roleFilter: availableRoles.some(item => item.id === roleFilter) ? roleFilter : '',
     corpusFilter: availableCorpus.some(item => item.id === corpusFilter) ? corpusFilter : '',
     regionFilter: REGIONS.some(item => item.id === params.get('region')) ? params.get('region') : '',

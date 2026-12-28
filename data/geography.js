@@ -47,7 +47,7 @@ export const PLACES = [
   { id: 'fenicia_damasco', name: 'Fenícia / Damasco', region: 'levant', testaments: ['ot', 'nt'], lat: 33.51, lng: 36.29, label: 'Tiro, Sarepta e Damasco' },
   { id: 'antioquia', name: 'Antioquia da Síria', region: 'levant', testaments: ['nt'], lat: 36.20, lng: 36.16, label: 'Antioquia da Síria' },
   { id: 'chipre', name: 'Chipre', region: 'asia_minor', testaments: ['nt'], lat: 34.77, lng: 32.42, label: 'Chipre (Salamina / Pafos)' },
-  { id: 'hara', name: 'Harã', region: 'mesopotamia', testaments: ['ot'], lat: 36.86, lng: 39.03, label: 'Harã (Alta Mesopotâmia)' },
+  { id: 'hara', name: 'Harã', region: 'mesopotamia', testaments: ['ot', 'nt'], lat: 36.86, lng: 39.03, label: 'Harã (Alta Mesopotâmia)' },
   { id: 'ninive', name: 'Nínive', region: 'mesopotamia', testaments: ['ot'], lat: 36.36, lng: 43.15, label: 'Nínive (Assíria)' },
   { id: 'ur_babilonia', name: 'Ur / Babilônia', region: 'mesopotamia', testaments: ['ot'], lat: 32.54, lng: 44.42, label: 'Ur dos Caldeus e Babilônia' },
   { id: 'susa', name: 'Susã', region: 'mesopotamia', testaments: ['ot'], lat: 32.19, lng: 48.25, label: 'Susã (Império Persa)' },
@@ -115,6 +115,33 @@ export const SUBPLACES = {
   troade: { name: 'Trôade', place: 'asia_menor', lat: 39.75, lng: 26.16, priority: 3 },
   efeso: { name: 'Éfeso', place: 'efeso', lat: 37.94, lng: 27.34, priority: 1 },
   patmos: { name: 'Ilha de Patmos', place: 'patmos', lat: 37.31, lng: 26.55, priority: 2 },
+  // 7 Igrejas do Apocalipse (Ásia Menor Ocidental)
+  esmirna: { name: 'Esmirna (Ásia)', place: 'asia_menor', lat: 38.42, lng: 27.14, priority: 2 },
+  pergamo: { name: 'Pérgamo (Ásia)', place: 'asia_menor', lat: 39.13, lng: 27.18, priority: 2 },
+  tiatira: { name: 'Tiatira (Ásia)', place: 'asia_menor', lat: 38.92, lng: 27.84, priority: 2 },
+  sardes: { name: 'Sardes (Ásia)', place: 'asia_menor', lat: 38.49, lng: 28.04, priority: 2 },
+  filadelfia: { name: 'Filadélfia (Ásia)', place: 'asia_menor', lat: 38.35, lng: 28.52, priority: 2 },
+  laodiceia: { name: 'Laodiceia (Ásia)', place: 'asia_menor', lat: 37.83, lng: 29.11, priority: 2 },
+  // Milagres na Galileia & Juízes
+  cana: { name: 'Caná da Galileia', place: 'galileia', lat: 32.75, lng: 35.34, priority: 2 },
+  naim: { name: 'Naim (Galileia)', place: 'galileia', lat: 32.63, lng: 35.35, priority: 3 },
+  gadara: { name: 'Gadara / Decápolis', place: 'galileia', lat: 32.65, lng: 35.68, priority: 3 },
+  betsaida: { name: 'Betsaida (Galileia)', place: 'galileia', lat: 32.91, lng: 35.63, priority: 2 },
+  tabor: { name: 'Monte Tabor', place: 'galileia', lat: 32.69, lng: 35.39, priority: 3 },
+  // Paixão & Betânia
+  betania: { name: 'Betânia (Judeia)', place: 'jerusalem', lat: 31.77, lng: 35.26, priority: 2 },
+  // Arca da Aliança, Juízes, Origens, Exílio & NT
+  asdode: { name: 'Asdode (Filístia)', place: 'neguebe', lat: 31.79, lng: 34.65, priority: 3 },
+  gaza: { name: 'Gaza (Filístia)', place: 'neguebe', lat: 31.50, lng: 34.47, priority: 2 },
+  zora: { name: 'Zorá (Dã / Filístia)', place: 'neguebe', lat: 31.78, lng: 34.99, priority: 3 },
+  quiriate_jearim: { name: 'Quiriate-Jearim', place: 'benjamim_efraim', lat: 31.80, lng: 35.10, priority: 3 },
+  mar_vermelho: { name: 'Mar Vermelho (Travessia)', place: 'sinai', lat: 29.95, lng: 32.55, priority: 2 },
+  uz: { name: 'Terra de Uz', place: 'moabe', lat: 30.20, lng: 36.20, priority: 2 },
+  mesopotamia_antiga: { name: 'Mesopotâmia Antiga', place: 'ur_babilonia', lat: 31.50, lng: 45.50, priority: 2 },
+  rio_quebar: { name: 'Rio Quebar (Babilônia)', place: 'ur_babilonia', lat: 32.15, lng: 45.20, priority: 2 },
+  ararate: { name: 'Monte Ararate', place: 'ninive', lat: 39.70, lng: 44.30, priority: 2 },
+  alexandria: { name: 'Alexandria (Egito)', place: 'egito', lat: 31.20, lng: 29.92, priority: 2 },
+  edessa: { name: 'Edessa / Rota Oriental', place: 'hara', lat: 37.16, lng: 38.79, priority: 3 },
   // Grécia & Roma
   filipos: { name: 'Filipos (Macedônia)', place: 'grecia', lat: 41.01, lng: 24.28, priority: 2 },
   tessalonica: { name: 'Tessalônica', place: 'grecia', lat: 40.64, lng: 22.94, priority: 2 },
@@ -125,6 +152,7 @@ export const SUBPLACES = {
 
 // Faixa passiva de Impérios no topo do Eixo X
 export const EMPIRES = [
+  { id: 'ancient_near_east', name: 'Mesopotâmia Antiga & Reino Antigo do Egito', short: 'Antigo Oriente', start: -2600, end: -2020, color: '#bfa68a', desc: 'Civilizações suméria e acádia na Mesopotâmia e era das Grandes Pirâmides no Egito, pano de fundo pré-patriarcal.' },
   { id: 'egypt', name: 'Egito & Cidades-Estado de Canaã', short: 'Egito / Canaã', start: -2020, end: -1050, color: '#d4b483', desc: 'Hegemonia egípcia sobre o corredor siro-palestino durante os Patriarcas, o Êxodo e o período dos Juízes.' },
   { id: 'israel_monarchy', name: 'Monarquia de Israel & Judá', short: 'Israel / Judá', start: -1050, end: -745, color: '#c9a66b', desc: 'Janela de autonomia regional do Reino Unido (Saul, Davi, Salomão) e primeiros séculos dos reinos divididos.' },
   { id: 'assyria', name: 'Império Neoassírio', short: 'Assíria', start: -745, end: -612, color: '#c48b71', desc: 'Expansão a partir de Nínive; queda do Reino do Norte (Samaria em 722 a.C.) e cerco de Senaqueribe a Jerusalém.' },
@@ -134,21 +162,37 @@ export const EMPIRES = [
   { id: 'rome', name: 'Império Romano', short: 'Roma', start: -63, end: 105, color: '#9c7c9e', desc: 'Domínio romano da Judeia (Pompeu em 63 a.C.) e Pax Romana, cujas estradas e rotas marítimas moldam o Novo Testamento.' }
 ];
 
+// Marcos opcionais de Contexto Histórico Mundial (exibidos na faixa de impérios)
+export const WORLD_EVENTS = [
+  { id: 'we_pyramids', year: -2560, approx: true, short: 'Pirâmides', title: 'Grande Pirâmide de Gizé', region: 'Egito Antigo', desc: 'Construção da Grande Pirâmide sob Quéops (IV Dinastia), testemunhando o auge do Reino Antigo egípcio.' },
+  { id: 'we_hammurabi', year: -1750, approx: true, short: 'Hamurabi', title: 'Código de Hamurabi', region: 'Babilônia', desc: 'Um dos mais antigos conjuntos de leis escritas da Antiguidade, contemporâneo ao contexto cultural dos patriarcas.' },
+  { id: 'we_kadesh', year: -1274, approx: false, short: 'Cades', title: 'Batalha de Cades (Egito × Hititas)', region: 'Levante', desc: 'Grande confronto militar entre Ramsés II e os hititas na Síria, seguido pelo tratado de paz mais antigo preservado.' },
+  { id: 'we_olympics', year: -776, approx: false, short: 'Olimpíadas', title: 'Primeiros Jogos Olímpicos', region: 'Grécia', desc: 'Início tradicional dos Jogos Olímpicos na Grécia Antiga, na época dos profetas Jonas, Oséias e Isaías.' },
+  { id: 'we_rome_founded', year: -753, approx: true, short: 'Roma', title: 'Fundação Tradicional de Roma', region: 'Itália', desc: 'Data tradicional da fundação de Roma, cidade que séculos depois moldaria o cenário político do Novo Testamento.' },
+  { id: 'we_nineveh_fall', year: -612, approx: false, short: 'Nínive cai', title: 'Queda de Nínive (Fim da Assíria)', region: 'Mesopotâmia', desc: 'Coalizão de babilônios e medos destrói a capital assíria, inaugurando a supremacia neobabilônica (Naum / Sofonias).' },
+  { id: 'we_cyrus_edict', year: -539, approx: false, short: 'Ciro', title: 'Queda da Babilônia e Cilindro de Ciro', region: 'Pérsia', desc: 'Ciro, o Grande, toma a Babilônia e autoriza o retorno de povos exilados, permitindo a reconstrução do Templo.' },
+  { id: 'we_alexander', year: -332, approx: false, short: 'Alexandre', title: 'Alexandre, o Grande no Levante', region: 'Macedônia / Pérsia', desc: 'A campanha de Alexandre difunde a língua e cultura grega (koiné) pelo Mediterrâneo, preparando o mundo do NT.' },
+  { id: 'we_julius_caesar', year: -44, approx: false, short: 'Júlio César', title: 'Morte de Júlio César e Transição Imperial', region: 'Roma', desc: 'O assassinato de Júlio César desencadeia as guerras civis que levam Otávio (César Augusto) ao poder em Roma.' },
+  { id: 'we_temple_70', year: 70, approx: false, short: 'Templo 70 d.C.', title: 'Destruição do Segundo Templo por Tito', region: 'Jerusalém / Roma', desc: 'Legiões romanas lideradas por Tito incendeiam o Templo de Jerusalém durante a Primeira Guerra Judaico-Romana.' }
+];
+
 // Câmeras rápidas para o mapa vetorial (em lon/lat alvo)
 export const CAMERAS = {
   panoramic: { id: 'panoramic', label: 'Panorâmico', minLng: 9, maxLng: 51, minLat: 26.5, maxLat: 44.5 },
   holy_land: { id: 'holy_land', label: 'Terra Santa', minLng: 33.4, maxLng: 36.8, minLat: 30.6, maxLat: 33.8 },
   fertile: { id: 'fertile', label: 'Crescente Fértil', minLng: 29.5, maxLng: 50.0, minLat: 27.2, maxLat: 38.8 },
-  mediterranean: { id: 'mediterranean', label: 'Mediterrâneo', minLng: 10.5, maxLng: 38.5, minLat: 29.5, maxLat: 43.2 }
+  mediterranean: { id: 'mediterranean', label: 'Mediterrâneo', minLng: 10.5, maxLng: 38.5, minLat: 29.5, maxLat: 43.2 },
+  seven_churches: { id: 'seven_churches', label: '7 Igrejas', minLng: 25.5, maxLng: 30.2, minLat: 36.8, maxLat: 39.8 },
+  galilee: { id: 'galilee', label: 'Mar da Galileia', minLng: 35.10, maxLng: 35.90, minLat: 32.50, maxLat: 33.05 }
 };
 
 // Eras por modo de testamento
 export const ERAS = {
   ot: [
-    { id: 'all_ot', label: 'Todo o AT', start: -2010, end: -415 },
-    { id: 'patriarchs', label: 'Patriarcas', start: -2010, end: -1630 },
+    { id: 'all_ot', label: 'Todo o AT', start: -2600, end: -415 },
+    { id: 'patriarchs', label: 'Origens & Patriarcas', start: -2600, end: -1630 },
     { id: 'exodus', label: 'Êxodo', start: -1530, end: -1370 },
-    { id: 'monarchy', label: 'Monarquia', start: -1130, end: -925 },
+    { id: 'monarchy', label: 'Monarquia', start: -1230, end: -925 },
     { id: 'prophets', label: 'Profetas', start: -880, end: -680 },
     { id: 'exile', label: 'Exílio & Retorno', start: -630, end: -415 }
   ],
@@ -160,10 +204,10 @@ export const ERAS = {
     { id: 'final', label: 'Anos Finais', start: 65, end: 98 }
   ],
   all: [
-    { id: 'all_bible', label: 'Toda a Bíblia', start: -2010, end: 98 },
-    { id: 'patriarchs', label: 'Patriarcas', start: -2010, end: -1630 },
+    { id: 'all_bible', label: 'Toda a Bíblia', start: -2600, end: 98 },
+    { id: 'patriarchs', label: 'Origens & Patriarcas', start: -2600, end: -1630 },
     { id: 'exodus', label: 'Êxodo', start: -1530, end: -1370 },
-    { id: 'monarchy', label: 'Monarquia', start: -1130, end: -925 },
+    { id: 'monarchy', label: 'Monarquia', start: -1230, end: -925 },
     { id: 'exile', label: 'Exílio', start: -630, end: -415 },
     { id: 'nt_zoom', label: 'Novo Testamento', start: -6, end: 98 }
   ]
@@ -174,20 +218,23 @@ export const PRESETS = {
   ot: [
     { id: 'ot_anchors', label: 'Âncoras do AT', chars: ['abraao', 'jaco', 'jose', 'moises', 'davi', 'elias', 'jeremias', 'daniel'], camera: 'fertile' },
     { id: 'patriarchs_route', label: 'Rota dos Patriarcas', chars: ['abraao', 'sara', 'isaque', 'jaco', 'jose'], era: [-2010, -1630], camera: 'fertile' },
-    { id: 'exodus_route', label: 'Do Egito à Terra Prometida', chars: ['moises', 'arao', 'josue'], era: [-1530, -1370], camera: 'holy_land' },
+    { id: 'exodus_route', label: 'Do Egito à Terra Prometida', chars: ['moises', 'arao', 'miria', 'josue', 'calebe'], era: [-1530, -1370], camera: 'holy_land' },
+    { id: 'judges_heroes', label: 'Juízes de Israel', chars: ['debora', 'gideao', 'sansao', 'rute', 'samuel'], era: [-1250, -1040], camera: 'holy_land' },
     { id: 'throne_israel', label: 'Trono de Israel', chars: ['rute', 'samuel', 'saul', 'davi', 'salomao'], era: [-1120, -925], camera: 'holy_land' },
-    { id: 'elijah_elisha', label: 'Elias & Eliseu', chars: ['elias', 'eliseu', 'jonas', 'isaias'], era: [-880, -680], camera: 'fertile' },
-    { id: 'exile_return', label: 'Exílio e Retorno', chars: ['jeremias', 'daniel', 'ester', 'esdras', 'neemias'], era: [-630, -415], camera: 'fertile' }
+    { id: 'elijah_elisha', label: 'Elias & Eliseu', chars: ['elias', 'eliseu', 'jonas', 'oseias', 'isaias'], era: [-880, -680], camera: 'fertile' },
+    { id: 'exile_return', label: 'Exílio e Retorno', chars: ['jeremias', 'habacuque', 'ezequiel', 'daniel', 'ester', 'esdras', 'neemias', 'malaquias'], era: [-630, -415], camera: 'fertile' }
   ],
   nt: [
     { id: 'nt_core', label: '8 Principais do NT', chars: ['jesus', 'maria', 'joao_batista', 'pedro', 'paulo', 'joao_apostolo', 'barnabe', 'lucas'], camera: 'mediterranean' },
-    { id: 'gospels', label: 'Evangelhos', chars: ['jesus', 'maria', 'joao_batista', 'pedro', 'joao_apostolo', 'maria_madalena'], era: [-6, 31], camera: 'holy_land' },
-    { id: 'peter_paul', label: 'Pedro × Paulo', chars: ['pedro', 'paulo', 'barnabe', 'tiago'], era: [33, 68], camera: 'mediterranean' },
-    { id: 'paul_missions', label: 'Viagens de Paulo', chars: ['paulo', 'barnabe', 'lucas', 'silas', 'timoteo', 'priscila_aquila', 'joao_marcos'], era: [45, 68], camera: 'mediterranean' },
-    { id: 'jerusalem_church', label: 'Igreja em Jerusalém', chars: ['pedro', 'joao_apostolo', 'tiago', 'estevao', 'filipe', 'barnabe'], era: [30, 58], camera: 'holy_land' }
+    { id: 'gospels', label: 'Evangelhos', chars: ['jesus', 'maria', 'joao_batista', 'pedro', 'joao_apostolo', 'mateus', 'tome', 'maria_madalena', 'marta_maria_lazaro', 'nicodemos', 'zaqueu'], era: [-6, 31], camera: 'holy_land' },
+    { id: 'peter_paul', label: 'Pedro × Paulo', chars: ['pedro', 'paulo', 'barnabe', 'tiago', 'cornelio'], era: [33, 68], camera: 'mediterranean' },
+    { id: 'paul_missions', label: 'Viagens de Paulo', chars: ['paulo', 'barnabe', 'lucas', 'silas', 'timoteo', 'priscila_aquila', 'joao_marcos', 'lidia', 'apolo'], era: [45, 68], camera: 'mediterranean' },
+    { id: 'seven_churches_preset', label: '7 Igrejas & Ásia', chars: ['joao_apostolo', 'paulo', 'timoteo', 'lidia', 'apolo'], era: [48, 98], camera: 'seven_churches' },
+    { id: 'jerusalem_church', label: 'Igreja em Jerusalém', chars: ['pedro', 'joao_apostolo', 'tiago', 'estevao', 'filipe', 'barnabe', 'cornelio'], era: [30, 58], camera: 'holy_land' }
   ],
   all: [
     { id: 'bible_anchors', label: 'Âncoras da Bíblia', chars: ['abraao', 'moises', 'davi', 'daniel', 'jeremias', 'jesus', 'pedro', 'paulo'], camera: 'panoramic' },
+    { id: 'women_bible', label: 'Mulheres da Bíblia', chars: ['sara', 'miria', 'debora', 'rute', 'ester', 'maria', 'maria_madalena', 'lidia', 'priscila_aquila'], camera: 'panoramic' },
     { id: 'bethlehem_thread', label: 'Fio de Belém', chars: ['rute', 'davi', 'jesus', 'maria'], place: 'hebrom_belem', camera: 'holy_land' },
     { id: 'egypt_refuge', label: 'Egito como Refúgio', chars: ['abraao', 'jose', 'moises', 'jeremias', 'jesus', 'maria'], camera: 'fertile' },
     { id: 'jerusalem_ages', label: 'Jerusalém: de Davi a Paulo', chars: ['davi', 'salomao', 'isaias', 'jeremias', 'neemias', 'jesus', 'pedro', 'paulo'], camera: 'holy_land' }

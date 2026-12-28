@@ -1,7 +1,7 @@
 // js/app.js — Orquestrador central: estado, filtros combináveis, Anterior/Próximo, Roteiros, Scrubber, Deep-Link e Autoauditoria 9/9
 
 import {
-  PLACES, PLACE_MAP, SUBPLACES, REGIONS, EMPIRES, ERAS, PRESETS, CAMERAS
+  PLACES, PLACE_MAP, SUBPLACES, REGIONS, EMPIRES, WORLD_EVENTS, ERAS, PRESETS, CAMERAS
 } from '../data/geography.js';
 import {
   CHARACTERS, CHAR_MAP, ROLES, CORPUS_LIST, ENCOUNTERS, TOURS, DID_YOU_KNOW
@@ -73,7 +73,9 @@ function renderAll() {
     currentYear: state.currentYear,
     selectedEventKey: state.selectedEventKey,
     spotlightCharId: state.spotlightCharId,
-    pulseKey: state.pulseKey
+    pulseKey: state.pulseKey,
+    showWorldContext: state.showWorldContext,
+    selectedWorldEventId: state.selectedWorldEventId
   });
 
   // Render Mapa Vetorial
@@ -86,7 +88,8 @@ function renderAll() {
     placeFilter: state.placeFilter,
     selectedEventKey: state.selectedEventKey,
     spotlightCharId: state.spotlightCharId,
-    pulseKey: state.pulseKey
+    pulseKey: state.pulseKey,
+    activeTour: state.activeTour
   });
 
   renderScrubberReadout();
@@ -100,6 +103,13 @@ function renderAll() {
 function renderSheetSummary(visibleEvents) {
   const el = $('sheet-summary');
   if (!el) return;
+  if (state.selectedWorldEventId && state.showWorldContext) {
+    const we = WORLD_EVENTS.find(item => item.id === state.selectedWorldEventId);
+    if (we) {
+      el.textContent = `História mundial: ${we.title} (${formatYear(we.year)})`;
+      return;
+    }
+  }
   const ev = visibleEvents.find(e => e.key === state.selectedEventKey);
   if (ev) {
     el.textContent = `${ev.charShort}: ${ev.title} (${formatYear(ev.year)})`;
@@ -122,6 +132,7 @@ function renderScrubberReadout() {
 function renderActiveTags() {
   const tags = [];
   if (!state.includeTradition) tags.push({ label: 'Apenas Escrituras', clear: () => { state.includeTradition = true; $('tradition-toggle').checked = true; } });
+  if (state.showWorldContext) tags.push({ label: 'Contexto Mundial', clear: () => { state.showWorldContext = false; state.selectedWorldEventId = null; $('world-context-toggle').checked = false; } });
   if (state.roleFilter) {
     const r = [...ROLES.ot, ...ROLES.nt].find(x => x.id === state.roleFilter);
     tags.push({ label: `Grupo: ${r ? r.label : state.roleFilter}`, clear: () => { state.roleFilter = ''; } });
@@ -202,6 +213,50 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
   const body = $('panel-body');
 
   if (state.panelTab === 'details') {
+    if (state.selectedWorldEventId && state.showWorldContext) {
+      const we = WORLD_EVENTS.find(item => item.id === state.selectedWorldEventId);
+      if (we) {
+        const contemporary = ALL_EVENTS.filter(item => Math.abs(item.year - we.year) <= 40)
+          .sort((a, b) => Math.abs(a.year - we.year) - Math.abs(b.year - we.year))
+          .slice(0, 6);
+        body.innerHTML = `
+          <div class="detail-card-head">
+            <span class="world-card-badge">Contexto Mundial</span>
+            <span class="detail-year-pill">${we.approx ? 'c. ' : ''}${formatYear(we.year)}</span>
+          </div>
+          <h3 class="detail-title">${escapeHtml(we.title)}</h3>
+          <p class="detail-desc">${escapeHtml(we.desc)}</p>
+          <div class="meta-grid">
+            <div class="meta-row"><span>Região</span><strong>${escapeHtml(we.region)}</strong></div>
+            <div class="meta-row"><span>Império vigente</span><strong>${escapeHtml(getEmpireForYear(we.year))}</strong></div>
+          </div>
+          ${contemporary.length ? `
+            <div class="section-mini-title">Na Bíblia nesta mesma época (±40 anos)</div>
+            ${contemporary.map(item => `
+              <button type="button" class="list-item" data-world-ev="${escapeHtml(item.key)}">
+                <div class="list-item-top">
+                  <span><span class="color-dot" style="display:inline-block;background:${item.color};margin-right:6px"></span>${escapeHtml(item.charShort)}: ${escapeHtml(item.title)}</span>
+                  <span>${formatYear(item.year)}</span>
+                </div>
+                <div class="list-item-sub">${escapeHtml(SUBPLACES[item.subplace]?.name || PLACE_MAP[item.place]?.name)} · ${escapeHtml(item.ref)}</div>
+              </button>
+            `).join('')}
+          ` : ''}
+        `;
+        body.querySelectorAll('[data-world-ev]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = ALL_EVENTS.find(e => e.key === btn.dataset.worldEv);
+            if (target) {
+              ensureEventVisible(target);
+              refreshDrawerChips();
+              selectEventByKey(target.key, true);
+            }
+          });
+        });
+        return;
+      }
+    }
+
     const ev = visibleEvents.find(e => e.key === state.selectedEventKey);
     if (!ev) {
       const sample = visibleEvents.slice(0, 6);
@@ -373,6 +428,7 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
 function selectEventByKey(key, panMap = true) {
   const ev = ALL_EVENTS.find(e => e.key === key);
   if (!ev) return;
+  state.selectedWorldEventId = null;
   state.selectedEventKey = ev.key;
   state.currentYear = ev.year;
   state.panelTab = 'details';
@@ -383,6 +439,21 @@ function selectEventByKey(key, panMap = true) {
   renderAll();
   timelineView.centerOnYear(ev.year);
   if (panMap) mapView.panToSubplaceKeepZoom(ev.subplace);
+  updateUrlHash();
+}
+
+function selectWorldEvent(we) {
+  if (!we) return;
+  state.selectedWorldEventId = we.id;
+  state.selectedEventKey = null;
+  state.currentYear = we.year;
+  state.panelTab = 'details';
+  if (window.innerWidth <= 900 && state.sheetMode === 'collapsed') {
+    setSheetMode('peek');
+  }
+  syncTabButtons();
+  renderAll();
+  timelineView.centerOnYear(we.year);
   updateUrlHash();
 }
 
@@ -535,6 +606,12 @@ function applyPreset(preset) {
 function clearAllFilters() {
   state.includeTradition = true;
   $('tradition-toggle').checked = true;
+  state.showWorldContext = false;
+  state.selectedWorldEventId = null;
+  const worldToggle = $('world-context-toggle');
+  if (worldToggle) worldToggle.checked = false;
+  const charFilterInput = $('char-filter-input');
+  if (charFilterInput) charFilterInput.value = '';
   state.roleFilter = '';
   state.corpusFilter = '';
   state.regionFilter = '';
@@ -603,8 +680,12 @@ function refreshDrawerChips() {
 
   // Personagens
   const charWrap = $('char-chips');
+  const charQuery = ($('char-filter-input')?.value || '').trim().toLowerCase();
   charWrap.innerHTML = '';
   for (const ch of testamentChars(state.testament)) {
+    if (charQuery && !ch.name.toLowerCase().includes(charQuery) && !ch.short.toLowerCase().includes(charQuery)) {
+      continue;
+    }
     const active = state.selectedChars.has(ch.id);
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -837,6 +918,7 @@ function startTour(tourId, stepIdx = 0) {
     regionFilter: state.regionFilter,
     connectionCharId: state.connectionCharId,
     includeTradition: state.includeTradition,
+    showWorldContext: state.showWorldContext,
     viewMode: state.viewMode
   };
   state.activeTour = { tour, stepIdx: 0, savedSnapshot };
@@ -859,8 +941,10 @@ function applyTourStep(idx) {
   state.currentYear = step.year;
   state.activeCamera = step.camera;
   state.spotlightCharId = step.char;
+  state.selectedWorldEventId = null;
 
-  const ev = ALL_EVENTS.find(e => e.charId === step.char && e.year === step.year);
+  const ev = ALL_EVENTS.find(e => e.charId === step.char && e.year === step.year && e.subplace === step.subplace)
+    || ALL_EVENTS.find(e => e.charId === step.char && e.year === step.year);
   if (ev) state.selectedEventKey = ev.key;
 
   $('tour-title').textContent = `${tour.title} — ${step.title}`;
@@ -897,8 +981,10 @@ function exitTour() {
   state.regionFilter = snap.regionFilter;
   state.connectionCharId = snap.connectionCharId;
   state.includeTradition = snap.includeTradition;
+  state.showWorldContext = snap.showWorldContext;
   state.viewMode = snap.viewMode;
   $('tradition-toggle').checked = snap.includeTradition;
+  if ($('world-context-toggle')) $('world-context-toggle').checked = snap.showWorldContext;
   $('connection-select').value = snap.connectionCharId;
   $('workspace').dataset.view = snap.viewMode;
   syncSegmented('view-seg', snap.viewMode);
@@ -960,6 +1046,7 @@ function restoreFromUrlHash() {
   Object.assign(state, scene);
   $('workspace').dataset.view = state.viewMode;
   $('tradition-toggle').checked = state.includeTradition;
+  if ($('world-context-toggle')) $('world-context-toggle').checked = Boolean(state.showWorldContext);
   syncSegmented('testament-seg', state.testament);
   syncSegmented('view-seg', state.viewMode);
   syncSegmented('scale-seg', state.scaleMode);
@@ -1307,6 +1394,15 @@ function bindEvents() {
     state.includeTradition = e.target.checked;
     renderAll();
   });
+  $('world-context-toggle')?.addEventListener('change', (e) => {
+    state.showWorldContext = e.target.checked;
+    if (!state.showWorldContext) state.selectedWorldEventId = null;
+    renderAll();
+    updateUrlHash();
+  });
+  $('char-filter-input')?.addEventListener('input', () => {
+    refreshDrawerChips();
+  });
   $('connection-select').addEventListener('change', (e) => {
     state.connectionCharId = e.target.value;
     if (state.connectionCharId) {
@@ -1379,6 +1475,7 @@ function bindEvents() {
     const list = $('tours-list');
     list.innerHTML = TOURS.map(t => `
       <button type="button" class="tour-choice" data-tour-id="${t.id}">
+        <span class="tour-tag">${escapeHtml(t.tag || 'Roteiro')}</span>
         <strong>${escapeHtml(t.title)}</strong>
         <span>${escapeHtml(t.subtitle)}</span>
       </button>
@@ -1463,7 +1560,8 @@ function init() {
     timelineView = new TimelineView($('timeline-svg'), {
       onEventClick: (ev) => selectEventByKey(ev.key, true),
       onEncounterClick: (enc) => focusEncounter(enc),
-      onPlaceClick: (placeId) => togglePlaceFilter(placeId)
+      onPlaceClick: (placeId) => togglePlaceFilter(placeId),
+      onWorldEventClick: (we) => selectWorldEvent(we)
     });
 
     mapView = new AtlasMapView($('map-svg'), {

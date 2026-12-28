@@ -990,6 +990,57 @@ html, body {
 }
 .modal-intro { margin: 0 0 10px; font-size: 12.5px; color: var(--ink-muted); }
 .tours-list { display: grid; gap: 8px; }
+.input-sm {
+  padding: 5px 8px;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.tl-world-node { cursor: pointer; }
+.world-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  fill: #334155;
+  paint-order: stroke;
+  stroke: #fbf7ef;
+  stroke-width: 2.5px;
+  pointer-events: none;
+}
+.world-label.is-selected { fill: #92400e; }
+
+.world-card-badge {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: #e2e8f0;
+  color: #1e293b;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.tour-pin-num {
+  font-size: 9.5px;
+  font-weight: 800;
+  fill: #fffbeb;
+  pointer-events: none;
+}
+
+.tour-choice .tour-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--accent-soft);
+  color: #92400e;
+  border: 1px solid var(--accent-border);
+  border-radius: 999px;
+  padding: 1px 7px;
+  margin-bottom: 4px;
+}
+
 .tour-choice {
   text-align: left;
   border: 1px solid var(--border);
@@ -1111,8 +1162,17 @@ html, body {
   .dyk-content { font-size: 11.5px; line-height: 1.3; gap: 6px; align-items: flex-start; }
   .dyk-actions { justify-content: flex-end; }
 
-  .tour-bar { padding: 6px 10px; gap: 6px; }
-  .tour-text { font-size: 11.5px; min-width: 0; }
+  .tour-bar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 6px 10px;
+    gap: 4px;
+  }
+  .tour-meta { justify-content: space-between; font-size: 12.5px; gap: 6px; }
+  .tour-meta strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tour-step-badge { flex-shrink: 0; white-space: nowrap; }
+  .tour-text { font-size: 11.5px; line-height: 1.3; min-width: 0; width: 100%; }
+  .tour-actions { justify-content: flex-end; gap: 5px; }
 
   .stages-wrap { padding: 6px; padding-bottom: calc(52px + env(safe-area-inset-bottom)); gap: 6px; }
   .stage { min-height: 140px; }

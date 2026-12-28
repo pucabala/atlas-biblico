@@ -1,6 +1,6 @@
 // js/timeline.js — Linha do Tempo Espaço-Temporal em SVG (eixos adaptativos, faixa de Impérios, curvas, spotlight e hit-area 44px)
 
-import { PLACES, EMPIRES } from '../data/geography.js';
+import { PLACES, EMPIRES, WORLD_EVENTS } from '../data/geography.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -270,7 +270,8 @@ export class TimelineView {
       testament, scaleMode, domainMin, domainMax,
       visibleChars, visibleEvents, visibleEncounters,
       activePlaces, placeFilter, currentYear,
-      selectedEventKey, spotlightCharId, pulseKey
+      selectedEventKey, spotlightCharId, pulseKey,
+      showWorldContext, selectedWorldEventId
     } = args;
 
     const rect = this.svg.getBoundingClientRect();
@@ -413,6 +414,65 @@ export class TimelineView {
         stroke: '#9a3412', 'stroke-width': 1.8, 'stroke-dasharray': '4 3', 'stroke-opacity': 0.78
       }, gPlot);
       el('circle', { cx, cy: this.margin.top - 4, r: 4, fill: '#9a3412' }, gPlot);
+    }
+
+    // 5b) Marcos opcionais de Contexto Histórico Mundial
+    if (showWorldContext) {
+      const gWorld = el('g', { id: 'tl-world-events' }, gPlot);
+      const visibleWorld = WORLD_EVENTS.filter(we => we.year >= domainMin && we.year <= domainMax);
+      let lastWorldLabelX = -999;
+      for (const we of visibleWorld) {
+        const wx = xOf(we.year);
+        if (wx < this.margin.left - 8 || wx > this.margin.left + plotW + 8) continue;
+        const isSel = selectedWorldEventId === we.id;
+
+        // Linha guia vertical discreta
+        el('line', {
+          x1: wx, y1: this.margin.top - 2, x2: wx, y2: this.margin.top + plotH,
+          stroke: isSel ? '#b45309' : '#64748b',
+          'stroke-width': isSel ? 1.5 : 0.9,
+          'stroke-opacity': isSel ? 0.72 : 0.32,
+          'stroke-dasharray': '2 4'
+        }, gWorld);
+
+        const gW = el('g', {
+          class: `tl-world-node ${isSel ? 'is-selected' : ''}`,
+          'data-clickable': '1',
+          'data-world-id': we.id
+        }, gWorld);
+        const wy = this.margin.top - 3;
+        el('circle', { cx: wx, cy: wy, r: 16, fill: 'transparent', class: 'hit-area' }, gW);
+        el('polygon', {
+          points: `${wx},${wy - 5.5} ${wx + 5.5},${wy} ${wx},${wy + 5.5} ${wx - 5.5},${wy}`,
+          fill: isSel ? '#d97706' : '#334155',
+          stroke: '#fbf7ef',
+          'stroke-width': 1.2
+        }, gW);
+
+        if (wx - lastWorldLabelX >= 68 || isSel) {
+          lastWorldLabelX = wx;
+          let anchor = 'middle';
+          let lx = wx;
+          if (wx < this.margin.left + 44) {
+            anchor = 'start';
+            lx = this.margin.left + 4;
+          } else if (wx > this.margin.left + plotW - 44) {
+            anchor = 'end';
+            lx = this.margin.left + plotW - 4;
+          }
+          const lbl = el('text', {
+            x: lx, y: this.margin.top + 12,
+            'text-anchor': anchor,
+            class: `world-label ${isSel ? 'is-selected' : ''}`
+          }, gW);
+          lbl.textContent = we.short;
+        }
+        el('title', {}, gW).textContent = `${we.title} (${we.approx ? 'c. ' : ''}${formatYear(we.year)}) — ${we.region}`;
+        bindKeyboardButton(gW, `Contexto mundial: ${we.title} (${formatYear(we.year)})`, (e) => {
+          e.stopPropagation();
+          this.cb.onWorldEventClick?.(we);
+        });
+      }
     }
 
     // 6) Rótulos do Eixo Y (clicáveis para filtrar por cidade!)

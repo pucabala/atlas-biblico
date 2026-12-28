@@ -13,6 +13,7 @@ test('scene hash round-trips filters, view settings, selected event, and tour st
     eraId: '',
     selectedChars: new Set(['jaco', 'abraao']),
     includeTradition: false,
+    showWorldContext: true,
     roleFilter: 'patriarca',
     corpusFilter: 'pentateuco',
     regionFilter: 'judea',
@@ -63,8 +64,9 @@ test('invalid parameters are ignored and numeric ranges are constrained', () => 
   assert.equal(restored.roleFilter, '');
   assert.equal(restored.connectionCharId, '');
   assert.equal(restored.currentYear, 98);
-  assert.equal(restored.domainMin, -2010);
+  assert.equal(restored.domainMin, -2600);
   assert.equal(restored.domainMax, 98);
+  assert.equal(restored.showWorldContext, false);
   assert.equal(restored.tour, null);
 });
 
