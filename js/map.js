@@ -50,6 +50,7 @@ const WORLD_MAX_LAT = 45.5;
 const COS_MID_LAT = Math.cos((35 * Math.PI) / 180);
 const WORLD_W = 1000;
 const WORLD_H = Math.round(WORLD_W * ((WORLD_MAX_LAT - WORLD_MIN_LAT) / ((WORLD_MAX_LNG - WORLD_MIN_LNG) * COS_MID_LAT)));
+export const MAX_MAP_ZOOM = 240;
 
 export function lonLatToWorld(lng, lat) {
   const wx = ((lng - WORLD_MIN_LNG) / (WORLD_MAX_LNG - WORLD_MIN_LNG)) * WORLD_W;
@@ -210,7 +211,7 @@ export class AtlasMapView {
     const { width, height } = this._viewport();
     const fitK = Math.min((width * 0.88) / WORLD_W, (height * 0.88) / WORLD_H);
     const minK = Math.max(0.22, Math.min(0.55, fitK));
-    this.k = Math.max(minK, Math.min(18, this.k));
+    this.k = Math.max(minK, Math.min(MAX_MAP_ZOOM, this.k));
     const mapW = WORLD_W * this.k;
     const mapH = WORLD_H * this.k;
     const padX = Math.max(80, width * 0.25);
@@ -249,8 +250,8 @@ export class AtlasMapView {
     const { width, height } = this._viewport();
     const [wx1, wy1] = lonLatToWorld(cam.minLng, cam.maxLat);
     const [wx2, wy2] = lonLatToWorld(cam.maxLng, cam.minLat);
-    const boxW = Math.max(20, wx2 - wx1);
-    const boxH = Math.max(20, wy2 - wy1);
+    const boxW = Math.max(1.5, wx2 - wx1);
+    const boxH = Math.max(1.5, wy2 - wy1);
     const pad = 0.88;
     const targetK = Math.min((width * pad) / boxW, (height * pad) / boxH);
     const cx = (wx1 + wx2) / 2;
@@ -283,7 +284,7 @@ export class AtlasMapView {
     const cx = width / 2, cy = height / 2;
     const fitK = Math.min((width * 0.88) / WORLD_W, (height * 0.88) / WORLD_H);
     const minK = Math.max(0.22, Math.min(0.55, fitK));
-    const newK = Math.max(minK, Math.min(18, this.k * factor));
+    const newK = Math.max(minK, Math.min(MAX_MAP_ZOOM, this.k * factor));
     const wx = (cx - this.tx) / this.k;
     const wy = (cy - this.ty) / this.k;
     const targetTx = cx - wx * newK;
@@ -303,7 +304,7 @@ export class AtlasMapView {
       const { width, height } = this._viewport();
       const fitK = Math.min((width * 0.88) / WORLD_W, (height * 0.88) / WORLD_H);
       const minK = Math.max(0.22, Math.min(0.55, fitK));
-      const newK = Math.max(minK, Math.min(18, this.k * factor));
+      const newK = Math.max(minK, Math.min(MAX_MAP_ZOOM, this.k * factor));
       const wx = (mx - this.tx) / this.k;
       const wy = (my - this.ty) / this.k;
       this.k = newK;
@@ -353,7 +354,7 @@ export class AtlasMapView {
         const { width, height } = this._viewport();
         const fitK = Math.min((width * 0.88) / WORLD_W, (height * 0.88) / WORLD_H);
         const minK = Math.max(0.22, Math.min(0.55, fitK));
-        const newK = Math.max(minK, Math.min(18, this.pinchStart.k * (dist / this.pinchStart.dist)));
+        const newK = Math.max(minK, Math.min(MAX_MAP_ZOOM, this.pinchStart.k * (dist / this.pinchStart.dist)));
         this.k = newK;
         this.tx = midX - this.pinchStart.wx * newK;
         this.ty = midY - this.pinchStart.wy * newK;
@@ -609,17 +610,21 @@ export class AtlasMapView {
     }
 
     // 4) Posição atual dos personagens no ano do Scrubber + espalhamento radial & cluster +N
+    const focusedEv = selectedEventKey ? visibleEvents.find(e => e.key === selectedEventKey) : null;
     const hubs = new Map();
     for (const ch of visibleChars) {
       const evs = (eventsByChar.get(ch.id) || []).slice().sort((a, b) => a.year - b.year);
       if (!evs.length) continue;
 
-      // Encontrar evento mais recente <= currentYear (ou o selecionado se coincidir com o ano atual)
+      // Encontrar evento mais recente <= currentYear (ou o selecionado / co-localizado no mesmo ano e sublocal)
       let activeEv = null;
       const selectedEv = evs.find(e => e.key === selectedEventKey);
       if (selectedEv && Math.round(selectedEv.year) === Math.round(currentYear)) {
         activeEv = selectedEv;
-      } else {
+      } else if (focusedEv && Math.round(focusedEv.year) === Math.round(currentYear)) {
+        activeEv = evs.find(e => e.year === focusedEv.year && e.subplace === focusedEv.subplace) || null;
+      }
+      if (!activeEv) {
         for (const ev of evs) {
           if (ev.year <= currentYear) activeEv = ev;
         }

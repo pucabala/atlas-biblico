@@ -46,7 +46,7 @@ for (let firstIndex = 0; firstIndex < ALL_EVENTS.length; firstIndex++) {
     const first = ALL_EVENTS[firstIndex];
     const second = ALL_EVENTS[secondIndex];
     if (first.charId === second.charId) continue;
-    if (first.place === second.place && Math.abs(first.year - second.year) <= 3) {
+    if (first.subplace === second.subplace && Math.abs(first.year - second.year) <= 2) {
       CO_PRESENCE.get(first.charId).add(second.charId);
       CO_PRESENCE.get(second.charId).add(first.charId);
     }

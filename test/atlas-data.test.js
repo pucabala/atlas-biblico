@@ -34,11 +34,11 @@ function assertValidCoordinates(item, label) {
 }
 
 test('catalog sizes match the published atlas scope', () => {
-  assert.equal(CHARACTERS.length, 57);
+  assert.equal(CHARACTERS.length, 65);
   assert.equal(CHARACTERS.filter(({ testament }) => testament === 'ot').length, 33);
-  assert.equal(CHARACTERS.filter(({ testament }) => testament === 'nt').length, 24);
+  assert.equal(CHARACTERS.filter(({ testament }) => testament === 'nt').length, 32);
   assert.equal(PLACES.length, 23);
-  assert.equal(TOURS.length, 9);
+  assert.equal(TOURS.length, 10);
 });
 
 test('characters have unique initials', () => {

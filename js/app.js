@@ -259,6 +259,27 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
 
     const ev = visibleEvents.find(e => e.key === state.selectedEventKey);
     if (!ev) {
+      if (state.activeTour) {
+        const { tour, stepIdx } = state.activeTour;
+        const step = tour.steps[stepIdx];
+        const stepSp = SUBPLACES[step.subplace];
+        const stepPlace = PLACE_MAP[step.place];
+        body.innerHTML = `
+          <div class="detail-card-head">
+            <span class="world-card-badge">${escapeHtml(tour.tag || 'Roteiro')}</span>
+            <span class="detail-year-pill">${formatYear(step.year)}</span>
+          </div>
+          <h3 class="detail-title">${escapeHtml(step.title)}</h3>
+          <p class="detail-desc">${escapeHtml(step.text)}</p>
+          <div class="meta-grid">
+            <div class="meta-row"><span>Roteiro</span><strong>${escapeHtml(tour.title)}</strong></div>
+            <div class="meta-row"><span>Etapa</span><strong>${stepIdx + 1} / ${tour.steps.length}</strong></div>
+            <div class="meta-row"><span>Local</span><strong>${escapeHtml(stepSp ? stepSp.name : (stepPlace?.name || '—'))}</strong></div>
+            <div class="meta-row"><span>Império vigente</span><strong>${escapeHtml(getEmpireForYear(step.year))}</strong></div>
+          </div>
+        `;
+        return;
+      }
       const sample = visibleEvents.slice(0, 6);
       body.innerHTML = `
         <p class="detail-desc">Toque em qualquer ponto na <strong>Linha do Tempo</strong> ou no <strong>Mapa</strong> — ou clique em <strong>Próximo →</strong> acima para percorrer os eventos em sequência.</p>
@@ -296,13 +317,20 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
       ? `<div class="books-box"><strong>Escrito neste período/local:</strong> ${escapeHtml(ev.books.join(', '))}</div>`
       : '';
 
-    // Co-presentes no mesmo polo em janela de ±3 anos
-    const copresent = ALL_EVENTS.filter(other =>
-      other.charId !== ev.charId &&
-      other.place === ev.place &&
-      Math.abs(other.year - ev.year) <= 3 &&
-      (state.includeTradition || (other.source !== 'tradition' && !other.dashed))
-    );
+    // Co-presentes no mesmo sublocal exato em janela de ±2 anos (ou no mesmo encontro explícito)
+    const sharedEncChars = new Set();
+    for (const enc of ENCOUNTERS) {
+      if (enc.chars.includes(ev.charId) && Math.abs(enc.year - ev.year) <= 1 && enc.subplace === ev.subplace) {
+        enc.chars.forEach(cid => sharedEncChars.add(cid));
+      }
+    }
+    const copresent = ALL_EVENTS.filter(other => {
+      if (other.charId === ev.charId) return false;
+      if (!state.includeTradition && (other.source === 'tradition' || other.dashed)) return false;
+      const sameSubplaceClose = other.subplace === ev.subplace && Math.abs(other.year - ev.year) <= 2;
+      const sameEncounter = sharedEncChars.has(other.charId) && other.subplace === ev.subplace && Math.abs(other.year - ev.year) <= 1;
+      return sameSubplaceClose || sameEncounter;
+    });
     const uniqueCo = [];
     const seenCo = new Set();
     for (const o of copresent) {
@@ -336,7 +364,7 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
         <button type="button" class="btn btn-xs" id="btn-filter-this-place">Filtrar ${escapeHtml(place.name)}</button>
       </div>
       ${uniqueCo.length ? `
-        <div class="section-mini-title">Também em ${escapeHtml(place.name)} nesta época</div>
+        <div class="section-mini-title">Também em ${escapeHtml((sp ? sp.name : place.name).split(' (')[0])} nesta época</div>
         ${uniqueCo.map(o => `
           <button type="button" class="list-item" data-co-ev="${escapeHtml(o.key)}">
             <div class="list-item-top">
@@ -474,7 +502,9 @@ function stepEvent(delta) {
 function focusEncounter(enc) {
   state.currentYear = enc.year;
   state.panelTab = 'details';
-  const matchEv = ALL_EVENTS.find(e => enc.chars.includes(e.charId) && e.place === enc.place && Math.abs(e.year - enc.year) <= 2);
+  state.selectedWorldEventId = null;
+  const matchEv = ALL_EVENTS.find(e => enc.chars.includes(e.charId) && e.subplace === enc.subplace && e.year === enc.year)
+    || ALL_EVENTS.find(e => enc.chars.includes(e.charId) && e.place === enc.place && Math.abs(e.year - enc.year) <= 2);
   if (matchEv) state.selectedEventKey = matchEv.key;
   syncTabButtons();
   renderAll();
@@ -943,9 +973,14 @@ function applyTourStep(idx) {
   state.spotlightCharId = step.char;
   state.selectedWorldEventId = null;
 
-  const ev = ALL_EVENTS.find(e => e.charId === step.char && e.year === step.year && e.subplace === step.subplace)
-    || ALL_EVENTS.find(e => e.charId === step.char && e.year === step.year);
-  if (ev) state.selectedEventKey = ev.key;
+  if (step.narrativeOnly) {
+    state.selectedEventKey = null;
+  } else {
+    const ev = (step.eventTitle && ALL_EVENTS.find(e => e.charId === step.char && e.year === step.year && e.title === step.eventTitle))
+      || ALL_EVENTS.find(e => e.charId === step.char && e.year === step.year && e.subplace === step.subplace)
+      || ALL_EVENTS.find(e => e.charId === step.char && e.year === step.year);
+    state.selectedEventKey = ev ? ev.key : null;
+  }
 
   $('tour-title').textContent = `${tour.title} — ${step.title}`;
   $('tour-step-badge').textContent = `${state.activeTour.stepIdx + 1} / ${tour.steps.length}`;

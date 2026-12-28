@@ -32,7 +32,7 @@ export function createAtlasAudit(document) {
   const isEmptyVisible = Boolean(emptyState && !emptyState.hidden);
 
   const checks = [
-    { id: 1, name: '57 personagens íntegros (33 AT + 24 NT)', pass: CHARACTERS.length === 57 && otCount === 33 && ntCount === 24, detail: `${CHARACTERS.length} total (${otCount} AT, ${ntCount} NT)` },
+    { id: 1, name: '65 personagens íntegros (33 AT + 32 NT)', pass: CHARACTERS.length === 65 && otCount === 33 && ntCount === 32, detail: `${CHARACTERS.length} total (${otCount} AT, ${ntCount} NT)` },
     { id: 2, name: '23 polos geográficos + sublocais com coordenadas reais', pass: PLACES.length === 23 && allSubplacesValid, detail: `${PLACES.length} polos, ${Object.keys(SUBPLACES).length} sublocais` },
     { id: 3, name: 'Todos os filtros combináveis conectados', pass: Boolean(document.getElementById('omnibox-input') && document.getElementById('tradition-toggle') && document.getElementById('role-chips') && document.getElementById('corpus-chips') && document.getElementById('region-chips') && document.getElementById('connection-select') && document.getElementById('active-tags-bar')), detail: 'Omnibox, Tradição, Grupo, Corpus, Região, Conexões, Tags' },
     { id: 4, name: 'Projeção em pixels reais (#map-geo vs #map-overlay)', pass: Boolean(mapGeo && mapOverlay && overlayHasNoScale), detail: 'Base escalada separada de overlay sem distorção' },
@@ -40,7 +40,7 @@ export function createAtlasAudit(document) {
     { id: 6, name: 'Marcadores Ícones/Iniciais/Pontos + espalhamento', pass: Boolean(document.getElementById('marker-seg') && document.getElementById('map-markers')), detail: '3 estilos + radial hub + cluster +N' },
     { id: 7, name: 'Navegação Anterior/Próximo + teclado', pass: Boolean(document.getElementById('btn-ev-prev') && document.getElementById('btn-ev-next') && document.getElementById('stepper-scope')), detail: 'Escopo Personagem/Cronologia + setas ← →' },
     { id: 8, name: 'UX: hit-area 44px, Spotlight, Empty State, Legenda ?', pass: (hasHitAreas || isEmptyVisible) && Boolean(document.getElementById('empty-state') && document.getElementById('legend-popover') && document.getElementById('tl-spotlight-clear')), detail: 'Alvos 44px, foco 17%, empty state acionável' },
-    { id: 9, name: 'Camadas: Impérios, 9 Roteiros, Contexto Mundial e Você sabia?', pass: EMPIRES.length >= 7 && TOURS.length === 9 && WORLD_EVENTS.length >= 8 && Boolean(document.getElementById('dyk-bar') && document.getElementById('tour-bar') && document.getElementById('world-context-toggle')), detail: `${EMPIRES.length} impérios, ${TOURS.length} roteiros, ${WORLD_EVENTS.length} marcos mundiais` }
+    { id: 9, name: 'Camadas: Impérios, 10 Roteiros, Contexto Mundial e Você sabia?', pass: EMPIRES.length >= 7 && TOURS.length === 10 && WORLD_EVENTS.length >= 8 && Boolean(document.getElementById('dyk-bar') && document.getElementById('tour-bar') && document.getElementById('world-context-toggle')), detail: `${EMPIRES.length} impérios, ${TOURS.length} roteiros, ${WORLD_EVENTS.length} marcos mundiais` }
   ];
 
   const passed = checks.filter(check => check.pass).length;

@@ -130,6 +130,11 @@ export const SUBPLACES = {
   tabor: { name: 'Monte Tabor', place: 'galileia', lat: 32.69, lng: 35.39, priority: 3 },
   // Paixão & Betânia
   betania: { name: 'Betânia (Judeia)', place: 'jerusalem', lat: 31.77, lng: 35.26, priority: 2 },
+  cenaculo: { name: 'Cenáculo (Monte Sião)', place: 'jerusalem', lat: 31.765, lng: 35.218, priority: 3 },
+  getsemani: { name: 'Getsêmani (Monte das Oliveiras)', place: 'jerusalem', lat: 31.782, lng: 35.248, priority: 3 },
+  pretorio: { name: 'Pretório / Fortaleza Antônia', place: 'jerusalem', lat: 31.786, lng: 35.232, priority: 3 },
+  via_dolorosa: { name: 'Via Dolorosa (Caminho do Calvário)', place: 'jerusalem', lat: 31.783, lng: 35.224, priority: 3 },
+  golgota: { name: 'Gólgota / Santo Sepulcro', place: 'jerusalem', lat: 31.778, lng: 35.216, priority: 3 },
   // Arca da Aliança, Juízes, Origens, Exílio & NT
   asdode: { name: 'Asdode (Filístia)', place: 'neguebe', lat: 31.79, lng: 34.65, priority: 3 },
   gaza: { name: 'Gaza (Filístia)', place: 'neguebe', lat: 31.50, lng: 34.47, priority: 2 },
@@ -183,7 +188,8 @@ export const CAMERAS = {
   fertile: { id: 'fertile', label: 'Crescente Fértil', minLng: 29.5, maxLng: 50.0, minLat: 27.2, maxLat: 38.8 },
   mediterranean: { id: 'mediterranean', label: 'Mediterrâneo', minLng: 10.5, maxLng: 38.5, minLat: 29.5, maxLat: 43.2 },
   seven_churches: { id: 'seven_churches', label: '7 Igrejas', minLng: 25.5, maxLng: 30.2, minLat: 36.8, maxLat: 39.8 },
-  galilee: { id: 'galilee', label: 'Mar da Galileia', minLng: 35.10, maxLng: 35.90, minLat: 32.50, maxLat: 33.05 }
+  galilee: { id: 'galilee', label: 'Mar da Galileia', minLng: 35.10, maxLng: 35.90, minLat: 32.50, maxLat: 33.05 },
+  jerusalem_passion: { id: 'jerusalem_passion', label: 'Jerusalém (Paixão)', minLng: 35.19, maxLng: 35.27, minLat: 31.755, maxLat: 31.798 }
 };
 
 // Eras por modo de testamento
@@ -226,6 +232,7 @@ export const PRESETS = {
   ],
   nt: [
     { id: 'nt_core', label: '8 Principais do NT', chars: ['jesus', 'maria', 'joao_batista', 'pedro', 'paulo', 'joao_apostolo', 'barnabe', 'lucas'], camera: 'mediterranean' },
+    { id: 'twelve_apostles', label: 'Os 12 Apóstolos (Santa Ceia)', chars: ['jesus', 'pedro', 'andre', 'tiago_zebedeu', 'joao_apostolo', 'filipe_apostolo', 'bartolomeu', 'mateus', 'tome', 'tiago_alfeu', 'tadeu', 'simao_zelote', 'judas_iscariotes'], era: [26, 31], camera: 'jerusalem_passion' },
     { id: 'gospels', label: 'Evangelhos', chars: ['jesus', 'maria', 'joao_batista', 'pedro', 'joao_apostolo', 'mateus', 'tome', 'maria_madalena', 'marta_maria_lazaro', 'nicodemos', 'zaqueu'], era: [-6, 31], camera: 'holy_land' },
     { id: 'peter_paul', label: 'Pedro × Paulo', chars: ['pedro', 'paulo', 'barnabe', 'tiago', 'cornelio'], era: [33, 68], camera: 'mediterranean' },
     { id: 'paul_missions', label: 'Viagens de Paulo', chars: ['paulo', 'barnabe', 'lucas', 'silas', 'timoteo', 'priscila_aquila', 'joao_marcos', 'lidia', 'apolo'], era: [45, 68], camera: 'mediterranean' },

@@ -1,6 +1,6 @@
 # Atlas Cronológico & Geográfico da Bíblia
 
-Dashboard interativo 100% offline/estático (HTML5 + CSS + ES Modules puros, sem dependências externas) com **57 personagens** do Antigo (incluindo Noé, Jó, Juízes, Profetas) e Novo Testamento, linha do tempo espaço-temporal, camada opcional de **Contexto Histórico Mundial**, **9 roteiros guiados** e mapa vetorial editorial sincronizados.
+Dashboard interativo 100% offline/estático (HTML5 + CSS + ES Modules puros, sem dependências externas) com **65 personagens** do Antigo (incluindo Noé, Jó, Juízes, Profetas) e Novo Testamento (incluindo todos os 12 Apóstolos), linha do tempo espaço-temporal, camada opcional de **Contexto Histórico Mundial**, **10 roteiros guiados** e mapa vetorial editorial sincronizados.
 
 ## Estrutura modular
 
@@ -12,7 +12,7 @@ Dashboard interativo 100% offline/estático (HTML5 + CSS + ES Modules puros, sem
 ├── .nojekyll           # Desativa processamento Jekyll no GitHub Pages
 ├── data/
 │   ├── geography.js    # 23 polos canônicos, sublocais reais, mapa vetorial, rios, impérios, marcos mundiais e presets
-│   └── characters.js   # 57 personagens (33 AT + 24 NT), encontros, 9 roteiros e curiosidades
+│   └── characters.js   # 65 personagens (33 AT + 32 NT), encontros, 10 roteiros e curiosidades
 ├── js/
 │   ├── timeline.js     # Linha do tempo em SVG, escalas, faixa de impérios e hit-area 44px
 │   ├── map.js          # Mapa vetorial em pixels reais (#map-geo / #map-overlay), curvas Bézier e pinch-to-zoom

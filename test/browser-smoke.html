@@ -103,7 +103,7 @@
       check(nextEvent && nextEvent !== firstEvent, 'Navegação avançou para outro evento');
       doc.querySelector('#btn-share').click();
       const sharedScene = new URLSearchParams(app.location.hash.slice(1));
-      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 57, 'Botão de compartilhar inclui a seleção atual');
+      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 65, 'Botão de compartilhar inclui a seleção atual');
       check(sharedScene.has('scale') && sharedScene.has('min') && sharedScene.has('max'), 'Link compartilhado inclui escala e período');
 
       doc.querySelector('#tab-details').focus();
@@ -284,11 +284,11 @@
       regDoc.querySelector('#audit-badge').click();
       check(regWin.__ATLAS_AUDIT__?.ok === true, 'Autoauditoria permanece OK no estado vazio');
 
-      // 6) Novos roteiros temáticos (9 no total) + trilha no mapa
+      // 6) Novos roteiros temáticos (10 no total) + trilha no mapa
       regDoc.querySelector('#btn-close-audit').click();
       regDoc.querySelector('#btn-close-drawer').click();
       regDoc.querySelector('#btn-tours').click();
-      check(regDoc.querySelectorAll('#tours-list .tour-choice').length === 9, 'Modal exibe 9 roteiros guiados');
+      check(regDoc.querySelectorAll('#tours-list .tour-choice').length === 10, 'Modal exibe 10 roteiros guiados');
       regDoc.querySelector('[data-tour-id="tour_seven_churches"]').click();
       regDoc.querySelector('#tour-next').click();
       regDoc.querySelector('#tour-next').click();
@@ -304,6 +304,62 @@
       regDoc.querySelector('[data-tour-id="tour_women"]').click();
       check(regDoc.querySelector('#tour-step-badge').textContent === '1 / 9', 'Roteiro Mulheres da Bíblia inicia corretamente');
       regDoc.querySelector('#tour-exit').click();
+
+      // 6b) Evento dedicado da Santa Ceia (Omnibox) e Roteiro da Via Sacra
+      regDoc.querySelector('#btn-filters').click();
+      const omniCeia = regDoc.querySelector('#omnibox-input');
+      omniCeia.value = 'Santa Ceia';
+      omniCeia.dispatchEvent(new regWin.Event('input', { bubbles: true }));
+      const ceiaHit = Array.from(regDoc.querySelectorAll('[data-omni-ev]'))
+        .find(btn => btn.textContent.includes('Santa Ceia'));
+      check(Boolean(ceiaHit), 'Omnibox encontrou o evento Santa Ceia');
+      ceiaHit.click();
+      check(
+        regDoc.querySelector('#panel-body').textContent.includes('Santa Ceia (Última Ceia no Cenáculo)'),
+        'Detalhes exibem Santa Ceia (Última Ceia no Cenáculo)'
+      );
+      regDoc.querySelector('#btn-tours').click();
+      regDoc.querySelector('[data-tour-id="tour_via_sacra"]').click();
+      check(
+        regDoc.querySelector('#tour-step-badge').textContent === '1 / 8' &&
+        Boolean(regDoc.querySelector('#map-tour-overlay')),
+        'Roteiro Via Sacra inicia em 1 / 8 com trilha no mapa'
+      );
+      regDoc.querySelector('#tour-next').click();
+      regDoc.querySelector('#tour-next').click();
+      regDoc.querySelector('#tour-next').click();
+      check(
+        regDoc.querySelector('#tour-step-badge').textContent === '4 / 8' &&
+        regDoc.querySelector('#tour-text').textContent.includes('Tradição histórica') &&
+        regDoc.querySelector('#panel-body').textContent.includes('Quedas, Maria e Verônica'),
+        'Passo 4 da Via Sacra exibe card editorial de tradição histórica'
+      );
+      regDoc.querySelector('#tour-next').click();
+      regDoc.querySelector('#tour-next').click();
+      check(
+        regDoc.querySelector('#tour-step-badge').textContent === '6 / 8' &&
+        regDoc.querySelector('#panel-body').textContent.includes('Crucificação, Ressurreição e Ascensão') &&
+        !regDoc.querySelector('#panel-body').textContent.includes('Santa Ceia (Última Ceia'),
+        'Passo 6 da Via Sacra exibe Crucificação e não Santa Ceia'
+      );
+      regDoc.querySelector('#tour-exit').click();
+
+      // 6c) Os 12 Apóstolos reunidos na Santa Ceia (30 d.C.) no Cenáculo
+      regDoc.querySelector('#testament-seg [data-val="nt"]').click();
+      regDoc.querySelector('#btn-filters').click();
+      const apostlesPreset = Array.from(regDoc.querySelectorAll('#preset-chips button'))
+        .find(btn => btn.textContent.includes('12 Apóstolos'));
+      check(Boolean(apostlesPreset), 'Preset Os 12 Apóstolos (Santa Ceia) existe');
+      apostlesPreset.click();
+      const omniCeia2 = regDoc.querySelector('#omnibox-input');
+      omniCeia2.value = 'Santa Ceia';
+      omniCeia2.dispatchEvent(new regWin.Event('input', { bubbles: true }));
+      const ceiaHit2 = Array.from(regDoc.querySelectorAll('[data-omni-ev]'))
+        .find(btn => btn.textContent.includes('Santa Ceia'));
+      ceiaHit2.click();
+      regDoc.querySelector('#tab-radar').click();
+      const radarItems = regDoc.querySelectorAll('#panel-body .list-item').length;
+      check(radarItems === 13, 'Radar do Ano em 30 d.C. lista Jesus e os 12 Apóstolos (13)');
 
       // 7) Camada opcional de Contexto Histórico Mundial
       regDoc.querySelector('#btn-filters').click();
