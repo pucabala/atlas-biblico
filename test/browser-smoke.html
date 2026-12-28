@@ -362,6 +362,7 @@
       check(radarItems === 13, 'Radar do Ano em 30 d.C. lista Jesus e os 12 Apóstolos (13)');
 
       // 7) Camada opcional de Contexto Histórico Mundial
+      regDoc.querySelector('#testament-seg [data-val="all"]').click();
       regDoc.querySelector('#btn-filters').click();
       const worldToggle = regDoc.querySelector('#world-context-toggle');
       worldToggle.checked = true;
