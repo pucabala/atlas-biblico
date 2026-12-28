@@ -279,7 +279,7 @@ export class TimelineView {
     const height = Math.max(260, rect.height || 380);
     const isNarrow = width < 560;
     const isProj = typeof document !== 'undefined' && document.body?.classList.contains('is-projection');
-    this.margin.left = isNarrow ? 104 : (isProj ? 182 : 152);
+    this.margin.left = isProj ? (isNarrow ? 128 : 176) : (isNarrow ? 104 : 152);
     this.margin.top = 50;
     this.margin.bottom = 26;
     this.margin.right = 20;
@@ -496,7 +496,7 @@ export class TimelineView {
         'text-anchor': 'end',
         class: `tl-axis-y ${isFiltered ? 'is-active' : ''}`
       }, gRow);
-      const maxChars = isNarrow ? 15 : 22;
+      const maxChars = isNarrow ? (isProj ? 14 : 15) : (isProj ? 19 : 22);
       labelTxt.textContent = p.name.length > maxChars ? p.name.slice(0, maxChars - 1) + '…' : p.name;
       el('title', {}, gRow).textContent = `${p.label} — clique para filtrar por este local`;
       bindKeyboardButton(gRow, `${p.label} — filtrar eventos deste local`, () => this.cb.onPlaceClick(p.id));
