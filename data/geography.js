@@ -1,5 +1,24 @@
 // data/geography.js — Geografia bíblica, 23 polos canônicos, sublocais reais, rios, impérios e presets
 
+/**
+ * @typedef {Object} AtlasPlace
+ * @property {string} id
+ * @property {string} name
+ * @property {string} region
+ * @property {('ot'|'nt')[]} testaments
+ * @property {number} lat
+ * @property {number} lng
+ * @property {string} label
+ */
+/**
+ * @typedef {Object} AtlasSubplace
+ * @property {string} id
+ * @property {string} name
+ * @property {string} place
+ * @property {number} lat
+ * @property {number} lng
+ */
+
 export const REGIONS = [
   { id: 'africa', name: 'Egito & Sinai' },
   { id: 'transjordan', name: 'Transjordânia & Sul' },
@@ -12,6 +31,7 @@ export const REGIONS = [
 ];
 
 // 23 polos geográficos canônicos (ordenados Sul/Oeste -> Norte/Leste)
+/** @type {AtlasPlace[]} */
 export const PLACES = [
   { id: 'egito', name: 'Egito', region: 'africa', testaments: ['ot', 'nt'], lat: 30.10, lng: 31.30, label: 'Egito (Gósen / Mênfis)' },
   { id: 'sinai', name: 'Sinai / Midiã', region: 'africa', testaments: ['ot'], lat: 28.54, lng: 33.97, label: 'Deserto do Sinai / Horebe' },
@@ -41,6 +61,7 @@ export const PLACES = [
 export const PLACE_MAP = Object.fromEntries(PLACES.map(p => [p.id, p]));
 
 // Coordenadas reais precisas por sublocal (desagrupamento geográfico no mapa)
+/** @type {Record<string, AtlasSubplace>} */
 export const SUBPLACES = {
   // Egito & Sinai
   gosen: { name: 'Gósen (Egito)', place: 'egito', lat: 30.78, lng: 31.83, priority: 2 },
@@ -74,6 +95,7 @@ export const SUBPLACES = {
   nazare: { name: 'Nazaré', place: 'nazare', lat: 32.70, lng: 35.30, priority: 1 },
   carmelo: { name: 'Monte Carmelo', place: 'galileia', lat: 32.74, lng: 35.04, priority: 2 },
   jezreel: { name: 'Jezreel / Suném', place: 'galileia', lat: 32.56, lng: 35.33, priority: 3 },
+  gath_hepher: { name: 'Gate-Héfer', place: 'galileia', lat: 32.75, lng: 35.33, priority: 2 },
   cafarnaum: { name: 'Cafarnaum (Mar da Galileia)', place: 'galileia', lat: 32.88, lng: 35.57, priority: 1 },
   magdala: { name: 'Magdala (Galileia)', place: 'galileia', lat: 32.83, lng: 35.52, priority: 3 },
   // Síria & Fenícia

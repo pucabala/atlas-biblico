@@ -13,6 +13,20 @@ function el(tag, attrs = {}, parent = null) {
   return node;
 }
 
+function bindKeyboardButton(node, label, activate) {
+  node.setAttribute('role', 'button');
+  node.setAttribute('tabindex', '0');
+  node.setAttribute('aria-label', label);
+  node.setAttribute('aria-keyshortcuts', 'Enter Space');
+  node.addEventListener('click', activate);
+  node.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    event.stopPropagation();
+    activate(event);
+  });
+}
+
 export function formatYear(y) {
   if (y === null || y === undefined || Number.isNaN(y)) return '—';
   const r = Math.round(y);
@@ -370,7 +384,7 @@ export class TimelineView {
       }, gYAxis);
       el('rect', {
         x: 4, y: y - 12, width: this.margin.left - 10, height: 24,
-        fill: isFiltered ? '#fef3c7' : 'transparent',
+        fill: isFiltered ? '#fef3c7' : 'transparent', class: 'hit-area',
         stroke: isFiltered ? '#d97706' : 'none', rx: 5
       }, gRow);
       const labelTxt = el('text', {
@@ -381,7 +395,7 @@ export class TimelineView {
       const maxChars = isNarrow ? 15 : 22;
       labelTxt.textContent = p.name.length > maxChars ? p.name.slice(0, maxChars - 1) + '…' : p.name;
       el('title', {}, gRow).textContent = `${p.label} — clique para filtrar por este local`;
-      gRow.addEventListener('click', () => this.cb.onPlaceClick(p.id));
+      bindKeyboardButton(gRow, `${p.label} — filtrar eventos deste local`, () => this.cb.onPlaceClick(p.id));
     }
 
     // 7) Linhas de trajetória dos personagens
@@ -432,7 +446,7 @@ export class TimelineView {
       const cnt = el('text', { x, y: y + 3.2, 'text-anchor': 'middle', class: 'enc-count' }, g);
       cnt.textContent = String(enc.activeCount || enc.chars.length);
       el('title', {}, g).textContent = `${enc.title} (${formatYear(enc.year)})`;
-      g.addEventListener('click', (e) => {
+      bindKeyboardButton(g, `${enc.title} (${formatYear(enc.year)}) — abrir encontro`, (e) => {
         e.stopPropagation();
         this.cb.onEncounterClick(enc);
       });
@@ -473,7 +487,7 @@ export class TimelineView {
       }, g);
 
       el('title', {}, g).textContent = `${ev.charName} · ${ev.title} (${formatYear(ev.year)})`;
-      g.addEventListener('click', (e) => {
+      bindKeyboardButton(g, `${ev.charName}: ${ev.title} (${formatYear(ev.year)})`, (e) => {
         e.stopPropagation();
         this.cb.onEventClick(ev);
       });

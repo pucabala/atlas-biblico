@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: npm run check
+      - name: Validate atlas data
+        run: npm test
+      - name: Run browser smoke tests
+        run: npm run test:browser
+      - name: Prepare pull request preview
+        if: github.event_name == 'pull_request'
+        run: |
+          mkdir -p preview
+          cp -R index.html styles.css manifest.webmanifest icon.svg sw.js .nojekyll data js test preview/
+      - name: Upload pull request preview
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: atlas-preview-pr-${{ github.event.pull_request.number }}
+          path: preview
+          if-no-files-found: error
+          retention-days: 14

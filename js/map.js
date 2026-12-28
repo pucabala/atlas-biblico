@@ -16,6 +16,20 @@ function el(tag, attrs = {}, parent = null) {
   return node;
 }
 
+function bindKeyboardButton(node, label, activate) {
+  node.setAttribute('role', 'button');
+  node.setAttribute('tabindex', '0');
+  node.setAttribute('aria-label', label);
+  node.setAttribute('aria-keyshortcuts', 'Enter Space');
+  node.addEventListener('click', activate);
+  node.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    event.stopPropagation();
+    activate(event);
+  });
+}
+
 // Distância geodésica em km (Haversine)
 export function haversineKm(lat1, lng1, lat2, lng2) {
   const R = 6371;
@@ -500,7 +514,7 @@ export class AtlasMapView {
       }
 
       el('title', {}, gCity).textContent = `${sp.name} — clique para filtrar por esta região`;
-      gCity.addEventListener('click', (e) => {
+      bindKeyboardButton(gCity, `${sp.name} — filtrar eventos deste local`, (e) => {
         e.stopPropagation();
         this.cb.onPlaceClick(sp.place);
       });
@@ -616,7 +630,7 @@ export class AtlasMapView {
         }
 
         el('title', {}, gM).textContent = `${item.ch.name} em ${sp.name} (${item.ev.title})`;
-        gM.addEventListener('click', (e) => {
+        bindKeyboardButton(gM, `${item.ch.name} em ${sp.name}: ${item.ev.title}`, (e) => {
           e.stopPropagation();
           this.cb.onEventClick(item.ev);
         });
@@ -633,7 +647,7 @@ export class AtlasMapView {
         const t = el('text', { x: bx, y: by + 3.6, 'text-anchor': 'middle', class: 'cluster-text' }, gCluster);
         t.textContent = `+${overflowCount}`;
         el('title', {}, gCluster).textContent = `Expandir mais ${overflowCount} personagens em ${sp.name}`;
-        gCluster.addEventListener('click', (e) => {
+        bindKeyboardButton(gCluster, `Expandir mais ${overflowCount} personagens em ${sp.name}`, (e) => {
           e.stopPropagation();
           this.expandedClusterKey = subKey;
           this.zoomBy(1.55);

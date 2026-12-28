@@ -1,0 +1,152 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  CHARACTERS,
+  CHAR_MAP,
+  CORPUS_LIST,
+  DID_YOU_KNOW,
+  ENCOUNTERS,
+  ROLE_ICONS,
+  ROLES,
+  TOURS
+} from '../data/characters.js';
+import {
+  CAMERAS,
+  ERAS,
+  PLACE_MAP,
+  PLACES,
+  PRESETS,
+  REGIONS,
+  SUBPLACES
+} from '../data/geography.js';
+
+function assertUniqueIds(items, label) {
+  const ids = items.map(({ id }) => id);
+  assert.equal(new Set(ids).size, ids.length, `${label} must have unique IDs`);
+}
+
+function assertValidCoordinates(item, label) {
+  assert.ok(Number.isFinite(item.lat), `${label} latitude must be finite`);
+  assert.ok(item.lat >= -90 && item.lat <= 90, `${label} latitude must be in range`);
+  assert.ok(Number.isFinite(item.lng), `${label} longitude must be finite`);
+  assert.ok(item.lng >= -180 && item.lng <= 180, `${label} longitude must be in range`);
+}
+
+test('catalog sizes match the published atlas scope', () => {
+  assert.equal(CHARACTERS.length, 38);
+  assert.equal(CHARACTERS.filter(({ testament }) => testament === 'ot').length, 22);
+  assert.equal(CHARACTERS.filter(({ testament }) => testament === 'nt').length, 16);
+  assert.equal(PLACES.length, 23);
+});
+
+test('primary catalogs have unique IDs and matching lookup maps', () => {
+  assertUniqueIds(CHARACTERS, 'characters');
+  assertUniqueIds(PLACES, 'places');
+  assertUniqueIds(REGIONS, 'regions');
+  assertUniqueIds(ENCOUNTERS, 'encounters');
+  assertUniqueIds(TOURS, 'tours');
+
+  assert.deepEqual(Object.keys(CHAR_MAP).sort(), CHARACTERS.map(({ id }) => id).sort());
+  assert.deepEqual(Object.keys(PLACE_MAP).sort(), PLACES.map(({ id }) => id).sort());
+});
+
+test('geography has valid regions, coordinates, and canonical parent places', () => {
+  const regionIds = new Set(REGIONS.map(({ id }) => id));
+
+  for (const place of PLACES) {
+    assert.ok(regionIds.has(place.region), `${place.id} must refer to a known region`);
+    assertValidCoordinates(place, `Place ${place.id}`);
+  }
+
+  for (const [id, subplace] of Object.entries(SUBPLACES)) {
+    assert.ok(PLACE_MAP[subplace.place], `Subplace ${id} must refer to a known place`);
+    assertValidCoordinates(subplace, `Subplace ${id}`);
+  }
+});
+
+test('characters and events have valid metadata and geography references', () => {
+  const sources = new Set(['bible', 'tradition']);
+
+  for (const character of CHARACTERS) {
+    assert.ok(['ot', 'nt'].includes(character.testament), `${character.id} must have a valid testament`);
+    assert.ok(ROLES[character.testament].some(({ id }) => id === character.role), `${character.id} must have a role in its testament`);
+    assert.ok(ROLE_ICONS[character.icon], `${character.id} must use a known icon`);
+    assert.ok(Array.isArray(character.corpus) && character.corpus.length > 0, `${character.id} must have a corpus`);
+    for (const corpusId of character.corpus) {
+      assert.ok(CORPUS_LIST[character.testament].some(({ id }) => id === corpusId), `${character.id} must refer to a known corpus`);
+    }
+
+    assert.ok(character.events.length > 0, `${character.id} must have at least one event`);
+    for (const event of character.events) {
+      assert.ok(Number.isFinite(event.year), `${character.id} event year must be finite`);
+      assert.ok(event.title && event.desc && event.ref, `${character.id} events must have title, description, and reference`);
+      assert.ok(sources.has(event.source), `${character.id} event source must be recognized`);
+      assert.ok(PLACE_MAP[event.place], `${character.id} event must refer to a known place`);
+      assert.ok(SUBPLACES[event.subplace], `${character.id} event must refer to a known subplace`);
+      assert.equal(
+        SUBPLACES[event.subplace].place,
+        event.place,
+        `${character.id} event "${event.title}" subplace must belong to its place`
+      );
+    }
+  }
+});
+
+test('encounters refer to existing characters and consistent places', () => {
+  for (const encounter of ENCOUNTERS) {
+    assert.ok(Number.isFinite(encounter.year), `${encounter.id} year must be finite`);
+    assert.ok(PLACE_MAP[encounter.place], `${encounter.id} must refer to a known place`);
+    assert.ok(SUBPLACES[encounter.subplace], `${encounter.id} must refer to a known subplace`);
+    assert.equal(SUBPLACES[encounter.subplace].place, encounter.place, `${encounter.id} subplace must belong to its place`);
+    assert.ok(encounter.chars.length >= 2, `${encounter.id} must include at least two characters`);
+    assert.equal(new Set(encounter.chars).size, encounter.chars.length, `${encounter.id} must not repeat characters`);
+    for (const characterId of encounter.chars) {
+      assert.ok(CHAR_MAP[characterId], `${encounter.id} must refer to known character ${characterId}`);
+    }
+  }
+});
+
+test('presets, tours, curiosities, eras, and camera references resolve', () => {
+  for (const [testament, presets] of Object.entries(PRESETS)) {
+    assert.ok(['ot', 'nt', 'all'].includes(testament), `${testament} must be a supported preset group`);
+    for (const preset of presets) {
+      assert.ok(CAMERAS[preset.camera], `${preset.id} must refer to a known camera`);
+      for (const characterId of preset.chars) {
+        assert.ok(CHAR_MAP[characterId], `${preset.id} must refer to known character ${characterId}`);
+      }
+      if (preset.place) assert.ok(PLACE_MAP[preset.place], `${preset.id} must refer to a known place`);
+    }
+  }
+
+  for (const tour of TOURS) {
+    for (const characterId of tour.chars) {
+      assert.ok(CHAR_MAP[characterId], `${tour.id} must refer to known character ${characterId}`);
+    }
+    assert.ok(tour.steps.length > 0, `${tour.id} must have steps`);
+    for (const step of tour.steps) {
+      assert.ok(Number.isFinite(step.year), `${tour.id} step year must be finite`);
+      assert.ok(CHAR_MAP[step.char], `${tour.id} step must refer to known character ${step.char}`);
+      assert.ok(PLACE_MAP[step.place], `${tour.id} step must refer to a known place`);
+      assert.ok(SUBPLACES[step.subplace], `${tour.id} step must refer to a known subplace`);
+      assert.equal(SUBPLACES[step.subplace].place, step.place, `${tour.id} step subplace must belong to its place`);
+      assert.ok(CAMERAS[step.camera], `${tour.id} step must refer to a known camera`);
+    }
+  }
+
+  for (const item of DID_YOU_KNOW) {
+    assert.ok(CAMERAS[item.camera], `${item.id} must refer to a known camera`);
+    assert.ok(CHAR_MAP[item.selectChar], `${item.id} must select a known character`);
+    for (const characterId of item.chars) {
+      assert.ok(CHAR_MAP[characterId], `${item.id} must refer to known character ${characterId}`);
+    }
+  }
+
+  for (const [testament, eras] of Object.entries(ERAS)) {
+    assert.ok(['ot', 'nt', 'all'].includes(testament), `${testament} must be a supported era group`);
+    assertUniqueIds(eras, `${testament} eras`);
+    for (const era of eras) {
+      assert.ok(Number.isFinite(era.start) && Number.isFinite(era.end), `${era.id} must have finite bounds`);
+      assert.ok(era.start <= era.end, `${era.id} start must not be after its end`);
+    }
+  }
+});

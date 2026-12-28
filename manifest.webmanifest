@@ -1,0 +1,19 @@
+{
+  "name": "Atlas Cronológico & Geográfico da Bíblia",
+  "short_name": "Atlas Bíblico",
+  "description": "Linha do tempo e mapa bíblico interativos.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#efe6d5",
+  "theme_color": "#7a3b1f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

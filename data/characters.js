@@ -1,5 +1,56 @@
 // data/characters.js — 38 personagens bíblicos (22 AT a partir de Abraão + 16 NT), encontros, roteiros e curiosidades
 
+/**
+ * @typedef {Object} CharacterEvent
+ * @property {number} year
+ * @property {string} title
+ * @property {string} desc
+ * @property {string} ref
+ * @property {string} place
+ * @property {string} subplace
+ * @property {'bible'|'tradition'} source
+ * @property {boolean} [approx]
+ * @property {boolean} [dashed]
+ * @property {string[]} [books]
+ */
+/**
+ * @typedef {Object} AtlasCharacter
+ * @property {string} id
+ * @property {string} name
+ * @property {string} short
+ * @property {string} bio
+ * @property {string} color
+ * @property {'ot'|'nt'} testament
+ * @property {string} role
+ * @property {string[]} corpus
+ * @property {CharacterEvent[]} events
+ * @property {boolean} [anchor]
+ */
+/**
+ * @typedef {Object} AtlasEncounter
+ * @property {string} id
+ * @property {string} title
+ * @property {number} year
+ * @property {string} place
+ * @property {string} subplace
+ * @property {string[]} chars
+ */
+/**
+ * @typedef {Object} TourStep
+ * @property {string} char
+ * @property {number} year
+ * @property {string} place
+ * @property {string} subplace
+ * @property {string} camera
+ */
+/**
+ * @typedef {Object} AtlasTour
+ * @property {string} id
+ * @property {string} title
+ * @property {string[]} chars
+ * @property {TourStep[]} steps
+ */
+
 export const ROLES = {
   ot: [
     { id: 'patriarca', label: 'Patriarcas & Matriarcas' },
@@ -43,6 +94,7 @@ export const ROLE_ICONS = {
 };
 
 // 38 Personagens completos: 22 do Antigo Testamento + 16 do Novo Testamento
+/** @type {AtlasCharacter[]} */
 export const CHARACTERS = [
   // ===================== ANTIGO TESTAMENTO (22) =====================
   {
@@ -254,7 +306,7 @@ export const CHARACTERS = [
     corpus: ['profetas_menores'],
     bio: 'Profeta da Galileia enviado à capital assíria Nínive para pregar o arrependimento.',
     events: [
-      { year: -780, approx: true, place: 'galileia', subplace: 'nazare', title: 'Profeta em Gate-Héfer (Galileia)', desc: 'Profetiza restauração de fronteiras nos dias de Jeroboão II.', ref: '2 Reis 14:25', source: 'bible' },
+      { year: -780, approx: true, place: 'galileia', subplace: 'gath_hepher', title: 'Profeta em Gate-Héfer (Galileia)', desc: 'Profetiza restauração de fronteiras nos dias de Jeroboão II.', ref: '2 Reis 14:25', source: 'bible' },
       { year: -760, approx: true, place: 'neguebe', subplace: 'jope', title: 'Embarque em Jope rumo a Társis', desc: 'Tenta fugir do chamado pelo Mediterrâneo, enfrenta a tempestade e o grande peixe.', ref: 'Jonas 1–2', source: 'bible' },
       { year: -759, approx: true, place: 'ninive', subplace: 'ninive', title: 'Pregação em Nínive', desc: 'A capital assíria se arrepende do rei ao povo diante de sua mensagem.', ref: 'Jonas 3–4', source: 'bible', books: ['Jonas'] }
     ]
@@ -554,6 +606,7 @@ export const CHARACTERS = [
 export const CHAR_MAP = Object.fromEntries(CHARACTERS.map(c => [c.id, c]));
 
 // Grandes encontros históricos destacados (com halo duplo)
+/** @type {AtlasEncounter[]} */
 export const ENCOUNTERS = [
   { id: 'enc_moria', year: -1950, place: 'jerusalem', subplace: 'jerusalem', testament: 'ot', title: 'Abraão e Isaque no Monte Moriá', desc: 'Prova de fé na terra de Moriá, o mesmo monte onde mil anos depois Salomão ergueria o Templo.', ref: 'Gênesis 22:1-14', chars: ['abraao', 'isaque'] },
   { id: 'enc_gosen', year: -1770, place: 'egito', subplace: 'gosen', testament: 'ot', title: 'Reencontro de Jacó e José no Egito', desc: 'Após mais de 20 anos separados, pai e filho se abraçam em Gósen, iniciando a permanência de Israel no Egito.', ref: 'Gênesis 46:28-30', chars: ['jaco', 'jose'] },
@@ -572,6 +625,7 @@ export const ENCOUNTERS = [
 ];
 
 // 3 Roteiros Guiados ("Histórias em 60 segundos")
+/** @type {AtlasTour[]} */
 export const TOURS = [
   {
     id: 'tour_exodus',

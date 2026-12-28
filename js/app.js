@@ -8,6 +8,13 @@ import {
 } from '../data/characters.js';
 import { TimelineView, formatYear } from './timeline.js';
 import { AtlasMapView, haversineKm } from './map.js';
+import { deserializeSceneHash, serializeSceneHash } from './scene-url.js';
+import { createAtlasState } from './atlas-state.js';
+import { ALL_EVENTS, CO_PRESENCE, getFilteredData, getStepperList, testamentChars } from './atlas-selectors.js';
+import { createAtlasAudit } from './atlas-audit.js';
+import { initPwa } from './pwa.js';
+import { classifyEventContent } from './content-quality.js';
+import { recordStartupError } from './diagnostics.js';
 
 // ======================== UTILITÁRIOS ========================
 const $ = (id) => document.getElementById(id);
@@ -25,78 +32,8 @@ function getEmpireForYear(year) {
   return emp ? emp.short : 'Período Histórico';
 }
 
-// Pré-construir índice plano de eventos e mapa de conexões (quem cruzou com quem)
-const ALL_EVENTS = [];
-const CO_PRESENCE = new Map(); // charId -> Set<otherCharId>
-CHARACTERS.forEach((ch) => {
-  CO_PRESENCE.set(ch.id, new Set());
-  const sorted = ch.events.slice().sort((a, b) => a.year - b.year);
-  sorted.forEach((ev, idx) => {
-    ALL_EVENTS.push({
-      ...ev,
-      key: `${ch.id}::${idx}`,
-      charId: ch.id,
-      charName: ch.name,
-      charShort: ch.short,
-      color: ch.color,
-      testament: ch.testament,
-      role: ch.role,
-      charCorpus: ch.corpus,
-      charIndex: idx,
-      prevEvent: idx > 0 ? sorted[idx - 1] : null
-    });
-  });
-});
-
-// Calcular conexões a partir dos encontros confirmados + co-presença espaço-temporal (mesmo local, <= 3 anos)
-for (const enc of ENCOUNTERS) {
-  for (const a of enc.chars) {
-    for (const b of enc.chars) {
-      if (a !== b && CO_PRESENCE.has(a)) CO_PRESENCE.get(a).add(b);
-    }
-  }
-}
-for (let i = 0; i < ALL_EVENTS.length; i++) {
-  for (let j = i + 1; j < ALL_EVENTS.length; j++) {
-    const a = ALL_EVENTS[i], b = ALL_EVENTS[j];
-    if (a.charId === b.charId) continue;
-    if (a.place === b.place && Math.abs(a.year - b.year) <= 3) {
-      CO_PRESENCE.get(a.charId).add(b.charId);
-      CO_PRESENCE.get(b.charId).add(a.charId);
-    }
-  }
-}
-
 // ======================== ESTADO CENTRAL ========================
-const state = {
-  testament: 'all',          // 'ot' | 'nt' | 'all'
-  viewMode: 'split',         // 'timeline' | 'split' | 'map'
-  scaleMode: 'events',       // 'events' | 'chrono'
-  eraId: 'all_bible',
-  domainMin: -2010,
-  domainMax: 98,
-  selectedChars: new Set(PRESETS.all[0].chars), // Padrão: Âncoras da Bíblia
-  includeTradition: true,
-  roleFilter: '',
-  corpusFilter: '',
-  regionFilter: '',
-  placeFilter: '',
-  connectionCharId: '',
-  routeMode: 'trail',        // 'trail' | 'full'
-  markerStyle: 'icons',      // 'icons' | 'initials' | 'dots'
-  activeCamera: 'panoramic',
-  currentYear: 30,
-  playing: false,
-  speedIdx: 0,               // 0->1x, 1->2x, 2->4x
-  panelTab: 'details',       // 'details' | 'radar' | 'encounters'
-  selectedEventKey: null,
-  spotlightCharId: null,
-  stepperScope: 'char',      // 'char' | 'chrono'
-  pulseKey: null,
-  dykIdx: 0,
-  activeTour: null,          // { tour, stepIdx, savedSnapshot }
-  sheetMode: 'peek'          // 'collapsed' | 'peek' | 'expanded' (mobile)
-};
+const state = createAtlasState();
 
 const SPEEDS = [1, 2, 4];
 let playTimer = null;
@@ -104,84 +41,11 @@ let pulseTimer = null;
 let toastTimer = null;
 let timelineView = null;
 let mapView = null;
-
-// ======================== DERIVADOS / FILTRAGEM ========================
-function testamentChars(testament = state.testament) {
-  if (testament === 'all') return CHARACTERS;
-  return CHARACTERS.filter(c => c.testament === testament);
-}
-
-function getFilteredData() {
-  const pool = testamentChars();
-
-  const visibleChars = pool.filter((ch) => {
-    if (!state.selectedChars.has(ch.id)) return false;
-    if (state.roleFilter && ch.role !== state.roleFilter) return false;
-    if (state.corpusFilter && !ch.corpus.includes(state.corpusFilter)) return false;
-    if (state.connectionCharId) {
-      if (ch.id !== state.connectionCharId && !CO_PRESENCE.get(state.connectionCharId)?.has(ch.id)) {
-        return false;
-      }
-    }
-    return true;
-  });
-
-  const visibleCharIds = new Set(visibleChars.map(c => c.id));
-
-  const visibleEvents = ALL_EVENTS.filter((ev) => {
-    if (!visibleCharIds.has(ev.charId)) return false;
-    if (ev.year < state.domainMin || ev.year > state.domainMax) return false;
-    if (!state.includeTradition && (ev.source === 'tradition' || ev.dashed)) return false;
-    if (state.placeFilter && ev.place !== state.placeFilter) return false;
-    if (state.regionFilter) {
-      const p = PLACE_MAP[ev.place];
-      if (!p || p.region !== state.regionFilter) return false;
-    }
-    return true;
-  }).sort((a, b) => a.year - b.year);
-
-  const visibleEncounters = ENCOUNTERS.map((enc) => {
-    const activeMembers = enc.chars.filter(id => visibleCharIds.has(id));
-    return { ...enc, activeMembers, activeCount: activeMembers.length };
-  }).filter((enc) => {
-    if (enc.year < state.domainMin || enc.year > state.domainMax) return false;
-    if (enc.activeCount < 2) return false;
-    if (state.placeFilter && enc.place !== state.placeFilter) return false;
-    if (state.regionFilter) {
-      const p = PLACE_MAP[enc.place];
-      if (!p || p.region !== state.regionFilter) return false;
-    }
-    return true;
-  });
-
-  // Eixo Y adaptativo: no AT/NT exibe polos do testamento (filtrados por região/local); em 'all' oculta faixas vazias
-  const usedPlaceIds = new Set(visibleEvents.map(e => e.place));
-  let activePlaces = PLACES.filter((p) => {
-    if (state.testament !== 'all' && !p.testaments.includes(state.testament)) return false;
-    if (state.regionFilter && p.region !== state.regionFilter) return false;
-    if (state.placeFilter && p.id !== state.placeFilter) return false;
-    if (state.testament === 'all' && usedPlaceIds.size > 0 && !usedPlaceIds.has(p.id)) return false;
-    return true;
-  });
-  if (!activePlaces.length && usedPlaceIds.size > 0) {
-    activePlaces = PLACES.filter(p => usedPlaceIds.has(p.id));
-  }
-
-  return { visibleChars, visibleEvents, visibleEncounters, activePlaces };
-}
-
-function getStepperList(visibleEvents) {
-  if (!visibleEvents.length) return [];
-  const current = visibleEvents.find(e => e.key === state.selectedEventKey);
-  if (state.stepperScope === 'char' && current) {
-    return visibleEvents.filter(e => e.charId === current.charId).sort((a, b) => a.year - b.year);
-  }
-  return visibleEvents.slice().sort((a, b) => a.year - b.year || a.charName.localeCompare(b.charName));
-}
+const overlayReturnFocus = new WeakMap();
 
 // ======================== RENDERIZAÇÃO PRINCIPAL ========================
 function renderAll() {
-  const data = getFilteredData();
+  const data = getFilteredData(state);
   const { visibleChars, visibleEvents, visibleEncounters, activePlaces } = data;
 
   // Garantir que o evento selecionado ainda existe nos filtros ativos
@@ -238,6 +102,7 @@ function renderScrubberReadout() {
   slider.max = String(state.domainMax);
   const clamped = Math.max(state.domainMin, Math.min(state.domainMax, Math.round(state.currentYear)));
   slider.value = String(clamped);
+  slider.setAttribute('aria-valuetext', formatYear(clamped));
   $('scrubber-year').textContent = formatYear(clamped);
   $('scrubber-empire').textContent = getEmpireForYear(clamped);
 }
@@ -277,13 +142,17 @@ function renderActiveTags() {
   const bar = $('active-tags-bar');
   const list = $('active-tags');
   bar.hidden = tags.length === 0;
-  list.innerHTML = '';
+  list.replaceChildren();
 
   tags.forEach((t) => {
     const span = document.createElement('span');
     span.className = 'active-tag';
-    span.innerHTML = `${escapeHtml(t.label)} <button type="button" aria-label="Remover filtro">×</button>`;
-    span.querySelector('button').addEventListener('click', () => {
+    const removeButton = document.createElement('button');
+    removeButton.type = 'button';
+    removeButton.setAttribute('aria-label', `Remover filtro: ${t.label}`);
+    removeButton.textContent = '×';
+    span.append(document.createTextNode(`${t.label} `), removeButton);
+    removeButton.addEventListener('click', () => {
       t.clear();
       refreshDrawerChips();
       renderAll();
@@ -293,7 +162,7 @@ function renderActiveTags() {
 }
 
 function renderStepper(visibleEvents) {
-  const list = getStepperList(visibleEvents);
+  const list = getStepperList(visibleEvents, state);
   const idx = list.findIndex(e => e.key === state.selectedEventKey);
   const counter = $('ev-counter');
   const prevBtn = $('btn-ev-prev');
@@ -346,6 +215,7 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
     const ch = CHAR_MAP[ev.charId];
     const sp = SUBPLACES[ev.subplace];
     const place = PLACE_MAP[ev.place];
+    const editorialCategory = classifyEventContent(ev);
     let distHtml = '';
     if (ev.prevEvent && SUBPLACES[ev.prevEvent.subplace] && sp && ev.prevEvent.subplace !== ev.subplace) {
       const pSp = SUBPLACES[ev.prevEvent.subplace];
@@ -389,6 +259,7 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
         <div class="meta-row"><span>Império vigente</span><strong>${escapeHtml(getEmpireForYear(ev.year))}</strong></div>
         ${distHtml}
         <div class="meta-row"><span>Fonte</span><strong><span class="source-badge ${ev.source}">${ev.source === 'bible' ? 'Texto Bíblico' : 'Tradição Histórica'}</span></strong></div>
+        <div class="meta-row"><span>Categoria editorial</span><strong><span class="editorial-badge ${editorialCategory.id}" title="${escapeHtml(editorialCategory.description)}">${escapeHtml(editorialCategory.label)}</span></strong></div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
         <button type="button" class="btn btn-xs" id="btn-toggle-spotlight">
@@ -503,8 +374,8 @@ function selectEventByKey(key, panMap = true) {
 }
 
 function stepEvent(delta) {
-  const { visibleEvents } = getFilteredData();
-  const list = getStepperList(visibleEvents);
+  const { visibleEvents } = getFilteredData(state);
+  const list = getStepperList(visibleEvents, state);
   if (!list.length) return;
   const idx = list.findIndex(e => e.key === state.selectedEventKey);
   let nextIdx;
@@ -649,6 +520,7 @@ function renderEraButtons() {
     btn.type = 'button';
     btn.className = `era-btn ${state.eraId === era.id ? 'is-active' : ''}`;
     btn.textContent = era.label;
+    btn.setAttribute('aria-pressed', String(state.eraId === era.id));
     btn.addEventListener('click', () => {
       state.eraId = era.id;
       state.domainMin = era.start;
@@ -665,7 +537,7 @@ function renderEraButtons() {
 }
 
 function syncCharCountLabel() {
-  const pool = testamentChars();
+  const pool = testamentChars(state.testament);
   const active = pool.filter(c => state.selectedChars.has(c.id)).length;
   $('char-count-label').textContent = `${active}/${pool.length}`;
 }
@@ -686,17 +558,20 @@ function refreshDrawerChips() {
   // Personagens
   const charWrap = $('char-chips');
   charWrap.innerHTML = '';
-  for (const ch of testamentChars()) {
+  for (const ch of testamentChars(state.testament)) {
     const active = state.selectedChars.has(ch.id);
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `chip chip-char ${active ? 'is-active' : ''}`;
+    btn.setAttribute('aria-pressed', String(active));
     btn.style.setProperty('--chip-color', ch.color);
     btn.innerHTML = `<span class="color-dot" style="background:${ch.color};width:8px;height:8px"></span>${escapeHtml(ch.short)}`;
     btn.addEventListener('click', () => {
       if (state.selectedChars.has(ch.id)) state.selectedChars.delete(ch.id);
       else state.selectedChars.add(ch.id);
-      btn.classList.toggle('is-active');
+      const selected = state.selectedChars.has(ch.id);
+      btn.classList.toggle('is-active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
       renderAll();
     });
     charWrap.appendChild(btn);
@@ -710,12 +585,13 @@ function refreshDrawerChips() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `chip ${state.roleFilter === r.id ? 'is-active' : ''}`;
+    btn.setAttribute('aria-pressed', String(state.roleFilter === r.id));
     btn.textContent = r.label;
     btn.addEventListener('click', () => {
       state.roleFilter = state.roleFilter === r.id ? '' : r.id;
       if (state.roleFilter) {
         // Garante que personagens daquele papel estejam marcados
-        testamentChars().filter(c => c.role === state.roleFilter).forEach(c => state.selectedChars.add(c.id));
+        testamentChars(state.testament).filter(c => c.role === state.roleFilter).forEach(c => state.selectedChars.add(c.id));
       }
       refreshDrawerChips();
       renderAll();
@@ -731,11 +607,12 @@ function refreshDrawerChips() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `chip ${state.corpusFilter === cp.id ? 'is-active' : ''}`;
+    btn.setAttribute('aria-pressed', String(state.corpusFilter === cp.id));
     btn.textContent = cp.label;
     btn.addEventListener('click', () => {
       state.corpusFilter = state.corpusFilter === cp.id ? '' : cp.id;
       if (state.corpusFilter) {
-        testamentChars().filter(c => c.corpus.includes(state.corpusFilter)).forEach(c => state.selectedChars.add(c.id));
+        testamentChars(state.testament).filter(c => c.corpus.includes(state.corpusFilter)).forEach(c => state.selectedChars.add(c.id));
       }
       refreshDrawerChips();
       renderAll();
@@ -750,6 +627,7 @@ function refreshDrawerChips() {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = `chip ${state.regionFilter === rg.id ? 'is-active' : ''}`;
+    btn.setAttribute('aria-pressed', String(state.regionFilter === rg.id));
     btn.textContent = rg.name;
     btn.addEventListener('click', () => {
       state.regionFilter = state.regionFilter === rg.id ? '' : rg.id;
@@ -763,7 +641,7 @@ function refreshDrawerChips() {
   const connSel = $('connection-select');
   const prevVal = state.connectionCharId;
   connSel.innerHTML = '<option value="">Qualquer personagem (sem filtro de rede)</option>';
-  for (const ch of testamentChars()) {
+  for (const ch of testamentChars(state.testament)) {
     const count = CO_PRESENCE.get(ch.id)?.size || 0;
     const opt = document.createElement('option');
     opt.value = ch.id;
@@ -883,7 +761,7 @@ function applyDyk() {
   $('dyk-bar').hidden = true;
 }
 
-function startTour(tourId) {
+function startTour(tourId, stepIdx = 0) {
   const tour = TOURS.find(t => t.id === tourId);
   if (!tour) return;
   stopPlayback();
@@ -900,11 +778,12 @@ function startTour(tourId) {
     selectedEventKey: state.selectedEventKey
   };
   state.activeTour = { tour, stepIdx: 0, savedSnapshot };
-  $('tours-modal').hidden = true;
+  hideOverlay('tours-modal', false);
   $('dyk-bar').hidden = true;
   $('tour-bar').hidden = false;
   if (state.viewMode !== 'split') setViewMode('split');
-  applyTourStep(0);
+  applyTourStep(stepIdx);
+  $('tour-next').focus();
 }
 
 function applyTourStep(idx) {
@@ -933,6 +812,7 @@ function applyTourStep(idx) {
   syncCameraButtons();
   renderAll();
   timelineView.centerOnYear(step.year);
+  updateUrlHash();
 }
 
 function exitTour() {
@@ -955,6 +835,8 @@ function exitTour() {
   mapView.setCamera(snap.activeCamera, true);
   syncCameraButtons();
   renderAll();
+  updateUrlHash();
+  $('btn-tours').focus();
 }
 
 // ======================== SCRUBBER PLAY/PAUSE ========================
@@ -994,38 +876,31 @@ function stopPlayback() {
 
 // ======================== DEEP-LINK (URL HASH) ========================
 function updateUrlHash() {
-  try {
-    const params = new URLSearchParams();
-    params.set('t', state.testament);
-    params.set('v', state.viewMode);
-    params.set('y', String(Math.round(state.currentYear)));
-    if (state.selectedEventKey) params.set('e', state.selectedEventKey);
-    if (state.placeFilter) params.set('p', state.placeFilter);
-    history.replaceState(null, '', `#${params.toString()}`);
-  } catch (_) {}
+  history.replaceState(null, '', `${window.location.pathname}${window.location.search}${serializeSceneHash(state)}`);
 }
 
 function restoreFromUrlHash() {
-  const hash = window.location.hash.replace(/^#/, '');
-  if (!hash) return false;
-  const params = new URLSearchParams(hash);
-  const t = params.get('t');
-  const v = params.get('v');
-  const y = Number(params.get('y'));
-  const e = params.get('e');
-  const p = params.get('p');
+  const scene = deserializeSceneHash(window.location.hash);
+  if (!scene) return false;
 
-  if (t && ['ot', 'nt', 'all'].includes(t)) setTestament(t);
-  if (v && ['timeline', 'split', 'map'].includes(v)) setViewMode(v);
-  if (p && PLACE_MAP[p]) state.placeFilter = p;
-  if (!Number.isNaN(y) && y >= -2010 && y <= 100) state.currentYear = y;
-  if (e) {
-    const ev = ALL_EVENTS.find(x => x.key === e);
-    if (ev) {
-      state.selectedChars.add(ev.charId);
-      state.selectedEventKey = ev.key;
-    }
-  }
+  const tour = scene.tour;
+  delete scene.tour;
+  Object.assign(state, scene);
+  $('workspace').dataset.view = state.viewMode;
+  $('tradition-toggle').checked = state.includeTradition;
+  syncSegmented('testament-seg', state.testament);
+  syncSegmented('view-seg', state.viewMode);
+  syncSegmented('scale-seg', state.scaleMode);
+  syncSegmented('marker-seg', state.markerStyle);
+  syncSegmented('route-seg', state.routeMode);
+  syncSegmented('stepper-scope', state.stepperScope);
+  syncTabButtons();
+  renderEraButtons();
+  refreshDrawerChips();
+  syncCameraButtons();
+  setSheetMode(state.sheetMode);
+
+  if (tour) startTour(tour.id, tour.step);
   return true;
 }
 
@@ -1034,30 +909,88 @@ function syncSegmented(containerId, activeVal) {
   const el = $(containerId);
   if (!el) return;
   el.querySelectorAll('button').forEach(btn => {
-    btn.classList.toggle('is-active', btn.dataset.val === activeVal);
+    const active = btn.dataset.val === activeVal;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
 }
 
 function syncTabButtons() {
   $('panel-tabs').querySelectorAll('button').forEach(btn => {
-    btn.classList.toggle('is-active', btn.dataset.tab === state.panelTab);
+    const active = btn.dataset.tab === state.panelTab;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+    btn.tabIndex = active ? 0 : -1;
   });
+  $('panel-body').setAttribute('aria-labelledby', `tab-${state.panelTab}`);
 }
 
 function syncCameraButtons() {
   $('map-cameras').querySelectorAll('button').forEach(btn => {
-    btn.classList.toggle('is-active', btn.dataset.cam === state.activeCamera);
+    const active = btn.dataset.cam === state.activeCamera;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
 }
 
-function openDrawer() {
+function showOverlay(id, focusSelector, returnFocus = document.activeElement) {
+  const overlay = $(id);
+  if (overlay.hidden) overlayReturnFocus.set(overlay, returnFocus);
+  overlay.hidden = false;
+  const focusTarget = (focusSelector && overlay.querySelector(focusSelector))
+    || overlay.querySelector('button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])');
+  focusTarget?.focus();
+}
+
+function hideOverlay(id, restoreFocus = true) {
+  const overlay = $(id);
+  if (overlay.hidden) return;
+  overlay.hidden = true;
+  const returnTarget = overlayReturnFocus.get(overlay);
+  if (restoreFocus && returnTarget?.isConnected && !returnTarget.closest('[hidden]')) {
+    returnTarget.focus();
+  }
+}
+
+function activeModal() {
+  return Array.from(document.querySelectorAll('[role="dialog"][aria-modal="true"]'))
+    .filter(dialog => !dialog.closest('[hidden]'))
+    .at(-1) || null;
+}
+
+function trapModalFocus(dialog, event) {
+  const focusable = Array.from(dialog.querySelectorAll(
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+  )).filter(element => !element.hidden && element.getClientRects().length > 0);
+  if (!focusable.length) {
+    event.preventDefault();
+    dialog.focus();
+    return;
+  }
+
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && (document.activeElement === first || !dialog.contains(document.activeElement))) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && (document.activeElement === last || !dialog.contains(document.activeElement))) {
+    event.preventDefault();
+    first.focus();
+  }
+}
+
+function closeLegend() {
+  hideOverlay('legend-popover');
+}
+
+function openDrawer(returnFocus = document.activeElement) {
   $('drawer-backdrop').hidden = false;
-  $('filter-drawer').hidden = false;
+  showOverlay('filter-drawer', '#omnibox-input', returnFocus);
 }
 
 function closeDrawer() {
   $('drawer-backdrop').hidden = true;
-  $('filter-drawer').hidden = true;
+  hideOverlay('filter-drawer');
 }
 
 function setSheetMode(mode) {
@@ -1065,6 +998,7 @@ function setSheetMode(mode) {
   const panel = $('detail-panel');
   panel.classList.toggle('is-peek', mode === 'peek');
   panel.classList.toggle('is-collapsed', mode === 'collapsed');
+  $('sheet-handle').setAttribute('aria-expanded', String(mode === 'expanded'));
 }
 
 function showToast(msg) {
@@ -1077,35 +1011,12 @@ function showToast(msg) {
 
 // ======================== AUTOAUDITORIA ANTI-REGRESSÃO (9/9) ========================
 export function runAtlasSelfAudit() {
-  const otCount = CHARACTERS.filter(c => c.testament === 'ot').length;
-  const ntCount = CHARACTERS.filter(c => c.testament === 'nt').length;
-  const allSubplacesValid = ALL_EVENTS.every(e => Boolean(PLACE_MAP[e.place] && SUBPLACES[e.subplace]));
-
-  const mapGeo = document.getElementById('map-geo');
-  const mapOverlay = document.getElementById('map-overlay');
-  const overlayHasNoScale = Boolean(mapOverlay && !String(mapOverlay.getAttribute('transform') || '').includes('scale'));
-  const hasCurvedQ = Array.from(document.querySelectorAll('#map-routes .route-curve')).every(p => String(p.getAttribute('d') || '').includes('Q '));
-  const hasHitAreas = document.querySelectorAll('.hit-area').length > 0;
-
-  const checks = [
-    { id: 1, name: '38 personagens íntegros (22 AT + 16 NT)', pass: CHARACTERS.length === 38 && otCount === 22 && ntCount === 16, detail: `${CHARACTERS.length} total (${otCount} AT, ${ntCount} NT)` },
-    { id: 2, name: '23 polos geográficos + sublocais com coordenadas reais', pass: PLACES.length === 23 && allSubplacesValid, detail: `${PLACES.length} polos, ${Object.keys(SUBPLACES).length} sublocais` },
-    { id: 3, name: 'Todos os filtros combináveis conectados', pass: Boolean($('omnibox-input') && $('tradition-toggle') && $('role-chips') && $('corpus-chips') && $('region-chips') && $('connection-select') && $('active-tags-bar')), detail: 'Omnibox, Tradição, Grupo, Corpus, Região, Conexões, Tags' },
-    { id: 4, name: 'Projeção em pixels reais (#map-geo vs #map-overlay)', pass: Boolean(mapGeo && mapOverlay && overlayHasNoScale), detail: 'Base escalada separada de overlay sem distorção' },
-    { id: 5, name: 'Curvas Bézier (Q) com halo duplo e setas', pass: hasCurvedQ && Boolean(document.getElementById('map-routes')), detail: 'buildCurvedPath em pixels + .route-halo + .route-arrow' },
-    { id: 6, name: 'Marcadores Ícones/Iniciais/Pontos + espalhamento', pass: Boolean($('marker-seg') && document.getElementById('map-markers')), detail: '3 estilos + radial hub + cluster +N' },
-    { id: 7, name: 'Navegação Anterior/Próximo + teclado', pass: Boolean($('btn-ev-prev') && $('btn-ev-next') && $('stepper-scope')), detail: 'Escopo Personagem/Cronologia + setas ← →' },
-    { id: 8, name: 'UX: hit-area 44px, Spotlight, Empty State, Legenda ?', pass: hasHitAreas && Boolean($('empty-state') && $('legend-popover') && $('tl-spotlight-clear')), detail: 'Alvos 44px, foco 17%, empty state acionável' },
-    { id: 9, name: 'Camadas: Impérios, 3 Roteiros e Você sabia?', pass: EMPIRES.length >= 6 && TOURS.length === 3 && Boolean($('dyk-bar') && $('tour-bar')), detail: `${EMPIRES.length} impérios, ${TOURS.length} roteiros` }
-  ];
-
-  const passed = checks.filter(c => c.pass).length;
-  const result = { passed, total: checks.length, ok: passed === checks.length, checks };
+  const result = createAtlasAudit(document);
   window.__ATLAS_AUDIT__ = result;
 
   const badge = $('audit-badge');
   if (badge) {
-    badge.textContent = `Integridade: ${passed}/${checks.length} ${result.ok ? 'OK' : 'ATENÇÃO'}`;
+    badge.textContent = `Integridade: ${result.passed}/${result.total} ${result.ok ? 'OK' : 'ATENÇÃO'}`;
     badge.classList.toggle('is-warn', !result.ok);
   }
   return result;
@@ -1113,16 +1024,25 @@ export function runAtlasSelfAudit() {
 
 function openAuditModal() {
   const res = runAtlasSelfAudit();
-  $('audit-report').innerHTML = res.checks.map(c => `
-    <div class="audit-row">
-      <div>
-        <strong>${c.id}. ${escapeHtml(c.name)}</strong>
-        <div class="list-item-sub">${escapeHtml(c.detail)}</div>
-      </div>
-      <span class="${c.pass ? 'audit-ok' : 'audit-fail'}">${c.pass ? 'OK ✓' : 'FALHA'}</span>
-    </div>
-  `).join('');
-  $('audit-modal').hidden = false;
+  const report = $('audit-report');
+  report.replaceChildren(...res.checks.map((check) => {
+    const row = document.createElement('div');
+    row.className = 'audit-row';
+    const description = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = `${check.id}. ${check.name}`;
+    const detail = document.createElement('div');
+    detail.className = 'list-item-sub';
+    detail.textContent = check.detail;
+    description.append(title, detail);
+
+    const status = document.createElement('span');
+    status.className = check.pass ? 'audit-ok' : 'audit-fail';
+    status.textContent = check.pass ? 'OK ✓' : 'FALHA';
+    row.append(description, status);
+    return row;
+  }));
+  showOverlay('audit-modal', '#btn-close-audit', $('audit-badge'));
 }
 
 // ======================== INICIALIZAÇÃO ========================
@@ -1194,6 +1114,23 @@ function bindEvents() {
     syncTabButtons();
     renderAll();
   });
+  $('panel-tabs').addEventListener('keydown', (e) => {
+    const tabs = Array.from($('panel-tabs').querySelectorAll('[role="tab"]'));
+    const currentIndex = tabs.indexOf(document.activeElement);
+    if (currentIndex < 0) return;
+    let nextIndex = currentIndex;
+    if (e.key === 'ArrowRight') nextIndex = (currentIndex + 1) % tabs.length;
+    else if (e.key === 'ArrowLeft') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+    else if (e.key === 'Home') nextIndex = 0;
+    else if (e.key === 'End') nextIndex = tabs.length - 1;
+    else return;
+    e.preventDefault();
+    e.stopPropagation();
+    state.panelTab = tabs[nextIndex].dataset.tab;
+    syncTabButtons();
+    renderAll();
+    tabs[nextIndex].focus();
+  });
   $('sheet-handle').addEventListener('click', () => {
     setSheetMode(state.sheetMode === 'expanded' ? 'peek' : 'expanded');
   });
@@ -1220,7 +1157,7 @@ function bindEvents() {
   });
 
   // Gaveta de filtros
-  $('btn-filters').addEventListener('click', openDrawer);
+  $('btn-filters').addEventListener('click', (e) => openDrawer(e.currentTarget));
   $('btn-close-drawer').addEventListener('click', closeDrawer);
   $('drawer-backdrop').addEventListener('click', closeDrawer);
   $('btn-clear-all').addEventListener('click', clearAllFilters);
@@ -1244,12 +1181,12 @@ function bindEvents() {
   });
 
   $('btn-chars-anchors').addEventListener('click', () => {
-    state.selectedChars = new Set(testamentChars().filter(c => c.anchor).map(c => c.id));
+    state.selectedChars = new Set(testamentChars(state.testament).filter(c => c.anchor).map(c => c.id));
     refreshDrawerChips();
     renderAll();
   });
   $('btn-chars-all').addEventListener('click', () => {
-    state.selectedChars = new Set(testamentChars().map(c => c.id));
+    state.selectedChars = new Set(testamentChars(state.testament).map(c => c.id));
     refreshDrawerChips();
     renderAll();
   });
@@ -1261,9 +1198,10 @@ function bindEvents() {
 
   // Legenda rápida (?)
   $('btn-legend').addEventListener('click', () => {
-    $('legend-popover').hidden = !$('legend-popover').hidden;
+    if ($('legend-popover').hidden) showOverlay('legend-popover', '#btn-close-legend', $('btn-legend'));
+    else closeLegend();
   });
-  $('btn-close-legend').addEventListener('click', () => { $('legend-popover').hidden = true; });
+  $('btn-close-legend').addEventListener('click', closeLegend);
 
   // Compartilhar cena (URL Hash)
   $('btn-share').addEventListener('click', async () => {
@@ -1297,9 +1235,9 @@ function bindEvents() {
     list.querySelectorAll('[data-tour-id]').forEach(btn => {
       btn.addEventListener('click', () => startTour(btn.dataset.tourId));
     });
-    $('tours-modal').hidden = false;
+    showOverlay('tours-modal', '.tour-choice', $('btn-tours'));
   });
-  $('btn-close-tours').addEventListener('click', () => { $('tours-modal').hidden = true; });
+  $('btn-close-tours').addEventListener('click', () => hideOverlay('tours-modal'));
   $('tour-prev').addEventListener('click', () => applyTourStep((state.activeTour?.stepIdx || 0) - 1));
   $('tour-next').addEventListener('click', () => {
     if (!state.activeTour) return;
@@ -1310,15 +1248,14 @@ function bindEvents() {
 
   // Autoauditoria 9/9
   $('audit-badge').addEventListener('click', openAuditModal);
-  $('btn-close-audit').addEventListener('click', () => { $('audit-modal').hidden = true; });
+  $('btn-close-audit').addEventListener('click', () => hideOverlay('audit-modal'));
 
   // Atalhos de teclado (← →, Espaço, /, Esc em camadas)
   window.addEventListener('keydown', (e) => {
-    const inInput = ['INPUT', 'SELECT', 'TEXTAREA'].includes(document.activeElement?.tagName);
     if (e.key === 'Escape') {
-      if (!$('audit-modal').hidden) { $('audit-modal').hidden = true; return; }
-      if (!$('tours-modal').hidden) { $('tours-modal').hidden = true; return; }
-      if (!$('legend-popover').hidden) { $('legend-popover').hidden = true; return; }
+      if (!$('audit-modal').hidden) { hideOverlay('audit-modal'); return; }
+      if (!$('tours-modal').hidden) { hideOverlay('tours-modal'); return; }
+      if (!$('legend-popover').hidden) { closeLegend(); return; }
       if (!$('filter-drawer').hidden) { closeDrawer(); return; }
       if (state.activeTour) { exitTour(); return; }
       if (state.spotlightCharId || state.selectedEventKey) {
@@ -1328,7 +1265,14 @@ function bindEvents() {
       }
       return;
     }
-    if (inInput) return;
+    const modal = activeModal();
+    if (modal && e.key === 'Tab') {
+      trapModalFocus(modal, e);
+      return;
+    }
+    if (modal || !$('legend-popover').hidden) return;
+    const activeElement = document.activeElement;
+    if (activeElement?.matches('INPUT, SELECT, TEXTAREA, BUTTON, A, [role="button"], [role="tab"]')) return;
     if (e.key === '/') {
       e.preventDefault();
       openDrawer();
@@ -1380,6 +1324,14 @@ function init() {
     renderDyk();
     renderEraButtons();
     refreshDrawerChips();
+    syncSegmented('testament-seg', state.testament);
+    syncSegmented('view-seg', state.viewMode);
+    syncSegmented('scale-seg', state.scaleMode);
+    syncSegmented('marker-seg', state.markerStyle);
+    syncSegmented('route-seg', state.routeMode);
+    syncSegmented('stepper-scope', state.stepperScope);
+    syncTabButtons();
+    setSheetMode(state.sheetMode);
     syncCameraButtons();
 
     // Restaurar cena da URL se existir; caso contrário inicia em Bíblia Completa (Âncoras)
@@ -1391,7 +1343,9 @@ function init() {
     runAtlasSelfAudit();
   } catch (err) {
     console.error('Erro na inicialização do Atlas Bíblico:', err);
+    recordStartupError(err);
   }
 }
 
 document.addEventListener('DOMContentLoaded', init);
+initPwa();

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Atlas browser smoke test</title>
+  <style>
+    body { font: 16px sans-serif; }
+    iframe { display: block; width: 1200px; height: 900px; border: 0; }
+  </style>
+</head>
+<body>
+  <output id="results" data-status="running">Executando...</output>
+  <iframe id="main-app" src="../index.html"></iframe>
+  <script>
+    const output = document.querySelector('#results');
+    const results = [];
+
+    function check(condition, message) {
+      if (!condition) throw new Error(message);
+      results.push(message);
+    }
+
+    function loadFrame(frame) {
+      return new Promise((resolve, reject) => {
+        frame.addEventListener('load', resolve, { once: true });
+        frame.addEventListener('error', () => reject(new Error(`Falha ao carregar ${frame.src}`)), { once: true });
+      });
+    }
+
+    async function run() {
+      const frame = document.querySelector('#main-app');
+      await loadFrame(frame);
+      const app = frame.contentWindow;
+      const doc = frame.contentDocument;
+
+      check(app.document.title.includes('Atlas'), 'Aplicação carregou');
+      check(doc.querySelector('#startup-error')?.getAttribute('role') === 'alert', 'Diagnóstico de inicialização está acessível');
+      check(doc.querySelector('link[rel="manifest"]')?.getAttribute('href') === './manifest.webmanifest', 'Manifesto PWA está instalado');
+      check(doc.querySelector('meta[name="theme-color"]')?.content === '#7a3b1f', 'Tema da aplicação está configurado');
+      check(app.__ATLAS_AUDIT__?.ok, 'Autoauditoria passou');
+      check(doc.querySelectorAll('#timeline-svg .tl-node').length > 0, 'Linha do tempo renderizou eventos');
+      check(doc.querySelectorAll('#map-svg .route-curve').length > 0, 'Mapa renderizou rotas');
+      const firstSvgEvent = doc.querySelector('#timeline-svg .tl-node');
+      check(firstSvgEvent.getAttribute('role') === 'button' && firstSvgEvent.getAttribute('tabindex') === '0' && firstSvgEvent.getAttribute('aria-label'), 'Eventos SVG são acessíveis por teclado e leitor de tela');
+      check(doc.querySelector('#map-svg .map-marker[role="button"][aria-label]'), 'Marcadores do mapa têm semântica acessível');
+      check(doc.querySelector('#map-svg .map-city[role="button"][aria-label]'), 'Locais do mapa têm semântica acessível');
+      check(doc.querySelector('#testament-seg [data-val="all"]').getAttribute('aria-pressed') === 'true', 'Controles segmentados expõem estado pressionado');
+      check(doc.querySelector('#tab-details').getAttribute('aria-selected') === 'true', 'Aba ativa expõe seleção ARIA');
+      check(doc.querySelectorAll('#map-cameras').length === 1, 'Controles de câmera têm um único identificador');
+
+      const initialCount = doc.querySelectorAll('#timeline-svg .tl-node').length;
+      doc.querySelector('#testament-seg [data-val="ot"]').click();
+      const oldTestamentCount = doc.querySelectorAll('#timeline-svg .tl-node').length;
+      check(oldTestamentCount > 0 && oldTestamentCount < initialCount, 'Alternância para Antigo Testamento filtrou eventos');
+      doc.querySelector('#testament-seg [data-val="all"]').click();
+
+      doc.querySelector('#view-seg [data-val="map"]').click();
+      check(doc.querySelector('#workspace').dataset.view === 'map', 'Modo mapa foi ativado');
+      doc.querySelector('#view-seg [data-val="timeline"]').click();
+      check(doc.querySelector('#workspace').dataset.view === 'timeline', 'Modo linha do tempo foi ativado');
+      doc.querySelector('#view-seg [data-val="split"]').click();
+
+      doc.querySelector('#btn-legend').click();
+      check(!doc.querySelector('#legend-popover').hidden && doc.activeElement.id === 'btn-close-legend', 'Legenda abre e recebe o foco');
+      check(doc.querySelector('#legend-popover').textContent.includes('Confirmação textual') &&
+            doc.querySelector('#legend-popover').textContent.includes('Reconstrução editorial'), 'Categorias editoriais aparecem na legenda');
+      doc.defaultView.dispatchEvent(new app.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      check(doc.querySelector('#legend-popover').hidden && doc.activeElement.id === 'btn-legend', 'Escape fecha a legenda e devolve o foco');
+
+      doc.querySelector('#btn-filters').click();
+      check(doc.activeElement.id === 'omnibox-input', 'A gaveta move o foco para a busca');
+      doc.defaultView.dispatchEvent(new app.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      check(doc.querySelector('#filter-drawer').hidden && doc.activeElement.id === 'btn-filters', 'Escape fecha a gaveta e devolve o foco');
+      doc.querySelector('#btn-filters').click();
+      doc.querySelector('#audit-badge').click();
+      check(!doc.querySelector('#audit-modal').hidden && doc.activeElement.id === 'btn-close-audit', 'Modal de auditoria abre e recebe o foco');
+      doc.defaultView.dispatchEvent(new app.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      check(doc.querySelector('#audit-modal').hidden && doc.activeElement.id === 'audit-badge', 'Escape fecha o modal e devolve o foco');
+      const drawerFocusable = [...doc.querySelector('#filter-drawer').querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+        .filter(element => !element.hidden && element.getClientRects().length > 0);
+      drawerFocusable.at(-1).focus();
+      drawerFocusable.at(-1).dispatchEvent(new app.KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+      check(
+        doc.activeElement === drawerFocusable[0],
+        'Tab retorna ao início da gaveta modal'
+      );
+      doc.querySelector('#btn-chars-none').click();
+      check(!doc.querySelector('#empty-state').hidden, 'Estado vazio aparece sem personagens selecionados');
+      doc.querySelector('#btn-chars-all').click();
+      check(doc.querySelector('#empty-state').hidden, 'Eventos voltam ao restaurar os personagens');
+      doc.querySelector('#btn-close-drawer').click();
+
+      const firstNode = doc.querySelector('#timeline-svg .tl-node');
+      firstNode.focus();
+      firstNode.dispatchEvent(new app.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+      const firstEvent = new URLSearchParams(app.location.hash.slice(1)).get('e');
+      check(firstEvent, 'Enter seleciona evento SVG e grava o deep-link');
+      doc.querySelector('#btn-ev-next').click();
+      const nextEvent = new URLSearchParams(app.location.hash.slice(1)).get('e');
+      check(nextEvent && nextEvent !== firstEvent, 'Navegação avançou para outro evento');
+      doc.querySelector('#btn-share').click();
+      const sharedScene = new URLSearchParams(app.location.hash.slice(1));
+      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 38, 'Botão de compartilhar inclui a seleção atual');
+      check(sharedScene.has('scale') && sharedScene.has('min') && sharedScene.has('max'), 'Link compartilhado inclui escala e período');
+
+      doc.querySelector('#tab-details').focus();
+      doc.querySelector('#tab-details').dispatchEvent(new app.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+      check(doc.querySelector('#tab-radar').classList.contains('is-active') && doc.activeElement.id === 'tab-radar', 'Seta navega entre abas com roving focus');
+      check(doc.querySelector('#panel-body').getAttribute('aria-labelledby') === 'tab-radar', 'Painel de aba referencia o rótulo ativo');
+
+      const yearSlider = doc.querySelector('#year-slider');
+      yearSlider.value = '0';
+      yearSlider.dispatchEvent(new app.Event('input', { bubbles: true }));
+      check(doc.querySelector('#scrubber-year').textContent === '1 d.C.', 'Scrubber atualizou o ano exibido');
+      check(yearSlider.getAttribute('aria-valuetext') === '1 d.C.', 'Scrubber anuncia o ano atual');
+
+      doc.querySelector('#btn-tours').click();
+      check(!doc.querySelector('#tours-modal').hidden, 'Modal de roteiros abriu');
+      check(doc.activeElement.classList.contains('tour-choice'), 'Modal move o foco para a primeira opção');
+      doc.defaultView.dispatchEvent(new app.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      check(doc.querySelector('#tours-modal').hidden && doc.activeElement.id === 'btn-tours', 'Escape fecha roteiro e restaura o foco');
+      doc.querySelector('#btn-tours').click();
+      doc.querySelector('#tours-list [data-tour-id]').click();
+      check(!doc.querySelector('#tour-bar').hidden, 'Roteiro iniciou');
+      check(doc.activeElement.id === 'tour-next', 'Foco segue para o controle do roteiro ativo');
+      doc.querySelector('#tour-next').click();
+      check(doc.querySelector('#tour-step-badge').textContent.startsWith('2 /'), 'Navegação do roteiro avançou');
+
+      const deepLink = document.createElement('iframe');
+      deepLink.src = '../index.html#t=ot&v=map&scale=chrono&y=-1000&min=-1500&max=-900&era=&c=abraao%2Cjaco&trad=0&role=patriarca&corpus=pentateuco&region=judea&p=jerusalem&conn=abraao&route=full&marker=dots&camera=fertile&focus=abraao&step=chrono&tab=radar&sheet=expanded';
+      document.body.appendChild(deepLink);
+      await loadFrame(deepLink);
+      const linkedDoc = deepLink.contentDocument;
+      check(linkedDoc.querySelector('#workspace').dataset.view === 'map', 'Deep-link restaurou o modo de visualização');
+      check(linkedDoc.querySelector('#testament-seg [data-val="ot"]').classList.contains('is-active'), 'Deep-link restaurou o Testamento');
+      check(linkedDoc.querySelector('#scrubber-year').textContent === '1000 a.C.', 'Deep-link restaurou o ano');
+      check(linkedDoc.querySelector('#scale-seg [data-val="chrono"]').classList.contains('is-active'), 'Deep-link restaurou a escala temporal');
+      check(!linkedDoc.querySelector('#tradition-toggle').checked, 'Deep-link restaurou a preferência de tradição');
+      check(linkedDoc.querySelector('#role-chips .is-active')?.textContent === 'Patriarcas & Matriarcas', 'Deep-link restaurou o filtro de papel');
+      check(linkedDoc.querySelector('#corpus-chips .is-active')?.textContent === 'Pentateuco', 'Deep-link restaurou o filtro de corpus');
+      check(linkedDoc.querySelector('#region-chips .is-active')?.textContent === 'Judeia & Jerusalém', 'Deep-link restaurou o filtro de região');
+      check(linkedDoc.querySelector('#connection-select').value === 'abraao', 'Deep-link restaurou a conexão selecionada');
+      check(linkedDoc.querySelector('#route-seg [data-val="full"]').classList.contains('is-active'), 'Deep-link restaurou o modo de rotas');
+      check(linkedDoc.querySelector('#marker-seg [data-val="dots"]').classList.contains('is-active'), 'Deep-link restaurou o estilo dos marcadores');
+      check(linkedDoc.querySelector('#panel-tabs [data-tab="radar"]').classList.contains('is-active'), 'Deep-link restaurou a aba ativa');
+      check(linkedDoc.querySelector('#year-slider').min === '-1500' && linkedDoc.querySelector('#year-slider').max === '-900', 'Deep-link restaurou o intervalo temporal');
+      check(linkedDoc.querySelector('#active-tags').textContent.includes('Jerusalém'), 'Deep-link restaurou o local e o foco');
+      check(!linkedDoc.querySelector('#detail-panel').classList.contains('is-peek'), 'Deep-link restaurou o estado expandido do painel');
+
+      const tourLink = document.createElement('iframe');
+      tourLink.src = '../index.html#tour=tour_exodus&tourStep=2';
+      document.body.appendChild(tourLink);
+      await loadFrame(tourLink);
+      check(tourLink.contentDocument.querySelector('#tour-step-badge').textContent === '3 / 4', 'Deep-link restaurou o passo do roteiro');
+
+      const mobile = document.createElement('iframe');
+      mobile.style.width = '390px';
+      mobile.style.height = '844px';
+      mobile.src = '../index.html';
+      document.body.appendChild(mobile);
+      await loadFrame(mobile);
+      const mobileDoc = mobile.contentDocument;
+      check(mobile.contentWindow.innerWidth <= 900, 'Viewport móvel ativou o layout responsivo');
+      mobileDoc.querySelector('#sheet-handle').click();
+      check(
+        !mobileDoc.querySelector('#detail-panel').classList.contains('is-peek')
+          && !mobileDoc.querySelector('#detail-panel').classList.contains('is-collapsed'),
+        'Painel móvel pode ser expandido'
+      );
+      check(mobileDoc.querySelector('#sheet-handle').getAttribute('aria-expanded') === 'true', 'Painel móvel expõe o estado expandido');
+      mobileDoc.querySelector('#btn-filters').click();
+      check(!mobileDoc.querySelector('#filter-drawer').hidden, 'Gaveta de filtros abre em viewport móvel');
+
+      output.dataset.status = 'passed';
+      output.textContent = results.join('\n');
+    }
+
+    run().catch(error => {
+      output.dataset.status = 'failed';
+      output.textContent = `${error.message}\n${results.join('\n')}`;
+    });
+  </script>
+</body>
+</html>
