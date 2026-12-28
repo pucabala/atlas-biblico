@@ -498,6 +498,41 @@ html, body {
   overflow: hidden;
 }
 
+.stage-map {
+  container-type: inline-size;
+  container-name: map-stage;
+}
+
+@container map-stage (max-width: 640px) {
+  #map-cameras {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    max-width: none;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+  }
+  #map-cameras::-webkit-scrollbar { display: none; }
+  #map-cameras .glass-btn { flex-shrink: 0; padding: 4px 7px; font-size: 10.5px; }
+
+  .stage-float.top-right.map-modes {
+    top: 38px;
+    left: 6px;
+    right: 6px;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+  }
+  .stage-float.top-right.map-modes::-webkit-scrollbar { display: none; }
+  .stage-float.top-right.map-modes .glass-seg { flex-shrink: 0; }
+}
+
 .stage svg {
   width: 100%;
   height: 100%;

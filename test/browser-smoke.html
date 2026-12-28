@@ -478,6 +478,45 @@
         'Comparador aplica os dois personagens ao mapa e fecha o modal'
       );
 
+      // 13) Sem sobreposição de #map-cameras e .map-modes em desktop dividido 1280x800
+      const splitDesktop = document.createElement('iframe');
+      splitDesktop.style.width = '1280px';
+      splitDesktop.style.height = '800px';
+      splitDesktop.src = '../index.html';
+      document.body.appendChild(splitDesktop);
+      await loadFrame(splitDesktop);
+      const sdDoc = splitDesktop.contentDocument;
+      const sdCam = sdDoc.querySelector('#map-cameras').getBoundingClientRect();
+      const sdModes = sdDoc.querySelector('.map-modes').getBoundingClientRect();
+      check(
+        sdCam.bottom <= sdModes.top + 1 || sdCam.right <= sdModes.left + 1,
+        'Controles de câmera e modos do mapa não se sobrepõem em desktop dividido 1280px'
+      );
+
+      // 14) Card PNG acompanha exatamente o tema ativo (fundo do card e mapa rasterizado)
+      const waitMs = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+      const sampleLuma = (canvas, x, y) => {
+        const ctx = canvas.getContext('2d');
+        const [r, g, b] = ctx.getImageData(x, y, 1, 1).data;
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      if (sdDoc.documentElement.dataset.theme === 'dark') sdDoc.querySelector('#btn-theme').click();
+      sdDoc.querySelector('#btn-open-card').click();
+      await waitMs(450);
+      const sdCanvas = sdDoc.querySelector('#share-card-preview');
+      const lightCardLuma = sampleLuma(sdCanvas, 120, 62);
+      const lightMapLuma = sampleLuma(sdCanvas, 140, 220);
+
+      sdDoc.querySelector('#btn-theme').click();
+      await waitMs(450);
+      const darkCardLuma = sampleLuma(sdCanvas, 120, 62);
+      const darkMapLuma = sampleLuma(sdCanvas, 140, 220);
+      check(
+        darkCardLuma < lightCardLuma - 80 && darkMapLuma < lightMapLuma - 60,
+        `Card PNG e mapa rasterizado acompanham o tema ativo (card ${Math.round(lightCardLuma)}→${Math.round(darkCardLuma)}, mapa ${Math.round(lightMapLuma)}→${Math.round(darkMapLuma)})`
+      );
+      sdDoc.querySelector('#btn-close-card').click();
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }

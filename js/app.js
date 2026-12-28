@@ -91,6 +91,7 @@ function applyTheme(theme, persist = false) {
     try { localStorage.setItem('atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
   }
   if (document.body.classList.contains('is-projection')) renderProjectionQr();
+  if (!$('card-modal')?.hidden) renderCurrentCardPreview();
 }
 
 function renderProjectionQr() {
@@ -1336,6 +1337,7 @@ function stopPlayback() {
 function updateUrlHash() {
   history.replaceState(null, '', `${window.location.pathname}${window.location.search}${serializeSceneHash(state)}`);
   if (document.body.classList.contains('is-projection')) renderProjectionQr();
+  if (!$('card-modal')?.hidden) renderCurrentCardPreview();
 }
 
 function restoreFromUrlHash() {
@@ -1465,11 +1467,13 @@ async function renderCurrentCardPreview() {
   const canvas = $('share-card-preview');
   if (!canvas || !currentCardPayload) return;
   const svgEl = state.viewMode === 'timeline' ? $('timeline-svg') : $('map-svg');
+  const activeTheme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
   await renderShareCardCanvas({
     canvas,
     format: cardFormat,
     ...currentCardPayload,
     svgEl,
+    theme: activeTheme,
     siteUrl: window.location.href
   });
 }

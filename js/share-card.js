@@ -1,5 +1,129 @@
 // js/share-card.js — Gerador client-side de Card Visual PNG (1080×1080 e 1080×1920) para WhatsApp Status e Stories
 
+export const CARD_THEMES = {
+  light: {
+    bgStart: '#fbf7ef',
+    bgEnd: '#ede1ca',
+    borderOuter: '#7a3b1f',
+    borderInner: '#cbb795',
+    ink: '#251f18',
+    desc: '#43382b',
+    muted: '#574a3c',
+    footerMuted: '#695d4e',
+    accent: '#9a3412',
+    badgeBg: '#292118',
+    badgeInk: '#fbf7ef',
+    mapFallback: '#d6e3e8',
+    mapFrame: '#b9a98e',
+    distance: '#7c2d12',
+    refBg: '#fef3c7',
+    refStroke: '#d97706',
+    refInk: '#7c2d12',
+    footerLine: '#d4c3a4',
+    seaLabel: '#698594',
+    cityInk: '#3b3126',
+    cityActive: '#9a3412',
+    cityHalo: '#f7f1e3',
+    tlAxisX: '#695d4e',
+    tlAxisY: '#4a3f32',
+    empireLabel: '#4a3d2e',
+    intertestLabel: '#7c6f5d',
+    worldLabel: '#334155',
+    encCount: '#78350f',
+    compassN: '#9a3412',
+    svgVars: {
+      '--tl-bg': '#fbf7ef',
+      '--tl-band-alt': '#efe7d8',
+      '--tl-grid': '#dfd4c1',
+      '--tl-grid-v': '#e3d8c5',
+      '--tl-border': '#d6c8b0',
+      '--map-sea-1': '#dfe9ed',
+      '--map-sea-2': '#d2e0e6',
+      '--map-land': '#f3ebd9',
+      '--map-land-stroke': '#b9a98e',
+      '--map-coast-halo': '#bdd0d9',
+      '--map-grid': '#b8cad1',
+      '--map-lake': '#c8dce4',
+      '--map-river': '#8fb1bf',
+      '--route-halo': '#f7f1e3',
+      '--city-halo': '#f7f1e3',
+      '--city-ink': '#3b3126'
+    }
+  },
+  dark: {
+    bgStart: '#211c16',
+    bgEnd: '#14100c',
+    borderOuter: '#d97706',
+    borderInner: '#4b3d2e',
+    ink: '#f3ebdd',
+    desc: '#e2d6c3',
+    muted: '#c4b49c',
+    footerMuted: '#b6a690',
+    accent: '#f59e0b',
+    badgeBg: '#3a2a14',
+    badgeInk: '#fde68a',
+    mapFallback: '#14232c',
+    mapFrame: '#5f4f3c',
+    distance: '#fbbf24',
+    refBg: '#3a2a14',
+    refStroke: '#d97706',
+    refInk: '#fde68a',
+    footerLine: '#43372a',
+    seaLabel: '#8fb1c2',
+    cityInk: '#ede3d2',
+    cityActive: '#fbbf24',
+    cityHalo: '#1e1914',
+    tlAxisX: '#b6a690',
+    tlAxisY: '#dfd2be',
+    empireLabel: '#f3ebdd',
+    intertestLabel: '#b6a690',
+    worldLabel: '#cbd5e1',
+    encCount: '#fef3c7',
+    compassN: '#fbbf24',
+    svgVars: {
+      '--tl-bg': '#1e1914',
+      '--tl-band-alt': '#28211a',
+      '--tl-grid': '#3b3126',
+      '--tl-grid-v': '#322a20',
+      '--tl-border': '#473b2e',
+      '--map-sea-1': '#182730',
+      '--map-sea-2': '#121f27',
+      '--map-land': '#2d261d',
+      '--map-land-stroke': '#5f4f3c',
+      '--map-coast-halo': '#213440',
+      '--map-grid': '#344a57',
+      '--map-lake': '#1e3744',
+      '--map-river': '#4c7385',
+      '--route-halo': '#1e1914',
+      '--city-halo': '#1e1914',
+      '--city-ink': '#ede3d2'
+    }
+  }
+};
+
+export function resolveSvgCssVars(xml, varsMap = {}) {
+  return String(xml || '').replace(/var\(\s*(--[a-z0-9-]+)\s*\)/gi, (match, name) => {
+    const val = varsMap[name];
+    return val ? val : match;
+  });
+}
+
+function getResolvedVars(themeName) {
+  const palette = CARD_THEMES[themeName] || CARD_THEMES.light;
+  const varsMap = { ...palette.svgVars };
+  try {
+    const domTheme = document?.documentElement?.dataset?.theme === 'dark' ? 'dark' : 'light';
+    if (typeof getComputedStyle === 'function' && domTheme === themeName) {
+      const cs = getComputedStyle(document.documentElement);
+      for (const key of Object.keys(varsMap)) {
+        const live = cs.getPropertyValue(key).trim();
+        if (live) varsMap[key] = live;
+      }
+    }
+  } catch (_) {}
+  return varsMap;
+}
+
 function roundRect(ctx, x, y, w, h, r) {
   ctx.beginPath();
   ctx.moveTo(x + r, y);
@@ -37,10 +161,12 @@ function wrapText(ctx, text, maxWidth, maxLines = 3) {
   return lines.slice(0, maxLines);
 }
 
-function rasterizeSvgElement(svgEl) {
+function rasterizeSvgElement(svgEl, theme = 'light') {
   return new Promise((resolve) => {
     if (!svgEl) { resolve(null); return; }
     try {
+      const palette = CARD_THEMES[theme] || CARD_THEMES.light;
+      const varsMap = getResolvedVars(theme);
       const rect = svgEl.getBoundingClientRect();
       const w = Math.max(320, Math.round(rect.width || 640));
       const h = Math.max(220, Math.round(rect.height || 400));
@@ -49,26 +175,32 @@ function rasterizeSvgElement(svgEl) {
       clone.setAttribute('width', String(w));
       clone.setAttribute('height', String(h));
 
-      // Inline estilos críticos para renderização fiel fora do DOM
+      // Inline estilos críticos para renderização fiel fora do DOM (claro/escuro)
       const textStyles = {
-        'sea-label': 'font-family:Georgia,serif;font-size:10.5px;letter-spacing:2px;fill:#698594;font-style:italic;',
-        'city-label': 'font-family:sans-serif;font-size:11px;font-weight:700;fill:#3b3126;paint-order:stroke;stroke:#f7f1e3;stroke-width:3px;',
+        'sea-label': `font-family:Georgia,serif;font-size:10.5px;letter-spacing:2px;fill:${palette.seaLabel};font-style:italic;opacity:${theme === 'dark' ? '0.85' : '0.72'};`,
+        'city-label': `font-family:sans-serif;font-size:11px;font-weight:700;fill:${palette.cityInk};paint-order:stroke;stroke:${palette.cityHalo};stroke-width:3px;stroke-linejoin:round;`,
+        'city-label.is-active': `font-family:sans-serif;font-size:11px;font-weight:700;fill:${palette.cityActive};paint-order:stroke;stroke:${palette.cityHalo};stroke-width:3px;stroke-linejoin:round;`,
         'marker-initials': 'font-family:sans-serif;font-size:9.5px;font-weight:800;fill:#ffffff;',
         'name-pill-text': 'font-family:sans-serif;font-size:10px;font-weight:700;fill:#fffdf8;',
         'cluster-text': 'font-family:sans-serif;font-size:10px;font-weight:800;fill:#fef3c7;',
         'tour-pin-num': 'font-family:sans-serif;font-size:9.5px;font-weight:800;fill:#fffbeb;',
-        'tl-axis-x': 'font-family:sans-serif;font-size:10.5px;font-weight:600;fill:#695d4e;',
-        'tl-axis-y': 'font-family:sans-serif;font-size:11px;font-weight:600;fill:#4a3f32;',
-        'empire-label': 'font-family:sans-serif;font-size:10.5px;font-weight:700;fill:#4a3d2e;'
+        'tl-axis-x': `font-family:sans-serif;font-size:10.5px;font-weight:600;fill:${palette.tlAxisX};`,
+        'tl-axis-y': `font-family:sans-serif;font-size:11px;font-weight:600;fill:${palette.tlAxisY};`,
+        'empire-label': `font-family:sans-serif;font-size:10.5px;font-weight:700;fill:${palette.empireLabel};`,
+        'intertest-label': `font-family:sans-serif;font-size:10.5px;font-style:italic;fill:${palette.intertestLabel};`,
+        'world-label': `font-family:sans-serif;font-size:9.5px;font-weight:700;fill:${palette.worldLabel};paint-order:stroke;stroke:${varsMap['--tl-bg']};stroke-width:2.5px;`,
+        'enc-count': `font-family:sans-serif;font-size:9.5px;font-weight:800;fill:${palette.encCount};`,
+        'compass-n': `font-family:sans-serif;font-size:9px;font-weight:800;fill:${palette.compassN};`
       };
-      for (const [cls, css] of Object.entries(textStyles)) {
-        clone.querySelectorAll(`.${cls}`).forEach(node => {
+      for (const [selector, css] of Object.entries(textStyles)) {
+        clone.querySelectorAll(`.${selector}`).forEach(node => {
           const prev = node.getAttribute('style') || '';
           node.setAttribute('style', `${css}${prev}`);
         });
       }
 
-      const xml = new XMLSerializer().serializeToString(clone);
+      const rawXml = new XMLSerializer().serializeToString(clone);
+      const xml = resolveSvgCssVars(rawXml, varsMap);
       const dataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(xml)}`;
       const img = new Image();
       img.onload = () => resolve(img);
@@ -93,8 +225,13 @@ export async function renderShareCardCanvas({
   distanceText = '',
   svgEl = null,
   accentColor = '#9a3412',
-  siteUrl = ''
+  siteUrl = '',
+  theme = ''
 } = {}) {
+  const resolvedTheme = (theme === 'dark' || theme === 'light')
+    ? theme
+    : (typeof document !== 'undefined' && document.documentElement?.dataset?.theme === 'dark' ? 'dark' : 'light');
+  const palette = CARD_THEMES[resolvedTheme];
   const isStory = format === 'story';
   const W = 1080;
   const H = isStory ? 1920 : 1080;
@@ -103,18 +240,18 @@ export async function renderShareCardCanvas({
   out.height = H;
   const ctx = out.getContext('2d');
 
-  // Fundo editorial em pergaminho
+  // Fundo editorial conforme tema ativo
   const bg = ctx.createLinearGradient(0, 0, W, H);
-  bg.addColorStop(0, '#fbf7ef');
-  bg.addColorStop(1, '#ede1ca');
+  bg.addColorStop(0, palette.bgStart);
+  bg.addColorStop(1, palette.bgEnd);
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  // Moldura externa terracota + filete interno
-  ctx.strokeStyle = '#7a3b1f';
+  // Moldura externa + filete interno
+  ctx.strokeStyle = palette.borderOuter;
   ctx.lineWidth = 22;
   ctx.strokeRect(11, 11, W - 22, H - 22);
-  ctx.strokeStyle = '#cbb795';
+  ctx.strokeStyle = palette.borderInner;
   ctx.lineWidth = 3;
   ctx.strokeRect(36, 36, W - 72, H - 72);
 
@@ -123,7 +260,7 @@ export async function renderShareCardCanvas({
   let y = isStory ? 116 : 92;
 
   // Cabeçalho
-  ctx.fillStyle = '#9a3412';
+  ctx.fillStyle = palette.accent;
   ctx.font = '800 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   ctx.textBaseline = 'middle';
   ctx.fillText('✦ ATLAS BÍBLICO', pad, y);
@@ -134,9 +271,9 @@ export async function renderShareCardCanvas({
     const bw = Math.min(480, ctx.measureText(badgeText).width + 36);
     const bx = W - pad - bw;
     roundRect(ctx, bx, y - 22, bw, 44, 22);
-    ctx.fillStyle = '#292118';
+    ctx.fillStyle = palette.badgeBg;
     ctx.fill();
-    ctx.fillStyle = '#fbf7ef';
+    ctx.fillStyle = palette.badgeInk;
     ctx.textAlign = 'center';
     ctx.fillText(badgeText, bx + bw / 2, y, bw - 20);
     ctx.textAlign = 'left';
@@ -149,17 +286,17 @@ export async function renderShareCardCanvas({
   roundRect(ctx, pad, y, innerW, imgH, 24);
   ctx.save();
   ctx.clip();
-  ctx.fillStyle = '#d6e3e8';
+  ctx.fillStyle = palette.mapFallback;
   ctx.fillRect(pad, y, innerW, imgH);
 
-  const svgImg = await rasterizeSvgElement(svgEl);
+  const svgImg = await rasterizeSvgElement(svgEl, resolvedTheme);
   if (svgImg && svgImg.naturalWidth > 0 && svgImg.naturalHeight > 0) {
     const scale = Math.max(innerW / svgImg.naturalWidth, imgH / svgImg.naturalHeight);
     const dw = svgImg.naturalWidth * scale;
     const dh = svgImg.naturalHeight * scale;
     ctx.drawImage(svgImg, pad + (innerW - dw) / 2, y + (imgH - dh) / 2, dw, dh);
   } else {
-    ctx.fillStyle = '#574a3c';
+    ctx.fillStyle = palette.muted;
     ctx.font = '600 28px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.fillText('Linha do Tempo & Mapa Sincronizados', W / 2, y + imgH / 2);
@@ -167,7 +304,7 @@ export async function renderShareCardCanvas({
   }
   ctx.restore();
   roundRect(ctx, pad, y, innerW, imgH, 24);
-  ctx.strokeStyle = '#b9a98e';
+  ctx.strokeStyle = palette.mapFrame;
   ctx.lineWidth = 4;
   ctx.stroke();
 
@@ -179,7 +316,7 @@ export async function renderShareCardCanvas({
     ctx.arc(pad + 10, y, 10, 0, Math.PI * 2);
     ctx.fillStyle = accentColor;
     ctx.fill();
-    ctx.fillStyle = '#574a3c';
+    ctx.fillStyle = palette.muted;
     ctx.font = '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     const meta = [charName, placeName].filter(Boolean).join(' · ');
     ctx.fillText(meta, pad + 32, y, innerW - 32);
@@ -187,7 +324,7 @@ export async function renderShareCardCanvas({
   }
 
   // Título
-  ctx.fillStyle = '#251f18';
+  ctx.fillStyle = palette.ink;
   ctx.font = isStory ? '700 62px Georgia, "Times New Roman", serif' : '700 48px Georgia, "Times New Roman", serif';
   ctx.textBaseline = 'top';
   const titleLines = wrapText(ctx, title, innerW, 2);
@@ -199,7 +336,7 @@ export async function renderShareCardCanvas({
 
   // Descrição
   if (desc) {
-    ctx.fillStyle = '#43382b';
+    ctx.fillStyle = palette.desc;
     ctx.font = isStory ? '400 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' : '400 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     const descLines = wrapText(ctx, desc, innerW, isStory ? 4 : 3);
     for (const line of descLines) {
@@ -211,7 +348,7 @@ export async function renderShareCardCanvas({
 
   // Equivalência brasileira de distância
   if (distanceText) {
-    ctx.fillStyle = '#7c2d12';
+    ctx.fillStyle = palette.distance;
     ctx.font = isStory ? '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' : '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     const dLines = wrapText(ctx, `↔ ${distanceText}`, innerW, 2);
     for (const line of dLines) {
@@ -229,18 +366,18 @@ export async function renderShareCardCanvas({
     const rw = Math.min(innerW, ctx.measureText(refText).width + 40);
     const rh = isStory ? 54 : 46;
     roundRect(ctx, pad, y, rw, rh, rh / 2);
-    ctx.fillStyle = '#fef3c7';
+    ctx.fillStyle = palette.refBg;
     ctx.fill();
-    ctx.strokeStyle = '#d97706';
+    ctx.strokeStyle = palette.refStroke;
     ctx.lineWidth = 2.5;
     ctx.stroke();
-    ctx.fillStyle = '#7c2d12';
+    ctx.fillStyle = palette.refInk;
     ctx.fillText(refText, pad + 20, y + rh / 2, rw - 40);
   }
 
   // Rodapé discreto
   const footY = H - 68;
-  ctx.strokeStyle = '#d4c3a4';
+  ctx.strokeStyle = palette.footerLine;
   ctx.lineWidth = 2;
   ctx.beginPath();
   ctx.moveTo(pad, footY - 32);
@@ -248,11 +385,11 @@ export async function renderShareCardCanvas({
   ctx.stroke();
 
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#695d4e';
+  ctx.fillStyle = palette.footerMuted;
   ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   ctx.fillText('Explore interativo · 100% gratuito e offline', pad, footY);
 
-  ctx.fillStyle = '#9a3412';
+  ctx.fillStyle = palette.accent;
   ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   ctx.textAlign = 'right';
   const displayUrl = siteUrl ? siteUrl.replace(/^https?:\/\//, '').split('#')[0] : 'Atlas Bíblico';
