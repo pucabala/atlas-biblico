@@ -11,7 +11,7 @@ Dashboard interativo 100% offline/estático (HTML5 + CSS + ES Modules puros, sem
 ├── package.json        # Scripts de validação e testes (sem dependências npm)
 ├── .nojekyll           # Desativa processamento Jekyll no GitHub Pages
 ├── data/
-│   ├── geography.js    # 23 polos canônicos, sublocais reais, mapa vetorial, rios, impérios, marcos mundiais e presets
+│   ├── geography.js # 24 polos canônicos, sublocais reais, mapa vetorial, rios, impérios, marcos mundiais e presets
 │   └── characters.js   # 65 personagens (33 AT + 32 NT), encontros, 10 roteiros e curiosidades
 ├── js/
 │   ├── timeline.js     # Linha do tempo em SVG, escalas, faixa de impérios e hit-area 44px
