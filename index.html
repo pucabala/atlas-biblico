@@ -66,6 +66,7 @@
         </div>
 
         <div class="topbar-actions">
+          <button type="button" class="btn" id="btn-quiz" title="Desafio Diário Bíblico">Desafio</button>
           <button type="button" class="btn btn-accent" id="btn-tours" title="Histórias guiadas passo a passo">Roteiros</button>
           <button type="button" class="btn" id="btn-filters" title="Abrir filtros combináveis (atalho /)">
             Filtrar <span class="badge" id="filter-badge" hidden>0</span>
@@ -305,6 +306,11 @@
           <div class="chip-grid" id="region-chips" role="group" aria-label="Filtrar por região"></div>
         </div>
       </details>
+      <!-- Acordeão 6: Meu Progresso & Selos -->
+      <details class="acc" id="progress-acc">
+        <summary>Meu Progresso (<span id="progress-summary-badge">0/6 selos</span>)</summary>
+        <div class="acc-body" id="progress-panel"></div>
+      </details>
     </div>
 
     <div class="drawer-foot">
@@ -376,6 +382,17 @@
       <div class="card-preview-wrap">
         <canvas id="share-card-preview" width="1080" height="1080"></canvas>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL DO DESAFIO DIÁRIO BÍBLICO -->
+  <div class="modal-wrap" id="quiz-modal" hidden>
+    <div class="modal-card quiz-modal-box" role="dialog" aria-modal="true" aria-labelledby="quiz-modal-title">
+      <div class="popover-head">
+        <strong id="quiz-modal-title">Desafio Diário Bíblico</strong>
+        <button type="button" class="btn btn-xs btn-ghost" id="btn-close-quiz" aria-label="Fechar desafio diário">×</button>
+      </div>
+      <div id="quiz-body"></div>
     </div>
   </div>
 

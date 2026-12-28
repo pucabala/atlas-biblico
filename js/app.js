@@ -22,6 +22,10 @@ import { describeBrazilianDistance } from './distance-compare.js';
 import {
   renderShareCardCanvas, downloadCanvasPng, shareCanvasPng
 } from './share-card.js';
+import {
+  getLocalDateKey, getChallengeNumber, generateDailyQuiz, formatQuizShareText, createQuizStore
+} from './daily-quiz.js';
+import { createProgressStore } from './progress.js';
 
 // ======================== UTILITÁRIOS ========================
 const $ = (id) => document.getElementById(id);
@@ -58,6 +62,50 @@ let bibleVersionId = (() => {
 })();
 let cardFormat = 'square';
 let currentCardPayload = null;
+const safeStorage = (() => {
+  try {
+    return window.localStorage;
+  } catch (_) {
+    return null;
+  }
+})();
+const quizStore = createQuizStore(safeStorage);
+const progressStore = createProgressStore(safeStorage, {
+  totalChars: CHARACTERS.length,
+  totalTours: TOURS.length,
+  totalRegions: REGIONS.length
+});
+let quizSession = null;
+
+function notifyNewBadges(badges) {
+  if (!badges?.length) return;
+  renderProgressPanel();
+  showToast(`🏅 Selo desbloqueado: ${badges[0].title}!`);
+}
+
+function renderProgressPanel() {
+  const summary = progressStore.getSummary();
+  const badgeEl = $('progress-summary-badge');
+  if (badgeEl) badgeEl.textContent = `${summary.unlockedCount}/${summary.badges.length} selos`;
+  const panel = $('progress-panel');
+  if (!panel) return;
+  const pct = (val, tot) => (tot > 0 ? Math.min(100, Math.round((val / tot) * 100)) : 0);
+  panel.innerHTML = `
+    <div class="progress-bars">
+      <div class="prog-row"><span>Personagens explorados</span><strong>${summary.charsVisited}/${summary.totalChars}</strong><div class="prog-track"><div class="prog-fill" style="width:${pct(summary.charsVisited, summary.totalChars)}%"></div></div></div>
+      <div class="prog-row"><span>Roteiros concluídos</span><strong>${summary.toursCompleted}/${summary.totalTours}</strong><div class="prog-track"><div class="prog-fill" style="width:${pct(summary.toursCompleted, summary.totalTours)}%"></div></div></div>
+      <div class="prog-row"><span>Regiões visitadas</span><strong>${summary.regionsVisited}/${summary.totalRegions}</strong><div class="prog-track"><div class="prog-fill" style="width:${pct(summary.regionsVisited, summary.totalRegions)}%"></div></div></div>
+    </div>
+    <div class="badges-grid">
+      ${summary.badges.map(b => `
+        <div class="badge-card ${b.unlocked ? 'is-unlocked' : ''}" title="${escapeHtml(b.desc)}">
+          <span class="badge-icon" aria-hidden="true">${b.icon}</span>
+          <div><strong>${escapeHtml(b.title)}</strong><span>${escapeHtml(b.desc)}</span></div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
 
 function getDailyDykIndex() {
   const now = new Date();
@@ -500,6 +548,8 @@ function selectEventByKey(key, panMap = true) {
   state.selectedEventKey = ev.key;
   state.currentYear = ev.year;
   state.panelTab = 'details';
+  notifyNewBadges(progressStore.recordCharacterVisit(ev.charId, PLACE_MAP[ev.place]?.region));
+  renderProgressPanel();
   if (window.innerWidth <= 900 && state.sheetMode === 'collapsed') {
     setSheetMode('peek');
   }
@@ -1298,6 +1348,170 @@ function openCardModal(ev, distanceText = '') {
   renderCurrentCardPreview();
 }
 
+function openQuizModal(forcePractice = false) {
+  const dateKey = getLocalDateKey();
+  const saved = !forcePractice ? quizStore.getEntry(dateKey) : null;
+  if (saved) {
+    renderQuizSummary(saved, dateKey, false);
+    showOverlay('quiz-modal', '#btn-quiz-share', $('btn-quiz'));
+    return;
+  }
+  const salt = forcePractice ? `practice-${Date.now()}-${Math.random()}` : '';
+  quizSession = {
+    dateKey,
+    practice: forcePractice,
+    questions: generateDailyQuiz(dateKey, salt),
+    idx: 0,
+    results: [],
+    answered: false,
+    startedAt: Date.now()
+  };
+  renderQuizQuestion();
+  showOverlay('quiz-modal', '#quiz-body button', $('btn-quiz'));
+}
+
+function renderQuizQuestion() {
+  if (!quizSession) return;
+  const body = $('quiz-body');
+  const q = quizSession.questions[quizSession.idx];
+  const titleEl = $('quiz-modal-title');
+  const num = getChallengeNumber(quizSession.dateKey);
+  if (titleEl) {
+    titleEl.textContent = quizSession.practice
+      ? 'Desafio Bíblico (Modo Treino)'
+      : `Desafio Diário #${num}`;
+  }
+  const dots = quizSession.questions.map((_, i) => {
+    if (i < quizSession.results.length) return quizSession.results[i] ? '🟩' : '🟥';
+    return i === quizSession.idx ? '🟨' : '⬜';
+  }).join('');
+
+  body.innerHTML = `
+    <div class="quiz-progress">
+      <span class="tour-tag">${escapeHtml(q.type)}</span>
+      <span class="quiz-dots" aria-label="Progresso">${dots}</span>
+      <strong>${quizSession.idx + 1} / ${quizSession.questions.length}</strong>
+    </div>
+    <p class="quiz-prompt">${escapeHtml(q.prompt)}</p>
+    <div class="quiz-options">
+      ${q.options.map((opt, i) => `
+        <button type="button" class="quiz-opt" data-quiz-opt="${i}">${escapeHtml(opt)}</button>
+      `).join('')}
+    </div>
+    <div class="quiz-feedback" id="quiz-feedback" hidden></div>
+  `;
+
+  body.querySelectorAll('[data-quiz-opt]').forEach(btn => {
+    btn.addEventListener('click', () => handleQuizAnswer(Number(btn.dataset.quizOpt)));
+  });
+}
+
+function handleQuizAnswer(selectedIdx) {
+  if (!quizSession || quizSession.answered) return;
+  quizSession.answered = true;
+  const q = quizSession.questions[quizSession.idx];
+  const ok = selectedIdx === q.answerIdx;
+  quizSession.results.push(ok);
+
+  const body = $('quiz-body');
+  body.querySelectorAll('[data-quiz-opt]').forEach(btn => {
+    const idx = Number(btn.dataset.quizOpt);
+    btn.disabled = true;
+    if (idx === q.answerIdx) btn.classList.add('is-correct');
+    else if (idx === selectedIdx && !ok) btn.classList.add('is-wrong');
+  });
+
+  const fb = $('quiz-feedback');
+  const isLast = quizSession.idx >= quizSession.questions.length - 1;
+  fb.innerHTML = `
+    <p><strong>${ok ? 'Acertou! 🎉' : 'Quase lá!'}</strong> ${escapeHtml(q.explanation)}</p>
+    <div class="quiz-fb-actions">
+      ${q.eventKey ? '<button type="button" class="btn btn-xs" id="btn-quiz-see">Ver no mapa</button>' : ''}
+      <button type="button" class="btn btn-xs btn-accent" id="btn-quiz-next">${isLast ? 'Ver resultado →' : 'Próxima →'}</button>
+    </div>
+  `;
+  fb.hidden = false;
+
+  $('btn-quiz-see')?.addEventListener('click', () => {
+    const ev = ALL_EVENTS.find(e => e.key === q.eventKey);
+    hideOverlay('quiz-modal', false);
+    if (ev) {
+      ensureEventVisible(ev);
+      refreshDrawerChips();
+      triggerPulse(ev.key);
+      selectEventByKey(ev.key, true);
+    }
+  });
+
+  $('btn-quiz-next')?.addEventListener('click', () => {
+    if (isLast) {
+      const elapsedSec = Math.max(1, Math.round((Date.now() - quizSession.startedAt) / 1000));
+      const score = quizSession.results.filter(Boolean).length;
+      const total = quizSession.results.length;
+      const summaryEntry = { score, total, results: quizSession.results, elapsedSec };
+      if (!quizSession.practice) {
+        quizStore.saveEntry(quizSession.dateKey, summaryEntry);
+      }
+      notifyNewBadges(progressStore.recordQuizResult(score, total));
+      renderQuizSummary(summaryEntry, quizSession.dateKey, quizSession.practice);
+      quizSession = null;
+    } else {
+      quizSession.idx += 1;
+      quizSession.answered = false;
+      renderQuizQuestion();
+    }
+  });
+}
+
+function renderQuizSummary(entry, dateKey, isPractice) {
+  const num = getChallengeNumber(dateKey);
+  const streak = quizStore.getStreak(dateKey);
+  const emojis = entry.results.map(ok => (ok ? '🟩' : '🟥')).join('');
+  const titleEl = $('quiz-modal-title');
+  if (titleEl) {
+    titleEl.textContent = isPractice ? 'Resultado (Modo Treino)' : `Desafio Diário #${num}`;
+  }
+  const shareText = formatQuizShareText({
+    number: num,
+    results: entry.results,
+    elapsedSec: entry.elapsedSec,
+    streak: Math.max(1, streak),
+    siteUrl: window.location.href
+  });
+
+  const body = $('quiz-body');
+  body.innerHTML = `
+    <div class="quiz-summary">
+      <div class="quiz-score">${entry.score} / ${entry.total}</div>
+      <div class="quiz-emojis" aria-label="Resultado">${emojis}</div>
+      <p class="quiz-meta">⏱️ ${entry.elapsedSec}s${isPractice ? ' · Modo Treino' : ` · 🔥 Sequência: ${streak} ${streak === 1 ? 'dia' : 'dias'}`}</p>
+      <div class="quiz-summary-actions">
+        <button type="button" class="btn btn-accent" id="btn-quiz-share">Compartilhar no WhatsApp</button>
+        <button type="button" class="btn" id="btn-quiz-practice">Jogar novamente (treino)</button>
+      </div>
+    </div>
+  `;
+
+  $('btn-quiz-share')?.addEventListener('click', async () => {
+    const isCoarsePointer = window.matchMedia?.('(pointer: coarse)').matches;
+    if (navigator.share && !navigator.webdriver && isCoarsePointer) {
+      try {
+        await navigator.share({ title: `Atlas Bíblico — Desafio #${num}`, text: shareText });
+        return;
+      } catch (err) {
+        if (err?.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(shareText);
+      showToast('Resultado copiado para colar no WhatsApp!');
+    } catch (_) {
+      showToast('Copie seu resultado acima para compartilhar.');
+    }
+  });
+  $('btn-quiz-practice')?.addEventListener('click', () => openQuizModal(true));
+}
+
 function showToast(msg) {
   const t = $('toast');
   t.textContent = msg;
@@ -1627,10 +1841,16 @@ function bindEvents() {
   $('tour-prev').addEventListener('click', () => applyTourStep((state.activeTour?.stepIdx || 0) - 1));
   $('tour-next').addEventListener('click', () => {
     if (!state.activeTour) return;
-    if (state.activeTour.stepIdx >= state.activeTour.tour.steps.length - 1) exitTour();
-    else applyTourStep(state.activeTour.stepIdx + 1);
+    if (state.activeTour.stepIdx >= state.activeTour.tour.steps.length - 1) {
+      notifyNewBadges(progressStore.recordTourComplete(state.activeTour.tour.id));
+      exitTour();
+    } else applyTourStep(state.activeTour.stepIdx + 1);
   });
   $('tour-exit').addEventListener('click', exitTour);
+
+  // Desafio Diário Bíblico
+  $('btn-quiz')?.addEventListener('click', () => openQuizModal(false));
+  $('btn-close-quiz')?.addEventListener('click', () => hideOverlay('quiz-modal'));
 
   // Autoauditoria 9/9
   $('audit-badge').addEventListener('click', openAuditModal);
@@ -1684,6 +1904,7 @@ function bindEvents() {
   // Atalhos de teclado (← →, Espaço, /, Esc em camadas)
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (!$('quiz-modal').hidden) { hideOverlay('quiz-modal'); return; }
       if (!$('card-modal').hidden) { hideOverlay('card-modal'); return; }
       if (!$('audit-modal').hidden) { hideOverlay('audit-modal'); return; }
       if (!$('tours-modal').hidden) { hideOverlay('tours-modal'); return; }
@@ -1758,6 +1979,7 @@ function init() {
     if (methodologyEl) methodologyEl.textContent = getMethodologyText();
     state.dykIdx = getDailyDykIndex();
     renderDyk();
+    renderProgressPanel();
     renderEraButtons();
     refreshDrawerChips();
     syncSegmented('testament-seg', state.testament);

@@ -406,6 +406,23 @@
       const exodoHit = Array.from(regDoc.querySelectorAll('[data-omni-ev]'))
         .find(btn => btn.textContent.includes('Dez Pragas'));
       check(Boolean(exodoHit), 'Omnibox encontra Êxodo 10 dentro do intervalo Êxodo 7–12');
+      check(regDoc.querySelectorAll('#progress-panel .badge-card').length === 6, 'Painel de progresso exibe os 6 selos');
+      regDoc.querySelector('#btn-close-drawer').click();
+
+      // 9) Desafio Diário Bíblico (5 perguntas -> resumo em emojis)
+      regDoc.querySelector('#btn-quiz').click();
+      check(!regDoc.querySelector('#quiz-modal').hidden && regDoc.querySelector('#quiz-body').textContent.includes('1 / 5'), 'Modal do Desafio Diário abre na pergunta 1 / 5');
+      for (let i = 0; i < 5; i++) {
+        regDoc.querySelector('#quiz-body [data-quiz-opt]').click();
+        regDoc.querySelector('#btn-quiz-next').click();
+      }
+      check(
+        Boolean(regDoc.querySelector('#quiz-body .quiz-summary')) &&
+        Boolean(regDoc.querySelector('#btn-quiz-share')) &&
+        /[🟩🟥]{5}/.test(regDoc.querySelector('#quiz-body .quiz-emojis')?.textContent || ''),
+        'Desafio Diário exibe resumo com emojis e botão de compartilhar'
+      );
+      regDoc.querySelector('#btn-close-quiz').click();
 
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
