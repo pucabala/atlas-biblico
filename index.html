@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Atlas Cronológico &amp; Geográfico da Bíblia</title>
+  <meta name="description" content="Linha do tempo interativa e mapa histórico sincronizado com 38 personagens do Antigo e Novo Testamento." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- CABEÇALHO PRINCIPAL -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div class="brand-text">
+          <h1>Atlas Bíblico</h1>
+          <span class="brand-sub">38 personagens · Linha &amp; Mapa sincronizados</span>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <div class="seg" id="testament-seg" role="group" aria-label="Testamento">
+          <button type="button" data-val="ot">Antigo</button>
+          <button type="button" data-val="nt">Novo</button>
+          <button type="button" data-val="all" class="is-active">Completa</button>
+        </div>
+
+        <div class="seg" id="view-seg" role="group" aria-label="Modo de visualização">
+          <button type="button" data-val="timeline">Linha</button>
+          <button type="button" data-val="split" class="is-active">Dividido</button>
+          <button type="button" data-val="map">Mapa</button>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-accent" id="btn-tours" title="Histórias guiadas passo a passo">Roteiros</button>
+          <button type="button" class="btn" id="btn-filters" title="Abrir filtros combináveis (atalho /)">
+            Filtrar <span class="badge" id="filter-badge" hidden>0</span>
+          </button>
+          <button type="button" class="btn btn-icon" id="btn-share" title="Copiar link desta cena">↗</button>
+          <button type="button" class="btn btn-icon" id="btn-legend" title="Legenda rápida">?</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- BARRA DE ERAS, ESCALA E TAGS ATIVAS -->
+    <div class="context-bar">
+      <div class="era-strip" id="era-buttons" aria-label="Eras rápidas"></div>
+      <div class="context-right">
+        <div class="seg seg-sm" id="scale-seg" role="group" aria-label="Escala temporal">
+          <button type="button" data-val="events" class="is-active" title="Expande períodos densos em eventos">Eventos</button>
+          <button type="button" data-val="chrono" title="Escala proporcional em anos reais">Anos reais</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- FAIXA DE TAGS DE FILTROS ATIVOS (aparece apenas quando há filtros) -->
+    <div class="active-tags-bar" id="active-tags-bar" hidden>
+      <div class="active-tags-list" id="active-tags"></div>
+      <button type="button" class="link-btn" id="btn-clear-tags">Limpar filtros</button>
+    </div>
+
+    <!-- CARTÃO DISPENSÁVEL "VOCÊ SABIA?" -->
+    <div class="dyk-bar" id="dyk-bar">
+      <div class="dyk-content">
+        <span class="dyk-pill">Você sabia?</span>
+        <span class="dyk-text" id="dyk-text"></span>
+      </div>
+      <div class="dyk-actions">
+        <button type="button" class="btn btn-xs btn-accent" id="dyk-go">Ver no mapa</button>
+        <button type="button" class="btn btn-xs" id="dyk-next" title="Próxima curiosidade">Outra</button>
+        <button type="button" class="btn btn-xs btn-ghost" id="dyk-close" aria-label="Fechar aviso">×</button>
+      </div>
+    </div>
+
+    <!-- BARRA FLUTUANTE DE ROTEIRO GUIADO -->
+    <div class="tour-bar" id="tour-bar" hidden>
+      <div class="tour-meta">
+        <strong id="tour-title">Roteiro</strong>
+        <span class="tour-step-badge" id="tour-step-badge">1 / 4</span>
+      </div>
+      <p class="tour-text" id="tour-text"></p>
+      <div class="tour-actions">
+        <button type="button" class="btn btn-xs" id="tour-prev">← Anterior</button>
+        <button type="button" class="btn btn-xs btn-accent" id="tour-next">Próximo →</button>
+        <button type="button" class="btn btn-xs btn-ghost" id="tour-exit">Sair</button>
+      </div>
+    </div>
+
+    <!-- ÁREA PRINCIPAL (GRÁFICO + MAPA + PAINEL DE DETALHES) -->
+    <main class="workspace" id="workspace" data-view="split">
+      <div class="stages-wrap" id="stages-wrap">
+        <!-- PALCO 1: LINHA DO TEMPO -->
+        <section class="stage stage-timeline" id="timeline-stage" aria-label="Linha do tempo espaço-temporal">
+          <div class="stage-float top-right">
+            <button type="button" class="glass-btn is-spotlight" id="tl-spotlight-clear" hidden>Limpar foco ×</button>
+            <button type="button" class="glass-btn" id="tl-zoom-in" title="Ampliar linha do tempo">+</button>
+            <button type="button" class="glass-btn" id="tl-zoom-out" title="Reduzir linha do tempo">−</button>
+            <button type="button" class="glass-btn" id="tl-zoom-reset" title="Resetar zoom">1:1</button>
+          </div>
+          <svg id="timeline-svg" role="img" aria-label="Gráfico de trajetórias bíblicas"></svg>
+          <div class="empty-state" id="empty-state" hidden>
+            <div class="empty-card">
+              <div class="empty-icon">🧭</div>
+              <h3>Nenhum marco combina com esses filtros</h3>
+              <p>Tente ampliar o Testamento, incluir tradição histórica ou remover um dos filtros combinados.</p>
+              <button type="button" class="btn btn-accent" id="btn-empty-clear">Limpar filtros</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PALCO 2: MAPA VETORIAL EDITORIAL -->
+        <section class="stage stage-map" id="map-stage" aria-label="Mapa histórico sincronizado">
+          <div class="stage-float top-left" id="map-cameras">
+            <button type="button" class="glass-btn" data-cam="holy_land">Terra Santa</button>
+            <button type="button" class="glass-btn" data-cam="fertile">Crescente Fértil</button>
+            <button type="button" class="glass-btn" data-cam="mediterranean">Mediterrâneo</button>
+            <button type="button" class="glass-btn" data-cam="panoramic">Panorâmico</button>
+          </div>
+
+          <div class="stage-float top-right map-modes">
+            <div class="glass-seg" id="marker-seg" role="group" aria-label="Estilo dos marcadores">
+              <button type="button" data-val="icons" class="is-active">Ícones</button>
+              <button type="button" data-val="initials">Iniciais</button>
+              <button type="button" data-val="dots">Pontos</button>
+            </div>
+            <div class="glass-seg" id="route-seg" role="group" aria-label="Modo de rotas">
+              <button type="button" data-val="trail" class="is-active" title="Mostra trajeto até o ano atual">Trilha</button>
+              <button type="button" data-val="full" title="Mostra todo o percurso do personagem">Completa</button>
+            </div>
+          </div>
+
+          <div class="stage-float bottom-left">
+            <button type="button" class="glass-btn" id="map-zoom-in" title="Aproximar mapa">+</button>
+            <button type="button" class="glass-btn" id="map-zoom-out" title="Afastar mapa">−</button>
+            <button type="button" class="glass-btn" id="map-recenter" title="Centralizar enquadramento">Centralizar</button>
+          </div>
+
+          <svg id="map-svg" role="img" aria-label="Mapa histórico vetorial sincronizado"></svg>
+        </section>
+      </div>
+
+      <!-- PAINEL DE DETALHES (LATERAL NO DESKTOP / PEEKABLE BOTTOM SHEET NO CELULAR) -->
+      <aside class="detail-panel is-peek" id="detail-panel" aria-label="Painel de inspeção">
+        <button type="button" class="sheet-handle" id="sheet-handle" aria-label="Expandir ou recolher detalhes">
+          <span class="sheet-pill"></span>
+        </button>
+
+        <!-- BARRA FIXA DE NAVEGAÇÃO DE EVENTOS (ANTERIOR / PRÓXIMO) -->
+        <div class="event-stepper" id="event-stepper">
+          <div class="stepper-nav">
+            <button type="button" class="btn btn-xs" id="btn-ev-prev" title="Evento anterior (seta ←)">← Anterior</button>
+            <span class="stepper-counter" id="ev-counter">—</span>
+            <button type="button" class="btn btn-xs" id="btn-ev-next" title="Próximo evento (seta →)">Próximo →</button>
+          </div>
+          <div class="stepper-right">
+            <div class="seg seg-xs" id="stepper-scope" role="group" aria-label="Escopo da navegação">
+              <button type="button" data-val="char" class="is-active" title="Navegar pelos marcos do mesmo personagem">Personagem</button>
+              <button type="button" data-val="chrono" title="Navegar por todos os eventos visíveis em ordem cronológica">Cronologia</button>
+            </div>
+            <button type="button" class="btn btn-xs btn-ghost" id="btn-close-panel" title="Recolher painel">×</button>
+          </div>
+        </div>
+
+        <div class="panel-tabs" id="panel-tabs" role="tablist">
+          <button type="button" data-tab="details" class="is-active" role="tab">Detalhes</button>
+          <button type="button" data-tab="radar" role="tab">Radar do Ano</button>
+          <button type="button" data-tab="encounters" role="tab">Encontros</button>
+        </div>
+
+        <div class="panel-body" id="panel-body"></div>
+      </aside>
+    </main>
+
+    <!-- RODAPÉ: SCRUBBER TEMPORAL ANIMADO -->
+    <footer class="scrubber-bar">
+      <button type="button" class="btn btn-accent btn-play" id="btn-play" title="Play / Pause (Espaço)">▶ Play</button>
+      <button type="button" class="btn btn-xs" id="btn-speed" title="Velocidade da animação">1x</button>
+      <div class="scrubber-slider-wrap">
+        <input type="range" id="year-slider" min="-2000" max="96" step="1" value="30" aria-label="Ano no Scrubber Temporal" />
+      </div>
+      <div class="scrubber-readout">
+        <strong id="scrubber-year">30 d.C.</strong>
+        <span id="scrubber-empire">Império Romano</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- GAVETA RECOLHÍVEL DE FILTROS INTELIGENTES -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="filter-drawer" id="filter-drawer" aria-label="Filtros Inteligentes" hidden>
+    <div class="drawer-head">
+      <div>
+        <h2>Filtros Inteligentes</h2>
+        <span class="drawer-sub">Combináveis em tempo real · Atalho /</span>
+      </div>
+      <div class="drawer-head-actions">
+        <button type="button" class="link-btn" id="btn-clear-all">Limpar</button>
+        <button type="button" class="btn btn-xs btn-ghost" id="btn-close-drawer" aria-label="Fechar filtros">×</button>
+      </div>
+    </div>
+
+    <div class="drawer-scroll">
+      <!-- Acordeão 1: Omnibox -->
+      <details class="acc" open>
+        <summary>Busca Rápida (Omnibox)</summary>
+        <div class="acc-body">
+          <input type="search" id="omnibox-input" class="input" placeholder="Buscar personagem, cidade, livro ou evento..." autocomplete="off" />
+          <div class="omnibox-results" id="omnibox-results" hidden></div>
+        </div>
+      </details>
+
+      <!-- Acordeão 2: Fonte & Presets -->
+      <details class="acc" open>
+        <summary>Fonte Histórica &amp; Presets</summary>
+        <div class="acc-body">
+          <label class="toggle-row">
+            <input type="checkbox" id="tradition-toggle" checked />
+            <span>Incluir tradição histórica e anos silenciosos (tracejado)</span>
+          </label>
+          <div class="field-label">Cenas prontas</div>
+          <div class="chip-grid" id="preset-chips"></div>
+        </div>
+      </details>
+
+      <!-- Acordeão 3: Personagens -->
+      <details class="acc" open>
+        <summary>Personagens (<span id="char-count-label">0/38</span>)</summary>
+        <div class="acc-body">
+          <div class="quick-row">
+            <button type="button" class="btn btn-xs" id="btn-chars-anchors">Âncoras</button>
+            <button type="button" class="btn btn-xs" id="btn-chars-all">Mostrar Todos</button>
+            <button type="button" class="btn btn-xs" id="btn-chars-none">Nenhum</button>
+          </div>
+          <div class="chip-grid" id="char-chips"></div>
+        </div>
+      </details>
+
+      <!-- Acordeão 4: Grupo / Papel & Corpus -->
+      <details class="acc">
+        <summary>Grupo / Papel &amp; Corpus Bíblico</summary>
+        <div class="acc-body">
+          <div class="field-label">Grupo / Papel</div>
+          <div class="chip-grid" id="role-chips"></div>
+          <div class="field-label">Corpus Bíblico</div>
+          <div class="chip-grid" id="corpus-chips"></div>
+        </div>
+      </details>
+
+      <!-- Acordeão 5: Região & Rede de Conexões -->
+      <details class="acc">
+        <summary>Região &amp; Rede de Conexões</summary>
+        <div class="acc-body">
+          <div class="field-label">Quem cruzou com...</div>
+          <select id="connection-select" class="select">
+            <option value="">Qualquer personagem (sem filtro de rede)</option>
+          </select>
+          <div class="field-label">Região Geográfica</div>
+          <div class="chip-grid" id="region-chips"></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="drawer-foot">
+      <button type="button" class="audit-badge" id="audit-badge" title="Ver relatório de autoauditoria anti-regressão">
+        Verificando integridade...
+      </button>
+    </div>
+  </aside>
+
+  <!-- POPOVER LEGENDA RÁPIDA (?) -->
+  <div class="popover" id="legend-popover" hidden>
+    <div class="popover-head">
+      <strong>Legenda Rápida</strong>
+      <button type="button" class="btn btn-xs btn-ghost" id="btn-close-legend">×</button>
+    </div>
+    <ul class="legend-list">
+      <li><span class="leg-line solid"></span> <strong>Linha contínua:</strong> presença explicitamente registrada no texto bíblico.</li>
+      <li><span class="leg-line dashed"></span> <strong>Linha tracejada:</strong> anos silenciosos ou tradição histórica pós-bíblica.</li>
+      <li><span class="leg-halo">3</span> <strong>Halo duplo:</strong> encontro histórico confirmado de múltiplos personagens no mesmo local e época.</li>
+      <li><span class="leg-arrow">➔</span> <strong>Arco curvo com seta:</strong> sentido do deslocamento geográfico no mapa.</li>
+      <li><span class="leg-kbd">← →</span> <strong>Atalhos:</strong> setas avançam eventos, <code>Espaço</code> dá Play/Pause, <code>/</code> abre filtros e <code>Esc</code> fecha camadas.</li>
+    </ul>
+  </div>
+
+  <!-- MODAL DE ROTEIROS GUIADOS -->
+  <div class="modal-wrap" id="tours-modal" hidden>
+    <div class="modal-card">
+      <div class="popover-head">
+        <strong>Roteiros Guiados (60 segundos)</strong>
+        <button type="button" class="btn btn-xs btn-ghost" id="btn-close-tours">×</button>
+      </div>
+      <p class="modal-intro">Escolha uma narrativa curta. O gráfico e o mapa acompanham cada etapa automaticamente e restauram seus filtros ao sair.</p>
+      <div class="tours-list" id="tours-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE AUTOAUDITORIA 9/9 -->
+  <div class="modal-wrap" id="audit-modal" hidden>
+    <div class="modal-card">
+      <div class="popover-head">
+        <strong>Autoauditoria Anti-Regressão</strong>
+        <button type="button" class="btn btn-xs btn-ghost" id="btn-close-audit">×</button>
+      </div>
+      <div id="audit-report"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

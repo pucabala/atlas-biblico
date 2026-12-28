@@ -1,0 +1,241 @@
+// data/geography.js — Geografia bíblica, 23 polos canônicos, sublocais reais, rios, impérios e presets
+
+export const REGIONS = [
+  { id: 'africa', name: 'Egito & Sinai' },
+  { id: 'transjordan', name: 'Transjordânia & Sul' },
+  { id: 'judea', name: 'Judeia & Jerusalém' },
+  { id: 'israel_north', name: 'Samaria & Galileia' },
+  { id: 'levant', name: 'Síria & Fenícia' },
+  { id: 'mesopotamia', name: 'Mesopotâmia & Pérsia' },
+  { id: 'asia_minor', name: 'Ásia Menor & Ilhas' },
+  { id: 'europe', name: 'Grécia & Roma' }
+];
+
+// 23 polos geográficos canônicos (ordenados Sul/Oeste -> Norte/Leste)
+export const PLACES = [
+  { id: 'egito', name: 'Egito', region: 'africa', testaments: ['ot', 'nt'], lat: 30.10, lng: 31.30, label: 'Egito (Gósen / Mênfis)' },
+  { id: 'sinai', name: 'Sinai / Midiã', region: 'africa', testaments: ['ot'], lat: 28.54, lng: 33.97, label: 'Deserto do Sinai / Horebe' },
+  { id: 'moabe', name: 'Moabe / Transjordânia', region: 'transjordan', testaments: ['ot'], lat: 31.76, lng: 35.73, label: 'Moabe / Monte Nebo' },
+  { id: 'neguebe', name: 'Neguebe / Filístia', region: 'transjordan', testaments: ['ot'], lat: 31.25, lng: 34.79, label: 'Berseba / Filístia' },
+  { id: 'hebrom_belem', name: 'Hebrom / Belém', region: 'judea', testaments: ['ot', 'nt'], lat: 31.70, lng: 35.20, label: 'Hebrom e Belém (Judeia Sul)' },
+  { id: 'deserto_judeia', name: 'Deserto da Judeia / Jordão', region: 'judea', testaments: ['ot', 'nt'], lat: 31.86, lng: 35.46, label: 'Jericó / Rio Jordão' },
+  { id: 'jerusalem', name: 'Jerusalém', region: 'judea', testaments: ['ot', 'nt'], lat: 31.78, lng: 35.23, label: 'Jerusalém (Sião)' },
+  { id: 'benjamim_efraim', name: 'Betel / Siló / Ramá', region: 'judea', testaments: ['ot'], lat: 32.05, lng: 35.29, label: 'Betel, Siló, Ramá e Gibea' },
+  { id: 'samaria_cesareia', name: 'Samaria / Cesareia', region: 'israel_north', testaments: ['ot', 'nt'], lat: 32.28, lng: 35.19, label: 'Siquém, Samaria e Cesareia' },
+  { id: 'nazare', name: 'Nazaré', region: 'israel_north', testaments: ['nt'], lat: 32.70, lng: 35.30, label: 'Nazaré (Galileia)' },
+  { id: 'galileia', name: 'Galileia / Cafarnaum / Carmelo', region: 'israel_north', testaments: ['ot', 'nt'], lat: 32.88, lng: 35.57, label: 'Mar da Galileia / Carmelo' },
+  { id: 'fenicia_damasco', name: 'Fenícia / Damasco', region: 'levant', testaments: ['ot', 'nt'], lat: 33.51, lng: 36.29, label: 'Tiro, Sarepta e Damasco' },
+  { id: 'antioquia', name: 'Antioquia da Síria', region: 'levant', testaments: ['nt'], lat: 36.20, lng: 36.16, label: 'Antioquia da Síria' },
+  { id: 'chipre', name: 'Chipre', region: 'asia_minor', testaments: ['nt'], lat: 34.77, lng: 32.42, label: 'Chipre (Salamina / Pafos)' },
+  { id: 'hara', name: 'Harã', region: 'mesopotamia', testaments: ['ot'], lat: 36.86, lng: 39.03, label: 'Harã (Alta Mesopotâmia)' },
+  { id: 'ninive', name: 'Nínive', region: 'mesopotamia', testaments: ['ot'], lat: 36.36, lng: 43.15, label: 'Nínive (Assíria)' },
+  { id: 'ur_babilonia', name: 'Ur / Babilônia', region: 'mesopotamia', testaments: ['ot'], lat: 32.54, lng: 44.42, label: 'Ur dos Caldeus e Babilônia' },
+  { id: 'susa', name: 'Susã', region: 'mesopotamia', testaments: ['ot'], lat: 32.19, lng: 48.25, label: 'Susã (Império Persa)' },
+  { id: 'asia_menor', name: 'Tarso / Ásia Menor', region: 'asia_minor', testaments: ['nt'], lat: 37.87, lng: 32.48, label: 'Tarso, Listra e Icônio' },
+  { id: 'efeso', name: 'Éfeso', region: 'asia_minor', testaments: ['nt'], lat: 37.94, lng: 27.34, label: 'Éfeso (Ásia)' },
+  { id: 'patmos', name: 'Ilha de Patmos', region: 'asia_minor', testaments: ['nt'], lat: 37.31, lng: 26.55, label: 'Patmos (Mar Egeu)' },
+  { id: 'grecia', name: 'Grécia', region: 'europe', testaments: ['nt'], lat: 37.94, lng: 22.93, label: 'Filipos, Atenas e Corinto' },
+  { id: 'roma', name: 'Roma', region: 'europe', testaments: ['nt'], lat: 41.90, lng: 12.49, label: 'Roma (Império Romano)' }
+];
+
+export const PLACE_MAP = Object.fromEntries(PLACES.map(p => [p.id, p]));
+
+// Coordenadas reais precisas por sublocal (desagrupamento geográfico no mapa)
+export const SUBPLACES = {
+  // Egito & Sinai
+  gosen: { name: 'Gósen (Egito)', place: 'egito', lat: 30.78, lng: 31.83, priority: 2 },
+  menfis: { name: 'Mênfis / Egito', place: 'egito', lat: 29.85, lng: 31.25, priority: 1 },
+  tafnes: { name: 'Tafnes (Egito)', place: 'egito', lat: 30.86, lng: 32.17, priority: 2 },
+  egito_refugio: { name: 'Egito (Refúgio)', place: 'egito', lat: 30.15, lng: 31.35, priority: 1 },
+  midia: { name: 'Midiã', place: 'sinai', lat: 28.48, lng: 35.01, priority: 2 },
+  monte_sinai: { name: 'Monte Sinai / Horebe', place: 'sinai', lat: 28.54, lng: 33.97, priority: 1 },
+  cades: { name: 'Cades-Barneia', place: 'sinai', lat: 30.65, lng: 34.42, priority: 2 },
+  // Transjordânia & Sul
+  moabe: { name: 'Planícies de Moabe', place: 'moabe', lat: 31.50, lng: 35.75, priority: 2 },
+  nebo: { name: 'Monte Nebo', place: 'moabe', lat: 31.77, lng: 35.73, priority: 2 },
+  berseba: { name: 'Berseba', place: 'neguebe', lat: 31.25, lng: 34.79, priority: 2 },
+  ziclague: { name: 'Ziclague / Filístia', place: 'neguebe', lat: 31.40, lng: 34.70, priority: 3 },
+  jope: { name: 'Jope (Costa)', place: 'neguebe', lat: 32.05, lng: 34.75, priority: 2 },
+  // Judeia & Jerusalém
+  hebrom: { name: 'Hebrom', place: 'hebrom_belem', lat: 31.53, lng: 35.10, priority: 2 },
+  belem: { name: 'Belém', place: 'hebrom_belem', lat: 31.70, lng: 35.20, priority: 1 },
+  jerico: { name: 'Jericó', place: 'deserto_judeia', lat: 31.86, lng: 35.46, priority: 2 },
+  jordao: { name: 'Rio Jordão (Betânia)', place: 'deserto_judeia', lat: 31.84, lng: 35.55, priority: 2 },
+  adulao: { name: 'Caverna de Adulão / En-Gedi', place: 'deserto_judeia', lat: 31.46, lng: 35.38, priority: 3 },
+  jerusalem: { name: 'Jerusalém', place: 'jerusalem', lat: 31.78, lng: 35.23, priority: 1 },
+  betel: { name: 'Betel', place: 'benjamim_efraim', lat: 31.93, lng: 35.22, priority: 2 },
+  silo: { name: 'Siló', place: 'benjamim_efraim', lat: 32.05, lng: 35.29, priority: 2 },
+  rama: { name: 'Ramá', place: 'benjamim_efraim', lat: 31.85, lng: 35.23, priority: 3 },
+  gibea: { name: 'Gibea de Saul', place: 'benjamim_efraim', lat: 31.82, lng: 35.23, priority: 3 },
+  // Samaria & Galileia
+  siquem: { name: 'Siquém', place: 'samaria_cesareia', lat: 32.21, lng: 35.28, priority: 2 },
+  samaria: { name: 'Samaria', place: 'samaria_cesareia', lat: 32.28, lng: 35.19, priority: 1 },
+  cesareia: { name: 'Cesareia Marítima', place: 'samaria_cesareia', lat: 32.50, lng: 34.89, priority: 2 },
+  nazare: { name: 'Nazaré', place: 'nazare', lat: 32.70, lng: 35.30, priority: 1 },
+  carmelo: { name: 'Monte Carmelo', place: 'galileia', lat: 32.74, lng: 35.04, priority: 2 },
+  jezreel: { name: 'Jezreel / Suném', place: 'galileia', lat: 32.56, lng: 35.33, priority: 3 },
+  cafarnaum: { name: 'Cafarnaum (Mar da Galileia)', place: 'galileia', lat: 32.88, lng: 35.57, priority: 1 },
+  magdala: { name: 'Magdala (Galileia)', place: 'galileia', lat: 32.83, lng: 35.52, priority: 3 },
+  // Síria & Fenícia
+  sarepta: { name: 'Sarepta / Tiro', place: 'fenicia_damasco', lat: 33.45, lng: 35.30, priority: 3 },
+  damasco: { name: 'Damasco', place: 'fenicia_damasco', lat: 33.51, lng: 36.29, priority: 1 },
+  antioquia: { name: 'Antioquia da Síria', place: 'antioquia', lat: 36.20, lng: 36.16, priority: 1 },
+  // Chipre & Mesopotâmia & Pérsia
+  chipre: { name: 'Chipre (Salamina / Pafos)', place: 'chipre', lat: 34.92, lng: 33.15, priority: 2 },
+  hara: { name: 'Harã', place: 'hara', lat: 36.86, lng: 39.03, priority: 1 },
+  ninive: { name: 'Nínive', place: 'ninive', lat: 36.36, lng: 43.15, priority: 1 },
+  ur: { name: 'Ur dos Caldeus', place: 'ur_babilonia', lat: 30.96, lng: 46.10, priority: 1 },
+  babilonia: { name: 'Babilônia', place: 'ur_babilonia', lat: 32.54, lng: 44.42, priority: 1 },
+  susa: { name: 'Susã', place: 'susa', lat: 32.19, lng: 48.25, priority: 1 },
+  // Ásia Menor & Egeu
+  tarso: { name: 'Tarso (Cilícia)', place: 'asia_menor', lat: 36.92, lng: 34.89, priority: 2 },
+  listra: { name: 'Listra / Icônio (Galácia)', place: 'asia_menor', lat: 37.58, lng: 32.45, priority: 2 },
+  troade: { name: 'Trôade', place: 'asia_menor', lat: 39.75, lng: 26.16, priority: 3 },
+  efeso: { name: 'Éfeso', place: 'efeso', lat: 37.94, lng: 27.34, priority: 1 },
+  patmos: { name: 'Ilha de Patmos', place: 'patmos', lat: 37.31, lng: 26.55, priority: 2 },
+  // Grécia & Roma
+  filipos: { name: 'Filipos (Macedônia)', place: 'grecia', lat: 41.01, lng: 24.28, priority: 2 },
+  tessalonica: { name: 'Tessalônica', place: 'grecia', lat: 40.64, lng: 22.94, priority: 2 },
+  atenas: { name: 'Atenas', place: 'grecia', lat: 37.98, lng: 23.73, priority: 2 },
+  corinto: { name: 'Corinto', place: 'grecia', lat: 37.91, lng: 22.88, priority: 1 },
+  roma: { name: 'Roma', place: 'roma', lat: 41.90, lng: 12.49, priority: 1 }
+};
+
+// Faixa passiva de Impérios no topo do Eixo X
+export const EMPIRES = [
+  { id: 'egypt', name: 'Egito & Cidades-Estado de Canaã', short: 'Egito / Canaã', start: -2020, end: -1050, color: '#d4b483', desc: 'Hegemonia egípcia sobre o corredor siro-palestino durante os Patriarcas, o Êxodo e o período dos Juízes.' },
+  { id: 'israel_monarchy', name: 'Monarquia de Israel & Judá', short: 'Israel / Judá', start: -1050, end: -745, color: '#c9a66b', desc: 'Janela de autonomia regional do Reino Unido (Saul, Davi, Salomão) e primeiros séculos dos reinos divididos.' },
+  { id: 'assyria', name: 'Império Neoassírio', short: 'Assíria', start: -745, end: -612, color: '#c48b71', desc: 'Expansão a partir de Nínive; queda do Reino do Norte (Samaria em 722 a.C.) e cerco de Senaqueribe a Jerusalém.' },
+  { id: 'babylon', name: 'Império Neobabilônico', short: 'Babilônia', start: -612, end: -539, color: '#b57b88', desc: 'Nabucodonosor destrói Jerusalém em 586 a.C., levando a elite de Judá (como Daniel) ao cativeiro.' },
+  { id: 'persia', name: 'Império Aquemênida (Pérsia)', short: 'Pérsia', start: -539, end: -331, color: '#899eb3', desc: 'Ciro autoriza o retorno a Jerusalém; contexto de Ester em Susã e da reconstrução por Esdras e Neemias.' },
+  { id: 'greece', name: 'Período Helenístico (Grécia)', short: 'Grécia', start: -331, end: -63, color: '#7ea69a', desc: 'Conquistas de Alexandre, reinos Ptolomaico e Selêucida e revolta dos Macabeus durante o Período Intertestamentário.' },
+  { id: 'rome', name: 'Império Romano', short: 'Roma', start: -63, end: 105, color: '#9c7c9e', desc: 'Domínio romano da Judeia (Pompeu em 63 a.C.) e Pax Romana, cujas estradas e rotas marítimas moldam o Novo Testamento.' }
+];
+
+// Câmeras rápidas para o mapa vetorial (em lon/lat alvo)
+export const CAMERAS = {
+  panoramic: { id: 'panoramic', label: 'Panorâmico', minLng: 9, maxLng: 51, minLat: 26.5, maxLat: 44.5 },
+  holy_land: { id: 'holy_land', label: 'Terra Santa', minLng: 33.4, maxLng: 36.8, minLat: 30.6, maxLat: 33.8 },
+  fertile: { id: 'fertile', label: 'Crescente Fértil', minLng: 29.5, maxLng: 50.0, minLat: 27.2, maxLat: 38.8 },
+  mediterranean: { id: 'mediterranean', label: 'Mediterrâneo', minLng: 10.5, maxLng: 38.5, minLat: 29.5, maxLat: 43.2 }
+};
+
+// Eras por modo de testamento
+export const ERAS = {
+  ot: [
+    { id: 'all_ot', label: 'Todo o AT', start: -2010, end: -415 },
+    { id: 'patriarchs', label: 'Patriarcas', start: -2010, end: -1630 },
+    { id: 'exodus', label: 'Êxodo', start: -1530, end: -1370 },
+    { id: 'monarchy', label: 'Monarquia', start: -1130, end: -925 },
+    { id: 'prophets', label: 'Profetas', start: -880, end: -680 },
+    { id: 'exile', label: 'Exílio & Retorno', start: -630, end: -415 }
+  ],
+  nt: [
+    { id: 'all_nt', label: 'Todo o NT', start: -6, end: 98 },
+    { id: 'infancy', label: 'Infância', start: -6, end: 14 },
+    { id: 'ministry', label: 'Ministério', start: 26, end: 31 },
+    { id: 'missions', label: 'Igreja & Paulo', start: 31, end: 68 },
+    { id: 'final', label: 'Anos Finais', start: 65, end: 98 }
+  ],
+  all: [
+    { id: 'all_bible', label: 'Toda a Bíblia', start: -2010, end: 98 },
+    { id: 'patriarchs', label: 'Patriarcas', start: -2010, end: -1630 },
+    { id: 'exodus', label: 'Êxodo', start: -1530, end: -1370 },
+    { id: 'monarchy', label: 'Monarquia', start: -1130, end: -925 },
+    { id: 'exile', label: 'Exílio', start: -630, end: -415 },
+    { id: 'nt_zoom', label: 'Novo Testamento', start: -6, end: 98 }
+  ]
+};
+
+// Presets narrativos contextuais
+export const PRESETS = {
+  ot: [
+    { id: 'ot_anchors', label: 'Âncoras do AT', chars: ['abraao', 'jaco', 'jose', 'moises', 'davi', 'elias', 'jeremias', 'daniel'], camera: 'fertile' },
+    { id: 'patriarchs_route', label: 'Rota dos Patriarcas', chars: ['abraao', 'sara', 'isaque', 'jaco', 'jose'], era: [-2010, -1630], camera: 'fertile' },
+    { id: 'exodus_route', label: 'Do Egito à Terra Prometida', chars: ['moises', 'arao', 'josue'], era: [-1530, -1370], camera: 'holy_land' },
+    { id: 'throne_israel', label: 'Trono de Israel', chars: ['rute', 'samuel', 'saul', 'davi', 'salomao'], era: [-1120, -925], camera: 'holy_land' },
+    { id: 'elijah_elisha', label: 'Elias & Eliseu', chars: ['elias', 'eliseu', 'jonas', 'isaias'], era: [-880, -680], camera: 'fertile' },
+    { id: 'exile_return', label: 'Exílio e Retorno', chars: ['jeremias', 'daniel', 'ester', 'esdras', 'neemias'], era: [-630, -415], camera: 'fertile' }
+  ],
+  nt: [
+    { id: 'nt_core', label: '8 Principais do NT', chars: ['jesus', 'maria', 'joao_batista', 'pedro', 'paulo', 'joao_apostolo', 'barnabe', 'lucas'], camera: 'mediterranean' },
+    { id: 'gospels', label: 'Evangelhos', chars: ['jesus', 'maria', 'joao_batista', 'pedro', 'joao_apostolo', 'maria_madalena'], era: [-6, 31], camera: 'holy_land' },
+    { id: 'peter_paul', label: 'Pedro × Paulo', chars: ['pedro', 'paulo', 'barnabe', 'tiago'], era: [33, 68], camera: 'mediterranean' },
+    { id: 'paul_missions', label: 'Viagens de Paulo', chars: ['paulo', 'barnabe', 'lucas', 'silas', 'timoteo', 'priscila_aquila', 'joao_marcos'], era: [45, 68], camera: 'mediterranean' },
+    { id: 'jerusalem_church', label: 'Igreja em Jerusalém', chars: ['pedro', 'joao_apostolo', 'tiago', 'estevao', 'filipe', 'barnabe'], era: [30, 58], camera: 'holy_land' }
+  ],
+  all: [
+    { id: 'bible_anchors', label: 'Âncoras da Bíblia', chars: ['abraao', 'moises', 'davi', 'daniel', 'jeremias', 'jesus', 'pedro', 'paulo'], camera: 'panoramic' },
+    { id: 'bethlehem_thread', label: 'Fio de Belém', chars: ['rute', 'davi', 'jesus', 'maria'], place: 'hebrom_belem', camera: 'holy_land' },
+    { id: 'egypt_refuge', label: 'Egito como Refúgio', chars: ['abraao', 'jose', 'moises', 'jeremias', 'jesus', 'maria'], camera: 'fertile' },
+    { id: 'jerusalem_ages', label: 'Jerusalém: de Davi a Paulo', chars: ['davi', 'salomao', 'isaias', 'jeremias', 'neemias', 'jesus', 'pedro', 'paulo'], camera: 'holy_land' }
+  ]
+};
+
+// Polígonos simplificados de massa terrestre (lon, lat) — sem fronteiras políticas modernas
+export const GEO_LAND = [
+  // Península Itálica & Bálcãs & Europa Meridional
+  [
+    [8.0, 45.5], [12.5, 45.5], [14.0, 44.5], [16.5, 43.2], [19.4, 41.9], [20.2, 39.6],
+    [21.4, 38.4], [22.6, 36.5], [23.8, 37.8], [23.0, 39.2], [22.8, 40.5], [24.5, 40.9],
+    [26.2, 40.7], [28.8, 41.2], [27.9, 43.2], [30.0, 45.5], [8.0, 45.5]
+  ],
+  // Bota da Itália (detalhe)
+  [
+    [9.2, 44.4], [10.4, 43.4], [12.2, 41.8], [14.1, 40.8], [15.8, 38.0], [16.5, 38.9],
+    [16.8, 40.4], [18.4, 40.1], [16.2, 41.8], [13.9, 43.6], [12.4, 44.8], [9.2, 44.4]
+  ],
+  // Ásia Menor (Anatólia), Levante, Mesopotâmia, Arábia e Pérsia
+  [
+    [29.1, 41.2], [32.0, 41.8], [36.0, 41.7], [41.5, 41.6], [46.0, 42.0], [52.5, 40.0],
+    [52.5, 25.0], [49.5, 29.8], [48.2, 30.0], [47.8, 29.3], [44.0, 25.0], [36.2, 25.0],
+    [34.9, 29.5], [34.4, 28.0], [33.8, 27.8], [32.6, 29.9], [32.4, 31.2], [33.8, 31.1],
+    [34.5, 31.5], [34.9, 32.5], [35.1, 33.1], [35.5, 33.9], [35.9, 35.6], [36.1, 36.8],
+    [34.8, 36.8], [32.8, 36.1], [30.7, 36.9], [28.9, 36.7], [27.2, 37.1], [27.1, 38.4],
+    [26.2, 39.5], [26.6, 40.4], [29.1, 41.2]
+  ],
+  // Norte da África e Egito (lado oeste do Mar Vermelho)
+  [
+    [8.0, 37.0], [11.0, 36.8], [11.5, 33.2], [15.2, 32.3], [20.0, 32.1], [25.2, 31.6],
+    [29.9, 31.2], [31.2, 31.5], [32.3, 31.2], [32.5, 29.9], [33.7, 27.6], [35.2, 25.0],
+    [8.0, 25.0], [8.0, 37.0]
+  ]
+];
+
+export const GEO_ISLANDS = [
+  // Sicília
+  [[12.5, 38.0], [15.6, 38.2], [15.1, 36.7], [12.7, 37.5], [12.5, 38.0]],
+  // Creta
+  [[23.6, 35.5], [26.3, 35.2], [25.8, 34.9], [23.5, 35.2], [23.6, 35.5]],
+  // Chipre
+  [[32.3, 35.1], [33.9, 35.4], [34.5, 35.7], [33.8, 34.9], [32.9, 34.6], [32.3, 34.8], [32.3, 35.1]],
+  // Rodes
+  [[27.7, 36.4], [28.2, 36.4], [27.9, 35.9], [27.7, 36.4]]
+];
+
+// Corpos d'água interiores (Mar da Galileia e Mar Morto)
+export const GEO_LAKES = [
+  // Mar da Galileia
+  { name: 'Mar da Galileia', coords: [[35.53, 32.89], [35.63, 32.88], [35.64, 32.75], [35.56, 32.72], [35.52, 32.80], [35.53, 32.89]] },
+  // Mar Morto
+  { name: 'Mar Morto', coords: [[35.46, 31.76], [35.57, 31.75], [35.55, 31.12], [35.41, 31.10], [35.37, 31.42], [35.46, 31.76]] }
+];
+
+// Rios bíblicos em coordenadas reais
+export const GEO_RIVERS = [
+  { name: 'Rio Nilo', coords: [[31.20, 25.2], [31.15, 27.1], [31.05, 28.5], [31.22, 30.05], [31.18, 30.55], [30.40, 31.42]] },
+  { name: 'Delta do Nilo', coords: [[31.22, 30.05], [31.50, 30.72], [31.82, 31.45]] },
+  { name: 'Rio Jordão', coords: [[35.62, 33.24], [35.61, 32.90], [35.57, 32.70], [35.56, 32.35], [35.54, 31.85], [35.52, 31.76]] },
+  { name: 'Rio Eufrates', coords: [[38.80, 38.40], [38.05, 36.85], [38.90, 35.90], [40.20, 35.30], [41.90, 34.45], [43.80, 33.40], [44.40, 32.55], [45.60, 31.30], [46.50, 30.95], [47.80, 30.65], [48.55, 29.95]] },
+  { name: 'Rio Tigre', coords: [[40.20, 38.20], [41.90, 37.55], [43.15, 36.36], [43.80, 34.90], [44.45, 33.30], [45.80, 32.45], [47.20, 31.80], [47.80, 30.65]] },
+  { name: 'Rio Orontes', coords: [[36.45, 34.30], [36.68, 35.15], [36.38, 35.95], [36.16, 36.20], [35.96, 36.05]] }
+];
+
+// Rótulos de mares para o mapa base
+export const SEA_LABELS = [
+  { name: 'MAR MEDITERRÂNEO', lat: 34.1, lng: 25.0, minZoom: 0 },
+  { name: 'MAR EGEU', lat: 38.6, lng: 25.1, minZoom: 1.1 },
+  { name: 'MAR VERMELHO', lat: 26.8, lng: 34.8, minZoom: 0 },
+  { name: 'GOLFO PÉRSICO', lat: 28.4, lng: 49.4, minZoom: 0.9 },
+  { name: 'MAR NEGRO', lat: 43.0, lng: 34.5, minZoom: 0 }
+];
