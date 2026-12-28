@@ -71,6 +71,8 @@
           <button type="button" class="btn" id="btn-filters" title="Abrir filtros combináveis (atalho /)">
             Filtrar <span class="badge" id="filter-badge" hidden>0</span>
           </button>
+          <button type="button" class="btn btn-icon" id="btn-theme" title="Tema escuro devocional" aria-label="Alternar tema escuro" aria-pressed="false">☾</button>
+          <button type="button" class="btn btn-icon" id="btn-projection" title="Modo Projeção / Telão (EBD e Culto)" aria-label="Ativar modo projeção" aria-pressed="false">⛶</button>
           <button type="button" class="btn btn-icon" id="btn-install" title="Instalar aplicativo" aria-label="Instalar aplicativo" hidden>⬇</button>
           <button type="button" class="btn btn-icon" id="btn-share" title="Copiar link desta cena" aria-label="Compartilhar cena">↗</button>
           <button type="button" class="btn btn-icon" id="btn-legend" title="Legenda rápida" aria-label="Abrir legenda rápida">?</button>
@@ -173,6 +175,16 @@
 
           <svg id="map-svg" role="group" aria-label="Mapa bíblico interativo. Use Tab para percorrer locais e personagens e Enter para selecionar."></svg>
         </section>
+
+        <!-- QR CODE FLUTUANTE DO MODO PROJEÇÃO / TELÃO -->
+        <div class="projection-qr" id="projection-qr" role="region" aria-label="QR Code da cena projetada" hidden>
+          <div class="projection-qr-head">
+            <span>Abra no celular</span>
+            <button type="button" class="btn btn-xs btn-ghost" id="btn-hide-qr" aria-label="Ocultar QR Code">×</button>
+          </div>
+          <div class="projection-qr-svg" id="projection-qr-svg"></div>
+          <span class="projection-qr-hint">Aponte a câmera para acompanhar</span>
+        </div>
       </div>
 
       <!-- PAINEL DE DETALHES (LATERAL NO DESKTOP / PEEKABLE BOTTOM SHEET NO CELULAR) -->
@@ -304,6 +316,8 @@
           </select>
           <div class="field-label">Região Geográfica</div>
           <div class="chip-grid" id="region-chips" role="group" aria-label="Filtrar por região"></div>
+          <div class="field-label">Sincronismo Bíblico</div>
+          <button type="button" class="btn btn-xs btn-accent" id="btn-open-compare">Comparar: Quem viveu junto?</button>
         </div>
       </details>
       <!-- Acordeão 6: Meu Progresso & Selos -->
@@ -393,6 +407,31 @@
         <button type="button" class="btn btn-xs btn-ghost" id="btn-close-quiz" aria-label="Fechar desafio diário">×</button>
       </div>
       <div id="quiz-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL COMPARADOR "QUEM VIVEU JUNTO?" -->
+  <div class="modal-wrap" id="compare-modal" hidden>
+    <div class="modal-card compare-modal-box" role="dialog" aria-modal="true" aria-labelledby="compare-modal-title">
+      <div class="popover-head">
+        <strong id="compare-modal-title">Quem Viveu Junto? (Sincronismo Bíblico)</strong>
+        <button type="button" class="btn btn-xs btn-ghost" id="btn-close-compare" aria-label="Fechar comparador">×</button>
+      </div>
+      <p class="modal-intro">Compare dois personagens bíblicos para ver sobreposição de épocas, distância geográfica e encontros em comum.</p>
+      <div class="compare-presets" id="compare-presets">
+        <button type="button" class="chip" data-pair="jeremias,daniel">Jeremias × Daniel</button>
+        <button type="button" class="chip" data-pair="pedro,paulo">Pedro × Paulo</button>
+        <button type="button" class="chip" data-pair="rute,davi">Rute × Davi</button>
+        <button type="button" class="chip" data-pair="elias,eliseu">Elias × Eliseu</button>
+        <button type="button" class="chip" data-pair="abraao,jo">Abraão × Jó</button>
+        <button type="button" class="chip" data-pair="paulo,lidia">Paulo × Lídia</button>
+      </div>
+      <div class="compare-selects">
+        <select id="compare-char-a" class="select" aria-label="Primeiro personagem"></select>
+        <span class="compare-vs" aria-hidden="true">×</span>
+        <select id="compare-char-b" class="select" aria-label="Segundo personagem"></select>
+      </div>
+      <div id="compare-result"></div>
     </div>
   </div>
 

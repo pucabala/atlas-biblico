@@ -278,7 +278,8 @@ export class TimelineView {
     const width = Math.max(320, rect.width || 800);
     const height = Math.max(260, rect.height || 380);
     const isNarrow = width < 560;
-    this.margin.left = isNarrow ? 104 : 152;
+    const isProj = typeof document !== 'undefined' && document.body?.classList.contains('is-projection');
+    this.margin.left = isNarrow ? 104 : (isProj ? 182 : 152);
     this.margin.top = 50;
     this.margin.bottom = 26;
     this.margin.right = 20;
@@ -317,7 +318,7 @@ export class TimelineView {
     };
 
     // Fundo do gráfico
-    el('rect', { x: this.margin.left, y: this.margin.top, width: plotW, height: plotH, fill: '#fbf7ef', rx: 6 }, this.svg);
+    el('rect', { x: this.margin.left, y: this.margin.top, width: plotW, height: plotH, fill: 'var(--tl-bg)', rx: 6 }, this.svg);
 
     // Camada clipada (impérios, grade, intertestamentário, linhas, nós)
     const gPlot = el('g', { 'clip-path': 'url(#tl-plot-clip)' }, this.svg);
@@ -378,12 +379,12 @@ export class TimelineView {
         const bandH = rowCount > 1 ? plotH / rowCount : plotH;
         el('rect', {
           x: this.margin.left, y: y - bandH / 2, width: plotW, height: bandH,
-          fill: '#efe7d8', 'fill-opacity': 0.34
+          fill: 'var(--tl-band-alt)', 'fill-opacity': 0.42
         }, gPlot);
       }
       el('line', {
         x1: this.margin.left, y1: y, x2: this.margin.left + plotW, y2: y,
-        stroke: isFiltered ? '#b45309' : '#dfd4c1', 'stroke-width': isFiltered ? 1.2 : 0.8
+        stroke: isFiltered ? '#b45309' : 'var(--tl-grid)', 'stroke-width': isFiltered ? 1.2 : 0.8
       }, gPlot);
     });
 
@@ -397,7 +398,7 @@ export class TimelineView {
       lastTickX = x;
       el('line', {
         x1: x, y1: this.margin.top, x2: x, y2: this.margin.top + plotH,
-        stroke: '#e3d8c5', 'stroke-width': 0.8, 'stroke-dasharray': '2 3'
+        stroke: 'var(--tl-grid-v)', 'stroke-width': 0.8, 'stroke-dasharray': '2 3'
       }, gPlot);
       const t = el('text', {
         x, y: this.margin.top + plotH + 17,
@@ -444,8 +445,8 @@ export class TimelineView {
         el('circle', { cx: wx, cy: wy, r: 16, fill: 'transparent', class: 'hit-area' }, gW);
         el('polygon', {
           points: `${wx},${wy - 5.5} ${wx + 5.5},${wy} ${wx},${wy + 5.5} ${wx - 5.5},${wy}`,
-          fill: isSel ? '#d97706' : '#334155',
-          stroke: '#fbf7ef',
+          fill: isSel ? '#d97706' : '#475569',
+          stroke: 'var(--tl-bg)',
           'stroke-width': 1.2
         }, gW);
 
@@ -584,8 +585,8 @@ export class TimelineView {
 
       el('circle', {
         cx: x, cy: y, r: isSelected ? 6.4 : 4.6,
-        fill: ev.source === 'tradition' ? '#fbf7ef' : ev.color,
-        stroke: ev.source === 'tradition' ? ev.color : '#fbf7ef',
+        fill: ev.source === 'tradition' ? 'var(--tl-bg)' : ev.color,
+        stroke: ev.source === 'tradition' ? ev.color : 'var(--tl-bg)',
         'stroke-width': ev.source === 'tradition' ? 2.1 : 1.6
       }, g);
 
@@ -599,7 +600,7 @@ export class TimelineView {
     // Borda externa da área do gráfico
     el('rect', {
       x: this.margin.left, y: this.margin.top, width: plotW, height: plotH,
-      fill: 'none', stroke: '#d6c8b0', 'stroke-width': 1, rx: 6, 'pointer-events': 'none'
+      fill: 'none', stroke: 'var(--tl-border)', 'stroke-width': 1, rx: 6, 'pointer-events': 'none'
     }, this.svg);
   }
 }

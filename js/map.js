@@ -114,8 +114,8 @@ export class AtlasMapView {
     this.svg.innerHTML = '';
     const defs = el('defs', {}, this.svg);
     const seaGrad = el('linearGradient', { id: 'atlas-sea-grad', x1: '0%', y1: '0%', x2: '0%', y2: '100%' }, defs);
-    el('stop', { offset: '0%', 'stop-color': '#dfe9ed' }, seaGrad);
-    el('stop', { offset: '100%', 'stop-color': '#d2e0e6' }, seaGrad);
+    el('stop', { offset: '0%', style: 'stop-color: var(--map-sea-1)' }, seaGrad);
+    el('stop', { offset: '100%', style: 'stop-color: var(--map-sea-2)' }, seaGrad);
 
     el('rect', { x: 0, y: 0, width: '100%', height: '100%', fill: 'url(#atlas-sea-grad)' }, this.svg);
 
@@ -134,12 +134,12 @@ export class AtlasMapView {
     for (let lng = 10; lng <= 50; lng += 5) {
       const [x1, y1] = lonLatToWorld(lng, WORLD_MIN_LAT);
       const [x2, y2] = lonLatToWorld(lng, WORLD_MAX_LAT);
-      el('line', { x1, y1, x2, y2, stroke: '#b8cad1', 'stroke-width': 0.7, 'stroke-opacity': 0.45, 'vector-effect': 'non-scaling-stroke' }, gGrid);
+      el('line', { x1, y1, x2, y2, stroke: 'var(--map-grid)', 'stroke-width': 0.7, 'stroke-opacity': 0.45, 'vector-effect': 'non-scaling-stroke' }, gGrid);
     }
     for (let lat = 26; lat <= 44; lat += 4) {
       const [x1, y1] = lonLatToWorld(WORLD_MIN_LNG, lat);
       const [x2, y2] = lonLatToWorld(WORLD_MAX_LNG, lat);
-      el('line', { x1, y1, x2, y2, stroke: '#b8cad1', 'stroke-width': 0.7, 'stroke-opacity': 0.45, 'vector-effect': 'non-scaling-stroke' }, gGrid);
+      el('line', { x1, y1, x2, y2, stroke: 'var(--map-grid)', 'stroke-width': 0.7, 'stroke-opacity': 0.45, 'vector-effect': 'non-scaling-stroke' }, gGrid);
     }
 
     const polyToPath = (pts) => pts.map(([lng, lat], i) => {
@@ -152,7 +152,7 @@ export class AtlasMapView {
     for (const poly of [...GEO_LAND, ...GEO_ISLANDS]) {
       el('path', {
         d: polyToPath(poly), fill: 'none',
-        stroke: '#bdd0d9', 'stroke-width': 5, 'stroke-linejoin': 'round',
+        stroke: 'var(--map-coast-halo)', 'stroke-width': 5, 'stroke-linejoin': 'round',
         'vector-effect': 'non-scaling-stroke'
       }, gHalo);
     }
@@ -161,8 +161,8 @@ export class AtlasMapView {
     const gLand = el('g', { class: 'map-land' }, g);
     for (const poly of [...GEO_LAND, ...GEO_ISLANDS]) {
       el('path', {
-        d: polyToPath(poly), fill: '#f3ebd9',
-        stroke: '#b9a98e', 'stroke-width': 1.15, 'stroke-linejoin': 'round',
+        d: polyToPath(poly), fill: 'var(--map-land)',
+        stroke: 'var(--map-land-stroke)', 'stroke-width': 1.15, 'stroke-linejoin': 'round',
         'vector-effect': 'non-scaling-stroke'
       }, gLand);
     }
@@ -171,8 +171,8 @@ export class AtlasMapView {
     const gLakes = el('g', { class: 'map-lakes' }, g);
     for (const lake of GEO_LAKES) {
       el('path', {
-        d: polyToPath(lake.coords), fill: '#c8dce4',
-        stroke: '#89a7b5', 'stroke-width': 0.9, 'vector-effect': 'non-scaling-stroke'
+        d: polyToPath(lake.coords), fill: 'var(--map-lake)',
+        stroke: 'var(--map-river)', 'stroke-width': 0.9, 'vector-effect': 'non-scaling-stroke'
       }, gLakes);
     }
 
@@ -184,7 +184,7 @@ export class AtlasMapView {
         return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
       }).join(' ');
       el('path', {
-        d, fill: 'none', stroke: '#8fb1bf', 'stroke-width': 1.35,
+        d, fill: 'none', stroke: 'var(--map-river)', 'stroke-width': 1.35,
         'stroke-opacity': 0.62, 'stroke-linecap': 'round', 'stroke-linejoin': 'round',
         'vector-effect': 'non-scaling-stroke'
       }, gRivers);
@@ -459,7 +459,7 @@ export class AtlasMapView {
         // Camada 2a: Halo claro sob a rota (separa visualmente de rios e costas)
         el('path', {
           d, fill: 'none', class: 'route-halo',
-          stroke: '#f7f1e3', 'stroke-width': strokeW + 3.2,
+          stroke: 'var(--route-halo)', 'stroke-width': strokeW + 3.2,
           'stroke-opacity': isSpotlighted ? 0.78 : 0.14,
           'stroke-linecap': 'round'
         }, gRoutes);
@@ -478,7 +478,7 @@ export class AtlasMapView {
             d: 'M -5 -3.6 L 2.5 0 L -5 3.6 Z',
             class: 'route-arrow',
             fill: ch.color, 'fill-opacity': opacity,
-            stroke: '#fbf7ef', 'stroke-width': 0.9,
+            stroke: 'var(--tl-bg)', 'stroke-width': 0.9,
             transform: `translate(${midX.toFixed(1)}, ${midY.toFixed(1)}) rotate(${angle.toFixed(1)})`
           }, gRoutes);
         }
@@ -508,7 +508,7 @@ export class AtlasMapView {
       el('circle', {
         cx: sx, cy: sy, r: isFiltered ? 5.2 : 3.5,
         fill: isFiltered ? '#d97706' : '#574c3f',
-        stroke: '#fbf7ef', 'stroke-width': 1.5
+        stroke: 'var(--tl-bg)', 'stroke-width': 1.5
       }, gCity);
 
       // Checar colisão de bounding box do rótulo em pixels
@@ -752,7 +752,7 @@ export class AtlasMapView {
     // 5) Rosa dos ventos discreta no canto inferior direito (em pixels fixos)
     const rx = width - 30, ry = height - 30;
     const gRose = el('g', { class: 'compass-rose', 'pointer-events': 'none', opacity: 0.55 }, g);
-    el('circle', { cx: rx, cy: ry, r: 14, fill: '#fbf7ef', 'fill-opacity': 0.72, stroke: '#8c7d68', 'stroke-width': 1 }, gRose);
+    el('circle', { cx: rx, cy: ry, r: 14, fill: 'var(--tl-bg)', 'fill-opacity': 0.78, stroke: '#8c7d68', 'stroke-width': 1 }, gRose);
     el('path', { d: `M ${rx} ${ry - 10} L ${rx + 3.5} ${ry} L ${rx} ${ry - 2} L ${rx - 3.5} ${ry} Z`, fill: '#9a3412' }, gRose);
     el('path', { d: `M ${rx} ${ry + 10} L ${rx + 3.5} ${ry} L ${rx} ${ry + 2} L ${rx - 3.5} ${ry} Z`, fill: '#8c7d68' }, gRose);
     const nTxt = el('text', { x: rx, y: ry - 15, 'text-anchor': 'middle', class: 'compass-n' }, gRose);

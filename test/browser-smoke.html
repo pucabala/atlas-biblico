@@ -36,7 +36,7 @@
       check(app.document.title.includes('Atlas'), 'Aplicação carregou');
       check(doc.querySelector('#startup-error')?.getAttribute('role') === 'alert', 'Diagnóstico de inicialização está acessível');
       check(doc.querySelector('link[rel="manifest"]')?.getAttribute('href') === './manifest.webmanifest', 'Manifesto PWA está instalado');
-      check(doc.querySelector('meta[name="theme-color"]')?.content === '#7a3b1f', 'Tema da aplicação está configurado');
+      check(['#7a3b1f', '#1f1a15'].includes(doc.querySelector('meta[name="theme-color"]')?.content), 'Tema da aplicação está configurado');
       check(doc.querySelector('meta[name="apple-mobile-web-app-capable"]')?.content === 'yes', 'Meta tag iOS standalone configurada');
       check(doc.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href') === './apple-touch-icon.png', 'Ícone Apple Touch PNG configurado');
       check(Boolean(doc.querySelector('#btn-install')?.hidden), 'Botão de instalação PWA presente e inicialmente oculto');
@@ -423,6 +423,60 @@
         'Desafio Diário exibe resumo com emojis e botão de compartilhar'
       );
       regDoc.querySelector('#btn-close-quiz').click();
+
+      // 10) Tema Escuro Devocional (dark <-> light)
+      const themeBtn = regDoc.querySelector('#btn-theme');
+      const initialTheme = regDoc.documentElement.dataset.theme;
+      themeBtn.click();
+      check(
+        regDoc.documentElement.dataset.theme !== initialTheme &&
+        regDoc.querySelector('meta[name="theme-color"]').content === (regDoc.documentElement.dataset.theme === 'dark' ? '#1f1a15' : '#7a3b1f'),
+        'Botão de tema alterna entre claro e escuro e atualiza theme-color'
+      );
+      if (regDoc.documentElement.dataset.theme === 'dark') {
+        themeBtn.click();
+      }
+      themeBtn.click();
+      check(
+        regDoc.documentElement.dataset.theme === 'dark' &&
+        regDoc.querySelector('meta[name="theme-color"]').content === '#1f1a15',
+        'Tema escuro devocional aplica data-theme=dark e theme-color #1f1a15'
+      );
+      themeBtn.click();
+
+      // 11) Modo Projeção / Telão com QR Code SVG real
+      regDoc.querySelector('#btn-projection').click();
+      check(
+        regDoc.body.classList.contains('is-projection') &&
+        !regDoc.querySelector('#projection-qr').hidden &&
+        Boolean(regDoc.querySelector('#projection-qr-svg svg path')),
+        'Modo Projeção ativa classe is-projection e exibe QR Code SVG'
+      );
+      regDoc.defaultView.dispatchEvent(new regWin.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      check(
+        !regDoc.body.classList.contains('is-projection') &&
+        regDoc.querySelector('#projection-qr').hidden,
+        'Escape encerra o Modo Projeção e oculta o QR Code'
+      );
+
+      // 12) Comparador "Quem Viveu Junto?" (Jeremias x Daniel -> aplica ambos ao mapa)
+      regDoc.querySelector('#btn-filters').click();
+      regDoc.querySelector('#btn-open-compare').click();
+      check(!regDoc.querySelector('#compare-modal').hidden, 'Modal Quem Viveu Junto abriu');
+      regDoc.querySelector('#compare-presets [data-pair="jeremias,daniel"]').click();
+      const cmpText = regDoc.querySelector('#compare-result').textContent;
+      check(
+        cmpText.includes('Contemporâneos') && cmpText.includes('km') && cmpText.includes('≈'),
+        'Comparador exibe sobreposição e distância brasileira para Jeremias x Daniel'
+      );
+      regDoc.querySelector('#btn-compare-apply').click();
+      const appliedChars = new URLSearchParams(regWin.location.hash.slice(1)).get('c') || '';
+      check(
+        regDoc.querySelector('#compare-modal').hidden &&
+        regDoc.querySelector('#filter-drawer').hidden &&
+        appliedChars.includes('jeremias') && appliedChars.includes('daniel'),
+        'Comparador aplica os dois personagens ao mapa e fecha o modal'
+      );
 
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');

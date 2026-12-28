@@ -26,6 +26,8 @@ import {
   getLocalDateKey, getChallengeNumber, generateDailyQuiz, formatQuizShareText, createQuizStore
 } from './daily-quiz.js';
 import { createProgressStore } from './progress.js';
+import { compareCharacters } from './compare.js';
+import { renderQrSvg } from './qr-svg.js';
 
 // ======================== UTILITÁRIOS ========================
 const $ = (id) => document.getElementById(id);
@@ -62,6 +64,178 @@ let bibleVersionId = (() => {
 })();
 let cardFormat = 'square';
 let currentCardPayload = null;
+let projectionQrHidden = false;
+
+function getPreferredTheme() {
+  try {
+    const saved = localStorage.getItem('atlas_theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch (_) {}
+  if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) return 'dark';
+  return 'light';
+}
+
+function applyTheme(theme, persist = false) {
+  const isDark = theme === 'dark';
+  document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+  const btn = $('btn-theme');
+  if (btn) {
+    btn.textContent = isDark ? '☀' : '☾';
+    btn.setAttribute('aria-pressed', String(isDark));
+    btn.title = isDark ? 'Tema claro editorial' : 'Tema escuro devocional';
+    btn.setAttribute('aria-label', isDark ? 'Alternar para tema claro' : 'Alternar para tema escuro');
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', isDark ? '#1f1a15' : '#7a3b1f');
+  if (persist) {
+    try { localStorage.setItem('atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+  }
+  if (document.body.classList.contains('is-projection')) renderProjectionQr();
+}
+
+function renderProjectionQr() {
+  const box = $('projection-qr');
+  const target = $('projection-qr-svg');
+  if (!box || !target) return;
+  const active = document.body.classList.contains('is-projection') && !projectionQrHidden;
+  box.hidden = !active;
+  if (!active) return;
+  const isDark = document.documentElement.dataset.theme === 'dark';
+  target.innerHTML = renderQrSvg(window.location.href, {
+    pixelSize: 140,
+    fg: isDark ? '#f3ebdd' : '#251f18',
+    bg: isDark ? '#211c16' : '#fbf7ef'
+  });
+}
+
+function setProjectionMode(enabled) {
+  const on = Boolean(enabled);
+  document.body.classList.toggle('is-projection', on);
+  const btn = $('btn-projection');
+  if (btn) {
+    btn.setAttribute('aria-pressed', String(on));
+    btn.title = on ? 'Sair do Modo Projeção (Esc)' : 'Modo Projeção / Telão (EBD e Culto)';
+    btn.setAttribute('aria-label', on ? 'Sair do modo projeção' : 'Ativar modo projeção');
+  }
+  if (on) {
+    projectionQrHidden = false;
+    updateUrlHash();
+    renderProjectionQr();
+    try {
+      if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      }
+    } catch (_) {}
+  } else {
+    const qrBox = $('projection-qr');
+    if (qrBox) qrBox.hidden = true;
+    try {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    } catch (_) {}
+  }
+  requestAnimationFrame(() => {
+    mapView?.setCamera(state.activeCamera, false);
+    renderAll();
+  });
+}
+
+function populateCompareSelects() {
+  const selA = $('compare-char-a');
+  const selB = $('compare-char-b');
+  if (!selA || !selB) return;
+  const sorted = CHARACTERS.slice().sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+  const optsHtml = sorted.map(ch =>
+    `<option value="${escapeHtml(ch.id)}">${escapeHtml(ch.name)} (${ch.testament === 'ot' ? 'AT' : 'NT'})</option>`
+  ).join('');
+  selA.innerHTML = optsHtml;
+  selB.innerHTML = optsHtml;
+  if (!selA.dataset.ready) {
+    selA.value = 'jeremias';
+    selB.value = 'daniel';
+    selA.dataset.ready = '1';
+  }
+}
+
+function renderCompareResult() {
+  const box = $('compare-result');
+  const selA = $('compare-char-a');
+  const selB = $('compare-char-b');
+  if (!box || !selA || !selB) return;
+  const res = compareCharacters(selA.value, selB.value);
+  if (!res) {
+    box.innerHTML = '<div class="compare-card"><p class="compare-summary" style="margin:0;">Selecione dois personagens diferentes para comparar.</p></div>';
+    return;
+  }
+  const distHtml = res.distanceKm !== null && res.distanceKm > 0
+    ? `<div class="compare-stat-row"><span>Distância em ${formatYear(res.focusYear)}</span><strong>~${res.distanceKm.toLocaleString('pt-BR')} km</strong></div>
+       ${res.distanceBrazil ? `<div class="compare-stat-row"><span>Equivalência</span><strong>${escapeHtml(res.distanceBrazil.summary)}</strong></div>` : ''}`
+    : `<div class="compare-stat-row"><span>Proximidade em ${formatYear(res.focusYear)}</span><strong>Mesma região</strong></div>
+       ${res.maxDistanceKm > 0 ? `<div class="compare-stat-row"><span>Maior separação (${formatYear(res.maxDistanceYear)})</span><strong>~${res.maxDistanceKm.toLocaleString('pt-BR')} km (${escapeHtml(res.maxSubplaceA?.name.split(' (')[0] || '')} × ${escapeHtml(res.maxSubplaceB?.name.split(' (')[0] || '')})</strong></div>` : ''}
+       ${res.maxDistanceKm > 0 && res.maxDistanceBrazil ? `<div class="compare-stat-row"><span>Equivalência</span><strong>${escapeHtml(res.maxDistanceBrazil.summary)}</strong></div>` : ''}`;
+
+  const encHtml = res.sharedEncounters.length
+    ? `<div class="compare-stat-row"><span>Encontros</span><strong>${res.sharedEncounters.map(e => escapeHtml(e.title)).join(', ')}</strong></div>`
+    : '';
+
+  box.innerHTML = `
+    <div class="compare-card">
+      <span class="compare-status ${res.contemporaries ? 'is-yes' : 'is-no'}">
+        ${res.contemporaries ? `Contemporâneos (${res.overlapYears} ${res.overlapYears === 1 ? 'ano' : 'anos'} de sobreposição)` : `Separação de ~${res.gapYears.toLocaleString('pt-BR')} anos`}
+      </span>
+      <p class="compare-summary">${escapeHtml(res.summaryText)}</p>
+      <div class="compare-grid">
+        <div class="compare-col">
+          <strong><span class="color-dot" style="background:${res.charA.color}"></span>${escapeHtml(res.charA.short)}</strong>
+          <span>Período: ${formatYear(res.spanA.start)} – ${formatYear(res.spanA.end)}</span>
+          <span>Em ${formatYear(res.focusYear)}: ${escapeHtml(res.subplaceA?.name.split(' (')[0] || '—')}</span>
+        </div>
+        <div class="compare-col">
+          <strong><span class="color-dot" style="background:${res.charB.color}"></span>${escapeHtml(res.charB.short)}</strong>
+          <span>Período: ${formatYear(res.spanB.start)} – ${formatYear(res.spanB.end)}</span>
+          <span>Em ${formatYear(res.focusYear)}: ${escapeHtml(res.subplaceB?.name.split(' (')[0] || '—')}</span>
+        </div>
+      </div>
+      <div class="compare-stat-row"><span>Império vigente</span><strong>${escapeHtml(res.empireName)}</strong></div>
+      ${distHtml}
+      ${encHtml}
+      <div class="compare-actions">
+        <button type="button" class="btn btn-xs btn-accent" id="btn-compare-apply">Ver os dois juntos no Mapa →</button>
+      </div>
+    </div>
+  `;
+
+  $('btn-compare-apply')?.addEventListener('click', () => {
+    const minY = Math.min(res.spanA.start, res.spanB.start);
+    const maxY = Math.max(res.spanA.end, res.spanB.end);
+    const pad = Math.max(10, Math.round((maxY - minY) * 0.12));
+    setTestament(res.recommendedTestament, true);
+    state.selectedChars = new Set([res.charA.id, res.charB.id]);
+    state.eraId = '';
+    state.domainMin = Math.max(-2600, minY - pad);
+    state.domainMax = Math.min(100, maxY + pad);
+    state.currentYear = res.focusYear;
+    state.spotlightCharId = null;
+    state.selectedEventKey = null;
+    if (Math.max(res.distanceKm || 0, res.maxDistanceKm || 0) > 500) state.activeCamera = 'fertile';
+    hideOverlay('compare-modal', false);
+    closeDrawer();
+    timelineView.resetZoom();
+    renderEraButtons();
+    refreshDrawerChips();
+    mapView.setCamera(state.activeCamera, true);
+    syncCameraButtons();
+    renderAll();
+    updateUrlHash();
+  });
+}
+
+function openCompareModal(returnFocus = document.activeElement) {
+  populateCompareSelects();
+  renderCompareResult();
+  showOverlay('compare-modal', '#compare-char-a', returnFocus);
+}
 const safeStorage = (() => {
   try {
     return window.localStorage;
@@ -1161,6 +1335,7 @@ function stopPlayback() {
 // ======================== DEEP-LINK (URL HASH) ========================
 function updateUrlHash() {
   history.replaceState(null, '', `${window.location.pathname}${window.location.search}${serializeSceneHash(state)}`);
+  if (document.body.classList.contains('is-projection')) renderProjectionQr();
 }
 
 function restoreFromUrlHash() {
@@ -1852,6 +2027,37 @@ function bindEvents() {
   $('btn-quiz')?.addEventListener('click', () => openQuizModal(false));
   $('btn-close-quiz')?.addEventListener('click', () => hideOverlay('quiz-modal'));
 
+  // Tema Escuro Devocional
+  $('btn-theme')?.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(next, true);
+  });
+
+  // Modo Projeção / Telão (EBD & Culto)
+  $('btn-projection')?.addEventListener('click', () => {
+    setProjectionMode(!document.body.classList.contains('is-projection'));
+  });
+  $('btn-hide-qr')?.addEventListener('click', () => {
+    projectionQrHidden = true;
+    const qrBox = $('projection-qr');
+    if (qrBox) qrBox.hidden = true;
+  });
+
+  // Comparador "Quem Viveu Junto?"
+  $('btn-open-compare')?.addEventListener('click', (e) => openCompareModal(e.currentTarget));
+  $('btn-close-compare')?.addEventListener('click', () => hideOverlay('compare-modal'));
+  $('compare-char-a')?.addEventListener('change', renderCompareResult);
+  $('compare-char-b')?.addEventListener('change', renderCompareResult);
+  $('compare-presets')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-pair]');
+    if (!btn) return;
+    const [a, b] = btn.dataset.pair.split(',');
+    populateCompareSelects();
+    $('compare-char-a').value = a;
+    $('compare-char-b').value = b;
+    renderCompareResult();
+  });
+
   // Autoauditoria 9/9
   $('audit-badge').addEventListener('click', openAuditModal);
   $('btn-close-audit').addEventListener('click', () => hideOverlay('audit-modal'));
@@ -1904,12 +2110,14 @@ function bindEvents() {
   // Atalhos de teclado (← →, Espaço, /, Esc em camadas)
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (!$('compare-modal').hidden) { hideOverlay('compare-modal'); return; }
       if (!$('quiz-modal').hidden) { hideOverlay('quiz-modal'); return; }
       if (!$('card-modal').hidden) { hideOverlay('card-modal'); return; }
       if (!$('audit-modal').hidden) { hideOverlay('audit-modal'); return; }
       if (!$('tours-modal').hidden) { hideOverlay('tours-modal'); return; }
       if (!$('legend-popover').hidden) { closeLegend(); return; }
       if (!$('filter-drawer').hidden) { closeDrawer(); return; }
+      if (document.body.classList.contains('is-projection')) { setProjectionMode(false); return; }
       if (state.activeTour) { exitTour(); return; }
       if (state.spotlightCharId || state.selectedEventKey) {
         state.spotlightCharId = null;
@@ -1975,6 +2183,7 @@ function init() {
     });
 
     bindEvents();
+    applyTheme(getPreferredTheme(), false);
     const methodologyEl = document.querySelector('[data-methodology-text]');
     if (methodologyEl) methodologyEl.textContent = getMethodologyText();
     state.dykIdx = getDailyDykIndex();
