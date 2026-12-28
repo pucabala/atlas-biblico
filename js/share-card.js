@@ -2,100 +2,100 @@
 
 export const CARD_THEMES = {
   light: {
-    bgStart: '#fbf7ef',
-    bgEnd: '#ede1ca',
-    borderOuter: '#7a3b1f',
-    borderInner: '#cbb795',
-    ink: '#251f18',
-    desc: '#43382b',
-    muted: '#574a3c',
-    footerMuted: '#695d4e',
-    accent: '#9a3412',
-    badgeBg: '#292118',
-    badgeInk: '#fbf7ef',
+    bgStart: '#faf6ee',
+    bgEnd: '#efe6d5',
+    borderOuter: '#8c2f14',
+    borderInner: '#cfc1a8',
+    ink: '#221b14',
+    desc: '#3e3429',
+    muted: '#635547',
+    footerMuted: '#6c5f50',
+    accent: '#8c2f14',
+    badgeBg: '#221b14',
+    badgeInk: '#faf6ee',
     mapFallback: '#d6e3e8',
-    mapFrame: '#b9a98e',
-    distance: '#7c2d12',
-    refBg: '#fef3c7',
-    refStroke: '#d97706',
-    refInk: '#7c2d12',
-    footerLine: '#d4c3a4',
-    seaLabel: '#698594',
-    cityInk: '#3b3126',
-    cityActive: '#9a3412',
-    cityHalo: '#f7f1e3',
-    tlAxisX: '#695d4e',
-    tlAxisY: '#4a3f32',
-    empireLabel: '#4a3d2e',
-    intertestLabel: '#7c6f5d',
+    mapFrame: '#c4b49a',
+    distance: '#7a2b13',
+    refBg: '#f4ebd7',
+    refStroke: '#c59247',
+    refInk: '#6e400f',
+    footerLine: '#d6c8b0',
+    seaLabel: '#607c8b',
+    cityInk: '#2f261d',
+    cityActive: '#8c2f14',
+    cityHalo: '#faf6ee',
+    tlAxisX: '#6c5f50',
+    tlAxisY: '#3f352a',
+    empireLabel: '#3d3225',
+    intertestLabel: '#786b59',
     worldLabel: '#334155',
-    encCount: '#78350f',
-    compassN: '#9a3412',
+    encCount: '#6e400f',
+    compassN: '#8c2f14',
     svgVars: {
-      '--tl-bg': '#fbf7ef',
-      '--tl-band-alt': '#efe7d8',
-      '--tl-grid': '#dfd4c1',
-      '--tl-grid-v': '#e3d8c5',
-      '--tl-border': '#d6c8b0',
-      '--map-sea-1': '#dfe9ed',
-      '--map-sea-2': '#d2e0e6',
-      '--map-land': '#f3ebd9',
-      '--map-land-stroke': '#b9a98e',
-      '--map-coast-halo': '#bdd0d9',
-      '--map-grid': '#b8cad1',
-      '--map-lake': '#c8dce4',
-      '--map-river': '#8fb1bf',
-      '--route-halo': '#f7f1e3',
-      '--city-halo': '#f7f1e3',
-      '--city-ink': '#3b3126'
+      '--tl-bg': '#faf6ee',
+      '--tl-band-alt': '#ebe3d3',
+      '--tl-grid': '#dcd0bc',
+      '--tl-grid-v': '#e0d5c2',
+      '--tl-border': '#d3c5ad',
+      '--map-sea-1': '#dde7ea',
+      '--map-sea-2': '#cddbe0',
+      '--map-land': '#f1e9d7',
+      '--map-land-stroke': '#b5a488',
+      '--map-coast-halo': '#b6cbd3',
+      '--map-grid': '#adc0c8',
+      '--map-lake': '#c2d6de',
+      '--map-river': '#84a6b5',
+      '--route-halo': '#f6efe0',
+      '--city-halo': '#f6efe0',
+      '--city-ink': '#2f261d'
     }
   },
   dark: {
-    bgStart: '#211c16',
-    bgEnd: '#14100c',
-    borderOuter: '#d97706',
-    borderInner: '#4b3d2e',
-    ink: '#f3ebdd',
-    desc: '#e2d6c3',
-    muted: '#c4b49c',
-    footerMuted: '#b6a690',
-    accent: '#f59e0b',
-    badgeBg: '#3a2a14',
-    badgeInk: '#fde68a',
-    mapFallback: '#14232c',
-    mapFrame: '#5f4f3c',
-    distance: '#fbbf24',
-    refBg: '#3a2a14',
-    refStroke: '#d97706',
-    refInk: '#fde68a',
-    footerLine: '#43372a',
-    seaLabel: '#8fb1c2',
+    bgStart: '#1e1915',
+    bgEnd: '#13100d',
+    borderOuter: '#d48824',
+    borderInner: '#473a2c',
+    ink: '#f1e9db',
+    desc: '#e0d4c0',
+    muted: '#bfa98f',
+    footerMuted: '#a99984',
+    accent: '#e09a36',
+    badgeBg: '#2e2315',
+    badgeInk: '#f4d9a6',
+    mapFallback: '#13212a',
+    mapFrame: '#4e4133',
+    distance: '#e9b057',
+    refBg: '#2d2214',
+    refStroke: '#b97b25',
+    refInk: '#f4d9a6',
+    footerLine: '#382e24',
+    seaLabel: '#88a9ba',
     cityInk: '#ede3d2',
-    cityActive: '#fbbf24',
-    cityHalo: '#1e1914',
-    tlAxisX: '#b6a690',
-    tlAxisY: '#dfd2be',
-    empireLabel: '#f3ebdd',
-    intertestLabel: '#b6a690',
+    cityActive: '#e9b057',
+    cityHalo: '#1a1612',
+    tlAxisX: '#a99984',
+    tlAxisY: '#ddd0bc',
+    empireLabel: '#f1e9db',
+    intertestLabel: '#a99984',
     worldLabel: '#cbd5e1',
-    encCount: '#fef3c7',
-    compassN: '#fbbf24',
+    encCount: '#f4d9a6',
+    compassN: '#e9b057',
     svgVars: {
-      '--tl-bg': '#1e1914',
-      '--tl-band-alt': '#28211a',
-      '--tl-grid': '#3b3126',
-      '--tl-grid-v': '#322a20',
-      '--tl-border': '#473b2e',
-      '--map-sea-1': '#182730',
-      '--map-sea-2': '#121f27',
-      '--map-land': '#2d261d',
-      '--map-land-stroke': '#5f4f3c',
-      '--map-coast-halo': '#213440',
-      '--map-grid': '#344a57',
-      '--map-lake': '#1e3744',
-      '--map-river': '#4c7385',
-      '--route-halo': '#1e1914',
-      '--city-halo': '#1e1914',
+      '--tl-bg': '#1a1612',
+      '--tl-band-alt': '#241e18',
+      '--tl-grid': '#362d23',
+      '--tl-grid-v': '#2e261d',
+      '--tl-border': '#43372b',
+      '--map-sea-1': '#16242d',
+      '--map-sea-2': '#101c24',
+      '--map-land': '#2a231b',
+      '--map-land-stroke': '#5a4b39',
+      '--map-coast-halo': '#20333f',
+      '--map-grid': '#314653',
+      '--map-lake': '#1c3441',
+      '--map-river': '#496f80',
+      '--route-halo': '#1a1612',
+      '--city-halo': '#1a1612',
       '--city-ink': '#ede3d2'
     }
   }
@@ -247,30 +247,56 @@ export async function renderShareCardCanvas({
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  // Moldura externa + filete interno
-  ctx.strokeStyle = palette.borderOuter;
-  ctx.lineWidth = 22;
-  ctx.strokeRect(11, 11, W - 22, H - 22);
+  // Moldura editorial fina (estética de prancha/pôster)
   ctx.strokeStyle = palette.borderInner;
+  ctx.lineWidth = 2;
+  ctx.strokeRect(30, 30, W - 60, H - 60);
+  ctx.strokeStyle = palette.borderOuter;
   ctx.lineWidth = 3;
-  ctx.strokeRect(36, 36, W - 72, H - 72);
+  ctx.beginPath();
+  ctx.moveTo(30, 30);
+  ctx.lineTo(W - 30, 30);
+  ctx.stroke();
 
   const pad = 74;
   const innerW = W - pad * 2;
-  let y = isStory ? 116 : 92;
+  let y = isStory ? 116 : 88;
 
-  // Cabeçalho
+  // Emblema cartográfico autoral desenhado em Canvas + wordmark
+  const cx = pad + 14;
+  ctx.save();
+  ctx.strokeStyle = palette.accent;
+  ctx.lineWidth = 2.4;
+  ctx.beginPath();
+  ctx.arc(cx, y, 13, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx, y - 9);
+  ctx.lineTo(cx, y + 9);
+  ctx.moveTo(cx - 9, y);
+  ctx.lineTo(cx + 9, y);
+  ctx.stroke();
   ctx.fillStyle = palette.accent;
-  ctx.font = '800 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.beginPath();
+  ctx.moveTo(cx, y - 7);
+  ctx.lineTo(cx + 3.4, y);
+  ctx.lineTo(cx, y + 7);
+  ctx.lineTo(cx - 3.4, y);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+
+  ctx.fillStyle = palette.accent;
+  ctx.font = '700 22px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   ctx.textBaseline = 'middle';
-  ctx.fillText('✦ ATLAS BÍBLICO', pad, y);
+  ctx.fillText('ATLAS BÍBLICO', pad + 40, y);
 
   if (yearLabel) {
     const badgeText = empire ? `${yearLabel} · ${empire}` : yearLabel;
-    ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.font = '600 20px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     const bw = Math.min(480, ctx.measureText(badgeText).width + 36);
     const bx = W - pad - bw;
-    roundRect(ctx, bx, y - 22, bw, 44, 22);
+    roundRect(ctx, bx, y - 20, bw, 40, 20);
     ctx.fillStyle = palette.badgeBg;
     ctx.fill();
     ctx.fillStyle = palette.badgeInk;
@@ -279,11 +305,11 @@ export async function renderShareCardCanvas({
     ctx.textAlign = 'left';
   }
 
-  y += isStory ? 74 : 50;
+  y += isStory ? 70 : 48;
 
-  // Quadro do mapa / linha do tempo
-  const imgH = isStory ? 860 : 450;
-  roundRect(ctx, pad, y, innerW, imgH, 24);
+  // Quadro do mapa / linha do tempo (protagonista)
+  const imgH = isStory ? 900 : 466;
+  roundRect(ctx, pad, y, innerW, imgH, 18);
   ctx.save();
   ctx.clip();
   ctx.fillStyle = palette.mapFallback;
@@ -297,35 +323,35 @@ export async function renderShareCardCanvas({
     ctx.drawImage(svgImg, pad + (innerW - dw) / 2, y + (imgH - dh) / 2, dw, dh);
   } else {
     ctx.fillStyle = palette.muted;
-    ctx.font = '600 28px Georgia, serif';
+    ctx.font = '500 28px "Newsreader", Georgia, serif';
     ctx.textAlign = 'center';
     ctx.fillText('Linha do Tempo & Mapa Sincronizados', W / 2, y + imgH / 2);
     ctx.textAlign = 'left';
   }
   ctx.restore();
-  roundRect(ctx, pad, y, innerW, imgH, 24);
+  roundRect(ctx, pad, y, innerW, imgH, 18);
   ctx.strokeStyle = palette.mapFrame;
-  ctx.lineWidth = 4;
+  ctx.lineWidth = 2;
   ctx.stroke();
 
-  y += imgH + (isStory ? 66 : 44);
+  y += imgH + (isStory ? 62 : 42);
 
-  // Personagem & Local
+  // Personagem & Local (caixa alta editorial)
   if (charName || placeName) {
     ctx.beginPath();
-    ctx.arc(pad + 10, y, 10, 0, Math.PI * 2);
+    ctx.arc(pad + 8, y, 7, 0, Math.PI * 2);
     ctx.fillStyle = accentColor;
     ctx.fill();
     ctx.fillStyle = palette.muted;
-    ctx.font = '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    const meta = [charName, placeName].filter(Boolean).join(' · ');
-    ctx.fillText(meta, pad + 32, y, innerW - 32);
-    y += isStory ? 64 : 46;
+    ctx.font = '700 21px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    const meta = [charName, placeName].filter(Boolean).join('  ·  ').toUpperCase();
+    ctx.fillText(meta, pad + 26, y, innerW - 26);
+    y += isStory ? 54 : 38;
   }
 
-  // Título
+  // Título em serifa editorial
   ctx.fillStyle = palette.ink;
-  ctx.font = isStory ? '700 62px Georgia, "Times New Roman", serif' : '700 48px Georgia, "Times New Roman", serif';
+  ctx.font = isStory ? '600 64px "Newsreader", Georgia, "Times New Roman", serif' : '600 50px "Newsreader", Georgia, "Times New Roman", serif';
   ctx.textBaseline = 'top';
   const titleLines = wrapText(ctx, title, innerW, 2);
   for (const line of titleLines) {
@@ -337,20 +363,20 @@ export async function renderShareCardCanvas({
   // Descrição
   if (desc) {
     ctx.fillStyle = palette.desc;
-    ctx.font = isStory ? '400 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' : '400 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.font = isStory ? '400 31px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' : '400 25px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     const descLines = wrapText(ctx, desc, innerW, isStory ? 4 : 3);
     for (const line of descLines) {
       ctx.fillText(line, pad, y);
-      y += isStory ? 44 : 36;
+      y += isStory ? 44 : 35;
     }
     y += isStory ? 20 : 12;
   }
 
-  // Equivalência brasileira de distância
+  // Equivalência brasileira de distância (com travessão editorial)
   if (distanceText) {
     ctx.fillStyle = palette.distance;
-    ctx.font = isStory ? '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' : '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-    const dLines = wrapText(ctx, `↔ ${distanceText}`, innerW, 2);
+    ctx.font = isStory ? '600 25px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' : '600 21px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    const dLines = wrapText(ctx, `— ${distanceText}`, innerW, 2);
     for (const line of dLines) {
       ctx.fillText(line, pad, y);
       y += isStory ? 34 : 28;
@@ -358,41 +384,48 @@ export async function renderShareCardCanvas({
     y += 14;
   }
 
-  // Referência bíblica em pílula
+  // Referência bíblica sóbria (sem emoji)
   if (ref) {
-    ctx.font = isStory ? '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' : '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.font = isStory ? '600 24px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif' : '600 20px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.textBaseline = 'middle';
-    const refText = `📖 ${ref}`;
-    const rw = Math.min(innerW, ctx.measureText(refText).width + 40);
-    const rh = isStory ? 54 : 46;
-    roundRect(ctx, pad, y, rw, rh, rh / 2);
+    const rw = Math.min(innerW, ctx.measureText(ref).width + 38);
+    const rh = isStory ? 50 : 42;
+    roundRect(ctx, pad, y, rw, rh, 8);
     ctx.fillStyle = palette.refBg;
     ctx.fill();
     ctx.strokeStyle = palette.refStroke;
-    ctx.lineWidth = 2.5;
+    ctx.lineWidth = 1.5;
     ctx.stroke();
     ctx.fillStyle = palette.refInk;
-    ctx.fillText(refText, pad + 20, y + rh / 2, rw - 40);
+    ctx.fillText(ref, pad + 19, y + rh / 2, rw - 38);
   }
 
-  // Rodapé discreto
+  // Rodapé limpo (sem URL técnica local)
   const footY = H - 68;
   ctx.strokeStyle = palette.footerLine;
-  ctx.lineWidth = 2;
+  ctx.lineWidth = 1.5;
   ctx.beginPath();
-  ctx.moveTo(pad, footY - 32);
-  ctx.lineTo(W - pad, footY - 32);
+  ctx.moveTo(pad, footY - 30);
+  ctx.lineTo(W - pad, footY - 30);
   ctx.stroke();
 
   ctx.textBaseline = 'middle';
   ctx.fillStyle = palette.footerMuted;
-  ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.fillText('Explore interativo · 100% gratuito e offline', pad, footY);
+  ctx.font = '500 20px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.fillText('Cartografia & Cronologia Bíblica', pad, footY);
+
+  const cleanedUrl = String(siteUrl || '')
+    .replace(/^https?:\/\//i, '')
+    .split('#')[0]
+    .split('?')[0]
+    .replace(/\/index\.html$/i, '')
+    .replace(/\/$/, '');
+  const isLocalHost = /^(localhost|127\.0\.0\.1|\[::1\]|0\.0\.0\.0)(:\d+)?(\/|$)/i.test(cleanedUrl);
+  const displayUrl = (!cleanedUrl || isLocalHost) ? 'Gratuito e Offline' : cleanedUrl;
 
   ctx.fillStyle = palette.accent;
-  ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+  ctx.font = '600 20px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
   ctx.textAlign = 'right';
-  const displayUrl = siteUrl ? siteUrl.replace(/^https?:\/\//, '').split('#')[0] : 'Atlas Bíblico';
   ctx.fillText(displayUrl, W - pad, footY, 440);
   ctx.textAlign = 'left';
 

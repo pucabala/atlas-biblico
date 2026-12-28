@@ -28,6 +28,16 @@ import {
 import { createProgressStore } from './progress.js';
 import { compareCharacters } from './compare.js';
 import { renderQrSvg } from './qr-svg.js';
+import { iconSvg } from './icons.js';
+
+const BADGE_ICON_MAP = {
+  first_step: 'compass',
+  twelve_apostles: 'users',
+  exodus_walker: 'scroll',
+  paul_tracker: 'ship',
+  world_traveler: 'globe',
+  quiz_champion: 'trophy'
+};
 
 // ======================== UTILITÁRIOS ========================
 const $ = (id) => document.getElementById(id);
@@ -80,7 +90,7 @@ function applyTheme(theme, persist = false) {
   document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
   const btn = $('btn-theme');
   if (btn) {
-    btn.textContent = isDark ? '☀' : '☾';
+    btn.innerHTML = iconSvg(isDark ? 'sun' : 'moon', 16);
     btn.setAttribute('aria-pressed', String(isDark));
     btn.title = isDark ? 'Tema claro editorial' : 'Tema escuro devocional';
     btn.setAttribute('aria-label', isDark ? 'Alternar para tema claro' : 'Alternar para tema escuro');
@@ -255,7 +265,7 @@ let quizSession = null;
 function notifyNewBadges(badges) {
   if (!badges?.length) return;
   renderProgressPanel();
-  showToast(`🏅 Selo desbloqueado: ${badges[0].title}!`);
+  showToast(`Selo desbloqueado: ${badges[0].title}`);
 }
 
 function renderProgressPanel() {
@@ -274,7 +284,7 @@ function renderProgressPanel() {
     <div class="badges-grid">
       ${summary.badges.map(b => `
         <div class="badge-card ${b.unlocked ? 'is-unlocked' : ''}" title="${escapeHtml(b.desc)}">
-          <span class="badge-icon" aria-hidden="true">${b.icon}</span>
+          <span class="badge-icon" aria-hidden="true">${iconSvg(BADGE_ICON_MAP[b.id] || 'compass', 15)}</span>
           <div><strong>${escapeHtml(b.title)}</strong><span>${escapeHtml(b.desc)}</span></div>
         </div>
       `).join('')}
@@ -526,12 +536,19 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
         return;
       }
       const sample = visibleEvents.slice(0, 6);
+      const testamentLabel = state.testament === 'ot' ? 'Antigo Testamento' : (state.testament === 'nt' ? 'Novo Testamento' : 'Bíblia Completa');
+      const activeEra = ERAS[state.testament].find(e => e.id === state.eraId);
+      const sceneTitle = activeEra ? activeEra.label : `${formatYear(state.domainMin)} — ${formatYear(state.domainMax)}`;
       body.innerHTML = `
-        <p class="detail-desc">Toque em qualquer ponto na <strong>Linha do Tempo</strong> ou no <strong>Mapa</strong> — ou clique em <strong>Próximo →</strong> acima para percorrer os eventos em sequência.</p>
-        <div style="margin-bottom:10px;">
-          <button type="button" class="btn btn-xs btn-accent" id="btn-open-card">Gerar Card PNG</button>
+        <div class="scene-intro-card">
+          <div class="scene-intro-eyebrow">${escapeHtml(testamentLabel)}</div>
+          <h3 class="scene-intro-title">${escapeHtml(sceneTitle)}</h3>
+          <p class="scene-intro-meta">${escapeHtml(formatYear(state.currentYear))} · ${escapeHtml(getEmpireForYear(state.currentYear))} · ${visibleChars.length} personagens · ${visibleEvents.length} marcos</p>
+          <div class="scene-intro-actions">
+            <button type="button" class="btn btn-xs" id="btn-open-card">${iconSvg('image', 13)}<span>Criar imagem</span></button>
+          </div>
         </div>
-        <div class="section-mini-title">Destaques na cena atual (${visibleEvents.length} marcos)</div>
+        <div class="section-mini-title">Destaques do recorte</div>
         ${sample.map(item => `
           <button type="button" class="list-item" data-jump-ev="${escapeHtml(item.key)}">
             <div class="list-item-top">
@@ -569,7 +586,7 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
     const activeVer = BIBLE_VERSIONS.find(v => v.id === bibleVersionId) || BIBLE_VERSIONS[0];
     const bibleLinksHtml = bibleLinks.length
       ? `<div class="bible-links-row" aria-label="Ler passagem na Bíblia YouVersion">
-          ${bibleLinks.map(link => `<a class="bible-link-chip" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">📖 Ler ${escapeHtml(link.label)} (${escapeHtml(activeVer.code)}) ↗</a>`).join('')}
+          ${bibleLinks.map(link => `<a class="bible-link-chip" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">${iconSvg('book', 13)}<span>Ler ${escapeHtml(link.label)} (${escapeHtml(activeVer.code)})</span></a>`).join('')}
         </div>`
       : '';
 
@@ -619,7 +636,7 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
       </div>
       ${bibleLinksHtml}
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-        <button type="button" class="btn btn-xs btn-accent" id="btn-open-card">Gerar Card PNG</button>
+        <button type="button" class="btn btn-xs" id="btn-open-card">${iconSvg('image', 13)}<span>Criar imagem</span></button>
         <button type="button" class="btn btn-xs" id="btn-toggle-spotlight">
           ${state.spotlightCharId === ch.id ? 'Remover foco de ' + escapeHtml(ch.short) : 'Destacar só ' + escapeHtml(ch.short)}
         </button>
@@ -1305,7 +1322,7 @@ function togglePlayback() {
     return;
   }
   state.playing = true;
-  $('btn-play').textContent = '⏸ Pausar';
+  $('btn-play').innerHTML = `${iconSvg('pause', 13)}<span>Pausar</span>`;
   const span = Math.max(1, state.domainMax - state.domainMin);
   const stepYear = Math.max(1, Math.round(span / 160));
   if (state.currentYear >= state.domainMax) state.currentYear = state.domainMin;
@@ -1330,7 +1347,7 @@ function stopPlayback() {
   state.playing = false;
   if (playTimer) clearTimeout(playTimer);
   playTimer = null;
-  $('btn-play').textContent = '▶ Play';
+  $('btn-play').innerHTML = `${iconSvg('play', 13)}<span>Play</span>`;
 }
 
 // ======================== DEEP-LINK (URL HASH) ========================
@@ -1603,7 +1620,7 @@ function handleQuizAnswer(selectedIdx) {
   const fb = $('quiz-feedback');
   const isLast = quizSession.idx >= quizSession.questions.length - 1;
   fb.innerHTML = `
-    <p><strong>${ok ? 'Acertou! 🎉' : 'Quase lá!'}</strong> ${escapeHtml(q.explanation)}</p>
+    <p><strong>${ok ? 'Correto.' : 'Quase lá.'}</strong> ${escapeHtml(q.explanation)}</p>
     <div class="quiz-fb-actions">
       ${q.eventKey ? '<button type="button" class="btn btn-xs" id="btn-quiz-see">Ver no mapa</button>' : ''}
       <button type="button" class="btn btn-xs btn-accent" id="btn-quiz-next">${isLast ? 'Ver resultado →' : 'Próxima →'}</button>
@@ -1663,7 +1680,7 @@ function renderQuizSummary(entry, dateKey, isPractice) {
     <div class="quiz-summary">
       <div class="quiz-score">${entry.score} / ${entry.total}</div>
       <div class="quiz-emojis" aria-label="Resultado">${emojis}</div>
-      <p class="quiz-meta">⏱️ ${entry.elapsedSec}s${isPractice ? ' · Modo Treino' : ` · 🔥 Sequência: ${streak} ${streak === 1 ? 'dia' : 'dias'}`}</p>
+      <p class="quiz-meta">${iconSvg('clock', 13)} ${entry.elapsedSec}s${isPractice ? ' · Modo Treino' : ` · ${iconSvg('flame', 13)} Sequência: ${streak} ${streak === 1 ? 'dia' : 'dias'}`}</p>
       <div class="quiz-summary-actions">
         <button type="button" class="btn btn-accent" id="btn-quiz-share">Compartilhar no WhatsApp</button>
         <button type="button" class="btn" id="btn-quiz-practice">Jogar novamente (treino)</button>
@@ -1706,7 +1723,7 @@ export function runAtlasSelfAudit() {
 
   const badge = $('audit-badge');
   if (badge) {
-    badge.textContent = `Integridade: ${result.passed}/${result.total} ${result.ok ? 'OK' : 'ATENÇÃO'}`;
+    badge.textContent = `Verificação de dados · ${result.passed}/${result.total}${result.ok ? '' : ' (atenção)'}`;
     badge.classList.toggle('is-warn', !result.ok);
   }
   return result;

@@ -117,6 +117,13 @@ export class AtlasMapView {
     el('stop', { offset: '0%', style: 'stop-color: var(--map-sea-1)' }, seaGrad);
     el('stop', { offset: '100%', style: 'stop-color: var(--map-sea-2)' }, seaGrad);
 
+    const vignette = el('radialGradient', { id: 'atlas-vignette', cx: '50%', cy: '50%', r: '72%' }, defs);
+    el('stop', { offset: '62%', 'stop-color': '#1a140e', 'stop-opacity': '0' }, vignette);
+    el('stop', { offset: '100%', 'stop-color': '#1a140e', 'stop-opacity': '0.11' }, vignette);
+
+    const shadow = el('filter', { id: 'marker-shadow', x: '-40%', y: '-40%', width: '180%', height: '180%' }, defs);
+    el('feDropShadow', { dx: '0', dy: '1.4', stdDeviation: '1.6', 'flood-color': '#120d08', 'flood-opacity': '0.24' }, shadow);
+
     el('rect', { x: 0, y: 0, width: '100%', height: '100%', fill: 'url(#atlas-sea-grad)' }, this.svg);
 
     // CAMADA 1: #map-geo — recebe translate(tx,ty) scale(k) com non-scaling-stroke
@@ -125,21 +132,24 @@ export class AtlasMapView {
 
     // CAMADA 2: #map-overlay — SEM scale! Todos os pontos são projetados em pixels CSS reais
     this.gOverlay = el('g', { id: 'map-overlay' }, this.svg);
+
+    // Vinheta cartográfica sutil nas bordas da prancha
+    el('rect', { x: 0, y: 0, width: '100%', height: '100%', fill: 'url(#atlas-vignette)', 'pointer-events': 'none' }, this.svg);
   }
 
   _buildGeoBase() {
     const g = this.gGeo;
     // Grade geográfica sutil
     const gGrid = el('g', { class: 'map-grid' }, g);
-    for (let lng = 10; lng <= 50; lng += 5) {
-      const [x1, y1] = lonLatToWorld(lng, WORLD_MIN_LAT);
-      const [x2, y2] = lonLatToWorld(lng, WORLD_MAX_LAT);
-      el('line', { x1, y1, x2, y2, stroke: 'var(--map-grid)', 'stroke-width': 0.7, 'stroke-opacity': 0.45, 'vector-effect': 'non-scaling-stroke' }, gGrid);
+    for (let lng = -5; lng <= 65; lng += 5) {
+      const [x1, y1] = lonLatToWorld(lng, 12);
+      const [x2, y2] = lonLatToWorld(lng, 56);
+      el('line', { x1, y1, x2, y2, stroke: 'var(--map-grid)', 'stroke-width': 0.6, 'stroke-opacity': 0.26, 'vector-effect': 'non-scaling-stroke' }, gGrid);
     }
-    for (let lat = 26; lat <= 44; lat += 4) {
-      const [x1, y1] = lonLatToWorld(WORLD_MIN_LNG, lat);
-      const [x2, y2] = lonLatToWorld(WORLD_MAX_LNG, lat);
-      el('line', { x1, y1, x2, y2, stroke: 'var(--map-grid)', 'stroke-width': 0.7, 'stroke-opacity': 0.45, 'vector-effect': 'non-scaling-stroke' }, gGrid);
+    for (let lat = 14; lat <= 54; lat += 4) {
+      const [x1, y1] = lonLatToWorld(-8, lat);
+      const [x2, y2] = lonLatToWorld(68, lat);
+      el('line', { x1, y1, x2, y2, stroke: 'var(--map-grid)', 'stroke-width': 0.6, 'stroke-opacity': 0.26, 'vector-effect': 'non-scaling-stroke' }, gGrid);
     }
 
     const polyToPath = (pts) => pts.map(([lng, lat], i) => {
@@ -147,12 +157,18 @@ export class AtlasMapView {
       return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
     }).join(' ') + ' Z';
 
-    // Halo costeiro externo suave
+    // Batimetria costeira dupla (aparência de prancha cartográfica impressa)
     const gHalo = el('g', { class: 'map-coast-halo' }, g);
     for (const poly of [...GEO_LAND, ...GEO_ISLANDS]) {
+      const pd = polyToPath(poly);
       el('path', {
-        d: polyToPath(poly), fill: 'none',
-        stroke: 'var(--map-coast-halo)', 'stroke-width': 5, 'stroke-linejoin': 'round',
+        d: pd, fill: 'none',
+        stroke: 'var(--map-coast-halo)', 'stroke-width': 11, 'stroke-opacity': 0.28, 'stroke-linejoin': 'round',
+        'vector-effect': 'non-scaling-stroke'
+      }, gHalo);
+      el('path', {
+        d: pd, fill: 'none',
+        stroke: 'var(--map-coast-halo)', 'stroke-width': 4.2, 'stroke-opacity': 0.56, 'stroke-linejoin': 'round',
         'vector-effect': 'non-scaling-stroke'
       }, gHalo);
     }
@@ -485,9 +501,48 @@ export class AtlasMapView {
       }
     }
 
-    // 3) Cidades com filtro anti-colisão de rótulos (em pixels reais!)
-    const gCities = el('g', { id: 'map-cities' }, g);
+    // Pré-calcular hubs ativos dos personagens para evitar que rótulos de cidades colidam com marcadores
+    const focusedEv = selectedEventKey ? visibleEvents.find(e => e.key === selectedEventKey) : null;
+    const hubs = new Map();
+    for (const ch of visibleChars) {
+      const evs = (eventsByChar.get(ch.id) || []).slice().sort((a, b) => a.year - b.year);
+      if (!evs.length) continue;
+
+      let activeEv = null;
+      const selectedEv = evs.find(e => e.key === selectedEventKey);
+      if (selectedEv && Math.round(selectedEv.year) === Math.round(currentYear)) {
+        activeEv = selectedEv;
+      } else if (focusedEv && Math.round(focusedEv.year) === Math.round(currentYear)) {
+        activeEv = evs.find(e => e.year === focusedEv.year && e.subplace === focusedEv.subplace) || null;
+      }
+      if (!activeEv) {
+        for (const ev of evs) {
+          if (ev.year <= currentYear) activeEv = ev;
+        }
+        if (!activeEv && routeMode === 'full') activeEv = evs[0];
+      }
+      if (!activeEv) continue;
+
+      const sp = SUBPLACES[activeEv.subplace];
+      if (!sp) continue;
+      if (!hubs.has(activeEv.subplace)) hubs.set(activeEv.subplace, []);
+      hubs.get(activeEv.subplace).push({ ch, ev: activeEv, sp });
+    }
+
     const placedBoxes = [];
+    const maxPerHub = this.k < 2.2 ? 5 : 10;
+    for (const [subKey, items] of hubs.entries()) {
+      const sp = items[0].sp;
+      const [hx, hy] = this.lonLatToScreen(sp.lng, sp.lat);
+      if (hx < -60 || hx > width + 60 || hy < -60 || hy > height + 60) continue;
+      const isExpanded = this.expandedClusterKey === subKey;
+      const count = Math.min(items.length, isExpanded ? items.length : maxPerHub);
+      const padR = count === 1 ? 15 : Math.min(58, 29 + count * 3.6);
+      placedBoxes.push({ x1: hx - padR, y1: hy - padR, x2: hx + padR, y2: hy + padR });
+    }
+
+    // 3) Cidades com filtro anti-colisão de rótulos (em pixels reais, evitando marcadores ativos)
+    const gCities = el('g', { id: 'map-cities' }, g);
     const subplaceEntries = Array.from(usedSubplaces)
       .map(key => ({ key, sp: SUBPLACES[key] }))
       .filter(item => item.sp)
@@ -610,37 +665,7 @@ export class AtlasMapView {
     }
 
     // 4) Posição atual dos personagens no ano do Scrubber + espalhamento radial & cluster +N
-    const focusedEv = selectedEventKey ? visibleEvents.find(e => e.key === selectedEventKey) : null;
-    const hubs = new Map();
-    for (const ch of visibleChars) {
-      const evs = (eventsByChar.get(ch.id) || []).slice().sort((a, b) => a.year - b.year);
-      if (!evs.length) continue;
-
-      // Encontrar evento mais recente <= currentYear (ou o selecionado / co-localizado no mesmo ano e sublocal)
-      let activeEv = null;
-      const selectedEv = evs.find(e => e.key === selectedEventKey);
-      if (selectedEv && Math.round(selectedEv.year) === Math.round(currentYear)) {
-        activeEv = selectedEv;
-      } else if (focusedEv && Math.round(focusedEv.year) === Math.round(currentYear)) {
-        activeEv = evs.find(e => e.year === focusedEv.year && e.subplace === focusedEv.subplace) || null;
-      }
-      if (!activeEv) {
-        for (const ev of evs) {
-          if (ev.year <= currentYear) activeEv = ev;
-        }
-        // No modo "Rota completa", se o personagem ainda não começou mas está em filtro de cena curta, mostra o primeiro marco suavizado
-        if (!activeEv && routeMode === 'full') activeEv = evs[0];
-      }
-      if (!activeEv) continue;
-
-      const sp = SUBPLACES[activeEv.subplace];
-      if (!sp) continue;
-      if (!hubs.has(activeEv.subplace)) hubs.set(activeEv.subplace, []);
-      hubs.get(activeEv.subplace).push({ ch, ev: activeEv, sp });
-    }
-
     const gMarkers = el('g', { id: 'map-markers' }, g);
-    const maxPerHub = this.k < 2.2 ? 5 : 10;
 
     for (const [subKey, items] of hubs.entries()) {
       const sp = items[0].sp;
@@ -695,14 +720,14 @@ export class AtlasMapView {
         }
 
         if (markerStyle === 'dots') {
-          el('circle', { cx: mx, cy: my, r: isSelected ? 7 : 5.5, fill: item.ch.color, stroke: '#ffffff', 'stroke-width': 2 }, gM);
+          el('circle', { cx: mx, cy: my, r: isSelected ? 7 : 5.5, fill: item.ch.color, stroke: '#ffffff', 'stroke-width': 1.6, filter: 'url(#marker-shadow)' }, gM);
         } else if (markerStyle === 'initials') {
-          el('circle', { cx: mx, cy: my, r: 11, fill: item.ch.color, stroke: '#ffffff', 'stroke-width': 2 }, gM);
+          el('circle', { cx: mx, cy: my, r: 11, fill: item.ch.color, stroke: '#ffffff', 'stroke-width': 1.6, filter: 'url(#marker-shadow)' }, gM);
           const txt = el('text', { x: mx, y: my + 3.5, 'text-anchor': 'middle', class: 'marker-initials' }, gM);
           txt.textContent = item.ch.initials;
         } else {
           // Padrão: Ícones vetoriais (24px fixo em pixels CSS)
-          el('circle', { cx: mx, cy: my, r: 12, fill: item.ch.color, stroke: '#ffffff', 'stroke-width': 2 }, gM);
+          el('circle', { cx: mx, cy: my, r: 12, fill: item.ch.color, stroke: '#ffffff', 'stroke-width': 1.6, filter: 'url(#marker-shadow)' }, gM);
           const iconPath = ROLE_ICONS[item.ch.icon] || ROLE_ICONS.scroll;
           el('path', {
             d: iconPath, fill: '#ffffff',
@@ -749,13 +774,15 @@ export class AtlasMapView {
       }
     }
 
-    // 5) Rosa dos ventos discreta no canto inferior direito (em pixels fixos)
+    // 5) Rosa dos ventos cartográfica fina de 4 pontas no canto inferior direito
     const rx = width - 30, ry = height - 30;
-    const gRose = el('g', { class: 'compass-rose', 'pointer-events': 'none', opacity: 0.55 }, g);
-    el('circle', { cx: rx, cy: ry, r: 14, fill: 'var(--tl-bg)', 'fill-opacity': 0.78, stroke: '#8c7d68', 'stroke-width': 1 }, gRose);
-    el('path', { d: `M ${rx} ${ry - 10} L ${rx + 3.5} ${ry} L ${rx} ${ry - 2} L ${rx - 3.5} ${ry} Z`, fill: '#9a3412' }, gRose);
-    el('path', { d: `M ${rx} ${ry + 10} L ${rx + 3.5} ${ry} L ${rx} ${ry + 2} L ${rx - 3.5} ${ry} Z`, fill: '#8c7d68' }, gRose);
-    const nTxt = el('text', { x: rx, y: ry - 15, 'text-anchor': 'middle', class: 'compass-n' }, gRose);
+    const gRose = el('g', { class: 'compass-rose', 'pointer-events': 'none', opacity: 0.62 }, g);
+    el('circle', { cx: rx, cy: ry, r: 14, fill: 'var(--tl-bg)', 'fill-opacity': 0.78, stroke: '#8c7d68', 'stroke-width': 0.9 }, gRose);
+    el('line', { x1: rx - 9.5, y1: ry, x2: rx + 9.5, y2: ry, stroke: '#8c7d68', 'stroke-width': 0.8 }, gRose);
+    el('path', { d: `M ${rx} ${ry - 10.5} L ${rx + 3} ${ry} L ${rx} ${ry - 1.8} L ${rx - 3} ${ry} Z`, fill: '#8c2f14' }, gRose);
+    el('path', { d: `M ${rx} ${ry + 10.5} L ${rx + 3} ${ry} L ${rx} ${ry + 1.8} L ${rx - 3} ${ry} Z`, fill: '#8c7d68' }, gRose);
+    el('circle', { cx: rx, cy: ry, r: 1.5, fill: 'var(--tl-bg)', stroke: '#8c7d68', 'stroke-width': 0.8 }, gRose);
+    const nTxt = el('text', { x: rx, y: ry - 16, 'text-anchor': 'middle', class: 'compass-n' }, gRose);
     nTxt.textContent = 'N';
   }
 }

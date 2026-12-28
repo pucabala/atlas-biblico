@@ -38,6 +38,9 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -45,10 +48,17 @@
     <!-- CABEÇALHO PRINCIPAL -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark" aria-hidden="true">✦</div>
+        <div class="brand-mark" aria-hidden="true">
+          <svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.2"/>
+            <path d="M12 4.6v14.8M4.6 12h14.8"/>
+            <path d="M12 6.8l2.1 5.2-2.1 5.2-2.1-5.2z" fill="currentColor" fill-opacity="0.26"/>
+            <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
         <div class="brand-text">
           <h1>Atlas Bíblico</h1>
-          <span class="brand-sub">65 personagens · Linha &amp; Mapa sincronizados</span>
+          <span class="brand-sub">Cartografia &amp; Cronologia · 65 personagens</span>
         </div>
       </div>
 
@@ -68,14 +78,27 @@
         <div class="topbar-actions">
           <button type="button" class="btn" id="btn-quiz" title="Desafio Diário Bíblico">Desafio</button>
           <button type="button" class="btn btn-accent" id="btn-tours" title="Histórias guiadas passo a passo">Roteiros</button>
-          <button type="button" class="btn" id="btn-filters" title="Abrir filtros combináveis (atalho /)">
-            Filtrar <span class="badge" id="filter-badge" hidden>0</span>
+          <button type="button" class="btn" id="btn-filters" title="Abrir filtros (atalho /)">
+            Filtros <span class="badge" id="filter-badge" hidden>0</span>
           </button>
-          <button type="button" class="btn btn-icon" id="btn-theme" title="Tema escuro devocional" aria-label="Alternar tema escuro" aria-pressed="false">☾</button>
-          <button type="button" class="btn btn-icon" id="btn-projection" title="Modo Projeção / Telão (EBD e Culto)" aria-label="Ativar modo projeção" aria-pressed="false">⛶</button>
-          <button type="button" class="btn btn-icon" id="btn-install" title="Instalar aplicativo" aria-label="Instalar aplicativo" hidden>⬇</button>
-          <button type="button" class="btn btn-icon" id="btn-share" title="Copiar link desta cena" aria-label="Compartilhar cena">↗</button>
-          <button type="button" class="btn btn-icon" id="btn-legend" title="Legenda rápida" aria-label="Abrir legenda rápida">?</button>
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <div class="topbar-utils">
+            <button type="button" class="btn btn-icon btn-ghost-icon" id="btn-theme" title="Tema escuro devocional" aria-label="Alternar tema escuro" aria-pressed="false">
+              <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.3A8.2 8.2 0 1 1 9.7 3.8a6.6 6.6 0 0 0 10.5 10.5z"/></svg>
+            </button>
+            <button type="button" class="btn btn-icon btn-ghost-icon" id="btn-projection" title="Modo Projeção / Telão (EBD e Culto)" aria-label="Ativar modo projeção" aria-pressed="false">
+              <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.8"/><path d="M12 16v4M8.5 20h7"/></svg>
+            </button>
+            <button type="button" class="btn btn-icon btn-ghost-icon" id="btn-install" title="Instalar aplicativo" aria-label="Instalar aplicativo" hidden>
+              <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11.5L12 16l4.5-4.5"/><path d="M5 19.5h14"/></svg>
+            </button>
+            <button type="button" class="btn btn-icon btn-ghost-icon" id="btn-share" title="Copiar link desta cena" aria-label="Compartilhar cena">
+              <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M21 3l-8.5 8.5"/><path d="M19 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>
+            </button>
+            <button type="button" class="btn btn-icon btn-ghost-icon" id="btn-legend" title="Guia de leitura" aria-label="Abrir legenda rápida">
+              <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.7.9c0 1.7-2.3 2.2-2.3 3.6"/><circle cx="12" cy="17.2" r="0.7" fill="currentColor" stroke="none"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </header>
@@ -97,15 +120,15 @@
       <button type="button" class="link-btn" id="btn-clear-tags">Limpar filtros</button>
     </div>
 
-    <!-- CARTÃO DISPENSÁVEL "VOCÊ SABIA?" -->
+    <!-- NOTA EDITORIAL DISCRETA -->
     <div class="dyk-bar" id="dyk-bar">
       <div class="dyk-content">
-        <span class="dyk-pill">Você sabia?</span>
+        <span class="dyk-pill">Nota histórica</span>
         <span class="dyk-text" id="dyk-text" aria-live="polite" aria-atomic="true"></span>
       </div>
       <div class="dyk-actions">
-        <button type="button" class="btn btn-xs btn-accent" id="dyk-go">Ver no mapa</button>
-        <button type="button" class="btn btn-xs" id="dyk-next" title="Próxima curiosidade">Outra</button>
+        <button type="button" class="link-btn" id="dyk-go">Ver no mapa →</button>
+        <button type="button" class="link-btn link-muted" id="dyk-next" title="Próxima nota">Outra</button>
         <button type="button" class="btn btn-xs btn-ghost" id="dyk-close" aria-label="Fechar aviso">×</button>
       </div>
     </div>
@@ -138,7 +161,9 @@
           <svg id="timeline-svg" role="group" aria-label="Linha do tempo interativa. Use Tab para percorrer eventos e Enter para selecionar."></svg>
           <div class="empty-state" id="empty-state" role="status" aria-live="polite" hidden>
             <div class="empty-card">
-              <div class="empty-icon">🧭</div>
+              <div class="empty-icon" aria-hidden="true">
+                <svg class="ui-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.4 13.4 8.2 15.8 10.6 10.6 15.8 8.2"/></svg>
+              </div>
               <h3>Nenhum marco combina com esses filtros</h3>
               <p>Tente ampliar o Testamento, incluir tradição histórica ou remover um dos filtros combinados.</p>
               <button type="button" class="btn btn-accent" id="btn-empty-clear">Limpar filtros</button>
@@ -222,7 +247,10 @@
 
     <!-- RODAPÉ: SCRUBBER TEMPORAL ANIMADO -->
     <footer class="scrubber-bar">
-      <button type="button" class="btn btn-accent btn-play" id="btn-play" title="Play / Pause (Espaço)">▶ Play</button>
+      <button type="button" class="btn btn-accent btn-play" id="btn-play" title="Play / Pause (Espaço)">
+        <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><polygon points="7.5 5.2 18.5 12 7.5 18.8 7.5 5.2" fill="currentColor"/></svg>
+        <span>Play</span>
+      </button>
       <button type="button" class="btn btn-xs" id="btn-speed" title="Velocidade da animação">1x</button>
       <div class="scrubber-slider-wrap">
         <input type="range" id="year-slider" min="-2600" max="98" step="1" value="30" aria-label="Ano no Scrubber Temporal" />
@@ -239,8 +267,8 @@
   <aside class="filter-drawer" id="filter-drawer" role="dialog" aria-modal="true" aria-labelledby="filter-drawer-title" hidden>
     <div class="drawer-head">
       <div>
-        <h2 id="filter-drawer-title">Filtros Inteligentes</h2>
-        <span class="drawer-sub">Combináveis em tempo real · Atalho /</span>
+        <h2 id="filter-drawer-title">Explorar &amp; Filtrar</h2>
+        <span class="drawer-sub">Combine recortes ou pressione / para buscar</span>
       </div>
       <div class="drawer-head-actions">
         <button type="button" class="link-btn" id="btn-clear-all">Limpar</button>
@@ -249,18 +277,18 @@
     </div>
 
     <div class="drawer-scroll">
-      <!-- Acordeão 1: Omnibox -->
+      <!-- Acordeão 1: Busca -->
       <details class="acc" open>
-        <summary>Busca Rápida (Omnibox)</summary>
+        <summary>Buscar na Bíblia</summary>
         <div class="acc-body">
-          <input type="search" id="omnibox-input" class="input" aria-label="Buscar personagem, cidade, livro ou evento" placeholder="Buscar personagem, cidade, livro ou evento..." autocomplete="off" />
+          <input type="search" id="omnibox-input" class="input" aria-label="Buscar personagem, cidade, livro ou evento" placeholder="Personagem, cidade, livro ou capítulo (ex.: Atos 16)..." autocomplete="off" />
           <div class="omnibox-results" id="omnibox-results" hidden></div>
         </div>
       </details>
 
-      <!-- Acordeão 2: Fonte & Presets -->
+      <!-- Acordeão 2: Fontes & Cenas Prontas -->
       <details class="acc" open>
-        <summary>Fonte Histórica &amp; Presets</summary>
+        <summary>Fontes &amp; Cenas Prontas</summary>
         <div class="acc-body">
           <label class="toggle-row">
             <input type="checkbox" id="tradition-toggle" checked />
@@ -317,7 +345,10 @@
           <div class="field-label">Região Geográfica</div>
           <div class="chip-grid" id="region-chips" role="group" aria-label="Filtrar por região"></div>
           <div class="field-label">Sincronismo Bíblico</div>
-          <button type="button" class="btn btn-xs btn-accent" id="btn-open-compare">Comparar: Quem viveu junto?</button>
+          <button type="button" class="btn btn-xs" id="btn-open-compare">
+            <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10l-2.5-2.5M17 17H7l2.5 2.5"/></svg>
+            <span>Comparar: Quem viveu junto?</span>
+          </button>
         </div>
       </details>
       <!-- Acordeão 6: Meu Progresso & Selos -->
@@ -328,8 +359,8 @@
     </div>
 
     <div class="drawer-foot">
-      <button type="button" class="audit-badge" id="audit-badge" title="Ver relatório de autoauditoria anti-regressão">
-        Verificando integridade...
+      <button type="button" class="audit-badge" id="audit-badge" title="Consultar verificação dos dados históricos e geográficos">
+        Verificação de dados…
       </button>
     </div>
   </aside>

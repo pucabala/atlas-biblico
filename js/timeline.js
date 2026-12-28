@@ -334,7 +334,7 @@ export class TimelineView {
       const gEmp = el('g', { class: 'empire-seg', 'data-clickable': '1' }, gEmpires);
       el('rect', {
         x: x1, y: this.margin.top - 24, width: w, height: 20,
-        fill: emp.color, 'fill-opacity': 0.24, stroke: emp.color, 'stroke-opacity': 0.55, 'stroke-width': 1, rx: 3
+        fill: emp.color, 'fill-opacity': 0.22, stroke: emp.color, 'stroke-opacity': 0.45, 'stroke-width': 0.9, rx: 4
       }, gEmp);
       el('title', {}, gEmp).textContent = `${emp.name} (${formatYear(emp.start)} – ${formatYear(emp.end)}): ${emp.desc}`;
       if (w > 44) {
@@ -384,7 +384,7 @@ export class TimelineView {
       }
       el('line', {
         x1: this.margin.left, y1: y, x2: this.margin.left + plotW, y2: y,
-        stroke: isFiltered ? '#b45309' : 'var(--tl-grid)', 'stroke-width': isFiltered ? 1.2 : 0.8
+        stroke: isFiltered ? '#b45309' : 'var(--tl-grid)', 'stroke-opacity': isFiltered ? 0.9 : 0.65, 'stroke-width': isFiltered ? 1.2 : 0.75
       }, gPlot);
     });
 
@@ -398,7 +398,7 @@ export class TimelineView {
       lastTickX = x;
       el('line', {
         x1: x, y1: this.margin.top, x2: x, y2: this.margin.top + plotH,
-        stroke: 'var(--tl-grid-v)', 'stroke-width': 0.8, 'stroke-dasharray': '2 3'
+        stroke: 'var(--tl-grid-v)', 'stroke-opacity': 0.65, 'stroke-width': 0.75, 'stroke-dasharray': '2 3'
       }, gPlot);
       const t = el('text', {
         x, y: this.margin.top + plotH + 17,
@@ -411,10 +411,13 @@ export class TimelineView {
     if (currentYear >= domainMin && currentYear <= domainMax) {
       const cx = xOf(currentYear);
       el('line', {
-        x1: cx, y1: this.margin.top - 4, x2: cx, y2: this.margin.top + plotH + 2,
-        stroke: '#9a3412', 'stroke-width': 1.8, 'stroke-dasharray': '4 3', 'stroke-opacity': 0.78
+        x1: cx, y1: this.margin.top - 1, x2: cx, y2: this.margin.top + plotH + 2,
+        stroke: '#8c2f14', 'stroke-width': 1.5, 'stroke-dasharray': '3 3', 'stroke-opacity': 0.82
       }, gPlot);
-      el('circle', { cx, cy: this.margin.top - 4, r: 4, fill: '#9a3412' }, gPlot);
+      el('polygon', {
+        points: `${cx - 4.5},${this.margin.top - 6.5} ${cx + 4.5},${this.margin.top - 6.5} ${cx},${this.margin.top}`,
+        fill: '#8c2f14'
+      }, gPlot);
     }
 
     // 5b) Marcos opcionais de Contexto Histórico Mundial

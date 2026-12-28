@@ -517,6 +517,18 @@
       );
       sdDoc.querySelector('#btn-close-card').click();
 
+      // 15) Identidade editorial: emblema SVG próprio, ícones SVG no topo e microcopy sem jargão técnico
+      const brandMark = sdDoc.querySelector('.brand-mark');
+      check(Boolean(brandMark?.querySelector('svg')) && !brandMark.textContent.includes('✦'), 'Emblema da marca usa SVG próprio sem ✦');
+      check(
+        Boolean(sdDoc.querySelector('#btn-theme svg')) &&
+        Boolean(sdDoc.querySelector('#btn-projection svg')) &&
+        Boolean(sdDoc.querySelector('#btn-share svg')) &&
+        Boolean(sdDoc.querySelector('#btn-legend svg')),
+        'Controles utilitários da topbar usam ícones SVG lineares'
+      );
+      check(!sdDoc.querySelector('#filter-drawer').textContent.includes('Omnibox'), 'Gaveta de filtros usa linguagem natural sem jargão Omnibox');
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }
