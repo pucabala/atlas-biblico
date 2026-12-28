@@ -40,6 +40,9 @@
       check(doc.querySelector('meta[name="apple-mobile-web-app-capable"]')?.content === 'yes', 'Meta tag iOS standalone configurada');
       check(doc.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href') === './apple-touch-icon.png', 'Ícone Apple Touch PNG configurado');
       check(Boolean(doc.querySelector('#btn-install')?.hidden), 'Botão de instalação PWA presente e inicialmente oculto');
+      check(doc.querySelector('meta[property="og:image"]')?.getAttribute('content') === './og-cover.png', 'Meta tag Open Graph og:image configurada');
+      check(doc.querySelector('meta[name="twitter:card"]')?.content === 'summary_large_image', 'Meta tag Twitter Card configurada');
+      check(Boolean(doc.querySelector('script[type="application/ld+json"]')), 'Schema.org JSON-LD presente');
       check(app.__ATLAS_AUDIT__?.ok, 'Autoauditoria passou');
       check(doc.querySelectorAll('#timeline-svg .tl-node').length > 0, 'Linha do tempo renderizou eventos');
       check(doc.querySelectorAll('#map-svg .route-curve').length > 0, 'Mapa renderizou rotas');
@@ -101,6 +104,15 @@
       doc.querySelector('#btn-ev-next').click();
       const nextEvent = new URLSearchParams(app.location.hash.slice(1)).get('e');
       check(nextEvent && nextEvent !== firstEvent, 'Navegação avançou para outro evento');
+      const bibleLink = doc.querySelector('#panel-body .bible-link-chip');
+      check(Boolean(bibleLink && bibleLink.getAttribute('href')?.startsWith('https://www.bible.com/pt/bible/')), 'Detalhes exibem link direto para o YouVersion');
+      check(Boolean(doc.querySelector('#panel-body .dist-compare')), 'Deslocamento exibe equivalência brasileira de distância');
+      doc.querySelector('#btn-open-card').click();
+      const cardCanvas = doc.querySelector('#share-card-preview');
+      check(!doc.querySelector('#card-modal').hidden && cardCanvas.width === 1080 && cardCanvas.height === 1080, 'Modal de Card PNG abre em 1080x1080');
+      doc.querySelector('#card-format-seg [data-val="story"]').click();
+      check(cardCanvas.width === 1080 && cardCanvas.height === 1920, 'Alternância para Stories redimensiona o Card PNG para 1080x1920');
+      doc.querySelector('#btn-close-card').click();
       doc.querySelector('#btn-share').click();
       const sharedScene = new URLSearchParams(app.location.hash.slice(1));
       check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 65, 'Botão de compartilhar inclui a seleção atual');
@@ -385,6 +397,15 @@
         worldLink.contentDocument.querySelectorAll('#timeline-svg .tl-world-node').length > 0,
         'Deep-link restaura camada de Contexto Histórico Mundial'
       );
+
+      // 8) Busca por capítulo dentro de intervalo na Omnibox
+      regDoc.querySelector('#btn-filters').click();
+      const omniCh = regDoc.querySelector('#omnibox-input');
+      omniCh.value = 'Êxodo 10';
+      omniCh.dispatchEvent(new regWin.Event('input', { bubbles: true }));
+      const exodoHit = Array.from(regDoc.querySelectorAll('[data-omni-ev]'))
+        .find(btn => btn.textContent.includes('Dez Pragas'));
+      check(Boolean(exodoHit), 'Omnibox encontra Êxodo 10 dentro do intervalo Êxodo 7–12');
 
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');

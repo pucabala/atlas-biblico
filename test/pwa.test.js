@@ -29,7 +29,8 @@ test('service worker precaches every app-shell module and data file', async () =
     './icon.svg',
     './icon-192.png',
     './icon-512.png',
-    './apple-touch-icon.png'
+    './apple-touch-icon.png',
+    './og-cover.png'
   ];
 
   for (const dir of ['data', 'js']) {
@@ -53,6 +54,11 @@ test('index exposes PWA install, offline status, and update surfaces', async () 
   assert.match(html, /name="theme-color"/);
   assert.match(html, /name="apple-mobile-web-app-capable"/);
   assert.match(html, /apple-touch-icon\.png/);
+  assert.match(html, /property="og:image" content="\.\/og-cover\.png"/);
+  assert.match(html, /name="twitter:card"/);
+  assert.match(html, /application\/ld\+json/);
+  assert.match(html, /id="bible-version-select"/);
+  assert.match(html, /id="card-modal"/);
   assert.match(html, /id="btn-install"/);
   assert.match(html, /id="pwa-status"/);
   assert.match(html, /id="pwa-update"/);

@@ -159,9 +159,14 @@ test('presets, tours, curiosities, eras, and camera references resolve', () => {
     }
   }
 
+  assert.ok(DID_YOU_KNOW.length >= 20, 'DID_YOU_KNOW must have at least 20 daily items');
   for (const item of DID_YOU_KNOW) {
     assert.ok(CAMERAS[item.camera], `${item.id} must refer to a known camera`);
     assert.ok(CHAR_MAP[item.selectChar], `${item.id} must select a known character`);
+    assert.ok(
+      CHAR_MAP[item.selectChar].events.some(ev => ev.year === item.selectYear),
+      `${item.id} selectChar/selectYear must match an existing event`
+    );
     for (const characterId of item.chars) {
       assert.ok(CHAR_MAP[characterId], `${item.id} must refer to known character ${characterId}`);
     }

@@ -5,6 +5,31 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Atlas Cronológico &amp; Geográfico da Bíblia</title>
   <meta name="description" content="Linha do tempo interativa e mapa histórico sincronizado com 65 personagens do Antigo e Novo Testamento." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:site_name" content="Atlas Bíblico" />
+  <meta property="og:title" content="Atlas Cronológico &amp; Geográfico da Bíblia" />
+  <meta property="og:description" content="Explore 65 personagens (incluindo os 12 Apóstolos), 10 roteiros guiados e mapa vetorial sincronizado com a linha do tempo — gratuito e offline." />
+  <meta property="og:image" content="./og-cover.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Atlas Cronológico e Geográfico da Bíblia com rotas de Roma a Babilônia" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Atlas Cronológico &amp; Geográfico da Bíblia" />
+  <meta name="twitter:description" content="65 personagens, 10 roteiros guiados, 12 Apóstolos na Santa Ceia e Contexto Histórico Mundial — gratuito e offline." />
+  <meta name="twitter:image" content="./og-cover.png" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Atlas Cronológico & Geográfico da Bíblia",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Web",
+      "inLanguage": "pt-BR",
+      "isAccessibleForFree": true,
+      "description": "Linha do tempo interativa e mapa histórico sincronizado com 65 personagens do Antigo e Novo Testamento."
+    }
+  </script>
   <meta name="theme-color" content="#7a3b1f" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -236,6 +261,8 @@
             <strong>Qualidade histórica</strong>
             <p>Os marcos distinguem confirmação textual, tradição extra-bíblica e reconstrução aproximada.</p>
           </div>
+          <label class="field-label" for="bible-version-select">Tradução para leitura (YouVersion)</label>
+          <select id="bible-version-select" class="select"></select>
           <div class="field-label">Cenas prontas</div>
           <div class="chip-grid" id="preset-chips"></div>
         </div>
@@ -326,6 +353,29 @@
         <button type="button" class="btn btn-xs btn-ghost" id="btn-close-audit" aria-label="Fechar relatório de integridade">×</button>
       </div>
       <div id="audit-report"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CARD VISUAL PNG (WHATSAPP / STORIES) -->
+  <div class="modal-wrap" id="card-modal" hidden>
+    <div class="modal-card card-modal-box" role="dialog" aria-modal="true" aria-labelledby="card-modal-title">
+      <div class="popover-head">
+        <strong id="card-modal-title">Card Visual para Compartilhar</strong>
+        <button type="button" class="btn btn-xs btn-ghost" id="btn-close-card" aria-label="Fechar gerador de card">×</button>
+      </div>
+      <div class="card-toolbar">
+        <div class="seg seg-sm" id="card-format-seg" role="group" aria-label="Formato do card">
+          <button type="button" data-val="square" class="is-active">Quadrado 1:1</button>
+          <button type="button" data-val="story">Stories 9:16</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn btn-xs" id="btn-card-download">Baixar PNG</button>
+          <button type="button" class="btn btn-xs btn-accent" id="btn-card-share">Compartilhar imagem</button>
+        </div>
+      </div>
+      <div class="card-preview-wrap">
+        <canvas id="share-card-preview" width="1080" height="1080"></canvas>
+      </div>
     </div>
   </div>
 

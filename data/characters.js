@@ -1090,13 +1090,13 @@ export const TOURS = [
   }
 ];
 
-// Cartões "Você sabia?" (1 clique leva direto à cena no gráfico e no mapa)
+// Cartões "Você sabia?" / Curiosidade do Dia (rotacionam automaticamente pela data)
 export const DID_YOU_KNOW = [
   {
     id: 'dyk_jer_dan',
     text: 'Jeremias e Daniel profetizaram na mesma época (~582 a.C.) — um levado ao Egito, outro na corte da Babilônia.',
     testament: 'ot',
-    chars: ['jeremias', 'daniel'],
+    chars: ['jeremias', 'daniel', 'ezequiel'],
     year: -582,
     camera: 'fertile',
     selectChar: 'daniel',
@@ -1121,5 +1121,175 @@ export const DID_YOU_KNOW = [
     camera: 'holy_land',
     selectChar: 'paulo',
     selectYear: 49
+  },
+  {
+    id: 'dyk_santa_ceia',
+    text: 'Na véspera da cruz (30 d.C.), Jesus reuniu todos os 12 Apóstolos no Cenáculo, no Monte Sião, para instituir a Santa Ceia.',
+    testament: 'nt',
+    chars: ['jesus', 'pedro', 'andre', 'tiago_zebedeu', 'joao_apostolo', 'filipe_apostolo', 'bartolomeu', 'mateus', 'tome', 'tiago_alfeu', 'tadeu', 'simao_zelote', 'judas_iscariotes'],
+    year: 30,
+    camera: 'jerusalem_passion',
+    selectChar: 'jesus',
+    selectYear: 30
+  },
+  {
+    id: 'dyk_moria_templo',
+    text: 'O mesmo Monte Moriá onde Abraão subiu com Isaque recebeu, cerca de mil anos depois, o Templo construído por Salomão.',
+    testament: 'ot',
+    chars: ['abraao', 'isaque', 'salomao'],
+    year: -966,
+    camera: 'holy_land',
+    selectChar: 'salomao',
+    selectYear: -966
+  },
+  {
+    id: 'dyk_ur_harã',
+    text: 'A jornada de Abraão de Ur dos Caldeus até Canaã passou por Harã — quase a mesma distância de São Paulo a Salvador a pé!',
+    testament: 'ot',
+    chars: ['abraao', 'sara'],
+    year: -1990,
+    camera: 'fertile',
+    selectChar: 'abraao',
+    selectYear: -1990
+  },
+  {
+    id: 'dyk_jonas_ninive',
+    text: 'Jonas tentou fugir pelo mar em Jope na direção oposta a Nínive, capital do poderoso Império Neoassírio.',
+    testament: 'ot',
+    chars: ['jonas'],
+    year: -759,
+    camera: 'fertile',
+    selectChar: 'jonas',
+    selectYear: -759
+  },
+  {
+    id: 'dyk_miria_exodo',
+    text: 'Miriã, irmã mais velha de Moisés, vigiou o cesto no rio Nilo e décadas depois liderou o cântico no Mar Vermelho.',
+    testament: 'ot',
+    chars: ['miria', 'moises', 'arao'],
+    year: -1446,
+    camera: 'fertile',
+    selectChar: 'miria',
+    selectYear: -1446
+  },
+  {
+    id: 'dyk_debora_tabor',
+    text: 'A juíza e profetisa Débora julgou Israel em Efraim e celebrou no Monte Tabor um dos cânticos mais antigos da Bíblia.',
+    testament: 'ot',
+    chars: ['debora'],
+    year: -1208,
+    camera: 'holy_land',
+    selectChar: 'debora',
+    selectYear: -1208
+  },
+  {
+    id: 'dyk_elias_eliseu',
+    text: 'Junto às águas do Rio Jordão, Elias passou o manto profético ao seu discípulo Eliseu antes de ser arrebatado.',
+    testament: 'ot',
+    chars: ['elias', 'eliseu'],
+    year: -852,
+    camera: 'holy_land',
+    selectChar: 'elias',
+    selectYear: -852
+  },
+  {
+    id: 'dyk_ezequiel_quebar',
+    text: 'Enquanto Jeremias ainda avisava Judá e Daniel servia na corte, Ezequiel pregava aos exilados junto ao rio Quebar.',
+    testament: 'ot',
+    chars: ['ezequiel', 'daniel', 'jeremias'],
+    year: -593,
+    camera: 'fertile',
+    selectChar: 'ezequiel',
+    selectYear: -593
+  },
+  {
+    id: 'dyk_ester_susa',
+    text: 'Ester salvou o povo judeu em Susã, capital persa onde também serviu Neemias antes de reconstruir os muros de Jerusalém.',
+    testament: 'ot',
+    chars: ['ester', 'neemias'],
+    year: -474,
+    camera: 'fertile',
+    selectChar: 'ester',
+    selectYear: -474
+  },
+  {
+    id: 'dyk_esdras_neemias',
+    text: 'Reconstruídos os muros em 52 dias, Esdras e Neemias reuniram o povo na Porta das Águas para a leitura pública da Lei.',
+    testament: 'ot',
+    chars: ['esdras', 'neemias'],
+    year: -444,
+    camera: 'holy_land',
+    selectChar: 'neemias',
+    selectYear: -444
+  },
+  {
+    id: 'dyk_calebe_85',
+    text: 'Calebe saiu jovem do Egito, trouxe relatório fiel em Cades e, aos 85 anos, pediu Hebrom dizendo: “Dá-me este monte”.',
+    testament: 'ot',
+    chars: ['calebe', 'josue'],
+    year: -1400,
+    camera: 'holy_land',
+    selectChar: 'calebe',
+    selectYear: -1400
+  },
+  {
+    id: 'dyk_lidia_tiatira',
+    text: 'Lídia, a primeira convertida na Europa (Filipos, 50 d.C.), era comerciante de púrpura natural de Tiatira — uma das 7 Igrejas!',
+    testament: 'nt',
+    chars: ['lidia', 'paulo', 'silas', 'timoteo', 'lucas'],
+    year: 50,
+    camera: 'mediterranean',
+    selectChar: 'lidia',
+    selectYear: 50
+  },
+  {
+    id: 'dyk_apolo_alexandria',
+    text: 'Apolo era natural de Alexandria, no Egito; viajou até Éfeso, onde Priscila & Áquila o instruíram antes de ir a Corinto.',
+    testament: 'nt',
+    chars: ['apolo', 'priscila_aquila', 'paulo'],
+    year: 53,
+    camera: 'mediterranean',
+    selectChar: 'apolo',
+    selectYear: 53
+  },
+  {
+    id: 'dyk_cornelio_cesareia',
+    text: 'Em Cesareia Marítima, o encontro de Pedro com o centurião romano Cornélio marcou a abertura oficial da fé aos gentios.',
+    testament: 'nt',
+    chars: ['pedro', 'cornelio'],
+    year: 40,
+    camera: 'holy_land',
+    selectChar: 'cornelio',
+    selectYear: 40
+  },
+  {
+    id: 'dyk_filipos_europa',
+    text: 'Em Filipos (50 d.C.), Paulo, Silas, Timóteo e Lucas fundaram a primeira comunidade cristã em solo europeu.',
+    testament: 'nt',
+    chars: ['paulo', 'silas', 'timoteo', 'lucas', 'lidia'],
+    year: 50,
+    camera: 'mediterranean',
+    selectChar: 'paulo',
+    selectYear: 50
+  },
+  {
+    id: 'dyk_patmos_apocalipse',
+    text: 'De Patmos, no mar Egeu, o apóstolo João enviou as cartas do Apocalipse para o circuito postal das 7 Igrejas da Ásia.',
+    testament: 'nt',
+    chars: ['joao_apostolo'],
+    year: 95,
+    camera: 'seven_churches',
+    selectChar: 'joao_apostolo',
+    selectYear: 95
+  },
+  {
+    id: 'dyk_marta_betania',
+    text: 'Betânia ficava a apenas ~4 km de Jerusalém — ali Jesus ressuscitou Lázaro e foi ungido por Maria antes da Páscoa.',
+    testament: 'nt',
+    chars: ['jesus', 'marta_maria_lazaro', 'judas_iscariotes'],
+    year: 30,
+    camera: 'jerusalem_passion',
+    selectChar: 'marta_maria_lazaro',
+    selectYear: 30
   }
 ];

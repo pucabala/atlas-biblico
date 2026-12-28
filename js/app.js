@@ -15,6 +15,13 @@ import { createAtlasAudit } from './atlas-audit.js';
 import { initPwa } from './pwa.js';
 import { classifyEventContent, getMethodologyText } from './content-quality.js';
 import { recordStartupError } from './diagnostics.js';
+import {
+  BIBLE_VERSIONS, DEFAULT_BIBLE_VERSION, parseBibleRefs, matchesChapterQuery
+} from './bible-links.js';
+import { describeBrazilianDistance } from './distance-compare.js';
+import {
+  renderShareCardCanvas, downloadCanvasPng, shareCanvasPng
+} from './share-card.js';
 
 // ======================== UTILITÁRIOS ========================
 const $ = (id) => document.getElementById(id);
@@ -42,6 +49,21 @@ let toastTimer = null;
 let timelineView = null;
 let mapView = null;
 const overlayReturnFocus = new WeakMap();
+let bibleVersionId = (() => {
+  try {
+    return localStorage.getItem('atlas_bible_version') || DEFAULT_BIBLE_VERSION;
+  } catch (_) {
+    return DEFAULT_BIBLE_VERSION;
+  }
+})();
+let cardFormat = 'square';
+let currentCardPayload = null;
+
+function getDailyDykIndex() {
+  const now = new Date();
+  const dayNumber = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  return ((dayNumber % DID_YOU_KNOW.length) + DID_YOU_KNOW.length) % DID_YOU_KNOW.length;
+}
 
 // ======================== RENDERIZAÇÃO PRINCIPAL ========================
 function renderAll() {
@@ -283,6 +305,9 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
       const sample = visibleEvents.slice(0, 6);
       body.innerHTML = `
         <p class="detail-desc">Toque em qualquer ponto na <strong>Linha do Tempo</strong> ou no <strong>Mapa</strong> — ou clique em <strong>Próximo →</strong> acima para percorrer os eventos em sequência.</p>
+        <div style="margin-bottom:10px;">
+          <button type="button" class="btn btn-xs btn-accent" id="btn-open-card">Gerar Card PNG</button>
+        </div>
         <div class="section-mini-title">Destaques na cena atual (${visibleEvents.length} marcos)</div>
         ${sample.map(item => `
           <button type="button" class="list-item" data-jump-ev="${escapeHtml(item.key)}">
@@ -294,6 +319,7 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
           </button>
         `).join('')}
       `;
+      $('btn-open-card')?.addEventListener('click', () => openCardModal(null));
       body.querySelectorAll('[data-jump-ev]').forEach(btn => {
         btn.addEventListener('click', () => selectEventByKey(btn.dataset.jumpEv, true));
       });
@@ -305,13 +331,24 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
     const place = PLACE_MAP[ev.place];
     const editorialCategory = classifyEventContent(ev);
     let distHtml = '';
+    let distanceSummary = '';
     if (ev.prevEvent && SUBPLACES[ev.prevEvent.subplace] && sp && ev.prevEvent.subplace !== ev.subplace) {
       const pSp = SUBPLACES[ev.prevEvent.subplace];
       const km = haversineKm(pSp.lat, pSp.lng, sp.lat, sp.lng);
       if (km > 0) {
-        distHtml = `<div class="meta-row"><span>Deslocamento desde ${escapeHtml(pSp.name.split(' (')[0])}</span><strong>~${km.toLocaleString('pt-BR')} km</strong></div>`;
+        const cmp = describeBrazilianDistance(km);
+        distanceSummary = cmp ? `~${km.toLocaleString('pt-BR')} km (${cmp.summary})` : `~${km.toLocaleString('pt-BR')} km`;
+        distHtml = `<div class="meta-row meta-row-col"><span>Deslocamento desde ${escapeHtml(pSp.name.split(' (')[0])}</span><strong>~${km.toLocaleString('pt-BR')} km</strong>${cmp ? `<span class="dist-compare">${escapeHtml(cmp.summary)}</span>` : ''}</div>`;
       }
     }
+
+    const bibleLinks = parseBibleRefs(ev.ref, bibleVersionId);
+    const activeVer = BIBLE_VERSIONS.find(v => v.id === bibleVersionId) || BIBLE_VERSIONS[0];
+    const bibleLinksHtml = bibleLinks.length
+      ? `<div class="bible-links-row" aria-label="Ler passagem na Bíblia YouVersion">
+          ${bibleLinks.map(link => `<a class="bible-link-chip" href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer">📖 Ler ${escapeHtml(link.label)} (${escapeHtml(activeVer.code)}) ↗</a>`).join('')}
+        </div>`
+      : '';
 
     const booksHtml = ev.books && ev.books.length
       ? `<div class="books-box"><strong>Escrito neste período/local:</strong> ${escapeHtml(ev.books.join(', '))}</div>`
@@ -357,7 +394,9 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
         <div class="meta-row"><span>Fonte</span><strong><span class="source-badge ${ev.source}">${ev.source === 'bible' ? 'Texto Bíblico' : 'Tradição Histórica'}</span></strong></div>
         <div class="meta-row"><span>Categoria editorial</span><strong><span class="editorial-badge ${editorialCategory.id}" title="${escapeHtml(editorialCategory.description)}">${escapeHtml(editorialCategory.label)}</span></strong></div>
       </div>
+      ${bibleLinksHtml}
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <button type="button" class="btn btn-xs btn-accent" id="btn-open-card">Gerar Card PNG</button>
         <button type="button" class="btn btn-xs" id="btn-toggle-spotlight">
           ${state.spotlightCharId === ch.id ? 'Remover foco de ' + escapeHtml(ch.short) : 'Destacar só ' + escapeHtml(ch.short)}
         </button>
@@ -379,6 +418,7 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
       <p class="list-item-sub" style="margin:0;">${escapeHtml(ch.bio)}</p>
     `;
 
+    $('btn-open-card')?.addEventListener('click', () => openCardModal(ev, distanceSummary));
     $('btn-toggle-spotlight')?.addEventListener('click', () => {
       state.spotlightCharId = state.spotlightCharId === ch.id ? null : ch.id;
       renderAll();
@@ -823,6 +863,7 @@ function handleOmnibox(raw) {
   const evHits = ALL_EVENTS.filter(e =>
     e.title.toLowerCase().includes(q) ||
     e.ref.toLowerCase().includes(q) ||
+    matchesChapterQuery(e.ref, raw) ||
     (e.books && e.books.some(b => b.toLowerCase().includes(q)))
   ).slice(0, 6);
 
@@ -1195,6 +1236,68 @@ function setSheetMode(mode) {
   $('sheet-handle').setAttribute('aria-expanded', String(mode === 'expanded'));
 }
 
+async function renderCurrentCardPreview() {
+  const canvas = $('share-card-preview');
+  if (!canvas || !currentCardPayload) return;
+  const svgEl = state.viewMode === 'timeline' ? $('timeline-svg') : $('map-svg');
+  await renderShareCardCanvas({
+    canvas,
+    format: cardFormat,
+    ...currentCardPayload,
+    svgEl,
+    siteUrl: window.location.href
+  });
+}
+
+function openCardModal(ev, distanceText = '') {
+  updateUrlHash();
+  if (ev) {
+    const ch = CHAR_MAP[ev.charId];
+    const sp = SUBPLACES[ev.subplace];
+    const pl = PLACE_MAP[ev.place];
+    currentCardPayload = {
+      title: ev.title,
+      charName: ch ? ch.name : ev.charName,
+      yearLabel: `${ev.approx ? 'c. ' : ''}${formatYear(ev.year)}`,
+      empire: getEmpireForYear(ev.year),
+      placeName: sp ? sp.name : (pl?.name || ''),
+      desc: ev.desc,
+      ref: ev.ref,
+      distanceText,
+      accentColor: ch ? ch.color : '#9a3412'
+    };
+  } else if (state.activeTour) {
+    const step = state.activeTour.tour.steps[state.activeTour.stepIdx];
+    const sp = SUBPLACES[step.subplace];
+    currentCardPayload = {
+      title: step.title,
+      charName: state.activeTour.tour.title,
+      yearLabel: formatYear(step.year),
+      empire: getEmpireForYear(step.year),
+      placeName: sp ? sp.name : '',
+      desc: step.text,
+      ref: '',
+      distanceText: '',
+      accentColor: '#9a3412'
+    };
+  } else {
+    currentCardPayload = {
+      title: 'Atlas Cronológico & Geográfico da Bíblia',
+      charName: '65 personagens · 10 roteiros',
+      yearLabel: formatYear(state.currentYear),
+      empire: getEmpireForYear(state.currentYear),
+      placeName: CAMERAS[state.activeCamera]?.label || 'Mapa Bíblico',
+      desc: 'Explore a história bíblica sincronizando linha do tempo e mapa em tempo real.',
+      ref: '',
+      distanceText: '',
+      accentColor: '#9a3412'
+    };
+  }
+  syncSegmented('card-format-seg', cardFormat);
+  showOverlay('card-modal', '#btn-close-card', $('btn-open-card') || $('btn-share'));
+  renderCurrentCardPreview();
+}
+
 function showToast(msg) {
   const t = $('toast');
   t.textContent = msg;
@@ -1533,9 +1636,55 @@ function bindEvents() {
   $('audit-badge').addEventListener('click', openAuditModal);
   $('btn-close-audit').addEventListener('click', () => hideOverlay('audit-modal'));
 
+  // Gerador de Card Visual PNG (WhatsApp / Stories)
+  $('btn-close-card')?.addEventListener('click', () => hideOverlay('card-modal'));
+  $('card-format-seg')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-val]');
+    if (!btn) return;
+    cardFormat = btn.dataset.val;
+    syncSegmented('card-format-seg', cardFormat);
+    renderCurrentCardPreview();
+  });
+  $('btn-card-download')?.addEventListener('click', () => {
+    const canvas = $('share-card-preview');
+    if (!canvas) return;
+    const filename = `atlas-biblico-${cardFormat === 'story' ? 'story' : 'card'}.png`;
+    downloadCanvasPng(canvas, filename);
+    showToast('Card PNG baixado!');
+  });
+  $('btn-card-share')?.addEventListener('click', async () => {
+    const canvas = $('share-card-preview');
+    if (!canvas) return;
+    try {
+      const shared = await shareCanvasPng(canvas, {
+        title: currentCardPayload?.title || 'Atlas Bíblico',
+        text: `${currentCardPayload?.title || 'Atlas Bíblico'} — ${window.location.href}`,
+        filename: `atlas-biblico-${cardFormat === 'story' ? 'story' : 'card'}.png`
+      });
+      if (!shared) showToast('Card PNG baixado para compartilhar!');
+    } catch (err) {
+      if (err?.name !== 'AbortError') showToast('Não foi possível compartilhar a imagem.');
+    }
+  });
+
+  // Seletor de tradução YouVersion
+  const verSel = $('bible-version-select');
+  if (verSel) {
+    verSel.innerHTML = BIBLE_VERSIONS.map(v =>
+      `<option value="${v.id}">${escapeHtml(v.label)}</option>`
+    ).join('');
+    verSel.value = bibleVersionId;
+    verSel.addEventListener('change', (e) => {
+      bibleVersionId = e.target.value;
+      try { localStorage.setItem('atlas_bible_version', bibleVersionId); } catch (_) {}
+      renderAll();
+    });
+  }
+
   // Atalhos de teclado (← →, Espaço, /, Esc em camadas)
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (!$('card-modal').hidden) { hideOverlay('card-modal'); return; }
       if (!$('audit-modal').hidden) { hideOverlay('audit-modal'); return; }
       if (!$('tours-modal').hidden) { hideOverlay('tours-modal'); return; }
       if (!$('legend-popover').hidden) { closeLegend(); return; }
@@ -1607,6 +1756,7 @@ function init() {
     bindEvents();
     const methodologyEl = document.querySelector('[data-methodology-text]');
     if (methodologyEl) methodologyEl.textContent = getMethodologyText();
+    state.dykIdx = getDailyDykIndex();
     renderDyk();
     renderEraButtons();
     refreshDrawerChips();
