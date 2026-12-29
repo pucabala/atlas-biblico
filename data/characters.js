@@ -1190,7 +1190,8 @@ export const DID_YOU_KNOW = [
     year: 30,
     camera: 'jerusalem_passion',
     selectChar: 'jesus',
-    selectYear: 30
+    selectYear: 30,
+    selectTitle: 'Santa Ceia (Última Ceia no Cenáculo)'
   },
   {
     id: 'dyk_moria_templo',
@@ -1320,7 +1321,8 @@ export const DID_YOU_KNOW = [
     year: 40,
     camera: 'holy_land',
     selectChar: 'cornelio',
-    selectYear: 40
+    selectYear: 40,
+    selectTitle: 'Abertura da fé aos gentios'
   },
   {
     id: 'dyk_filipos_europa',

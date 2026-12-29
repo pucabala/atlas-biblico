@@ -754,6 +754,62 @@
         'Página estática SEO de Jerusalém carrega gravura Doré, linha do tempo (>= 10) e link direto para o mapa'
       );
 
+      // 21) Regressões de coordenadas, câmera e foco no mapa
+      // 21a) Marco de Contexto Mundial desenha pino #map-world-pin visível dentro do SVG do mapa
+      sdDoc.querySelector('#testament-seg [data-val="all"]').click();
+      await waitMs(150);
+      sdDoc.querySelector('#world-context-toggle').checked = true;
+      sdDoc.querySelector('#world-context-toggle').dispatchEvent(new splitDesktop.contentWindow.Event('change', { bubbles: true }));
+      await waitMs(150);
+      sdDoc.querySelector('#tl-world-events .tl-world-node[data-world-id="we_pyramids"]')?.dispatchEvent(new splitDesktop.contentWindow.MouseEvent('click', { bubbles: true }));
+      await waitMs(500);
+      const worldPin = sdDoc.querySelector('#map-svg #map-world-pin');
+      const mapSvgRect = sdDoc.querySelector('#map-svg').getBoundingClientRect();
+      const wpRect = worldPin ? worldPin.getBoundingClientRect() : null;
+      check(
+        Boolean(worldPin && wpRect && wpRect.right > mapSvgRect.left && wpRect.left < mapSvgRect.right && wpRect.bottom > mapSvgRect.top && wpRect.top < mapSvgRect.bottom),
+        'Clicar em Marco Mundial (Pirâmides) exibe pino visível no mapa'
+      );
+
+      // 21b) Deep-link #p=patmos&v=split vindo de /lugares/ilha-de-patmos/ enquadra Patmos e traz personagens do local
+      const patmosFrame = document.createElement('iframe');
+      patmosFrame.style.width = '1280px';
+      patmosFrame.style.height = '800px';
+      patmosFrame.src = '../index.html#p=patmos&v=split';
+      document.body.appendChild(patmosFrame);
+      await loadFrame(patmosFrame);
+      await waitMs(350);
+      const patDoc = patmosFrame.contentDocument;
+      check(
+        patDoc.querySelectorAll('#map-svg .map-marker').length >= 1 &&
+        patDoc.querySelector('#empty-state').hidden,
+        'Deep-link #p=patmos&v=split exibe marcador visível em Patmos (sem tela vazia)'
+      );
+
+      // 21c) Viajar de zoom extremo (jerusalem_passion) para Babilônia recua o zoom sem cair em quadrado vazio
+      const geoTransformOf = (svg) => svg.querySelector('#map-geo')?.getAttribute('transform') || '';
+      const scaleOf = (tf) => Number((/scale\(([\d.]+)\)/.exec(tf) || [])[1] || 0);
+      const jpFrame = document.createElement('iframe');
+      jpFrame.style.width = '1280px';
+      jpFrame.style.height = '800px';
+      jpFrame.src = '../index.html#t=all&v=split&camera=jerusalem_passion';
+      document.body.appendChild(jpFrame);
+      await loadFrame(jpFrame);
+      await waitMs(300);
+      const jpDoc = jpFrame.contentDocument;
+      const kBefore = scaleOf(geoTransformOf(jpDoc.querySelector('#map-svg')));
+      jpDoc.querySelector('#btn-filters').click();
+      const jpOmni = jpDoc.querySelector('#omnibox-input');
+      jpOmni.value = 'Estátua de Nabucodonosor';
+      jpOmni.dispatchEvent(new jpFrame.contentWindow.Event('input', { bubbles: true }));
+      Array.from(jpDoc.querySelectorAll('[data-omni-ev]')).find(b => b.textContent.includes('Nabucodonosor'))?.click();
+      await waitMs(650);
+      const kAfter = scaleOf(geoTransformOf(jpDoc.querySelector('#map-svg')));
+      check(
+        kBefore > 20 && kAfter > 0 && kAfter <= 8.5,
+        'Viajar de Jerusalém (Paixão) para Babilônia recua zoom exagerado para contexto legível'
+      );
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }

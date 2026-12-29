@@ -380,7 +380,9 @@ function renderAll() {
     selectedEventKey: state.selectedEventKey,
     spotlightCharId: state.spotlightCharId,
     pulseKey: state.pulseKey,
-    activeTour: state.activeTour
+    activeTour: state.activeTour,
+    showWorldContext: state.showWorldContext,
+    selectedWorldEventId: state.selectedWorldEventId
   });
 
   renderScrubberReadout();
@@ -825,6 +827,9 @@ function selectWorldEvent(we) {
   syncTabButtons();
   renderAll();
   timelineView.centerOnYear(we.year);
+  if (Number.isFinite(we.lng) && Number.isFinite(we.lat)) {
+    mapView.focusCoords(we.lng, we.lat, { maxK: 4.0, minK: 1.4, animate: true });
+  }
   updateUrlHash();
 }
 
@@ -899,6 +904,9 @@ function ensureEventVisible(ev) {
 
 function togglePlaceFilter(placeId) {
   state.placeFilter = state.placeFilter === placeId ? '' : placeId;
+  if (state.placeFilter) {
+    mapView.focusPlace(state.placeFilter, true);
+  }
   renderAll();
 }
 
@@ -1068,7 +1076,15 @@ function refreshDrawerChips() {
     btn.innerHTML = `<span class="color-dot" style="background:${ch.color};width:8px;height:8px"></span>${escapeHtml(ch.short)}`;
     btn.addEventListener('click', () => {
       if (state.selectedChars.has(ch.id)) state.selectedChars.delete(ch.id);
-      else state.selectedChars.add(ch.id);
+      else {
+        state.selectedChars.add(ch.id);
+        if (state.routeMode === 'trail' && ch.events?.length) {
+          const firstEv = ch.events[0];
+          if (firstEv.year > state.currentYear) {
+            state.currentYear = Math.min(state.domainMax, firstEv.year);
+          }
+        }
+      }
       const selected = state.selectedChars.has(ch.id);
       btn.classList.toggle('is-active', selected);
       btn.setAttribute('aria-pressed', String(selected));
@@ -1238,6 +1254,7 @@ function handleOmnibox(raw) {
       closeDrawer();
       refreshDrawerChips();
       renderAll();
+      mapView.focusPlace(p.id, true);
     });
   });
 }
@@ -1255,7 +1272,8 @@ function applyDyk() {
   state.selectedChars = new Set(item.chars);
   state.currentYear = item.year;
   state.activeCamera = item.camera;
-  const ev = ALL_EVENTS.find(e => e.charId === item.selectChar && e.year === item.selectYear);
+  const ev = ALL_EVENTS.find(e => e.charId === item.selectChar && e.year === item.selectYear && (!item.selectTitle || e.title === item.selectTitle))
+    || ALL_EVENTS.find(e => e.charId === item.selectChar && e.year === item.selectYear);
   if (ev && (ev.source === 'tradition' || ev.dashed)) {
     state.includeTradition = true;
     $('tradition-toggle').checked = true;
@@ -1419,12 +1437,47 @@ function updateUrlHash() {
 }
 
 function restoreFromUrlHash() {
+  const rawParams = new URLSearchParams(String(window.location.hash || '').replace(/^#/, ''));
+  const hasExplicitCamera = rawParams.has('camera');
+  const hasExplicitChars = rawParams.has('c');
+  const hasExplicitYear = rawParams.has('y');
   const scene = deserializeSceneHash(window.location.hash);
-  if (!scene) return false;
+  if (!scene) return { restored: false, initialFocus: null };
 
   const tour = scene.tour;
   delete scene.tour;
   Object.assign(state, scene);
+  let initialFocus = null;
+
+  if (!tour && state.selectedEventKey) {
+    const ev = ALL_EVENTS.find(e => e.key === state.selectedEventKey);
+    if (ev) {
+      if (!hasExplicitChars) ensureEventVisible(ev);
+      if (!hasExplicitYear) state.currentYear = ev.year;
+      if (!hasExplicitCamera && SUBPLACES[ev.subplace]) {
+        const sp = SUBPLACES[ev.subplace];
+        initialFocus = { type: 'coords', lng: sp.lng, lat: sp.lat, maxK: 6.0, minK: 1.8 };
+      }
+    }
+  } else if (!tour && state.placeFilter) {
+    if (!hasExplicitChars) {
+      const present = getFilteredData(state).visibleEvents;
+      if (!present.length) {
+        const placeChars = ALL_EVENTS.filter(e => e.place === state.placeFilter).map(e => e.charId);
+        placeChars.forEach(cid => state.selectedChars.add(cid));
+      }
+      if (!hasExplicitYear) {
+        const evsHere = ALL_EVENTS.filter(e => e.place === state.placeFilter && state.selectedChars.has(e.charId));
+        if (evsHere.length && evsHere.every(e => e.year > state.currentYear)) {
+          state.currentYear = Math.max(...evsHere.map(e => e.year));
+        }
+      }
+    }
+    if (!hasExplicitCamera) {
+      initialFocus = { type: 'place', placeId: state.placeFilter };
+    }
+  }
+
   $('workspace').dataset.view = state.viewMode;
   $('tradition-toggle').checked = state.includeTradition;
   if ($('world-context-toggle')) $('world-context-toggle').checked = Boolean(state.showWorldContext);
@@ -1441,7 +1494,7 @@ function restoreFromUrlHash() {
   setSheetMode(state.sheetMode);
 
   if (tour) startTour(tour.id, tour.step);
-  return true;
+  return { restored: true, initialFocus };
 }
 
 // ======================== UI HELPERS ========================
@@ -2176,7 +2229,7 @@ function init() {
     syncCameraButtons();
 
     // Restaurar cena da URL se existir; caso contrário inicia em Bíblia Completa (Âncoras)
-    const restored = restoreFromUrlHash();
+    const { restored, initialFocus } = restoreFromUrlHash();
     if (!restored && window.innerWidth <= 900) {
       setSheetMode('collapsed');
     }
@@ -2187,7 +2240,13 @@ function init() {
       syncSegmented('view-seg', state.viewMode);
       syncCameraButtons();
     }
-    mapView.setCamera(state.activeCamera, false);
+    if (initialFocus?.type === 'coords') {
+      mapView.focusCoords(initialFocus.lng, initialFocus.lat, { maxK: initialFocus.maxK, minK: initialFocus.minK, animate: false });
+    } else if (initialFocus?.type === 'place') {
+      mapView.focusPlace(initialFocus.placeId, false);
+    } else {
+      mapView.setCamera(state.activeCamera, false);
+    }
     renderAll();
     requestAnimationFrame(() => {
       mapView?.syncViewport(state.activeCamera);

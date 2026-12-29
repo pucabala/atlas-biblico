@@ -67,12 +67,30 @@ test('characters have unique initials and at least two events each', () => {
   }
 });
 
-test('world context events have unique IDs and valid metadata', () => {
+test('world context events have unique IDs, valid coordinates and metadata', () => {
   assert.ok(WORLD_EVENTS.length >= 10);
   assertUniqueIds(WORLD_EVENTS, 'world events');
   for (const item of WORLD_EVENTS) {
     assert.ok(Number.isFinite(item.year), `${item.id} year must be finite`);
+    assertValidCoordinates(item, `WorldEvent ${item.id}`);
+    assert.ok(item.lng >= 8 && item.lng <= 52 && item.lat >= 25 && item.lat <= 45.5, `${item.id} coords out of map bounds`);
     assert.ok(item.title && item.short && item.region && item.desc, `${item.id} metadata must be complete`);
+  }
+});
+
+test('DID_YOU_KNOW cards resolve to a real event inside their target camera', () => {
+  for (const item of DID_YOU_KNOW) {
+    const ev = CHAR_MAP[item.selectChar]?.events.find(e =>
+      e.year === item.selectYear && (!item.selectTitle || e.title === item.selectTitle)
+    );
+    assert.ok(ev, `${item.id} must resolve to an exact event`);
+    const sp = SUBPLACES[ev.subplace];
+    const cam = CAMERAS[item.camera];
+    assert.ok(sp && cam, `${item.id} must reference valid subplace and camera`);
+    assert.ok(
+      sp.lng >= cam.minLng && sp.lng <= cam.maxLng && sp.lat >= cam.minLat && sp.lat <= cam.maxLat,
+      `${item.id}: ${ev.subplace} outside camera ${item.camera}`
+    );
   }
 });
 

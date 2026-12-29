@@ -1,7 +1,7 @@
 // js/map.js — Mapa Vetorial Editorial em SVG com projeção em pixels reais (#map-geo vs #map-overlay), curvas Bézier (Q) com halo/setas, marcadores Ícones/Iniciais/Pontos e pinch-to-zoom
 
 import {
-  SUBPLACES, SEA_LABELS, CAMERAS
+  PLACE_MAP, SUBPLACES, SEA_LABELS, CAMERAS, WORLD_EVENTS
 } from '../data/geography.js';
 import {
   WORLD_LAND, WORLD_LAKES, WORLD_RIVERS,
@@ -108,6 +108,8 @@ export class AtlasMapView {
     this.hasUserInteracted = false;
     this.lastCameraId = 'panoramic';
     this._lastViewport = { width: 0, height: 0 };
+    this.pendingFocus = null;
+    this.lastFocusedPlaceId = null;
 
     // Estado de pan / pinch-to-zoom
     this.pointers = new Map();
@@ -324,6 +326,8 @@ export class AtlasMapView {
 
   setCamera(cameraId, animate = true) {
     this.lastCameraId = cameraId;
+    this.pendingFocus = null;
+    this.lastFocusedPlaceId = null;
     this.expandedClusterKey = null;
     const cam = CAMERAS[cameraId] || CAMERAS.panoramic;
     const { width, height } = this._viewport();
@@ -350,6 +354,16 @@ export class AtlasMapView {
   syncViewport(cameraId = this.lastCameraId || 'panoramic') {
     const rect = this.svg.getBoundingClientRect();
     if (rect.width < 100 || rect.height < 100) return false;
+    if (this.pendingFocus) {
+      const pf = this.pendingFocus;
+      this.pendingFocus = null;
+      this._lastViewport = { width: rect.width, height: rect.height };
+      this.svg.setAttribute('viewBox', `0 0 ${Math.max(260, rect.width)} ${Math.max(220, rect.height)}`);
+      if (pf.type === 'place') this.focusPlace(pf.placeId, false);
+      else if (pf.type === 'subplace') this.panToSubplaceKeepZoom(pf.subplaceKey);
+      else this.focusCoords(pf.lng, pf.lat, { maxK: pf.maxK, minK: pf.minK, animate: false });
+      return true;
+    }
     const dw = Math.abs(rect.width - this._lastViewport.width);
     const dh = Math.abs(rect.height - this._lastViewport.height);
     if (dw <= 3 && dh <= 3) return false;
@@ -363,11 +377,91 @@ export class AtlasMapView {
     return true;
   }
 
-  // Auto-pan suave ao avançar Anterior/Próximo mantendo exatamente o nível de zoom escolhido pelo usuário
+  // Enquadra qualquer coordenada (lng, lat) em nível de zoom legível (evita cair em retângulo vazio)
+  focusCoords(lng, lat, { maxK = 6.0, minK = 1.6, animate = true } = {}) {
+    if (!Number.isFinite(lng) || !Number.isFinite(lat)) return;
+    const rect = this.svg.getBoundingClientRect();
+    if (rect.width < 100 || rect.height < 100) {
+      this.pendingFocus = { type: 'coords', lng, lat, maxK, minK };
+      return;
+    }
+    this.pendingFocus = null;
+    const width = Math.max(260, rect.width);
+    const height = Math.max(220, rect.height);
+    const targetK = Math.min(maxK, Math.max(minK, this.k || minK));
+    const [wx, wy] = lonLatToWorld(lng, lat);
+    const targetTx = width / 2 - wx * targetK;
+    const targetTy = height / 2 - wy * targetK;
+    if (animate && this.k > 0) {
+      this._animateTo(targetTx, targetTy, targetK, 360);
+    } else {
+      this.tx = targetTx;
+      this.ty = targetTy;
+      this.k = targetK;
+      this._applyTransformAndRedraw();
+    }
+  }
+
+  // Enquadra um polo canônico e seus sublocais com margem regional confortável
+  focusPlace(placeId, animate = true) {
+    const pl = PLACE_MAP[placeId];
+    const subs = Object.values(SUBPLACES).filter(sp => sp.place === placeId);
+    const pts = subs.length ? subs : (pl ? [pl] : []);
+    if (!pts.length) return;
+    const rect = this.svg.getBoundingClientRect();
+    if (rect.width < 100 || rect.height < 100) {
+      this.pendingFocus = { type: 'place', placeId };
+      return;
+    }
+    this.pendingFocus = null;
+    this.lastFocusedPlaceId = placeId;
+    let minLng = Math.min(...pts.map(p => p.lng));
+    let maxLng = Math.max(...pts.map(p => p.lng));
+    let minLat = Math.min(...pts.map(p => p.lat));
+    let maxLat = Math.max(...pts.map(p => p.lat));
+    const spanLng = Math.max(2.2, (maxLng - minLng) * 1.45);
+    const spanLat = Math.max(1.5, (maxLat - minLat) * 1.45);
+    const cLng = (minLng + maxLng) / 2;
+    const cLat = (minLat + maxLat) / 2;
+    const [wx1, wy1] = lonLatToWorld(cLng - spanLng / 2, cLat + spanLat / 2);
+    const [wx2, wy2] = lonLatToWorld(cLng + spanLng / 2, cLat - spanLat / 2);
+    const width = Math.max(260, rect.width);
+    const height = Math.max(220, rect.height);
+    const rawK = Math.min((width * 0.84) / Math.max(1.5, wx2 - wx1), (height * 0.84) / Math.max(1.5, wy2 - wy1));
+    const targetK = Math.max(1.4, Math.min(7.5, rawK));
+    const [cx, cy] = lonLatToWorld(cLng, cLat);
+    const targetTx = width / 2 - cx * targetK;
+    const targetTy = height / 2 - cy * targetK;
+    if (animate && this.k > 0) {
+      this._animateTo(targetTx, targetTy, targetK, 380);
+    } else {
+      this.tx = targetTx;
+      this.ty = targetTy;
+      this.k = targetK;
+      this._applyTransformAndRedraw();
+    }
+  }
+
+  // Auto-pan suave ao avançar Anterior/Próximo; recua zoom de bairro se mudar para outro polo distante
   panToSubplaceKeepZoom(subplaceKey) {
     const sp = SUBPLACES[subplaceKey];
     if (!sp) return;
-    const { width, height } = this._viewport();
+    const rect = this.svg.getBoundingClientRect();
+    if (rect.width < 100 || rect.height < 100) {
+      this.pendingFocus = { type: 'subplace', subplaceKey };
+      return;
+    }
+    this.pendingFocus = null;
+    const width = Math.max(260, rect.width);
+    const height = Math.max(220, rect.height);
+    const [curX, curY] = this.lonLatToScreen(sp.lng, sp.lat);
+    const offScreenDist = Math.hypot(curX - width / 2, curY - height / 2);
+    const changedPlace = this.lastFocusedPlaceId && this.lastFocusedPlaceId !== sp.place;
+    this.lastFocusedPlaceId = sp.place;
+    if ((changedPlace && this.k > 10) || (this.k > 12 && offScreenDist > Math.max(width, height) * 0.85)) {
+      this.focusCoords(sp.lng, sp.lat, { maxK: 6.0, minK: 1.8, animate: true });
+      return;
+    }
     const [wx, wy] = lonLatToWorld(sp.lng, sp.lat);
     const targetTx = width / 2 - wx * this.k;
     const targetTy = height / 2 - wy * this.k;
@@ -494,7 +588,7 @@ export class AtlasMapView {
       visibleChars, visibleEvents, currentYear,
       routeMode, markerStyle, placeFilter,
       selectedEventKey, spotlightCharId, pulseKey,
-      activeTour
+      activeTour, showWorldContext, selectedWorldEventId
     } = args;
 
     const { width, height } = this._viewport();
@@ -894,6 +988,32 @@ export class AtlasMapView {
           this.zoomBy(1.55);
           this._renderOverlay(this.lastRenderArgs);
         });
+      }
+    }
+
+    // 4b) Pino dedicado para Marco de Contexto Histórico Mundial selecionado
+    if (showWorldContext && selectedWorldEventId) {
+      const we = WORLD_EVENTS.find(item => item.id === selectedWorldEventId);
+      if (we && Number.isFinite(we.lng) && Number.isFinite(we.lat)) {
+        const [wx, wy] = this.lonLatToScreen(we.lng, we.lat);
+        const gWorldPin = el('g', { id: 'map-world-pin', 'pointer-events': 'none' }, g);
+        el('circle', {
+          cx: wx, cy: wy, r: 19, fill: 'none',
+          stroke: '#d97706', 'stroke-width': 2.5, class: 'pulse-ring'
+        }, gWorldPin);
+        el('polygon', {
+          points: `${wx},${wy - 11} ${wx + 11},${wy} ${wx},${wy + 11} ${wx - 11},${wy}`,
+          fill: '#b45309', stroke: '#fffbeb', 'stroke-width': 2.2,
+          filter: 'url(#marker-shadow)'
+        }, gWorldPin);
+        const pillText = we.short || we.title;
+        const pillW = pillText.length * 6.4 + 16;
+        el('rect', {
+          x: wx - pillW / 2, y: wy - 33, width: pillW, height: 17, rx: 8.5,
+          fill: '#1f1b16', 'fill-opacity': 0.92, stroke: '#f59e0b', 'stroke-width': 1.1
+        }, gWorldPin);
+        const pTxt = el('text', { x: wx, y: wy - 21, 'text-anchor': 'middle', class: 'name-pill-text' }, gWorldPin);
+        pTxt.textContent = pillText;
       }
     }
 
