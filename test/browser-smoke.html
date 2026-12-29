@@ -893,6 +893,57 @@
         'Nova página SEO Milagres do Antigo Testamento carrega gravura Doré e 8 etapas'
       );
 
+      // 23) Busca sem acento, filtro Por Livro e Cards PNG do Comparador / Roteiro
+      sdDoc.querySelector('#btn-filters').click();
+      sdOmni.value = 'emaus';
+      sdOmni.dispatchEvent(new splitDesktop.contentWindow.Event('input', { bubbles: true }));
+      const emmausNoAccent = Array.from(sdDoc.querySelectorAll('[data-omni-ev]')).some(b => b.textContent.includes('Emaús'));
+      sdOmni.value = 'abraao';
+      sdOmni.dispatchEvent(new splitDesktop.contentWindow.Event('input', { bubbles: true }));
+      const abraaoNoAccent = Array.from(sdDoc.querySelectorAll('[data-omni-char]')).some(b => b.textContent.includes('Abraão'));
+      check(emmausNoAccent && abraaoNoAccent, 'Busca sem acento na Omnibox encontra Emaús e Abraão');
+
+      const bookSel = sdDoc.querySelector('#book-filter-select');
+      bookSel.value = 'ACT';
+      bookSel.dispatchEvent(new splitDesktop.contentWindow.Event('change', { bubbles: true }));
+      await waitMs(300);
+      const bookReadHref = sdDoc.querySelector('#book-read-link')?.getAttribute('href') || '';
+      check(
+        sdDoc.querySelector('#active-tags')?.textContent.includes('Livro: Atos') &&
+        !sdDoc.querySelector('#book-read-link')?.hidden &&
+        bookReadHref.includes('bible.com/pt/'),
+        'Filtro Por Livro (Atos) exibe tag ativa e link direto para o YouVersion'
+      );
+      sdDoc.querySelector('#btn-clear-tags')?.click();
+      await waitMs(150);
+
+      sdDoc.querySelector('#btn-filters').click();
+      sdDoc.querySelector('#btn-open-compare').click();
+      await waitMs(150);
+      sdDoc.querySelector('#btn-compare-card')?.click();
+      await waitMs(400);
+      check(
+        !sdDoc.querySelector('#card-modal').hidden &&
+        sdDoc.querySelector('#share-card-preview').width === 1080 &&
+        Boolean(sdDoc.querySelector('#btn-card-whatsapp')),
+        'Card PNG do Comparador (Jeremias × Daniel) abre com botão WhatsApp'
+      );
+      sdDoc.querySelector('#btn-close-card').click();
+
+      sdDoc.querySelector('#btn-tours').click();
+      await waitMs(150);
+      sdDoc.querySelector('#tours-list [data-tour-id="tour_acts_church"]')?.click();
+      await waitMs(250);
+      sdDoc.querySelector('#btn-tour-card')?.click();
+      await waitMs(350);
+      check(
+        !sdDoc.querySelector('#card-modal').hidden &&
+        sdDoc.querySelector('#share-card-preview').width === 1080,
+        'Botão Card PNG da barra de roteiro gera card da etapa ativa'
+      );
+      sdDoc.querySelector('#btn-close-card').click();
+      sdDoc.querySelector('#tour-exit')?.click();
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }

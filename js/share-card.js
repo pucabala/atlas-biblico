@@ -574,6 +574,23 @@ export function downloadCanvasPng(canvas, filename = 'atlas-biblico.png') {
   link.click();
 }
 
+export function canNativeShareFiles() {
+  try {
+    if (typeof navigator === 'undefined' || !navigator.share || !navigator.canShare) return false;
+    const probe = new File([''], 'atlas.png', { type: 'image/png' });
+    return navigator.canShare({ files: [probe] });
+  } catch (_) {
+    return false;
+  }
+}
+
+export function buildWhatsAppShareUrl(text, url = '') {
+  const cleanText = String(text || '').trim();
+  const cleanUrl = String(url || '').trim();
+  const payload = cleanUrl ? `${cleanText}\n${cleanUrl}` : cleanText;
+  return `https://api.whatsapp.com/send?text=${encodeURIComponent(payload)}`;
+}
+
 export async function shareCanvasPng(canvas, { title = 'Atlas Bíblico', text = '', filename = 'atlas-biblico.png' } = {}) {
   const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
   if (!blob) return false;

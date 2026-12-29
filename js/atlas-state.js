@@ -16,6 +16,7 @@ import { PRESETS } from '../data/geography.js';
  * @property {string} corpusFilter
  * @property {string} regionFilter
  * @property {string} placeFilter
+ * @property {string} bookFilter
  * @property {string} connectionCharId
  * @property {'trail'|'full'} routeMode
  * @property {'icons'|'initials'|'dots'} markerStyle
@@ -50,6 +51,7 @@ export function createAtlasState() {
     corpusFilter: '',
     regionFilter: '',
     placeFilter: '',
+    bookFilter: '',
     connectionCharId: '',
     routeMode: 'trail',
     markerStyle: 'icons',

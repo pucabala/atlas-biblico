@@ -11,12 +11,19 @@ export const DEFAULT_BIBLE_VERSION = '129';
 
 const VERSION_MAP = Object.fromEntries(BIBLE_VERSIONS.map(v => [v.id, v]));
 
+// Normalização de texto sem acentos para busca tolerante a digitação no celular
+export function normalizeSearchText(raw) {
+  return String(raw || '')
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ');
+}
+
 // Normaliza preservando distinção entre "Jó" e "João" antes de remover acentos
 function normalizeBook(raw) {
-  const trimmed = String(raw || '').trim().toLowerCase().replace(/\./g, '').replace(/\s+/g, ' ');
-  return trimmed
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
+  return normalizeSearchText(String(raw || '').replace(/\./g, ''));
 }
 
 const BOOK_TO_USFM = {
@@ -104,7 +111,7 @@ function resolveBookUsfm(bookName) {
   return null;
 }
 
-const BOOK_DISPLAY = {
+export const BOOK_DISPLAY = {
   GEN: 'Gênesis', EXO: 'Êxodo', LEV: 'Levítico', NUM: 'Números', DEU: 'Deuteronômio',
   JOS: 'Josué', JDG: 'Juízes', RUT: 'Rute', '1SA': '1 Samuel', '2SA': '2 Samuel',
   '1KI': '1 Reis', '2KI': '2 Reis', '1CH': '1 Crônicas', '2CH': '2 Crônicas',
@@ -201,6 +208,77 @@ export function parseBibleRefs(refString, versionId = DEFAULT_BIBLE_VERSION) {
   }
 
   return results;
+}
+
+export const BOOK_ORDER = Object.keys(BOOK_DISPLAY);
+const NT_START_INDEX = BOOK_ORDER.indexOf('MAT');
+
+export function getBookDisplayName(usfm) {
+  return BOOK_DISPLAY[usfm] || usfm || '';
+}
+
+export function getBookReadUrl(usfm, versionId = DEFAULT_BIBLE_VERSION) {
+  if (!BOOK_DISPLAY[usfm]) return '';
+  return buildUrl(usfm, 1, '', versionId);
+}
+
+export function getEventBookUsfms(ev) {
+  const set = new Set();
+  if (!ev) return set;
+  for (const r of parseBibleRefs(ev.ref)) {
+    if (r.usfm && BOOK_DISPLAY[r.usfm]) set.add(r.usfm);
+  }
+  if (Array.isArray(ev.books)) {
+    for (const raw of ev.books) {
+      const cleaned = String(raw || '')
+        .replace(/\(.*?\)/g, '')
+        .replace(/^(evangelho|epistola|epístola|carta|livro)\s+de\s+/i, '')
+        .replace(/\s+de\s+si[aã]o$/i, '')
+        .trim();
+      const direct = resolveBookUsfm(cleaned);
+      if (direct) {
+        set.add(direct);
+        continue;
+      }
+      const parts = cleaned.split(/\s+/);
+      if (parts.length > 1) {
+        const lastTwo = resolveBookUsfm(parts.slice(-2).join(' '));
+        if (lastTwo) { set.add(lastTwo); continue; }
+        const lastOne = resolveBookUsfm(parts[parts.length - 1]);
+        if (lastOne) set.add(lastOne);
+      }
+    }
+  }
+  return set;
+}
+
+export function buildBibleBookIndex(events) {
+  const map = new Map();
+  for (const ev of events || []) {
+    const usfms = ev.bookUsfms instanceof Set ? ev.bookUsfms : getEventBookUsfms(ev);
+    for (const usfm of usfms) {
+      if (!BOOK_DISPLAY[usfm]) continue;
+      let entry = map.get(usfm);
+      if (!entry) {
+        const orderIdx = BOOK_ORDER.indexOf(usfm);
+        entry = {
+          usfm,
+          name: BOOK_DISPLAY[usfm],
+          testament: orderIdx >= NT_START_INDEX ? 'nt' : 'ot',
+          count: 0,
+          charIds: new Set(),
+          minYear: ev.year,
+          maxYear: ev.year
+        };
+        map.set(usfm, entry);
+      }
+      entry.count += 1;
+      if (ev.charId) entry.charIds.add(ev.charId);
+      if (ev.year < entry.minYear) entry.minYear = ev.year;
+      if (ev.year > entry.maxYear) entry.maxYear = ev.year;
+    }
+  }
+  return BOOK_ORDER.map(usfm => map.get(usfm)).filter(Boolean);
 }
 
 export function matchesChapterQuery(refString, rawQuery) {

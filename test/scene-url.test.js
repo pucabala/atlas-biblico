@@ -18,6 +18,7 @@ test('scene hash round-trips filters, view settings, selected event, and tour st
     corpusFilter: 'pentateuco',
     regionFilter: 'judea',
     placeFilter: 'jerusalem',
+    bookFilter: 'DAN',
     connectionCharId: 'abraao',
     routeMode: 'full',
     markerStyle: 'dots',
@@ -54,7 +55,7 @@ test('legacy links remain valid and use the expected defaults', () => {
 
 test('invalid parameters are ignored and numeric ranges are constrained', () => {
   const restored = deserializeSceneHash(
-    '#t=bad&v=bad&scale=bad&y=999999&min=-9000&max=9000&c=abraao%2Cunknown&role=invalid&conn=not-a-character&route=bad&marker=bad&camera=bad&focus=unknown&step=bad&tab=bad&sheet=bad'
+    '#t=bad&v=bad&scale=bad&y=999999&min=-9000&max=9000&c=abraao%2Cunknown&role=invalid&book=INVALID&conn=not-a-character&route=bad&marker=bad&camera=bad&focus=unknown&step=bad&tab=bad&sheet=bad'
   );
 
   assert.equal(restored.testament, 'all');
@@ -62,6 +63,7 @@ test('invalid parameters are ignored and numeric ranges are constrained', () => 
   assert.equal(restored.scaleMode, 'events');
   assert.deepEqual(restored.selectedChars, new Set(['abraao']));
   assert.equal(restored.roleFilter, '');
+  assert.equal(restored.bookFilter, '');
   assert.equal(restored.connectionCharId, '');
   assert.equal(restored.currentYear, 98);
   assert.equal(restored.domainMin, -2600);

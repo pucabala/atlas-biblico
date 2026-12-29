@@ -12,6 +12,7 @@ import {
   PRESETS,
   REGIONS
 } from '../data/geography.js';
+import { BOOK_DISPLAY } from './bible-links.js';
 
 const TESTAMENTS = ['ot', 'nt', 'all'];
 const VIEW_MODES = ['timeline', 'split', 'map'];
@@ -61,6 +62,7 @@ export function serializeSceneHash(state) {
   if (state.corpusFilter) params.set('corpus', state.corpusFilter);
   if (state.regionFilter) params.set('region', state.regionFilter);
   if (state.placeFilter) params.set('p', state.placeFilter);
+  if (state.bookFilter) params.set('book', state.bookFilter);
   if (state.connectionCharId) params.set('conn', state.connectionCharId);
   if (state.spotlightCharId) params.set('focus', state.spotlightCharId);
   if (state.showWorldContext) params.set('world', '1');
@@ -94,6 +96,8 @@ export function deserializeSceneHash(hash) {
     : new Set(fallbackChars);
   const selectedEventKey = params.get('e');
   const placeFilter = params.get('p') || params.get('place') || '';
+  const rawBook = String(params.get('book') || '').trim().toUpperCase();
+  const bookFilter = BOOK_DISPLAY[rawBook] ? rawBook : '';
   const roleFilter = params.get('role') || '';
   const corpusFilter = params.get('corpus') || '';
   const connectionCharId = params.get('conn') || '';
@@ -125,6 +129,7 @@ export function deserializeSceneHash(hash) {
     corpusFilter: availableCorpus.some(item => item.id === corpusFilter) ? corpusFilter : '',
     regionFilter: REGIONS.some(item => item.id === params.get('region')) ? params.get('region') : '',
     placeFilter: place && (testament === 'all' || place.testaments.includes(testament)) ? placeFilter : '',
+    bookFilter,
     connectionCharId: CHAR_MAP[connectionCharId]
       && (testament === 'all' || CHAR_MAP[connectionCharId].testament === testament)
       ? connectionCharId

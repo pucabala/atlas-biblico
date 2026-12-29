@@ -5,6 +5,7 @@ import { PLACE_MAP } from '../data/geography.js';
 import { createAtlasState } from '../js/atlas-state.js';
 import {
   ALL_EVENTS,
+  BIBLE_BOOK_MAP,
   getFilteredData,
   getStepperList
 } from '../js/atlas-selectors.js';
@@ -94,4 +95,19 @@ test('NT activePlaces includes moabe and neguebe for John the Baptist and Philip
   assert.ok(activePlaceIds.has('moabe'));
   assert.ok(activePlaceIds.has('neguebe'));
   assert.ok(result.visibleEvents.every(event => activePlaceIds.has(event.place)));
+});
+
+test('bookFilter restricts visibleEvents to the selected Bible book', () => {
+  const actBook = BIBLE_BOOK_MAP.ACT;
+  assert.ok(actBook && actBook.count > 0);
+  const state = createAtlasState();
+  state.testament = 'nt';
+  state.selectedChars = new Set(actBook.charIds);
+  state.domainMin = -6;
+  state.domainMax = 98;
+  state.bookFilter = 'ACT';
+
+  const result = getFilteredData(state);
+  assert.ok(result.visibleEvents.length > 0);
+  assert.ok(result.visibleEvents.every(ev => ev.bookUsfms.has('ACT')));
 });

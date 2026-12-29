@@ -130,6 +130,7 @@
       </div>
       <div class="dyk-actions">
         <button type="button" class="link-btn" id="dyk-go">Ver no mapa →</button>
+        <button type="button" class="link-btn link-muted" id="dyk-card" title="Gerar card visual desta nota">Card</button>
         <button type="button" class="link-btn link-muted" id="dyk-next" title="Próxima nota">Outra</button>
         <button type="button" class="btn btn-xs btn-ghost" id="dyk-close" aria-label="Fechar aviso">×</button>
       </div>
@@ -143,6 +144,7 @@
       </div>
       <p class="tour-text" id="tour-text"></p>
       <div class="tour-actions">
+        <button type="button" class="btn btn-xs" id="btn-tour-card" title="Gerar card visual desta etapa">Card PNG</button>
         <button type="button" class="btn btn-xs" id="btn-tour-print" title="Imprimir ou salvar PDF para EBD">Imprimir EBD</button>
         <button type="button" class="btn btn-xs" id="tour-prev">← Anterior</button>
         <button type="button" class="btn btn-xs btn-accent" id="tour-next">Próximo →</button>
@@ -286,6 +288,11 @@
         <div class="acc-body">
           <input type="search" id="omnibox-input" class="input" aria-label="Buscar personagem, cidade, livro ou evento" placeholder="Personagem, cidade, livro ou capítulo (ex.: Atos 16)..." autocomplete="off" />
           <div class="omnibox-results" id="omnibox-results" hidden></div>
+          <label class="field-label" for="book-filter-select">Estou lendo agora (por livro)</label>
+          <div class="book-filter-row">
+            <select id="book-filter-select" class="select" aria-label="Filtrar mapa por livro da Bíblia"></select>
+            <a id="book-read-link" class="btn btn-xs" href="#" target="_blank" rel="noopener noreferrer" hidden title="Abrir este livro no YouVersion">Ler ↗</a>
+          </div>
         </div>
       </details>
 
@@ -430,6 +437,7 @@
         </div>
         <div class="card-actions">
           <button type="button" class="btn btn-xs" id="btn-card-download">Baixar PNG</button>
+          <button type="button" class="btn btn-xs" id="btn-card-whatsapp" title="Enviar texto e link no WhatsApp">WhatsApp</button>
           <button type="button" class="btn btn-xs btn-accent" id="btn-card-share">Compartilhar imagem</button>
         </div>
       </div>

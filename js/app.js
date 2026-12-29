@@ -10,17 +10,19 @@ import { TimelineView, formatYear } from './timeline.js';
 import { AtlasMapView, haversineKm } from './map.js';
 import { deserializeSceneHash, serializeSceneHash } from './scene-url.js';
 import { createAtlasState } from './atlas-state.js';
-import { ALL_EVENTS, CO_PRESENCE, getFilteredData, getStepperList, testamentChars } from './atlas-selectors.js';
+import { ALL_EVENTS, CO_PRESENCE, BIBLE_BOOKS, BIBLE_BOOK_MAP, getFilteredData, getStepperList, testamentChars } from './atlas-selectors.js';
 import { createAtlasAudit } from './atlas-audit.js';
 import { initPwa } from './pwa.js';
 import { classifyEventContent, getMethodologyText } from './content-quality.js';
 import { recordStartupError } from './diagnostics.js';
 import {
-  BIBLE_VERSIONS, DEFAULT_BIBLE_VERSION, parseBibleRefs, matchesChapterQuery
+  BIBLE_VERSIONS, DEFAULT_BIBLE_VERSION, parseBibleRefs, matchesChapterQuery,
+  normalizeSearchText, getBookDisplayName, getBookReadUrl
 } from './bible-links.js';
 import { describeBrazilianDistance } from './distance-compare.js';
 import {
-  renderShareCardCanvas, downloadCanvasPng, shareCanvasPng
+  renderShareCardCanvas, downloadCanvasPng, shareCanvasPng,
+  canNativeShareFiles, buildWhatsAppShareUrl
 } from './share-card.js';
 import { createQuizStore } from './daily-quiz.js';
 import { createProgressStore } from './progress.js';
@@ -189,33 +191,74 @@ function setProjectionMode(enabled) {
   });
 }
 
+function applyComparisonToMap(res) {
+  const minY = Math.min(res.spanA.start, res.spanB.start);
+  const maxY = Math.max(res.spanA.end, res.spanB.end);
+  const pad = Math.max(10, Math.round((maxY - minY) * 0.12));
+  setTestament(res.recommendedTestament, true);
+  state.selectedChars = new Set([res.charA.id, res.charB.id]);
+  state.bookFilter = '';
+  state.eraId = '';
+  state.domainMin = Math.max(-2600, minY - pad);
+  state.domainMax = Math.min(100, maxY + pad);
+  state.currentYear = res.focusYear;
+  state.spotlightCharId = null;
+  state.selectedEventKey = null;
+  if (Math.max(res.distanceKm || 0, res.maxDistanceKm || 0) > 500) state.activeCamera = 'fertile';
+  closeDrawer();
+  timelineView.resetZoom();
+  renderEraButtons();
+  refreshDrawerChips();
+  mapView.setCamera(state.activeCamera, true);
+  syncCameraButtons();
+  renderAll();
+  updateUrlHash();
+}
+
+function openComparisonCard(res) {
+  if (!res) return;
+  applyComparisonToMap(res);
+  const ill = getIllustrationForEvent({
+    charId: res.charA.id,
+    title: res.charA.events?.[0]?.title || ''
+  });
+  const placeA = res.subplaceA?.name?.split(' (')[0] || '';
+  const placeB = res.subplaceB?.name?.split(' (')[0] || '';
+  const yearLabel = res.contemporaries
+    ? `${res.overlapYears} ${res.overlapYears === 1 ? 'ano juntos' : 'anos juntos'} · ${formatYear(res.focusYear)}`
+    : `Separação de ~${res.gapYears.toLocaleString('pt-BR')} anos`;
+  currentCardPayload = {
+    title: `${res.charA.short} × ${res.charB.short}`,
+    charName: 'Sincronismo Bíblico',
+    yearLabel,
+    empire: res.empireName || '',
+    placeName: [placeA, placeB].filter(Boolean).join(' × '),
+    desc: res.summaryText,
+    ref: res.sharedEncounters?.[0]?.ref || '',
+    distanceText: res.distanceBrazil?.summary || res.maxDistanceBrazil?.summary || '',
+    illustrationUrl: ill?.file || '',
+    illustrationTitle: ill?.title || '',
+    illustrationCredit: ill ? `${ill.artist}, ${ill.year}` : '',
+    illustrationFocalY: ill?.focalY || '30%',
+    accentColor: res.charA.color || '#9a3412'
+  };
+  const illSeg = $('card-ill-seg');
+  if (illSeg) illSeg.hidden = !currentCardPayload.illustrationUrl;
+  syncSegmented('card-ill-seg', cardIncludeIll ? 'both' : 'map');
+  syncSegmented('card-format-seg', cardFormat);
+  const shareBtn = $('btn-card-share');
+  if (shareBtn) shareBtn.textContent = canNativeShareFiles() ? 'WhatsApp / Stories' : 'Compartilhar imagem';
+  showOverlay('card-modal', '#btn-close-card', $('btn-open-compare') || $('btn-share'));
+  requestAnimationFrame(() => renderCurrentCardPreview());
+}
+
 const compareCtrl = createCompareController({
   $,
   escapeHtml,
   showOverlay,
   hideOverlay,
-  onApplyComparison: (res) => {
-    const minY = Math.min(res.spanA.start, res.spanB.start);
-    const maxY = Math.max(res.spanA.end, res.spanB.end);
-    const pad = Math.max(10, Math.round((maxY - minY) * 0.12));
-    setTestament(res.recommendedTestament, true);
-    state.selectedChars = new Set([res.charA.id, res.charB.id]);
-    state.eraId = '';
-    state.domainMin = Math.max(-2600, minY - pad);
-    state.domainMax = Math.min(100, maxY + pad);
-    state.currentYear = res.focusYear;
-    state.spotlightCharId = null;
-    state.selectedEventKey = null;
-    if (Math.max(res.distanceKm || 0, res.maxDistanceKm || 0) > 500) state.activeCamera = 'fertile';
-    closeDrawer();
-    timelineView.resetZoom();
-    renderEraButtons();
-    refreshDrawerChips();
-    mapView.setCamera(state.activeCamera, true);
-    syncCameraButtons();
-    renderAll();
-    updateUrlHash();
-  }
+  onApplyComparison: applyComparisonToMap,
+  onOpenComparisonCard: openComparisonCard
 });
 
 const safeStorage = (() => {
@@ -441,6 +484,9 @@ function renderActiveTags() {
   if (state.placeFilter) {
     const pl = PLACE_MAP[state.placeFilter];
     tags.push({ label: `Local: ${pl ? pl.name : state.placeFilter}`, clear: () => { state.placeFilter = ''; } });
+  }
+  if (state.bookFilter) {
+    tags.push({ label: `Livro: ${getBookDisplayName(state.bookFilter)}`, clear: () => { state.bookFilter = ''; syncBookSelect(); } });
   }
   if (state.connectionCharId) {
     const ch = CHAR_MAP[state.connectionCharId];
@@ -891,6 +937,10 @@ function ensureEventVisible(ev) {
   if (state.roleFilter && ch && ch.role !== state.roleFilter) state.roleFilter = '';
   if (state.corpusFilter && ch && !ch.corpus.includes(state.corpusFilter)) state.corpusFilter = '';
   if (state.placeFilter && state.placeFilter !== ev.place) state.placeFilter = '';
+  if (state.bookFilter && !ev.bookUsfms?.has(state.bookFilter)) {
+    state.bookFilter = '';
+    syncBookSelect();
+  }
   if (state.regionFilter && PLACE_MAP[ev.place]?.region !== state.regionFilter) state.regionFilter = '';
   if (
     state.connectionCharId &&
@@ -997,6 +1047,8 @@ function clearAllFilters() {
   state.corpusFilter = '';
   state.regionFilter = '';
   state.placeFilter = '';
+  state.bookFilter = '';
+  syncBookSelect();
   state.connectionCharId = '';
   state.spotlightCharId = null;
   $('connection-select').value = '';
@@ -1061,10 +1113,10 @@ function refreshDrawerChips() {
 
   // Personagens
   const charWrap = $('char-chips');
-  const charQuery = ($('char-filter-input')?.value || '').trim().toLowerCase();
+  const charQuery = normalizeSearchText($('char-filter-input')?.value || '');
   charWrap.innerHTML = '';
   for (const ch of testamentChars(state.testament)) {
-    if (charQuery && !ch.name.toLowerCase().includes(charQuery) && !ch.short.toLowerCase().includes(charQuery)) {
+    if (charQuery && !normalizeSearchText(ch.name).includes(charQuery) && !normalizeSearchText(ch.short).includes(charQuery)) {
       continue;
     }
     const active = state.selectedChars.has(ch.id);
@@ -1168,8 +1220,87 @@ function refreshDrawerChips() {
   syncCharCountLabel();
 }
 
+function syncBookSelect() {
+  const sel = $('book-filter-select');
+  if (sel && sel.value !== (state.bookFilter || '')) sel.value = state.bookFilter || '';
+  const readLink = $('book-read-link');
+  if (readLink) {
+    if (state.bookFilter) {
+      readLink.href = getBookReadUrl(state.bookFilter, bibleVersionId);
+      readLink.hidden = false;
+    } else {
+      readLink.hidden = true;
+    }
+  }
+}
+
+function populateBookSelect() {
+  const sel = $('book-filter-select');
+  if (!sel) return;
+  const otBooks = BIBLE_BOOKS.filter(b => b.testament === 'ot');
+  const ntBooks = BIBLE_BOOKS.filter(b => b.testament === 'nt');
+  const renderOpts = (list) => list.map(b =>
+    `<option value="${escapeHtml(b.usfm)}">${escapeHtml(b.name)} (${b.count})</option>`
+  ).join('');
+  sel.innerHTML = `<option value="">Todos os livros (sem filtro)</option>`
+    + `<optgroup label="Antigo Testamento">${renderOpts(otBooks)}</optgroup>`
+    + `<optgroup label="Novo Testamento">${renderOpts(ntBooks)}</optgroup>`;
+  syncBookSelect();
+}
+
+function applyBookFilter(usfm) {
+  const clean = String(usfm || '').trim().toUpperCase();
+  const book = clean ? BIBLE_BOOK_MAP[clean] : null;
+  if (!book) {
+    state.bookFilter = '';
+    syncBookSelect();
+    renderAll();
+    updateUrlHash();
+    return;
+  }
+  state.bookFilter = book.usfm;
+  if (state.testament !== 'all' && state.testament !== book.testament) {
+    state.testament = book.testament;
+    syncSegmented('testament-seg', state.testament);
+  }
+  state.roleFilter = '';
+  state.corpusFilter = '';
+  state.placeFilter = '';
+  state.regionFilter = '';
+  state.connectionCharId = '';
+  state.spotlightCharId = null;
+  state.selectedEventKey = null;
+  state.selectedChars = new Set(book.charIds);
+  if (state.domainMin > book.minYear || state.domainMax < book.maxYear) {
+    const baseEra = ERAS[state.testament][0];
+    state.eraId = baseEra.id;
+    state.domainMin = Math.min(baseEra.start, book.minYear);
+    state.domainMax = Math.max(baseEra.end, book.maxYear);
+    timelineView.resetZoom();
+    renderEraButtons();
+  }
+  state.currentYear = Math.max(state.domainMin, Math.min(state.domainMax, book.maxYear));
+  const bookEvs = ALL_EVENTS.filter(e => e.bookUsfms?.has(book.usfm) && SUBPLACES[e.subplace]);
+  if (bookEvs.length) {
+    const lngs = bookEvs.map(e => SUBPLACES[e.subplace].lng);
+    const lats = bookEvs.map(e => SUBPLACES[e.subplace].lat);
+    const spanLng = Math.max(...lngs) - Math.min(...lngs);
+    const spanLat = Math.max(...lats) - Math.min(...lats);
+    if (spanLng > 18 || spanLat > 10) state.activeCamera = 'mediterranean';
+    else if (Math.max(...lngs) > 40 || Math.min(...lngs) < 32.5) state.activeCamera = 'fertile';
+    else state.activeCamera = 'holy_land';
+  }
+  closeDrawer();
+  syncBookSelect();
+  refreshDrawerChips();
+  mapView.setCamera(state.activeCamera, true);
+  syncCameraButtons();
+  renderAll();
+  updateUrlHash();
+}
+
 function handleOmnibox(raw) {
-  const q = raw.trim().toLowerCase();
+  const q = normalizeSearchText(raw);
   const box = $('omnibox-results');
   if (q.length < 2) {
     box.hidden = true;
@@ -1177,16 +1308,17 @@ function handleOmnibox(raw) {
     return;
   }
 
-  const charHits = CHARACTERS.filter(c => c.name.toLowerCase().includes(q) || c.bio.toLowerCase().includes(q)).slice(0, 5);
-  const placeHits = PLACES.filter(p => p.name.toLowerCase().includes(q) || p.label.toLowerCase().includes(q)).slice(0, 4);
+  const charHits = CHARACTERS.filter(c => normalizeSearchText(c.name).includes(q) || normalizeSearchText(c.bio).includes(q)).slice(0, 5);
+  const bookHits = BIBLE_BOOKS.filter(b => normalizeSearchText(b.name).includes(q)).slice(0, 4);
+  const placeHits = PLACES.filter(p => normalizeSearchText(p.name).includes(q) || normalizeSearchText(p.label).includes(q)).slice(0, 4);
   const evHits = ALL_EVENTS.filter(e =>
-    e.title.toLowerCase().includes(q) ||
-    e.ref.toLowerCase().includes(q) ||
+    normalizeSearchText(e.title).includes(q) ||
+    normalizeSearchText(e.ref).includes(q) ||
     matchesChapterQuery(e.ref, raw) ||
-    (e.books && e.books.some(b => b.toLowerCase().includes(q)))
+    (e.books && e.books.some(b => normalizeSearchText(b).includes(q)))
   ).slice(0, 6);
 
-  if (!charHits.length && !placeHits.length && !evHits.length) {
+  if (!charHits.length && !bookHits.length && !placeHits.length && !evHits.length) {
     box.hidden = false;
     box.innerHTML = '<div class="omni-group">Nenhum resultado encontrado</div>';
     return;
@@ -1196,6 +1328,10 @@ function handleOmnibox(raw) {
   if (charHits.length) {
     html += '<div class="omni-group">Personagens</div>';
     html += charHits.map(c => `<button type="button" class="omni-item" data-omni-char="${c.id}"><strong>${escapeHtml(c.name)}</strong><span>${c.testament === 'ot' ? 'AT' : 'NT'}</span></button>`).join('');
+  }
+  if (bookHits.length) {
+    html += '<div class="omni-group">Livros da Bíblia</div>';
+    html += bookHits.map(b => `<button type="button" class="omni-item" data-omni-book="${escapeHtml(b.usfm)}"><strong>${escapeHtml(b.name)}</strong><span>${b.count} marcos</span></button>`).join('');
   }
   if (evHits.length) {
     html += '<div class="omni-group">Eventos &amp; Livros</div>';
@@ -1241,6 +1377,12 @@ function handleOmnibox(raw) {
       closeDrawer();
       refreshDrawerChips();
       selectEventByKey(ev.key, true);
+    });
+  });
+
+  box.querySelectorAll('[data-omni-book]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyBookFilter(btn.dataset.omniBook);
     });
   });
 
@@ -1459,6 +1601,10 @@ function restoreFromUrlHash() {
         initialFocus = { type: 'coords', lng: sp.lng, lat: sp.lat, maxK: 6.0, minK: 1.8 };
       }
     }
+  } else if (!tour && state.bookFilter && BIBLE_BOOK_MAP[state.bookFilter] && !hasExplicitChars) {
+    const book = BIBLE_BOOK_MAP[state.bookFilter];
+    state.selectedChars = new Set(book.charIds);
+    if (!hasExplicitYear) state.currentYear = Math.max(state.domainMin, Math.min(state.domainMax, book.maxYear));
   } else if (!tour && state.placeFilter) {
     if (!hasExplicitChars) {
       const present = getFilteredData(state).visibleEvents;
@@ -1490,6 +1636,7 @@ function restoreFromUrlHash() {
   syncTabButtons();
   renderEraButtons();
   refreshDrawerChips();
+  syncBookSelect();
   syncCameraButtons();
   setSheetMode(state.sheetMode);
 
@@ -1674,6 +1821,8 @@ function openCardModal(ev, distanceText = '') {
   if (illSeg) illSeg.hidden = !currentCardPayload.illustrationUrl;
   syncSegmented('card-ill-seg', cardIncludeIll ? 'both' : 'map');
   syncSegmented('card-format-seg', cardFormat);
+  const shareBtn = $('btn-card-share');
+  if (shareBtn) shareBtn.textContent = canNativeShareFiles() ? 'WhatsApp / Stories' : 'Compartilhar imagem';
   showOverlay('card-modal', '#btn-close-card', $('btn-open-card') || $('btn-share'));
   renderCurrentCardPreview();
 }
@@ -1982,6 +2131,11 @@ function bindEvents() {
 
   // Você sabia?
   $('dyk-go').addEventListener('click', applyDyk);
+  $('dyk-card')?.addEventListener('click', () => {
+    applyDyk();
+    const ev = state.selectedEventKey ? ALL_EVENTS.find(e => e.key === state.selectedEventKey) : null;
+    requestAnimationFrame(() => openCardModal(ev || null));
+  });
   $('dyk-next').addEventListener('click', () => {
     state.dykIdx = (state.dykIdx + 1) % DID_YOU_KNOW.length;
     renderDyk();
@@ -2025,6 +2179,7 @@ function bindEvents() {
       exitTour();
     } else applyTourStep(state.activeTour.stepIdx + 1);
   });
+  $('btn-tour-card')?.addEventListener('click', () => openCardModal(null));
   $('btn-tour-print')?.addEventListener('click', printCurrentTourHandout);
   $('tour-exit').addEventListener('click', exitTour);
 
@@ -2087,6 +2242,15 @@ function bindEvents() {
     downloadCanvasPng(canvas, filename);
     showToast('Card PNG baixado!');
   });
+  $('btn-card-whatsapp')?.addEventListener('click', () => {
+    updateUrlHash();
+    const title = currentCardPayload?.title || 'Atlas Bíblico';
+    const text = currentCardPayload?.ref
+      ? `${title} (${currentCardPayload.ref}) — Atlas Bíblico`
+      : `${title} — Atlas Bíblico`;
+    const waUrl = buildWhatsAppShareUrl(text, window.location.href);
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  });
   $('btn-card-share')?.addEventListener('click', async () => {
     const canvas = $('share-card-preview');
     if (!canvas) return;
@@ -2112,9 +2276,13 @@ function bindEvents() {
     verSel.addEventListener('change', (e) => {
       bibleVersionId = e.target.value;
       try { localStorage.setItem('atlas_bible_version', bibleVersionId); } catch (_) {}
+      syncBookSelect();
       renderAll();
     });
   }
+
+  populateBookSelect();
+  $('book-filter-select')?.addEventListener('change', (e) => applyBookFilter(e.target.value));
 
   // Atalhos de teclado (← →, Espaço, /, Esc em camadas)
   window.addEventListener('keydown', (e) => {

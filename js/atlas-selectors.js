@@ -6,6 +6,7 @@ import {
   PLACE_MAP,
   PLACES
 } from '../data/geography.js';
+import { getEventBookUsfms, buildBibleBookIndex } from './bible-links.js';
 
 // Flat event index and character-to-character co-presence lookup.
 export const ALL_EVENTS = [];
@@ -26,10 +27,14 @@ for (const character of CHARACTERS) {
       role: character.role,
       charCorpus: character.corpus,
       charIndex: index,
-      prevEvent: index > 0 ? sortedEvents[index - 1] : null
+      prevEvent: index > 0 ? sortedEvents[index - 1] : null,
+      bookUsfms: getEventBookUsfms(event)
     });
   });
 }
+
+export const BIBLE_BOOKS = buildBibleBookIndex(ALL_EVENTS);
+export const BIBLE_BOOK_MAP = Object.fromEntries(BIBLE_BOOKS.map(book => [book.usfm, book]));
 
 for (const encounter of ENCOUNTERS) {
   for (const firstId of encounter.chars) {
@@ -80,6 +85,7 @@ export function getFilteredData(state) {
     if (event.year < state.domainMin || event.year > state.domainMax) return false;
     if (!state.includeTradition && (event.source === 'tradition' || event.dashed)) return false;
     if (state.placeFilter && event.place !== state.placeFilter) return false;
+    if (state.bookFilter && !event.bookUsfms?.has(state.bookFilter)) return false;
     if (state.regionFilter) {
       const place = PLACE_MAP[event.place];
       if (!place || place.region !== state.regionFilter) return false;

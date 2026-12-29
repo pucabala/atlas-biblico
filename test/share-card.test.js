@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CARD_THEMES, computeCardMediaLayout, resolveSvgCssVars } from '../js/share-card.js';
+import { CARD_THEMES, buildWhatsAppShareUrl, computeCardMediaLayout, resolveSvgCssVars } from '../js/share-card.js';
 
 const REQUIRED_SVG_TOKENS = [
   '--tl-bg',
@@ -67,4 +67,11 @@ test('computeCardMediaLayout produces valid split, stacked and map-only geometri
   assert.equal(stBoth.mode, 'stacked');
   assert.ok(stBoth.illustration.h > 400 && stBoth.map.h > 300);
   assert.ok(stBoth.illustration.y + stBoth.illustration.h < stBoth.map.y);
+});
+
+test('buildWhatsAppShareUrl encodes text and link cleanly', () => {
+  const url = buildWhatsAppShareUrl('Jeremias × Daniel', 'https://pucabala.github.io/atlas-biblico/#t=ot');
+  assert.ok(url.startsWith('https://api.whatsapp.com/send?text='));
+  assert.ok(url.includes(encodeURIComponent('Jeremias × Daniel')));
+  assert.ok(url.includes(encodeURIComponent('https://pucabala.github.io/atlas-biblico/#t=ot')));
 });

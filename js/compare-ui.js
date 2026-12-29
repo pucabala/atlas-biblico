@@ -4,7 +4,7 @@ import { CHARACTERS } from '../data/characters.js';
 import { compareCharacters } from './compare.js';
 import { formatYear } from './timeline.js';
 
-export function createCompareController({ $, escapeHtml, showOverlay, hideOverlay, onApplyComparison }) {
+export function createCompareController({ $, escapeHtml, showOverlay, hideOverlay, onApplyComparison, onOpenComparisonCard }) {
   function populateSelects() {
     const selA = $('compare-char-a');
     const selB = $('compare-char-b');
@@ -65,11 +65,16 @@ export function createCompareController({ $, escapeHtml, showOverlay, hideOverla
         ${distHtml}
         ${encHtml}
         <div class="compare-actions">
+          <button type="button" class="btn btn-xs" id="btn-compare-card">Gerar Card PNG</button>
           <button type="button" class="btn btn-xs btn-accent" id="btn-compare-apply">Ver os dois juntos no Mapa →</button>
         </div>
       </div>
     `;
 
+    $('btn-compare-card')?.addEventListener('click', () => {
+      hideOverlay('compare-modal', false);
+      onOpenComparisonCard?.(res);
+    });
     $('btn-compare-apply')?.addEventListener('click', () => {
       hideOverlay('compare-modal', false);
       onApplyComparison?.(res);

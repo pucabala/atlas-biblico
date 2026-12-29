@@ -959,7 +959,7 @@ html, body {
   margin-bottom: 10px;
 }
 .card-toolbar-segs { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-.card-actions { display: flex; gap: 6px; }
+.card-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 .card-preview-wrap {
   background: var(--bg);
   border: 1px solid var(--border);
@@ -1194,7 +1194,23 @@ html, body {
 .compare-actions {
   display: flex;
   justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
   margin-top: 10px;
+}
+
+.book-filter-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.book-filter-row .select {
+  flex: 1;
+  min-width: 0;
+}
+.book-filter-row .btn {
+  flex-shrink: 0;
+  text-decoration: none;
 }
 
 /* ===== MODO PROJEÇÃO / TELÃO (EBD & CULTO) ===== */

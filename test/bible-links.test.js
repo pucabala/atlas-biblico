@@ -4,7 +4,10 @@ import { CHARACTERS, ENCOUNTERS } from '../data/characters.js';
 import {
   BIBLE_VERSIONS,
   DEFAULT_BIBLE_VERSION,
+  buildBibleBookIndex,
+  getEventBookUsfms,
   matchesChapterQuery,
+  normalizeSearchText,
   parseBibleRefs
 } from '../js/bible-links.js';
 
@@ -71,5 +74,24 @@ test('100% of biblical character events and encounters generate YouVersion links
   for (const enc of ENCOUNTERS) {
     const refs = parseBibleRefs(enc.ref);
     assert.ok(refs.length > 0, `${enc.id} (${enc.ref}) must yield a YouVersion link`);
+  }
+});
+
+test('normalizeSearchText strips Portuguese diacritics and normalizes whitespace', () => {
+  assert.equal(normalizeSearchText('  Abraão  '), 'abraao');
+  assert.equal(normalizeSearchText('Caminho de Emaús').includes('emaus'), true);
+  assert.equal(normalizeSearchText('Moisés'), 'moises');
+  assert.equal(normalizeSearchText('Jerusalém'), 'jerusalem');
+});
+
+test('getEventBookUsfms and buildBibleBookIndex cover key OT and NT books', () => {
+  const sample = getEventBookUsfms({ ref: 'Atos 16:11-40', books: ['Evangelho de Lucas'] });
+  assert.equal(sample.has('ACT'), true);
+  assert.equal(sample.has('LUK'), true);
+
+  const index = buildBibleBookIndex(CHARACTERS.flatMap(ch => ch.events.map(ev => ({ ...ev, charId: ch.id }))));
+  const byUsfm = Object.fromEntries(index.map(b => [b.usfm, b]));
+  for (const code of ['GEN', 'EXO', '1SA', 'DAN', 'LUK', 'ACT', 'REV']) {
+    assert.ok(byUsfm[code] && byUsfm[code].count > 0, `expected book ${code} in index`);
   }
 });
