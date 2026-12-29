@@ -120,6 +120,18 @@ test('all 78 static SEO character pages and hub exist with Person JSON-LD and ba
     assert.ok(page.includes(`#t=${ch.testament}&amp;c=${ch.id}&`) || page.includes(`#t=${ch.testament}&c=${ch.id}&`), `${slug} must link back to #t=${ch.testament}&c=${ch.id}`);
     assert.ok(hub.includes(`./${slug}/`), `characters hub must link to ${slug}`);
   }
+
+  const alternateChecks = [
+    ['abraao', 'Abrão'],
+    ['sara', 'Sarai'],
+    ['pedro', 'Cefas'],
+    ['paulo', 'Saulo']
+  ];
+  for (const [slug, altName] of alternateChecks) {
+    const page = await readFile(new URL(`../personagens/${slug}/index.html`, import.meta.url), 'utf8');
+    assert.match(page, /"alternateName"\s*:\s*\[/, `${slug} JSON-LD must include alternateName`);
+    assert.ok(page.includes(altName), `${slug} page must mention ${altName}`);
+  }
 });
 
 test('all 24 static SEO place pages and hub exist with GeoCoordinates and backlinks', async () => {

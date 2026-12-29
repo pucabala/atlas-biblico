@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-29 — Nomes Alternativos & Trocas de Nome na Bíblia (`aliases` + `alternateName`)
+
+- **Catálogo estruturado (`data/characters.js`)**: adicionados `aliases` e `nameNote` com referência bíblica em **20 personagens** com troca de nome ou nome duplo (*Abrão/Abraão*, *Sarai/Sara*, *Jacó/Israel*, *Oseias/Josué*, *Jerubaal/Gideão*, *Zafenate-Paneia/José*, *Jedidias/Salomão*, *Beltessazar/Daniel*, *Hananias, Misael e Azarias*, *Hadassa/Ester*, *Simão/Cefas/Pedro*, *Saulo/Paulo*, *Levi/Mateus*, *José/Barnabé*, *João Marcos*, *Natanael/Bartolomeu*, *Judas Tadeu/Lebeu*, *Dídimo/Tomé*, *Silvano/Silas*, *Simão Cananeu/Zelote*).
+- **Precisão bíblica nos marcos**: corrigidos *Ur* (*Abrão e Sarai*), *Manre* (*Gênesis 17:5, 15*), *Chamado de Pedro* (*Cefas*, *João 1:42*) e *1ª Viagem em Chipre* (*Atos 13:9*, *Saulo, também chamado Paulo*).
+- **Busca priorizada (`js/atlas-selectors.js` + `js/app.js`)**: novas funções `matchesCharacterFilter` e `searchCharacters` dão prioridade a nome/alias exato acima da `bio` (resolvendo buscas como *Abrão*, *Sarai*, *Cefas*, *Levi* → *Mateus* em 1º e *Israel* → *Jacó* em 1º), com selo discreto `também <alias>` na Omnibox e nota **Nomes na Bíblia** no painel de detalhes.
+- **SEO `/personagens/`**: JSON-LD `Person` agora inclui `"alternateName"` e exibe a nota editorial `Nomes na Bíblia`; `sw.js` em `2026-12-29-17`.
+
 ## 2026-12-29 — Bloco 12: Cânon Completo 66/66 Livros & Guias BibleProject PT-BR em Todo o AT (190 URLs)
 
 - **Bíblia completa no mapa (`58 → 66/66` livros · `39/39 AT + 27/27 NT`)**: adicionados 5 perfis proféticos enxutos em suas datas históricas reais em `data/characters.js` (**Amós**, **Miqueias**, **Naum & Sofonias**, **Joel & Obadias**, **Ageu & Zacarias** — `73 → 78` personagens, `0 KB` de novas imagens), além de referências canônicas exatas em **Davi** (`1 Crônicas 15–17; 28–29`), **Jesus** (`Miqueias 5:2`) e **Pedro** (`Joel 2:28-32`).

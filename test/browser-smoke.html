@@ -1150,6 +1150,44 @@
         'Card editorial de Miqueias exibe guia BibleProject AT e página estática de Ageu válida'
       );
 
+      // 33) Busca e exibição de nomes alternativos / trocas de nome (Abrão, Sarai, Levi)
+      const aliasFrame = document.createElement('iframe');
+      aliasFrame.style.width = '1280px';
+      aliasFrame.style.height = '800px';
+      aliasFrame.src = '../index.html#t=all&v=split';
+      document.body.appendChild(aliasFrame);
+      await loadFrame(aliasFrame);
+      await waitMs(250);
+      const aliasDoc = aliasFrame.contentDocument;
+      aliasDoc.querySelector('#btn-filters').click();
+
+      const aliasCharFilter = aliasDoc.querySelector('#char-filter-input');
+      aliasCharFilter.value = 'Sarai';
+      aliasCharFilter.dispatchEvent(new aliasFrame.contentWindow.Event('input', { bubbles: true }));
+      const saraiChipText = Array.from(aliasDoc.querySelectorAll('#char-chips .chip-char')).map(b => b.textContent).join(' ');
+
+      const aliasOmni = aliasDoc.querySelector('#omnibox-input');
+      aliasOmni.value = 'Levi';
+      aliasOmni.dispatchEvent(new aliasFrame.contentWindow.Event('input', { bubbles: true }));
+      const firstLeviHit = aliasDoc.querySelector('#omnibox-results [data-omni-char]')?.dataset.omniChar || '';
+
+      aliasOmni.value = 'Abrão';
+      aliasOmni.dispatchEvent(new aliasFrame.contentWindow.Event('input', { bubbles: true }));
+      const abraoBtn = aliasDoc.querySelector('#omnibox-results [data-omni-char="abraao"]');
+      const abraoHint = abraoBtn?.textContent || '';
+      abraoBtn?.click();
+      await waitMs(150);
+      const abraoDetailText = aliasDoc.querySelector('#panel-body')?.textContent || '';
+
+      check(
+        saraiChipText.includes('Sara') &&
+        firstLeviHit === 'mateus' &&
+        abraoHint.includes('também Abrão') &&
+        abraoDetailText.includes('Nomes na Bíblia:') &&
+        abraoDetailText.includes('Gênesis 17:5'),
+        'Busca por Sarai, Levi e Abrão prioriza aliases e exibe nota "Nomes na Bíblia"'
+      );
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }

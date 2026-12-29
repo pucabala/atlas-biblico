@@ -6,7 +6,7 @@ import {
   PLACE_MAP,
   PLACES
 } from '../data/geography.js';
-import { getEventBookUsfms, buildBibleBookIndex } from './bible-links.js';
+import { getEventBookUsfms, buildBibleBookIndex, normalizeSearchText } from './bible-links.js';
 
 // Flat event index and character-to-character co-presence lookup.
 export const ALL_EVENTS = [];
@@ -122,6 +122,39 @@ export function getFilteredData(state) {
   }
 
   return { visibleChars, visibleEvents, visibleEncounters, activePlaces };
+}
+
+export function matchesCharacterFilter(character, query) {
+  const q = normalizeSearchText(query);
+  if (!q) return true;
+  const names = [character.name, character.short, ...(character.aliases || [])];
+  return names.some(name => normalizeSearchText(name).includes(q));
+}
+
+export function searchCharacters(characters, query, limit = 5) {
+  const q = normalizeSearchText(query);
+  if (!q) return [];
+  const scored = [];
+  for (let idx = 0; idx < characters.length; idx++) {
+    const ch = characters[idx];
+    const names = [ch.name, ch.short, ...(ch.aliases || [])].map(normalizeSearchText).filter(Boolean);
+    let score = 0;
+    if (names.some(n => n === q || n.split(/[\s(),;/]+/).includes(q))) {
+      score = 4;
+    } else if (names.some(n => n.startsWith(q))) {
+      score = 3;
+    } else if (names.some(n => n.includes(q))) {
+      score = 2;
+    } else if (
+      normalizeSearchText(ch.bio).includes(q) ||
+      normalizeSearchText(ch.nameNote || '').includes(q)
+    ) {
+      score = 1;
+    }
+    if (score > 0) scored.push({ ch, score, idx });
+  }
+  scored.sort((a, b) => b.score - a.score || a.idx - b.idx);
+  return scored.slice(0, limit).map(entry => entry.ch);
 }
 
 export function getStepperList(visibleEvents, state) {

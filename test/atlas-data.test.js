@@ -20,6 +20,10 @@ import {
   SUBPLACES,
   WORLD_EVENTS
 } from '../data/geography.js';
+import {
+  matchesCharacterFilter,
+  searchCharacters
+} from '../js/atlas-selectors.js';
 
 function assertUniqueIds(items, label) {
   const ids = items.map(({ id }) => id);
@@ -219,4 +223,37 @@ test('presets, tours, curiosities, eras, and camera references resolve', () => {
       assert.ok(era.start <= era.end, `${era.id} start must not be after its end`);
     }
   }
+});
+
+test('character aliases and prioritized search cover biblical name changes', () => {
+  for (const ch of CHARACTERS) {
+    if (ch.aliases !== undefined) {
+      assert.ok(Array.isArray(ch.aliases) && ch.aliases.length > 0, `${ch.id} aliases must be non-empty array`);
+      for (const alias of ch.aliases) {
+        assert.ok(typeof alias === 'string' && alias.trim().length > 0, `${ch.id} alias must be non-empty string`);
+      }
+    }
+    if (ch.nameNote !== undefined) {
+      assert.ok(typeof ch.nameNote === 'string' && ch.nameNote.trim().length > 0, `${ch.id} nameNote must be non-empty string`);
+    }
+  }
+
+  const filterCases = [
+    ['abraao', 'Abrão'],
+    ['sara', 'Sarai'],
+    ['pedro', 'Cefas'],
+    ['ester', 'Hadassa'],
+    ['daniel', 'Beltessazar'],
+    ['sadraque_mesaque_abedenego', 'Hananias'],
+    ['gideao', 'Jerubaal'],
+    ['tome', 'Dídimo']
+  ];
+  for (const [id, query] of filterCases) {
+    assert.equal(matchesCharacterFilter(CHAR_MAP[id], query), true, `${id} should match filter "${query}"`);
+  }
+
+  assert.equal(searchCharacters(CHARACTERS, 'Levi', 5)[0]?.id, 'mateus');
+  assert.equal(searchCharacters(CHARACTERS, 'Israel', 5)[0]?.id, 'jaco');
+  assert.equal(searchCharacters(CHARACTERS, 'Abrão', 5)[0]?.id, 'abraao');
+  assert.equal(searchCharacters(CHARACTERS, 'Sarai', 5)[0]?.id, 'sara');
 });

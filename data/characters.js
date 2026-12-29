@@ -25,6 +25,8 @@
  * @property {string[]} corpus
  * @property {CharacterEvent[]} events
  * @property {boolean} [anchor]
+ * @property {string[]} [aliases]
+ * @property {string} [nameNote]
  */
 /**
  * @typedef {Object} AtlasEncounter
@@ -123,12 +125,14 @@ export const CHARACTERS = [
     role: 'patriarca', icon: 'tent', color: '#8c5a2b', anchor: true,
     corpus: ['pentateuco'],
     bio: 'Patriarca chamado de Ur dos Caldeus até Canaã; pai da fé e ancestral de Israel.',
+    aliases: ['Abrão'],
+    nameNote: 'Antes chamado Abrão; recebeu o nome Abraão na aliança (Gênesis 17:5).',
     events: [
-      { year: -2000, approx: true, place: 'ur_babilonia', subplace: 'ur', title: 'Chamado em Ur dos Caldeus', desc: 'Abrão deixa a Mesopotâmia meridional com Terá e Sara rumo ao noroeste.', ref: 'Gênesis 11:31', source: 'bible' },
+      { year: -2000, approx: true, place: 'ur_babilonia', subplace: 'ur', title: 'Chamado em Ur dos Caldeus', desc: 'Abrão deixa a Mesopotâmia meridional com Terá e Sarai rumo ao noroeste.', ref: 'Gênesis 11:31', source: 'bible' },
       { year: -1990, approx: true, place: 'hara', subplace: 'hara', title: 'Estadia e chamado em Harã', desc: 'Aos 75 anos, recebe a promessa da aliança e parte para Canaã.', ref: 'Gênesis 12:1-5', source: 'bible' },
       { year: -1985, approx: true, place: 'samaria_cesareia', subplace: 'siquem', title: 'Altar em Siquém e Betel', desc: 'Primeira parada na Terra Prometida e erguimento de altares.', ref: 'Gênesis 12:6-8', source: 'bible' },
       { year: -1982, approx: true, place: 'egito', subplace: 'menfis', title: 'Descida ao Egito pela fome', desc: 'Busca refúgio no Egito durante severa seca em Canaã.', ref: 'Gênesis 12:10-20', source: 'bible' },
-      { year: -1975, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Carvalhos de Manre (Hebrom)', desc: 'Estabelece tendas em Hebrom, recebe a aliança e os três visitantes.', ref: 'Gênesis 13:18; 18:1', source: 'bible' },
+      { year: -1975, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Carvalhos de Manre (Hebrom)', desc: 'Estabelece tendas em Hebrom, recebe a aliança, o novo nome de Abraão (antes Abrão) e os três visitantes.', ref: 'Gênesis 13:18; 17:5; 18:1', source: 'bible' },
       { year: -1966, approx: true, place: 'neguebe', subplace: 'berseba', title: 'Aliança em Berseba', desc: 'Poço do juramento e nascimento de Isaque na região do Neguebe.', ref: 'Gênesis 21:22-33', source: 'bible' },
       { year: -1950, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Sacrifício no Monte Moriá', desc: 'Prova de fé com Isaque na região montanhosa de Moriá (futura Jerusalém).', ref: 'Gênesis 22:1-14', source: 'bible' },
       { year: -1915, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Sepultamento em Macpela', desc: 'Compra a caverna de Macpela em Hebrom e ali é sepultado aos 175 anos.', ref: 'Gênesis 25:7-10', source: 'bible', dashed: true }
@@ -139,11 +143,13 @@ export const CHARACTERS = [
     role: 'patriarca', icon: 'tent', color: '#c47a53', anchor: false,
     corpus: ['pentateuco'],
     bio: 'Matriarca de Israel, companheira de jornada de Abraão desde Ur até Hebrom.',
+    aliases: ['Sarai'],
+    nameNote: 'Antes chamada Sarai; recebeu o nome Sara na aliança (Gênesis 17:15).',
     events: [
-      { year: -2000, approx: true, place: 'ur_babilonia', subplace: 'ur', title: 'Partida de Ur', desc: 'Acompanha Abrão na migração da Baixa Mesopotâmia.', ref: 'Gênesis 11:31', source: 'bible' },
+      { year: -2000, approx: true, place: 'ur_babilonia', subplace: 'ur', title: 'Partida de Ur', desc: 'Ainda chamada Sarai, acompanha Abrão na migração da Baixa Mesopotâmia.', ref: 'Gênesis 11:31', source: 'bible' },
       { year: -1990, approx: true, place: 'hara', subplace: 'hara', title: 'Estadia em Harã', desc: 'Parte de Harã com Abrão e Ló rumo a Canaã.', ref: 'Gênesis 12:5', source: 'bible' },
       { year: -1982, approx: true, place: 'egito', subplace: 'menfis', title: 'No Egito com Abrão', desc: 'Episódio na corte do Faraó durante a fome em Canaã.', ref: 'Gênesis 12:14-20', source: 'bible' },
-      { year: -1975, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Promessa em Manre', desc: 'Ouve a promessa do nascimento de Isaque na velhice.', ref: 'Gênesis 18:9-15', source: 'bible' },
+      { year: -1975, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Promessa em Manre', desc: 'Recebe o novo nome de Sara (antes Sarai) e ouve a promessa do nascimento de Isaque na velhice.', ref: 'Gênesis 17:15; 18:9-15', source: 'bible' },
       { year: -1966, approx: true, place: 'neguebe', subplace: 'berseba', title: 'Nascimento de Isaque', desc: 'Dá à luz Isaque aos 90 anos na região do Neguebe.', ref: 'Gênesis 21:1-7', source: 'bible' },
       { year: -1929, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Morte em Quiriate-Arba (Hebrom)', desc: 'Falece aos 127 anos e é sepultada na caverna de Macpela.', ref: 'Gênesis 23:1-19', source: 'bible', dashed: true }
     ]
@@ -199,6 +205,8 @@ export const CHARACTERS = [
     role: 'patriarca', icon: 'tent', color: '#b5651d', anchor: true,
     corpus: ['pentateuco'],
     bio: 'Pai das doze tribos de Israel; fugiu para Harã, retornou a Canaã e desceu ao Egito.',
+    aliases: ['Israel'],
+    nameNote: 'Recebeu o nome Israel após a luta no vau de Jaboque (Gênesis 32:28).',
     events: [
       { year: -1906, approx: true, place: 'neguebe', subplace: 'berseba', title: 'Juventude em Berseba', desc: 'Cresce nas tendas de Isaque e Rebeca.', ref: 'Gênesis 25:27', source: 'bible' },
       { year: -1830, approx: true, place: 'benjamim_efraim', subplace: 'betel', title: 'Escada de Jacó em Betel', desc: 'Fugindo de Esaú, tem a visão da escada que toca o céu.', ref: 'Gênesis 28:10-19', source: 'bible' },
@@ -214,6 +222,8 @@ export const CHARACTERS = [
     role: 'patriarca', icon: 'crown', color: '#2b7a78', anchor: true,
     corpus: ['pentateuco'],
     bio: 'Vendido pelos irmãos em Canaã, tornou-se governador do Egito e preservou sua família.',
+    aliases: ['Zafenate-Paneia'],
+    nameNote: 'Recebeu de Faraó o nome egípcio Zafenate-Paneia (Gênesis 41:45).',
     events: [
       { year: -1815, approx: true, place: 'hara', subplace: 'hara', title: 'Nascimento em Padã-Arã (Harã)', desc: 'Primeiro filho de Raquel e Jacó antes do retorno a Canaã.', ref: 'Gênesis 30:22-24', source: 'bible' },
       { year: -1798, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Os sonhos em Hebrom', desc: 'Aos 17 anos, relata seus sonhos e é enviado aos irmãos em Siquém/Dotã.', ref: 'Gênesis 37:2-17', source: 'bible' },
@@ -258,6 +268,8 @@ export const CHARACTERS = [
     role: 'exodo', icon: 'shield', color: '#4d7c0f', anchor: false,
     corpus: ['pentateuco', 'historicos'],
     bio: 'Auxiliar de Moisés, um dos dois espias fiéis e comandante da entrada em Canaã.',
+    aliases: ['Oseias'],
+    nameNote: 'Originalmente chamado Oseias, filho de Num; Moisés o chamou Josué (Números 13:8, 16).',
     events: [
       { year: -1446, approx: true, place: 'egito', subplace: 'gosen', title: 'Saída do Egito', desc: 'Sai jovem da escravidão e logo comanda Israel contra Amaleque.', ref: 'Êxodo 17:8-13', source: 'bible' },
       { year: -1446, approx: true, place: 'sinai', subplace: 'mar_vermelho', title: 'Travessia do Mar Vermelho', desc: 'Testemunha o livramento no Mar Vermelho antes da marcha até o Sinai.', ref: 'Êxodo 14:21-31', source: 'bible' },
@@ -317,6 +329,8 @@ export const CHARACTERS = [
     role: 'juiz_rei', icon: 'shield', color: '#3f6212', anchor: false,
     corpus: ['historicos'],
     bio: 'Juiz de Manassés chamado no lagar de Ofra; com apenas 300 homens libertou Israel dos midianitas.',
+    aliases: ['Jerubaal'],
+    nameNote: 'Também chamado Jerubaal após derrubar o altar de Baal (Juízes 6:32).',
     events: [
       { year: -1169, approx: true, place: 'galileia', subplace: 'jezreel', title: 'Chamado em Ofra (Vale de Jezreel)', desc: 'Recebe a saudação “valoroso guerreiro” e prova a promessa com o velo de lã.', ref: 'Juízes 6:11-40', source: 'bible' },
       { year: -1168, approx: true, place: 'galileia', subplace: 'jezreel', title: 'Os 300 na Fonte de Harode', desc: 'Com trombetas e cântaros, vence o exército midianita no vale de Jezreel.', ref: 'Juízes 7:1-22', source: 'bible' }
@@ -399,6 +413,8 @@ export const CHARACTERS = [
     role: 'juiz_rei', icon: 'crown', color: '#ca8a04', anchor: false,
     corpus: ['historicos', 'poeticos'],
     bio: 'Filho de Davi, célebre pela sabedoria e pela construção do Primeiro Templo em Jerusalém.',
+    aliases: ['Jedidias'],
+    nameNote: 'Recebeu pelo profeta Natã o nome Jedidias, “amado do Senhor” (2 Samuel 12:25).',
     events: [
       { year: -970, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Coroação na fonte de Giom', desc: 'Assume o trono unido de Israel ainda jovem.', ref: '1 Reis 1:38-40', source: 'bible' },
       { year: -968, approx: true, place: 'benjamim_efraim', subplace: 'betel', title: 'Sonho em Gibeom', desc: 'Pede a Deus um coração sábio para governar o povo.', ref: '1 Reis 3:4-14', source: 'bible' },
@@ -545,6 +561,8 @@ export const CHARACTERS = [
     role: 'exilio', icon: 'scroll', color: '#1d4ed8', anchor: true,
     corpus: ['profetas_maiores'],
     bio: 'Jovem nobre de Judá deportado à Babilônia; estadista e profeta sob Nabucodonosor, Dario e Ciro.',
+    aliases: ['Beltessazar'],
+    nameNote: 'Recebeu na corte babilônica o nome Beltessazar (Daniel 1:7).',
     events: [
       { year: -605, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Primeira deportação de Jerusalém', desc: 'Levado adolescente por Nabucodonosor no 3º ano de Jeoaquim.', ref: 'Daniel 1:1-6', source: 'bible' },
       { year: -603, approx: false, place: 'ur_babilonia', subplace: 'babilonia', title: 'Estátua de Nabucodonosor', desc: 'Interpreta o sonho dos impérios e torna-se conselheiro real na Babilônia.', ref: 'Daniel 2:1-49', source: 'bible' },
@@ -559,6 +577,8 @@ export const CHARACTERS = [
     role: 'exilio', icon: 'flame', color: '#ea580c', anchor: false,
     corpus: ['profetas_maiores'],
     bio: 'Três jovens nobres de Judá (Hananias, Misael e Azarias) deportados com Daniel; testemunharam o livramento na Fornalha Ardente.',
+    aliases: ['Hananias', 'Misael', 'Azarias'],
+    nameNote: 'Seus nomes hebraicos originais eram Hananias, Misael e Azarias (Daniel 1:6-7).',
     events: [
       { year: -605, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Deportados de Jerusalém com Daniel', desc: 'Levados jovens à Babilônia, mantêm-se fiéis a Deus desde a mesa do palácio real.', ref: 'Daniel 1:3-7', source: 'bible' },
       { year: -586, approx: true, place: 'ur_babilonia', subplace: 'babilonia', title: 'Livramento na Fornalha Ardente', desc: 'Recusam adorar a estátua de ouro de Nabucodonosor e saem ilesos do fogo diante de todo o império.', ref: 'Daniel 3:1-30', source: 'bible' }
@@ -579,6 +599,8 @@ export const CHARACTERS = [
     role: 'exilio', icon: 'crown', color: '#a21caf', anchor: false,
     corpus: ['historicos'],
     bio: 'Jovem judia elevada a rainha da Pérsia em Susã; salvou seu povo do decreto de Hamã.',
+    aliases: ['Hadassa'],
+    nameNote: 'Seu nome hebraico original era Hadassa (Ester 2:7).',
     events: [
       { year: -479, approx: false, place: 'susa', subplace: 'susa', title: 'Coroada rainha na cidadela de Susã', desc: 'Sob orientação de Mardoqueu, é escolhida pelo rei Assuero (Xerxes I).', ref: 'Ester 2:16-18', source: 'bible' },
       { year: -474, approx: false, place: 'susa', subplace: 'susa', title: 'Intercessão e livramento de Purim', desc: '“Se perecer, pereci”; desmascara Hamã e garante a sobrevivência dos judeus.', ref: 'Ester 4–9', source: 'bible' }
@@ -720,8 +742,10 @@ export const CHARACTERS = [
     role: 'apostolo', icon: 'cross', color: '#e11d48', anchor: true,
     corpus: ['evangelhos', 'atos', 'epistolas'],
     bio: 'Pescador de Cafarnaum, líder dos Doze em Jerusalém e coluna da Igreja primitiva.',
+    aliases: ['Simão', 'Cefas', 'Simão Pedro'],
+    nameNote: 'Chamado Simão; Jesus lhe deu o nome Cefas (aramaico) / Pedro (grego), “pedra” (João 1:42; Mateus 16:18).',
     events: [
-      { year: 27, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado junto ao Mar da Galileia', desc: 'Deixa as redes em Cafarnaum para seguir Jesus.', ref: 'Marcos 1:16-18', source: 'bible' },
+      { year: 27, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado junto ao Mar da Galileia', desc: 'Simão deixa as redes em Cafarnaum para seguir Jesus, que lhe dá o nome de Cefas (Pedro).', ref: 'Marcos 1:16-18; João 1:42', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia no Cenáculo', desc: 'Participa da Última Ceia com Jesus e os Doze; tem os pés lavados pelo Mestre.', ref: 'Lucas 22:8-14; João 13:6-9', source: 'bible' },
       { year: 30, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Restauração no Mar da Galileia', desc: 'Após a ressurreição, Jesus reencontra os discípulos na pesca e restaura Pedro três vezes: “Apascenta as minhas ovelhas”.', ref: 'João 21:1-19', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Pentecostes e liderança em Jerusalém', desc: 'Prega no Pentecostes (3.000 conversões) e lidera a comunidade inicial.', ref: 'Atos 2–5; Joel 2:28-32', source: 'bible' },
@@ -738,12 +762,14 @@ export const CHARACTERS = [
     role: 'missao', icon: 'scroll', color: '#4f46e5', anchor: true,
     corpus: ['atos', 'epistolas'],
     bio: 'Fariseu de Tarso transformado em apóstolo dos gentios; realizou três viagens missionárias até Roma.',
+    aliases: ['Saulo', 'Saulo de Tarso'],
+    nameNote: 'Tinha o nome hebraico Saulo e o nome romano Paulo, predominante na missão aos gentios (Atos 13:9).',
     events: [
       { year: 15, approx: true, place: 'asia_menor', subplace: 'tarso', title: 'Origem em Tarso da Cilícia', desc: 'Cidadão romano nascido na próspera cidade universitária de Tarso.', ref: 'Atos 22:3', source: 'bible', dashed: true },
       { year: 33, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Aos pés de Gamaliel e morte de Estêvão', desc: 'Estuda em Jerusalém e aprova o apedrejamento de Estêvão.', ref: 'Atos 7:58; 22:3', source: 'bible' },
       { year: 34, approx: true, place: 'fenicia_damasco', subplace: 'damasco', title: 'Conversão na estrada de Damasco', desc: 'Encontro com Cristo ressurreto e batismo por Ananias.', ref: 'Atos 9:1-19', source: 'bible' },
       { year: 44, approx: true, place: 'antioquia', subplace: 'antioquia', title: 'Ensino em Antioquia com Barnabé', desc: 'Base missionária onde os discípulos são chamados cristãos pela primeira vez.', ref: 'Atos 11:25-26', source: 'bible' },
-      { year: 46, approx: true, place: 'chipre', subplace: 'chipre', title: '1ª Viagem: Chipre', desc: 'Prega em Salamina e Pafos ao lado de Barnabé e João Marcos.', ref: 'Atos 13:4-12', source: 'bible' },
+      { year: 46, approx: true, place: 'chipre', subplace: 'chipre', title: '1ª Viagem: Chipre', desc: 'Prega em Salamina e Pafos com Barnabé e João Marcos; ali Lucas registra “Saulo, também chamado Paulo”.', ref: 'Atos 13:4-12', source: 'bible' },
       { year: 47, approx: true, place: 'asia_menor', subplace: 'listra', title: '1ª Viagem: Galácia (Icônio e Listra)', desc: 'Funda igrejas na Ásia Menor central e sobrevive ao apedrejamento em Listra.', ref: 'Atos 14:1-20', source: 'bible', books: ['Gálatas'] },
       { year: 49, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Concílio de Jerusalém', desc: 'Com Barnabé, Pedro e Tiago, define a inclusão dos gentios sem circuncisão.', ref: 'Atos 15:1-29', source: 'bible' },
       { year: 50, approx: false, place: 'grecia', subplace: 'filipos', title: '2ª Viagem: Macedônia (Filipos)', desc: 'Leva o Evangelho à Europa com Silas, Timóteo e Lucas.', ref: 'Atos 16:11-40', source: 'bible' },
@@ -778,6 +804,8 @@ export const CHARACTERS = [
     role: 'missao', icon: 'scroll', color: '#ea580c', anchor: false,
     corpus: ['atos'],
     bio: 'Levita de Chipre, o “Filho da Consolação”; apresentou Paulo aos apóstolos e liderou a 1ª viagem.',
+    aliases: ['José'],
+    nameNote: 'Seu nome original era José; os apóstolos o chamaram Barnabé, “Filho da Consolação” (Atos 4:36).',
     events: [
       { year: 32, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Generosidade na igreja de Jerusalém', desc: 'Vende um campo para apoiar os irmãos e acolhe Paulo após a conversão.', ref: 'Atos 4:36-37; 9:27', source: 'bible' },
       { year: 43, approx: true, place: 'antioquia', subplace: 'antioquia', title: 'Enviado a Antioquia', desc: 'Confirma o avivamento entre gentios e busca Paulo em Tarso.', ref: 'Atos 11:22-26', source: 'bible' },
@@ -849,6 +877,8 @@ export const CHARACTERS = [
     role: 'apostolo', icon: 'cross', color: '#4f46e5', anchor: false,
     corpus: ['evangelhos', 'atos'],
     bio: 'Discípulo de Caná elogiado por Jesus como “um verdadeiro israelita, em quem não há dolo”.',
+    aliases: ['Natanael'],
+    nameNote: 'Tradicionalmente identificado com Natanael de Caná (João 1:45; Mateus 10:3).',
     events: [
       { year: 27, approx: true, place: 'galileia', subplace: 'cana', title: 'Encontro com Jesus em Caná', desc: 'Reconhece Jesus como Filho de Deus e Rei de Israel ao ser chamado debaixo da figueira.', ref: 'João 1:45-51; 21:2', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia e Cenáculo', desc: 'Reunido com Jesus e os Doze em Jerusalém antes e depois da ressurreição.', ref: 'Mateus 26:20; Atos 1:13', source: 'bible' },
@@ -870,6 +900,8 @@ export const CHARACTERS = [
     role: 'apostolo', icon: 'cross', color: '#0d9488', anchor: false,
     corpus: ['evangelhos', 'atos'],
     bio: 'Apóstolo também chamado Judas, filho de Tiago; perguntou a Jesus na Santa Ceia sobre sua manifestação.',
+    aliases: ['Judas Tadeu', 'Judas, filho de Tiago', 'Lebeu'],
+    nameNote: 'Também chamado Judas, filho de Tiago, em Lucas 6:16 e Atos 1:13.',
     events: [
       { year: 28, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado entre os Doze', desc: 'Escolhido entre os apóstolos na Galileia para anunciar o Reino de Deus.', ref: 'Lucas 6:16; Mateus 10:3', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Pergunta na Santa Ceia', desc: '“Senhor, como é que te manifestarás a nós?” — ouve a promessa de morada do Pai e do Filho.', ref: 'João 14:22-23; Atos 1:13', source: 'bible' },
@@ -881,6 +913,8 @@ export const CHARACTERS = [
     role: 'apostolo', icon: 'cross', color: '#78350f', anchor: false,
     corpus: ['evangelhos', 'atos'],
     bio: 'Apóstolo de histórico zelota chamado a caminhar ao lado de Mateus, o publicano, no grupo dos Doze.',
+    aliases: ['Simão Cananeu'],
+    nameNote: 'Chamado “Zelote” em Lucas 6:15 e “Cananeu” (termo aramaico equivalente) em Mateus 10:4.',
     events: [
       { year: 28, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado entre os Doze', desc: 'Deixa o fervor político nacionalista para integrar a comunidade reconciliada de Jesus.', ref: 'Lucas 6:15; Mateus 10:4', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia e Cenáculo', desc: 'Presente na Última Ceia e nas reuniões de oração após a ascensão.', ref: 'Lucas 22:14; Atos 1:13', source: 'bible' }
@@ -939,6 +973,8 @@ export const CHARACTERS = [
     role: 'missao', icon: 'scroll', color: '#7c3aed', anchor: false,
     corpus: ['evangelhos', 'atos', 'epistolas'],
     bio: 'Primo de Barnabé, autor do Evangelho de Marcos; cooperou com Pedro e reconciliou-se com Paulo.',
+    aliases: ['Marcos'],
+    nameNote: 'Chamado João, de sobrenome Marcos (Atos 12:12).',
     events: [
       { year: 44, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Casa de oração em Jerusalém', desc: 'A igreja orava na casa de sua mãe Maria quando Pedro foi liberto.', ref: 'Atos 12:12', source: 'bible' },
       { year: 46, approx: true, place: 'chipre', subplace: 'chipre', title: '1ª Viagem em Chipre', desc: 'Acompanha Paulo e Barnabé como auxiliar antes de retornar a Jerusalém.', ref: 'Atos 13:5, 13', source: 'bible' },
@@ -965,6 +1001,8 @@ export const CHARACTERS = [
     role: 'missao', icon: 'shield', color: '#4338ca', anchor: false,
     corpus: ['atos', 'epistolas'],
     bio: 'Líder de Jerusalém, companheiro de prisão de Paulo em Filipos e secretário de Pedro.',
+    aliases: ['Silvano'],
+    nameNote: 'Chamado Silas em Atos e Silvano (forma latina) nas epístolas (2 Coríntios 1:19; 1 Pedro 5:12).',
     events: [
       { year: 49, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Enviado do Concílio de Jerusalém', desc: 'Escolhido para levar a carta do Concílio até Antioquia.', ref: 'Atos 15:22-32', source: 'bible' },
       { year: 49, approx: false, place: 'antioquia', subplace: 'antioquia', title: 'Parceria com Paulo em Antioquia', desc: 'Escolhido por Paulo para a 2ª viagem missionária.', ref: 'Atos 15:40', source: 'bible' },
@@ -978,6 +1016,8 @@ export const CHARACTERS = [
     role: 'apostolo', icon: 'scroll', color: '#155e75', anchor: false,
     corpus: ['evangelhos'],
     bio: 'Coletor de impostos em Cafarnaum chamado por Jesus; autor tradicional do primeiro Evangelho.',
+    aliases: ['Levi'],
+    nameNote: 'Também chamado Levi, filho de Alfeu, nos evangelhos de Marcos e Lucas (Marcos 2:14; Lucas 5:27).',
     events: [
       { year: 28, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado na coletoria em Cafarnaum', desc: 'Deixa a coletoria de impostos para seguir Jesus e promove um banquete em sua casa.', ref: 'Mateus 9:9-13; Marcos 2:14', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia no Cenáculo', desc: 'Reunido com Jesus e os Doze na Última Ceia; preserva a narrativa da instituição.', ref: 'Mateus 26:17-30; Atos 1:13', source: 'bible' },
@@ -989,6 +1029,8 @@ export const CHARACTERS = [
     role: 'apostolo', icon: 'cross', color: '#57534e', anchor: false,
     corpus: ['evangelhos'],
     bio: 'Um dos Doze apóstolos; proclamou “Senhor meu e Deus meu!” diante de Cristo ressurreto.',
+    aliases: ['Dídimo'],
+    nameNote: 'Também chamado Dídimo, que significa “gêmeo” (João 11:16; 20:24).',
     events: [
       { year: 28, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado entre os Doze', desc: 'Acompanha o ministério na Galileia e expressa coragem em ir com Jesus à Judeia.', ref: 'Mateus 10:3; João 11:16', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia no Cenáculo', desc: 'Pergunta a Jesus pelo caminho; ouve “Eu sou o caminho, a verdade e a vida”.', ref: 'João 14:5-6; Lucas 22:14', source: 'bible' },

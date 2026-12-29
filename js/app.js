@@ -11,7 +11,7 @@ import { TimelineView, formatYear } from './timeline.js';
 import { AtlasMapView, haversineKm } from './map.js';
 import { deserializeSceneHash, serializeSceneHash } from './scene-url.js';
 import { createAtlasState } from './atlas-state.js';
-import { ALL_EVENTS, CO_PRESENCE, BIBLE_BOOKS, BIBLE_BOOK_MAP, getFilteredData, getStepperList, testamentChars } from './atlas-selectors.js';
+import { ALL_EVENTS, CO_PRESENCE, BIBLE_BOOKS, BIBLE_BOOK_MAP, getFilteredData, getStepperList, matchesCharacterFilter, searchCharacters, testamentChars } from './atlas-selectors.js';
 import { createAtlasAudit } from './atlas-audit.js';
 import { initPwa } from './pwa.js';
 import { classifyEventContent, getMethodologyText } from './content-quality.js';
@@ -783,6 +783,7 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
       ` : ''}
       <div class="section-mini-title">Sobre ${escapeHtml(ch.short)}</div>
       <p class="list-item-sub" style="margin:0;">${escapeHtml(ch.bio)}</p>
+      ${ch.nameNote || ch.aliases?.length ? `<p class="list-item-sub" style="margin:6px 0 0;"><strong>Nomes na Bíblia:</strong> ${escapeHtml(ch.nameNote || ch.aliases.join(', '))}</p>` : ''}
     `;
 
     if (evIll) {
@@ -1142,7 +1143,7 @@ function refreshDrawerChips() {
   const charQuery = normalizeSearchText($('char-filter-input')?.value || '');
   charWrap.innerHTML = '';
   for (const ch of testamentChars(state.testament)) {
-    if (charQuery && !normalizeSearchText(ch.name).includes(charQuery) && !normalizeSearchText(ch.short).includes(charQuery)) {
+    if (charQuery && !matchesCharacterFilter(ch, charQuery)) {
       continue;
     }
     const active = state.selectedChars.has(ch.id);
@@ -1334,7 +1335,7 @@ function handleOmnibox(raw) {
     return;
   }
 
-  const charHits = CHARACTERS.filter(c => normalizeSearchText(c.name).includes(q) || normalizeSearchText(c.bio).includes(q)).slice(0, 5);
+  const charHits = searchCharacters(CHARACTERS, q, 5);
   const bookHits = BIBLE_BOOKS.filter(b => normalizeSearchText(b.name).includes(q)).slice(0, 4);
   const placeHits = PLACES.filter(p => normalizeSearchText(p.name).includes(q) || normalizeSearchText(p.label).includes(q)).slice(0, 4);
   const evHits = ALL_EVENTS.filter(e =>
@@ -1353,7 +1354,14 @@ function handleOmnibox(raw) {
   let html = '';
   if (charHits.length) {
     html += '<div class="omni-group">Personagens</div>';
-    html += charHits.map(c => `<button type="button" class="omni-item" data-omni-char="${c.id}"><strong>${escapeHtml(c.name)}</strong><span>${c.testament === 'ot' ? 'AT' : 'NT'}</span></button>`).join('');
+    html += charHits.map(c => {
+      const nameNorm = normalizeSearchText(c.name);
+      const matchedAlias = !nameNorm.includes(q)
+        ? (c.aliases || []).find(a => normalizeSearchText(a).includes(q))
+        : null;
+      const rightLabel = `${matchedAlias ? `também ${matchedAlias} · ` : ''}${c.testament === 'ot' ? 'AT' : 'NT'}`;
+      return `<button type="button" class="omni-item" data-omni-char="${c.id}"><strong>${escapeHtml(c.name)}</strong><span>${escapeHtml(rightLabel)}</span></button>`;
+    }).join('');
   }
   if (bookHits.length) {
     html += '<div class="omni-group">Livros da Bíblia</div>';
