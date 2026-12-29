@@ -23,8 +23,8 @@ test('every illustration points to a real compact WebP asset with complete metad
   }
 });
 
-test('all 15 guided tours resolve to a valid Gustave Doré engraving', () => {
-  assert.equal(TOURS.length, 15);
+test('all 17 guided tours resolve to a valid Gustave Doré engraving', () => {
+  assert.equal(TOURS.length, 17);
   for (const tour of TOURS) {
     const ill = getIllustrationForTour(tour.id);
     assert.ok(ill && ill.artist === 'Gustave Doré', `missing illustration for tour ${tour.id}`);

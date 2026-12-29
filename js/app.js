@@ -6,6 +6,7 @@ import {
 import {
   CHARACTERS, CHAR_MAP, ROLES, CORPUS_LIST, ENCOUNTERS, TOURS, DID_YOU_KNOW
 } from '../data/characters.js';
+import { getBookGuide, getBookSlug } from '../data/book-guides.js';
 import { TimelineView, formatYear } from './timeline.js';
 import { AtlasMapView, haversineKm } from './map.js';
 import { deserializeSceneHash, serializeSceneHash } from './scene-url.js';
@@ -634,15 +635,38 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
         return;
       }
       const sample = visibleEvents.slice(0, 6);
-      const testamentLabel = state.testament === 'ot' ? 'Antigo Testamento' : (state.testament === 'nt' ? 'Novo Testamento' : 'Bíblia Completa');
+      const bookInfo = state.bookFilter ? BIBLE_BOOK_MAP[state.bookFilter] : null;
+      const bookGuide = bookInfo ? getBookGuide(bookInfo.usfm) : null;
+      const testamentLabel = bookInfo
+        ? `${bookInfo.testament === 'ot' ? 'Antigo Testamento' : 'Novo Testamento'} · ${bookInfo.usfm}${bookGuide?.epistleRoute ? ` · ${bookGuide.epistleRoute.from} → ${bookGuide.epistleRoute.to}` : ''}`
+        : (state.testament === 'ot' ? 'Antigo Testamento' : (state.testament === 'nt' ? 'Novo Testamento' : 'Bíblia Completa'));
       const activeEra = ERAS[state.testament].find(e => e.id === state.eraId);
-      const sceneTitle = activeEra ? activeEra.label : `${formatYear(state.domainMin)} — ${formatYear(state.domainMax)}`;
+      const sceneTitle = bookInfo ? bookInfo.name : (activeEra ? activeEra.label : `${formatYear(state.domainMin)} — ${formatYear(state.domainMax)}`);
+      const bookMetaHtml = bookInfo && bookGuide
+        ? `
+          <p class="book-guide-summary">${escapeHtml(bookGuide.theme)}</p>
+          ${bookGuide.sections?.length ? `
+            <ul class="book-guide-sections" aria-label="Estrutura do livro">
+              ${bookGuide.sections.map(sec => `<li><strong>${escapeHtml(sec.range)}</strong><span>${escapeHtml(sec.title)}</span></li>`).join('')}
+            </ul>
+          ` : ''}
+        `
+        : '';
+      const bookActionsHtml = bookInfo
+        ? `
+          <a class="btn btn-xs btn-accent" href="${escapeHtml(getBookReadUrl(bookInfo.usfm, bibleVersionId))}" target="_blank" rel="noopener noreferrer">${iconSvg('book', 13)}<span>Ler na YouVersion ↗</span></a>
+          ${(bookGuide?.videos || []).map(v => `<a class="btn btn-xs" href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(v.label)} (BibleProject) ↗</a>`).join('')}
+          <a class="btn btn-xs" href="./livros/${escapeHtml(getBookSlug(bookInfo.name))}/" target="_blank" rel="noopener">Guia EBD ↗</a>
+        `
+        : '';
       body.innerHTML = `
-        <div class="scene-intro-card">
+        <div class="scene-intro-card${bookInfo ? ' book-guide-card' : ''}">
           <div class="scene-intro-eyebrow">${escapeHtml(testamentLabel)}</div>
           <h3 class="scene-intro-title">${escapeHtml(sceneTitle)}</h3>
           <p class="scene-intro-meta">${escapeHtml(formatYear(state.currentYear))} · ${escapeHtml(getEmpireForYear(state.currentYear))} · ${visibleChars.length} personagens · ${visibleEvents.length} marcos</p>
+          ${bookMetaHtml}
           <div class="scene-intro-actions">
+            ${bookActionsHtml}
             <button type="button" class="btn btn-xs" id="btn-open-card">${iconSvg('image', 13)}<span>Criar imagem</span></button>
           </div>
         </div>
@@ -1809,7 +1833,7 @@ function openCardModal(ev, distanceText = '') {
     const ill = worldEv ? getIllustrationForWorldEvent(worldEv.id) : null;
     currentCardPayload = {
       title: worldEv ? worldEv.title : 'Atlas Cronológico & Geográfico da Bíblia',
-      charName: worldEv ? 'Contexto Histórico Mundial' : '73 personagens · 15 roteiros',
+      charName: worldEv ? 'Contexto Histórico Mundial' : '73 personagens · 17 roteiros',
       yearLabel: worldEv ? `${worldEv.approx ? 'c. ' : ''}${formatYear(worldEv.year)}` : formatYear(state.currentYear),
       empire: getEmpireForYear(worldEv ? worldEv.year : state.currentYear),
       placeName: worldEv ? worldEv.region : (CAMERAS[state.activeCamera]?.label || 'Mapa Bíblico'),

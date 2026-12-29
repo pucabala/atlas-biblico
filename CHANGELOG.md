@@ -2,6 +2,14 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-29 — Bloco 11: 27/27 do NT (58 livros), Guias Autorais + BibleProject PT-BR & 2 Novos Roteiros (177 URLs)
+
+- **Novo Testamento completo (`23 → 27/27` livros · `54 → 58` totais)**: corrigida a expansão de intervalos em `js/bible-links.js` (`'1-3 João'` → `1JN`, `2JN`, `3JN`) e adicionado o marco da *Epístola de Judas* na linha de Tiago (`data/characters.js`).
+- **Catálogo editorial [`data/book-guides.js`](data/book-guides.js)**: resumos autorais originais, divisão literária em blocos, rotas *Origem → Destino* para todas as 21 epístolas do NT e links oficiais gratuitos para os vídeos panorâmicos do **BibleProject PT-BR** (no filtro **Por Livro** do app e nas **58 páginas `/livros/`**).
+- **Card Editorial do Livro no App**: ao selecionar um livro em *Estou lendo agora*, o painel lateral exibe o resumo, rota da carta, blocos literários e botões para **YouVersion**, **BibleProject PT-BR** e **Guia EBD**.
+- **Geografia das Epístolas & 2 novos roteiros (`15 → 17`)**: adicionados `Ilha de Creta` e `Colossos (Vale do Lico)` em `data/geography.js`; criados **O Fio da Aliança: Do Gênesis ao Apocalipse** (`/roteiros/fio-da-alianca/`, 10 passos) e **As Cartas do Novo Testamento no Mapa** (`/roteiros/cartas-do-novo-testamento/`, 8 passos).
+- `sitemap.xml` expandido para **177 URLs canônicas**; `og-cover.png` atualizada; `sw.js` em `2026-12-29-15` (precacheando `./data/book-guides.js`).
+
 ## 2026-12-29 — Bloco 10: Pacote Completo "Jesus nos Evangelhos" (15 roteiros · 98 gravuras · 171 URLs)
 
 - **Geografia corrigida**: adicionados `Deserto da Judeia (Tentação)` (corrige o marco da Tentação de Jesus que antes apontava para *Adulão/En-Gedi*), `Cesareia de Filipe (Hermom)` e `Monte das Oliveiras`.

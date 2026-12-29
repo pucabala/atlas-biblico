@@ -116,7 +116,7 @@ export const ILLUSTRATIONS = {
   patmos_vision:         DORE('patmos_vision',         'João exilado na Ilha de Patmos',                       'St.JohnatPatmosDore.jpg', '26%')
 };
 
-// Capa de gravura para cada um dos 15 Roteiros Guiados
+// Capa de gravura para cada um dos 17 Roteiros Guiados
 export const TOUR_ILLUSTRATIONS = {
   tour_seven_churches:     'patmos_vision',
   tour_passion_week:       'last_supper',
@@ -132,7 +132,9 @@ export const TOUR_ILLUSTRATIONS = {
   tour_david:              'david_goliath',
   tour_paul:               'paul_conversion',
   tour_ot_miracles:        'fiery_furnace',
-  tour_acts_church:        'pentecost_spirit'
+  tour_acts_church:        'pentecost_spirit',
+  tour_covenant_thread:    'abraham_canaan',
+  tour_nt_epistles:        'paul_in_prison'
 };
 
 // Gravuras para marcos do Contexto Histórico Mundial
@@ -395,6 +397,17 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('nascimento em belém')) return ILLUSTRATIONS.nativity_bethlehem;
   if (stepTitle.includes('magos')) return ILLUSTRATIONS.wise_men_star;
   if (stepTitle.includes('fuga para o egito')) return ILLUSTRATIONS.flight_egypt;
+  if (stepTitle.includes('aliança após o dilúvio')) return ILLUSTRATIONS.noah_ark;
+  if (stepTitle.includes('promessa a abraão')) return ILLUSTRATIONS.abraham_canaan;
+  if (stepTitle.includes('trono e promessa a davi')) return ILLUSTRATIONS.david_goliath;
+  if (stepTitle.includes('exílio e esperança')) return ILLUSTRATIONS.daniel_lions;
+  if (stepTitle.includes('messias nasce em belém')) return ILLUSTRATIONS.nativity_bethlehem;
+  if (stepTitle.includes('cruz e ressurreição')) return ILLUSTRATIONS.resurrection_tomb;
+  if (stepTitle.includes('evangelho chega às nações')) return ILLUSTRATIONS.paul_preaching;
+  if (stepTitle.includes('nova criação em patmos')) return ILLUSTRATIONS.patmos_vision;
+  if (stepTitle.includes('tiago e judas')) return ILLUSTRATIONS.early_church_jerusalem;
+  if (stepTitle.includes('gálatas') || stepTitle.includes('tessalonicenses') || stepTitle.includes('1–2 coríntios') || stepTitle.includes('tito e 1–2 timóteo')) return ILLUSTRATIONS.paul_preaching;
+  if (stepTitle.includes('romanos') || stepTitle.includes('cartas da prisão') || stepTitle.includes('colossos')) return ILLUSTRATIONS.paul_in_prison;
   if (stepTitle.includes('patmos')) return ILLUSTRATIONS.patmos_vision;
   if (stepTitle.includes('parábolas') || stepTitle.includes('ensino no mar da galileia')) return ILLUSTRATIONS.galilee_sea;
   if (stepTitle.includes('sermão da montanha')) return ILLUSTRATIONS.sermon_mount;

@@ -306,6 +306,37 @@ html, body {
   gap: 6px;
   flex-wrap: wrap;
 }
+.book-guide-card {
+  border-color: var(--accent-border);
+  background: var(--surface-2);
+}
+.book-guide-summary {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.book-guide-sections {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.book-guide-sections li {
+  display: flex;
+  gap: 7px;
+  align-items: baseline;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ink-muted);
+}
+.book-guide-sections strong {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 
 .topbar-actions {
   display: flex;

@@ -38,7 +38,7 @@ test('catalog sizes match the published atlas scope', () => {
   assert.equal(CHARACTERS.filter(({ testament }) => testament === 'ot').length, 40);
   assert.equal(CHARACTERS.filter(({ testament }) => testament === 'nt').length, 33);
   assert.equal(PLACES.length, 24);
-  assert.equal(TOURS.length, 15);
+  assert.equal(TOURS.length, 17);
 });
 
 test('Paul shipwreck events distinguish the three unlocated accounts from Malta', () => {

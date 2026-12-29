@@ -84,14 +84,21 @@ test('normalizeSearchText strips Portuguese diacritics and normalizes whitespace
   assert.equal(normalizeSearchText('Jerusalém'), 'jerusalem');
 });
 
-test('getEventBookUsfms and buildBibleBookIndex cover key OT and NT books', () => {
+test('getEventBookUsfms and buildBibleBookIndex cover key OT books and 27/27 NT books', () => {
   const sample = getEventBookUsfms({ ref: 'Atos 16:11-40', books: ['Evangelho de Lucas'] });
   assert.equal(sample.has('ACT'), true);
   assert.equal(sample.has('LUK'), true);
 
+  const johnRange = getEventBookUsfms({ ref: 'Tradição', books: ['1-3 João'] });
+  assert.equal(johnRange.has('1JN'), true);
+  assert.equal(johnRange.has('2JN'), true);
+  assert.equal(johnRange.has('3JN'), true);
+
   const index = buildBibleBookIndex(CHARACTERS.flatMap(ch => ch.events.map(ev => ({ ...ev, charId: ch.id }))));
   const byUsfm = Object.fromEntries(index.map(b => [b.usfm, b]));
-  for (const code of ['GEN', 'EXO', '1SA', 'DAN', 'LUK', 'ACT', 'REV']) {
+  for (const code of ['GEN', 'EXO', '1SA', 'DAN', 'LUK', 'ACT', '1JN', '2JN', '3JN', 'JUD', 'REV']) {
     assert.ok(byUsfm[code] && byUsfm[code].count > 0, `expected book ${code} in index`);
   }
+  assert.equal(index.length, 58, 'expected 58 books (31 OT + 27 NT)');
+  assert.equal(index.filter(b => b.testament === 'nt').length, 27, 'expected all 27 NT books');
 });

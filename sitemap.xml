@@ -101,6 +101,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://pucabala.github.io/atlas-biblico/roteiros/fio-da-alianca/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/roteiros/cartas-do-novo-testamento/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://pucabala.github.io/atlas-biblico/lugares/egito/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
@@ -847,6 +857,26 @@
   </url>
   <url>
     <loc>https://pucabala.github.io/atlas-biblico/livros/2-pedro/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/livros/1-joao/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/livros/2-joao/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/livros/3-joao/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/livros/judas/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>

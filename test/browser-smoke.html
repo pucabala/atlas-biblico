@@ -333,7 +333,7 @@
       regDoc.querySelector('#btn-close-audit').click();
       regDoc.querySelector('#btn-close-drawer').click();
       regDoc.querySelector('#btn-tours').click();
-      check(regDoc.querySelectorAll('#tours-list .tour-choice').length === 15, 'Modal exibe 15 roteiros guiados');
+      check(regDoc.querySelectorAll('#tours-list .tour-choice').length === 17, 'Modal exibe 17 roteiros guiados');
       regDoc.querySelector('[data-tour-id="tour_seven_churches"]').click();
       regDoc.querySelector('#tour-next').click();
       regDoc.querySelector('#tour-next').click();
@@ -577,7 +577,7 @@
       sdDoc.querySelector('#btn-tours').click();
       await waitMs(350);
       const tourThumbs = Array.from(sdDoc.querySelectorAll('#tours-list .tour-thumb'));
-      check(tourThumbs.length === 15 && tourThumbs.every(img => img.complete && img.naturalWidth > 0), 'Capas de gravura Doré carregaram nos 15 roteiros');
+      check(tourThumbs.length === 17 && tourThumbs.every(img => img.complete && img.naturalWidth > 0), 'Capas de gravura Doré carregaram nos 17 roteiros');
       sdDoc.querySelector('#btn-close-tours').click();
 
       sdDoc.querySelector('#btn-filters').click();
@@ -1081,6 +1081,46 @@
         Boolean(gsImg && gsImg.complete && gsImg.naturalWidth > 0 && gsImg.getAttribute('src')?.includes('good_samaritan.webp')) &&
         gsText.includes('Estrada Jerusalém–Jericó'),
         'Parábola do Bom Samaritano carrega Estrada Jerusalém–Jericó e gravura good_samaritan.webp'
+      );
+
+      // 31) Card Editorial do Livro (Romanos: rota + blocos + BibleProject) e novos livros 1 João / Judas
+      const romFrame = document.createElement('iframe');
+      romFrame.style.width = '1280px';
+      romFrame.style.height = '800px';
+      romFrame.src = '../index.html#t=nt&book=ROM&v=split';
+      document.body.appendChild(romFrame);
+      await loadFrame(romFrame);
+      await waitMs(300);
+      const romDoc = romFrame.contentDocument;
+      const romCardText = romDoc.querySelector('.book-guide-card')?.textContent || '';
+      const romBpLinks = romDoc.querySelectorAll('.book-guide-card a[href*="bibleproject.com/pt-br/videos/"]').length;
+
+      const jn1Frame = document.createElement('iframe');
+      jn1Frame.style.width = '1280px';
+      jn1Frame.style.height = '800px';
+      jn1Frame.src = '../livros/1-joao/index.html';
+      document.body.appendChild(jn1Frame);
+      await loadFrame(jn1Frame);
+      await waitMs(200);
+      const jn1Ok = Boolean(jn1Frame.contentDocument.querySelector('h1')?.textContent.includes('1 João')) &&
+        Boolean(jn1Frame.contentDocument.querySelector('a[href*="bibleproject.com/pt-br/videos/1-3joao/"]'));
+
+      const judFrame = document.createElement('iframe');
+      judFrame.style.width = '1280px';
+      judFrame.style.height = '800px';
+      judFrame.src = '../livros/judas/index.html';
+      document.body.appendChild(judFrame);
+      await loadFrame(judFrame);
+      await waitMs(200);
+      const judOk = Boolean(judFrame.contentDocument.querySelector('h1')?.textContent.includes('Judas')) &&
+        Boolean(judFrame.contentDocument.querySelector('a[href*="bibleproject.com/pt-br/videos/judas/"]'));
+
+      check(
+        romCardText.includes('Corinto → Igreja em Roma') &&
+        romCardText.includes('Cap. 1–4') &&
+        romBpLinks === 2 &&
+        jn1Ok && judOk,
+        'Card editorial de Romanos exibe rota, estrutura e 2 vídeos BibleProject; páginas 1 João e Judas válidas'
       );
 
       output.dataset.status = 'passed';

@@ -127,6 +127,7 @@ export const SUBPLACES = {
   sardes: { name: 'Sardes (Ásia)', place: 'asia_menor', lat: 38.49, lng: 28.04, priority: 2 },
   filadelfia: { name: 'Filadélfia (Ásia)', place: 'asia_menor', lat: 38.35, lng: 28.52, priority: 2 },
   laodiceia: { name: 'Laodiceia (Ásia)', place: 'asia_menor', lat: 37.83, lng: 29.11, priority: 2 },
+  colossos: { name: 'Colossos (Vale do Lico)', place: 'asia_menor', lat: 37.79, lng: 29.26, priority: 3 },
   // Milagres na Galileia & Juízes
   cana: { name: 'Caná da Galileia', place: 'galileia', lat: 32.75, lng: 35.34, priority: 2 },
   naim: { name: 'Naim (Galileia)', place: 'galileia', lat: 32.63, lng: 35.35, priority: 3 },
@@ -161,6 +162,7 @@ export const SUBPLACES = {
   atenas: { name: 'Atenas', place: 'grecia', lat: 37.98, lng: 23.73, priority: 2 },
   corinto: { name: 'Corinto', place: 'grecia', lat: 37.91, lng: 22.88, priority: 1 },
   macedonia: { name: 'Macedônia (região; posição aproximada)', place: 'grecia', lat: 40.55, lng: 23.35, priority: 2 },
+  creta: { name: 'Ilha de Creta', place: 'grecia', lat: 35.24, lng: 24.90, priority: 2 },
   malta: { name: 'Ilha de Malta (Melite)', place: 'malta', lat: 35.94, lng: 14.38, priority: 1 },
   roma: { name: 'Roma', place: 'roma', lat: 41.90, lng: 12.49, priority: 1 }
 };

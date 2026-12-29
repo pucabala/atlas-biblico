@@ -858,6 +858,7 @@ export const CHARACTERS = [
       { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Encontro com o Ressurreto', desc: 'Jesus aparece a Tiago; une-se aos discípulos no Cenáculo.', ref: '1 Coríntios 15:7; Atos 1:14', source: 'bible' },
       { year: 49, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Preside o Concílio de Jerusalém', desc: 'Proclama a resolução de paz para os gentios convertidos.', ref: 'Atos 15:13-21', source: 'bible', books: ['Epístola de Tiago'] },
       { year: 58, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Recebe Paulo em Jerusalém', desc: 'Acolhe o relatório missionário de Paulo antes de sua prisão.', ref: 'Atos 21:18-20', source: 'bible' },
+      { year: 60, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Circulação da Epístola de Judas (seu irmão)', desc: 'Judas, irmão de Tiago, escreve às comunidades cristãs exortando a batalhar pela fé entregue de uma vez por todas aos santos.', ref: 'Judas 1:1-4, 24-25', source: 'bible', books: ['Judas'] },
       { year: 62, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Martírio em Jerusalém', desc: 'Executado pelo Sinédrio segundo relato do historiador Flávio Josefo.', ref: 'Flávio Josefo (Antig. 20.9)', source: 'tradition', dashed: true }
     ]
   },
@@ -1058,7 +1059,7 @@ export const ENCOUNTERS = [
   { id: 'enc_galileia_comissao', year: 30, place: 'galileia', subplace: 'cafarnaum', testament: 'nt', title: 'Restauração de Pedro e Grande Comissão na Galileia', desc: 'Jesus ressurreto reencontra os discípulos na Galileia, restaura Pedro e comissiona a Igreja às nações.', ref: 'Mateus 28:16-20; João 21:1-19', chars: ['jesus', 'pedro', 'joao_apostolo'] }
 ];
 
-// 15 Roteiros Guiados (sazonais, temáticos e narrativos)
+// 17 Roteiros Guiados (sazonais, temáticos e narrativos)
 /** @type {AtlasTour[]} */
 export const TOURS = [
   {
@@ -1309,6 +1310,44 @@ export const TOURS = [
       { year: 50, place: 'grecia', subplace: 'filipos', camera: 'mediterranean', char: 'lidia', title: '7. Filipos e Lídia: Chegada à Europa', text: 'À beira do rio em Filipos, Lídia tem o coração aberto e acolhe a primeira comunidade europeia (Atos 16).' },
       { year: 60, place: 'malta', subplace: 'malta', camera: 'mediterranean', char: 'paulo', title: '8. Naufrágio em Malta (Melite)', text: 'A caminho de Roma, Paulo e todos os passageiros escapam ilesos do naufrágio na ilha de Malta (Atos 27–28).' },
       { year: 61, place: 'roma', subplace: 'roma', camera: 'mediterranean', char: 'paulo', eventTitle: 'Prisão domiciliar em Roma', title: '9. Testemunho em Roma', text: 'Em prisão domiciliar sob guarda imperial, Paulo prega sem impedimento e redige as Cartas da Prisão (Atos 28).' }
+    ]
+  },
+  {
+    id: 'tour_covenant_thread',
+    tag: 'Panorama',
+    title: 'O Fio da Aliança: Do Gênesis ao Apocalipse',
+    subtitle: '10 passos · A história contínua das promessas de Deus do AT ao NT (~2350 a.C.–95 d.C.)',
+    testament: 'all',
+    chars: ['noe', 'abraao', 'moises', 'davi', 'daniel', 'jesus', 'pedro', 'paulo', 'joao_apostolo'],
+    steps: [
+      { year: -2350, place: 'ninive', subplace: 'ararate', camera: 'panoramic', char: 'noe', title: '1. Aliança após o Dilúvio', text: 'Deus preserva a criação através de Noé e firma o sinal do arco-íris como promessa eterna à terra (Gênesis 8–9).' },
+      { year: -2000, place: 'ur_babilonia', subplace: 'ur', camera: 'fertile', char: 'abraao', title: '2. Promessa a Abraão', text: 'Chamado de Ur dos Caldeus, Abraão recebe a promessa de bênção para todas as famílias da terra (Gênesis 12:1-3).' },
+      { year: -1445, place: 'sinai', subplace: 'monte_sinai', camera: 'fertile', char: 'moises', title: '3. Êxodo e Aliança no Sinai', text: 'Resgatado do Egito, Israel recebe a Lei e o Tabernáculo para caminhar na presença de Deus (Êxodo 19–24; 40).' },
+      { year: -1003, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', char: 'davi', title: '4. Trono e Promessa a Davi', text: 'Em Jerusalém, Deus promete a Davi uma descendência e um reino que jamais terão fim (2 Samuel 7).' },
+      { year: -539, place: 'ur_babilonia', subplace: 'babilonia', camera: 'fertile', char: 'daniel', title: '5. Exílio e Esperança Profética', text: 'Mesmo em cativeiro na Babilônia, Deus garante que os impérios passam e o reino do Filho do Homem permanece (Daniel 7).' },
+      { year: -5, place: 'hebrom_belem', subplace: 'belem', camera: 'holy_land', char: 'jesus', eventTitle: 'Nascimento em Belém', title: '6. O Messias nasce em Belém', text: 'Cumprindo as promessas a Abraão e Davi, o Filho de Deus nasce na cidade de Davi (Mateus 1–2; Lucas 2).' },
+      { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'holy_land', char: 'jesus', eventTitle: 'Ressurreição e Túmulo Vazio', title: '7. Cruz e Ressurreição em Jerusalém', text: 'Na cruz e no túmulo vazio, Jesus sela a Nova Aliança e vence definitivamente o pecado e a morte (João 19–20).' },
+      { year: 30, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', char: 'pedro', eventTitle: 'Pentecostes e liderança em Jerusalém', title: '8. Pentecostes e a Nova Comunidade', text: 'O Espírito Santo capacita os apóstolos em Jerusalém para anunciar o Cristo ressurreto a povos de todas as línguas (Atos 2).' },
+      { year: 50, place: 'grecia', subplace: 'filipos', camera: 'mediterranean', char: 'paulo', title: '9. O Evangelho chega às Nações', text: 'De Antioquia à Europa, as boas novas alcançam gentios como Lídia e integram uma só família em Cristo (Atos 16).' },
+      { year: 95, place: 'patmos', subplace: 'patmos', camera: 'seven_churches', char: 'joao_apostolo', title: '10. Nova Criação em Patmos', text: 'No Apocalipse, o fio iniciado no Gênesis se completa: Deus habita para sempre com seu povo em novos céus e nova terra (Apocalipse 21–22).' }
+    ]
+  },
+  {
+    id: 'tour_nt_epistles',
+    tag: 'Epístolas',
+    title: 'As Cartas do Novo Testamento no Mapa',
+    subtitle: '8 passos · De onde cada epístola foi escrita e para qual igreja seguiu (~47–95 d.C.)',
+    testament: 'nt',
+    chars: ['tiago', 'paulo', 'joao_apostolo'],
+    steps: [
+      { year: 49, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', char: 'tiago', title: '1. Jerusalém → Diáspora (Tiago e Judas)', text: 'De Jerusalém partem a carta prática de Tiago sobre fé em ação e a exortação posterior de seu irmão Judas.' },
+      { year: 47, place: 'asia_menor', subplace: 'listra', camera: 'mediterranean', char: 'paulo', title: '2. Galácia (Carta aos Gálatas)', text: 'Escrita às igrejas fundadas na 1ª viagem missionária, defende a justificação pela graça e fé (Gálatas 1–6).' },
+      { year: 51, place: 'grecia', subplace: 'corinto', camera: 'mediterranean', char: 'paulo', title: '3. Corinto → Tessalônica (1–2 Tessalonicenses)', text: 'Durante 18 meses em Corinto, Paulo escreve para consolar e firmar os tessalonicenses na esperança da volta de Jesus.' },
+      { year: 54, place: 'efeso', subplace: 'efeso', camera: 'mediterranean', char: 'paulo', title: '4. Éfeso → Corinto (1–2 Coríntios)', text: 'De Éfeso e da Macedônia, Paulo trata unidade, dons e o triunfo da ressurreição com a igreja em Corinto.' },
+      { year: 57, place: 'grecia', subplace: 'corinto', camera: 'mediterranean', char: 'paulo', title: '5. Corinto → Roma (Carta aos Romanos)', text: 'No inverno em Corinto, Paulo redige sua grande exposição do Evangelho preparando sua ida a Roma (Romanos 1–16).' },
+      { year: 61, place: 'roma', subplace: 'roma', camera: 'mediterranean', char: 'paulo', eventTitle: 'Prisão domiciliar em Roma', title: '6. Roma → Éfeso, Filipos e Colossos (Prisão)', text: 'Da prisão domiciliar em Roma partem as Cartas da Prisão: Efésios, Filipenses, Colossenses e o bilhete pessoal a Filemom.' },
+      { year: 67, place: 'grecia', subplace: 'creta', camera: 'mediterranean', char: 'paulo', title: '7. Creta e Éfeso (Tito e 1–2 Timóteo)', text: 'As cartas pastorais fortalecem líderes locais em Creta (Tito) e Éfeso (Timóteo) às vésperas do martírio de Paulo em Roma.' },
+      { year: 95, place: 'patmos', subplace: 'patmos', camera: 'seven_churches', char: 'joao_apostolo', title: '8. Patmos → 7 Igrejas (Apocalipse)', text: 'Após as cartas de João (1–3 João) na Ásia, o Apocalipse parte de Patmos como encorajamento final às sete igrejas.' }
     ]
   }
 ];

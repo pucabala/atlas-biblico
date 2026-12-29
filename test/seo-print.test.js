@@ -21,7 +21,9 @@ const EXPECTED_SLUGS = {
   tour_ot_miracles: 'milagres-do-antigo-testamento',
   tour_acts_church: 'atos-dos-apostolos',
   tour_resurrection_40days: '40-dias-jesus-ressurreto',
-  tour_jesus_encounters: 'encontros-com-jesus'
+  tour_jesus_encounters: 'encontros-com-jesus',
+  tour_covenant_thread: 'fio-da-alianca',
+  tour_nt_epistles: 'cartas-do-novo-testamento'
 };
 
 const EXPECTED_PLACE_SLUGS = {
@@ -77,16 +79,16 @@ test('robots.txt and sitemap.xml expose canonical production URLs', async () => 
     const slug = slugifyPt(b.name);
     assert.ok(sitemap.includes(`/livros/${slug}/</loc>`), `sitemap missing book ${slug}`);
   }
-  assert.equal((sitemap.match(/<url>/g) || []).length, 171, 'sitemap should list 171 canonical URLs');
+  assert.equal((sitemap.match(/<url>/g) || []).length, 177, 'sitemap should list 177 canonical URLs');
 });
 
-test('all 54 static SEO book pages and hub exist with Book JSON-LD and map backlink', async () => {
+test('all 58 static SEO book pages and hub exist with Book JSON-LD and map backlink', async () => {
   const hub = await readFile(new URL('../livros/index.html', import.meta.url), 'utf8');
   assert.match(hub, /rel="canonical" href="https:\/\/pucabala\.github\.io\/atlas-biblico\/livros\/"/);
   assert.match(hub, /application\/ld\+json/);
 
   const books = buildBibleBookIndex(CHARACTERS.flatMap(ch => ch.events.map(ev => ({ ...ev, charId: ch.id, bookUsfms: getEventBookUsfms(ev) }))));
-  assert.equal(books.length, 54, 'expected 54 Bible books with Atlas events');
+  assert.equal(books.length, 58, 'expected 58 Bible books with Atlas events (31 OT + 27 NT)');
   const slugifyPt = (raw) => String(raw || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   for (const b of books) {
     const slug = slugifyPt(b.name);
@@ -132,7 +134,7 @@ test('all 24 static SEO place pages and hub exist with GeoCoordinates and backli
   }
 });
 
-test('all 15 static SEO tour pages and hub exist with OG, canonical and JSON-LD', async () => {
+test('all 17 static SEO tour pages and hub exist with OG, canonical and JSON-LD', async () => {
   const hub = await readFile(new URL('../roteiros/index.html', import.meta.url), 'utf8');
   assert.match(hub, /rel="canonical" href="https:\/\/pucabala\.github\.io\/atlas-biblico\/roteiros\/"/);
   assert.match(hub, /application\/ld\+json/);

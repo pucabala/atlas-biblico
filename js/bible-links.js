@@ -235,6 +235,18 @@ export function getEventBookUsfms(ev) {
         .replace(/^(evangelho|epistola|epístola|carta|livro)\s+de\s+/i, '')
         .replace(/\s+de\s+si[aã]o$/i, '')
         .trim();
+      const rangeMatch = cleaned.match(/^([123])\s*[-–]\s*([123])\s+(.+)$/);
+      if (rangeMatch && Number(rangeMatch[1]) < Number(rangeMatch[2])) {
+        let matchedAny = false;
+        for (let n = Number(rangeMatch[1]); n <= Number(rangeMatch[2]); n++) {
+          const usfm = resolveBookUsfm(`${n} ${rangeMatch[3]}`);
+          if (usfm) {
+            set.add(usfm);
+            matchedAny = true;
+          }
+        }
+        if (matchedAny) continue;
+      }
       const direct = resolveBookUsfm(cleaned);
       if (direct) {
         set.add(direct);

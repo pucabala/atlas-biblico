@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'atlas-biblico';
-const CACHE_VERSION = '2026-12-29-14';
+const CACHE_VERSION = '2026-12-29-15';
 const CACHE_NAME = `${CACHE_PREFIX}-${CACHE_VERSION}`;
 const FONTS_CACHE = 'atlas-biblico-fonts-v1';
 
@@ -13,6 +13,7 @@ const APP_SHELL = [
   './icon-512.png',
   './apple-touch-icon.png',
   './og-cover.png',
+  './data/book-guides.js',
   './data/characters.js',
   './data/geography.js',
   './data/illustrations.js',
