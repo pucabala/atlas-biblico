@@ -756,6 +756,74 @@ html, body {
   pointer-events: none;
 }
 
+/* Modal Festas Bíblicas (Levítico 23) */
+.feasts-modal-box { max-width: 680px; width: min(94vw, 680px); }
+.feasts-filter-seg { margin: 4px 0 12px; flex-wrap: wrap; max-width: 100%; }
+.feasts-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.feast-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.feast-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.feast-head strong {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--ink);
+}
+.feast-hebrew {
+  font-weight: 500;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--ink-muted);
+  margin-left: 4px;
+}
+.feast-badge {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+.feast-meta {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+.feast-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: var(--ink);
+}
+.feast-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
 .glass-seg {
   display: inline-flex;
   background: rgba(251, 247, 239, 0.86);

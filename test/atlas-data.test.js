@@ -28,6 +28,8 @@ import {
   TERRITORY_LAYERS,
   TERRITORY_LAYER_IDS
 } from '../data/territories.js';
+import { BIBLICAL_FEASTS } from '../data/feasts.js';
+import { parseBibleRefs } from '../js/bible-links.js';
 
 function assertUniqueIds(items, label) {
   const ids = items.map(({ id }) => id);
@@ -280,5 +282,27 @@ test('territory layers have valid polygons, labels, and metadata', () => {
       assert.ok(Array.isArray(reg.labelPos) && reg.labelPos.length === 2, `${id}/${reg.id} labelPos`);
       assert.ok(Number.isFinite(reg.labelPos[0]) && Number.isFinite(reg.labelPos[1]), `${id}/${reg.id} finite labelPos`);
     }
+  }
+});
+
+test('biblical feasts catalog resolves every YouVersion link and map jump event', () => {
+  assert.equal(BIBLICAL_FEASTS.length, 7);
+  assertUniqueIds(BIBLICAL_FEASTS, 'biblical feasts');
+  assert.equal(BIBLICAL_FEASTS.filter(f => f.season === 'spring').length, 4);
+  assert.equal(BIBLICAL_FEASTS.filter(f => f.season === 'autumn').length, 3);
+  assert.equal(BIBLICAL_FEASTS.filter(f => f.pilgrimage).length, 4);
+
+  for (const feast of BIBLICAL_FEASTS) {
+    assert.ok(feast.name && feast.hebrew && feast.hebrewDate && feast.approxSeason, `${feast.id} metadata`);
+    assert.ok(feast.otMeaning && feast.ntConnection, `${feast.id} theology notes`);
+    assert.ok(parseBibleRefs(feast.otRef).length > 0, `${feast.id} otRef YouVersion link`);
+    assert.ok(parseBibleRefs(feast.ntRef).length > 0, `${feast.id} ntRef YouVersion link`);
+    const ch = CHAR_MAP[feast.jump.charId];
+    assert.ok(ch, `${feast.id} jump char exists`);
+    const target = ch.events.find(e =>
+      e.year === feast.jump.year &&
+      (!feast.jump.titleMatch || e.title.toLowerCase().includes(feast.jump.titleMatch.toLowerCase()))
+    );
+    assert.ok(target, `${feast.id} jump resolves to an exact event`);
   }
 });

@@ -8,6 +8,7 @@ import {
 } from '../data/characters.js';
 import { getBookGuide, getBookSlug } from '../data/book-guides.js';
 import { getTerritoryLayer } from '../data/territories.js';
+import { BIBLICAL_FEASTS } from '../data/feasts.js';
 import { TimelineView, formatYear } from './timeline.js';
 import { AtlasMapView, haversineKm } from './map.js';
 import { deserializeSceneHash, serializeSceneHash } from './scene-url.js';
@@ -1786,6 +1787,66 @@ function closeLegend() {
   hideOverlay('legend-popover');
 }
 
+function renderFeastsModal(filter = 'all') {
+  const list = $('feasts-list');
+  if (!list) return;
+  syncSegmented('feasts-filter-seg', filter);
+  const items = BIBLICAL_FEASTS.filter((f) => {
+    if (filter === 'spring') return f.season === 'spring';
+    if (filter === 'autumn') return f.season === 'autumn';
+    if (filter === 'pilgrimage') return f.pilgrimage;
+    return true;
+  });
+  list.innerHTML = items.map((f) => {
+    const otUrl = parseBibleRefs(f.otRef, bibleVersionId)[0]?.url || '';
+    const ntUrl = parseBibleRefs(f.ntRef, bibleVersionId)[0]?.url || '';
+    const badgeHtml = f.pilgrimage
+      ? '<span class="feast-badge">Peregrinação · Jerusalém</span>'
+      : `<span class="feast-badge" style="opacity:0.78;">${f.season === 'spring' ? 'Primavera' : 'Outono'}</span>`;
+    return `
+      <article class="feast-card" data-feast-id="${escapeHtml(f.id)}">
+        <div class="feast-head">
+          <strong>${escapeHtml(f.name)}<span class="feast-hebrew">${escapeHtml(f.hebrew)}</span></strong>
+          ${badgeHtml}
+        </div>
+        <div class="feast-meta">${escapeHtml(f.hebrewDate)} · ${escapeHtml(f.approxSeason)}</div>
+        <p><strong>Antigo Testamento:</strong> ${escapeHtml(f.otMeaning)} <em>(${escapeHtml(f.otRef)})</em></p>
+        <p><strong>Conexão com Cristo / NT:</strong> ${escapeHtml(f.ntConnection)} <em>(${escapeHtml(f.ntRef)})</em></p>
+        <div class="feast-actions">
+          <button type="button" class="btn btn-xs btn-accent" data-feast-jump="${escapeHtml(f.id)}">Ver no mapa →</button>
+          ${otUrl ? `<a class="btn btn-xs" href="${escapeHtml(otUrl)}" target="_blank" rel="noopener noreferrer">AT (YouVersion) ↗</a>` : ''}
+          ${ntUrl ? `<a class="btn btn-xs" href="${escapeHtml(ntUrl)}" target="_blank" rel="noopener noreferrer">NT (YouVersion) ↗</a>` : ''}
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  list.querySelectorAll('[data-feast-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const feast = BIBLICAL_FEASTS.find(item => item.id === btn.dataset.feastJump);
+      if (!feast?.jump) return;
+      const ev = ALL_EVENTS.find(e =>
+        e.charId === feast.jump.charId &&
+        e.year === feast.jump.year &&
+        (!feast.jump.titleMatch || e.title.toLowerCase().includes(feast.jump.titleMatch.toLowerCase()))
+      ) || ALL_EVENTS.find(e => e.charId === feast.jump.charId && e.year === feast.jump.year);
+      if (!ev) return;
+      hideOverlay('feasts-modal', false);
+      closeDrawer();
+      ensureEventVisible(ev);
+      refreshDrawerChips();
+      state.panelTab = 'details';
+      syncTabButtons();
+      selectEventByKey(ev.key, true);
+    });
+  });
+}
+
+function openFeastsModal(returnFocus = document.activeElement) {
+  renderFeastsModal('all');
+  showOverlay('feasts-modal', '#btn-close-feasts', returnFocus);
+}
+
 function openDrawer(returnFocus = document.activeElement) {
   $('drawer-backdrop').hidden = false;
   showOverlay('filter-drawer', '#omnibox-input', returnFocus);
@@ -2279,6 +2340,18 @@ function bindEvents() {
   // Comparador "Quem Viveu Junto?"
   $('btn-open-compare')?.addEventListener('click', (e) => compareCtrl.open(e.currentTarget));
   $('btn-close-compare')?.addEventListener('click', () => hideOverlay('compare-modal'));
+  $('btn-open-feasts')?.addEventListener('click', (e) => openFeastsModal(e.currentTarget));
+  $('btn-open-feasts-legend')?.addEventListener('click', (e) => {
+    closeLegend();
+    openFeastsModal(e.currentTarget);
+  });
+  $('btn-close-feasts')?.addEventListener('click', () => hideOverlay('feasts-modal'));
+  $('feasts-modal')?.addEventListener('click', (e) => {
+    if (e.target === $('feasts-modal')) hideOverlay('feasts-modal');
+  });
+  $('feasts-filter-seg')?.querySelectorAll('button').forEach((btn) => {
+    btn.addEventListener('click', () => renderFeastsModal(btn.dataset.val || 'all'));
+  });
   $('compare-char-a')?.addEventListener('change', () => compareCtrl.renderResult());
   $('compare-char-b')?.addEventListener('change', () => compareCtrl.renderResult());
   $('compare-presets')?.addEventListener('click', (e) => {
@@ -2362,6 +2435,7 @@ function bindEvents() {
     if (e.key === 'Escape') {
       if (!$('illustration-modal').hidden) { hideOverlay('illustration-modal'); return; }
       if (!$('compare-modal').hidden) { hideOverlay('compare-modal'); return; }
+      if (!$('feasts-modal').hidden) { hideOverlay('feasts-modal'); return; }
       if (!$('quiz-modal').hidden) { hideOverlay('quiz-modal'); return; }
       if (!$('card-modal').hidden) { hideOverlay('card-modal'); return; }
       if (!$('audit-modal').hidden) { hideOverlay('audit-modal'); return; }

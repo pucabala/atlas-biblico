@@ -1247,6 +1247,27 @@
         'Roteiro Profecias Messiânicas (7 etapas) e marcos Davi e Golias / Rainha de Sabá funcionam'
       );
 
+      // 36) Guia das 7 Festas Bíblicas (Levítico 23) + filtro Peregrinação + jump para Pentecostes
+      messDoc.querySelector('#btn-close-drawer')?.click();
+      messDoc.querySelector('#btn-legend').click();
+      messDoc.querySelector('#btn-open-feasts-legend').click();
+      await waitMs(100);
+      const feastsOpen = !messDoc.querySelector('#feasts-modal').hidden;
+      const allFeastCards = messDoc.querySelectorAll('#feasts-list .feast-card').length;
+      messDoc.querySelector('#feasts-filter-seg [data-val="pilgrimage"]').click();
+      const pilgCards = messDoc.querySelectorAll('#feasts-list .feast-card').length;
+      const pentYvLink = messDoc.querySelector('[data-feast-id="pentecostes"] a[href*="bible.com/pt/bible/"]');
+      messDoc.querySelector('[data-feast-jump="pentecostes"]').click();
+      await waitMs(200);
+      const feastsClosed = messDoc.querySelector('#feasts-modal').hidden;
+      const jumpedDetail = messDoc.querySelector('#panel-body')?.textContent || '';
+
+      check(
+        feastsOpen && allFeastCards === 7 && pilgCards === 4 &&
+        Boolean(pentYvLink) && feastsClosed && jumpedDetail.includes('Pentecostes'),
+        'Guia das 7 Festas Bíblicas filtra peregrinação, linka YouVersion e salta para Pentecostes no mapa'
+      );
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }

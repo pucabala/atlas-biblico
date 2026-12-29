@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-29 — Guia das 7 Festas Bíblicas & Calendário (`Levítico 23`)
+
+- **Catálogo [`data/feasts.js`](data/feasts.js)**: as 7 festas solenes (*Páscoa, Pães Asmos, Primícias, Pentecostes, Trombetas, Dia da Expiação e Tabernáculos*) com data hebraica, época aproximada, significado no AT, conexão com Cristo/NT, links YouVersion e atalho direto **`Ver no mapa →`**.
+- **Modal `#feasts-modal`**: filtros rápidos (*Todas*, *Primavera*, *Outono*, *Peregrinação*), acessível pela gaveta de filtros e pela Legenda Rápida (`?`).
+- **Sincronia de UI**: contadores do modal de roteiros atualizados (`18 narrativas`, `82 personagens`, `66 livros bíblicos`); `sw.js` em `2026-12-29-20` (precacheando `./data/feasts.js`).
+
 ## 2026-12-29 — Bloco 13: Profundidade Bíblica (82 personagens · 18 roteiros · 195 URLs)
 
 - **Lacunas icônicas fechadas (`data/characters.js`)**: adicionados *Encontro com Melquisedeque em Salém* (**Abraão**, `Gn 14:18-20`), *Davi e Golias no Vale de Elá* e *Profeta Natã e Salmo 51* (**Davi**), *Visita da Rainha de Sabá* (**Salomão**, `1 Rs 10`), *Mulher Siro-Fenícia em Tiro e Sidom* e *Curas nos Tanques de Betesda e Siloé* (**Jesus**) e *Aos pés da cruz no Gólgota* (**Maria Madalena**).

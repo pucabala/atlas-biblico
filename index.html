@@ -376,6 +376,10 @@
             <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10l-2.5-2.5M17 17H7l2.5 2.5"/></svg>
             <span>Comparar: Quem viveu junto?</span>
           </button>
+          <div class="field-label">Calendário Bíblico</div>
+          <button type="button" class="btn btn-xs" id="btn-open-feasts">
+            <span>Festas Bíblicas &amp; Calendário (Lv 23)</span>
+          </button>
         </div>
       </details>
       <!-- Acordeão 6: Meu Progresso & Selos -->
@@ -409,16 +413,19 @@
       <li><span class="leg-kbd">← →</span> <span><strong>Atalhos:</strong> setas avançam eventos, <code>Espaço</code> dá Play/Pause, <code>/</code> abre filtros e <code>Esc</code> fecha camadas.</span></li>
       <li><span><strong>Metodologia geográfica:</strong> <span data-methodology-text>As datas são aproximações editoriais e não substituem cronologias acadêmicas. Polos representam regiões canônicas; sublocais são posições ilustrativas definidas para leitura do mapa.</span></span></li>
     </ul>
+    <div style="margin-top:8px;">
+      <button type="button" class="btn btn-xs" id="btn-open-feasts-legend">Guia das 7 Festas Bíblicas (Lv 23) →</button>
+    </div>
   </div>
 
   <!-- MODAL DE ROTEIROS GUIADOS -->
   <div class="modal-wrap" id="tours-modal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="tours-modal-title">
       <div class="popover-head">
-        <strong id="tours-modal-title">Roteiros Guiados (17 narrativas)</strong>
+        <strong id="tours-modal-title">Roteiros Guiados (18 narrativas)</strong>
         <button type="button" class="btn btn-xs btn-ghost" id="btn-close-tours" aria-label="Fechar roteiros">×</button>
       </div>
-      <p class="modal-intro">Escolha uma narrativa curta. O gráfico e o mapa acompanham cada etapa automaticamente e restauram seus filtros ao sair. <a class="link-btn" href="./roteiros/" target="_blank" rel="noopener">Guias imprimíveis (EBD) ↗</a> · <a class="link-btn" href="./lugares/" target="_blank" rel="noopener">24 lugares bíblicos ↗</a> · <a class="link-btn" href="./personagens/" target="_blank" rel="noopener">73 personagens ↗</a> · <a class="link-btn" href="./livros/" target="_blank" rel="noopener">58 livros bíblicos ↗</a></p>
+      <p class="modal-intro">Escolha uma narrativa curta. O gráfico e o mapa acompanham cada etapa automaticamente e restauram seus filtros ao sair. <a class="link-btn" href="./roteiros/" target="_blank" rel="noopener">Guias imprimíveis (EBD) ↗</a> · <a class="link-btn" href="./lugares/" target="_blank" rel="noopener">24 lugares bíblicos ↗</a> · <a class="link-btn" href="./personagens/" target="_blank" rel="noopener">82 personagens ↗</a> · <a class="link-btn" href="./livros/" target="_blank" rel="noopener">66 livros bíblicos ↗</a></p>
       <div class="tours-list" id="tours-list"></div>
     </div>
   </div>
@@ -497,6 +504,24 @@
         <select id="compare-char-b" class="select" aria-label="Segundo personagem"></select>
       </div>
       <div id="compare-result"></div>
+    </div>
+  </div>
+
+  <!-- MODAL GUIA DAS 7 FESTAS BÍBLICAS (LEVÍTICO 23) -->
+  <div class="modal-wrap" id="feasts-modal" hidden>
+    <div class="modal-card feasts-modal-box" role="dialog" aria-modal="true" aria-labelledby="feasts-modal-title">
+      <div class="popover-head">
+        <strong id="feasts-modal-title">Festas Bíblicas &amp; Calendário (Levítico 23)</strong>
+        <button type="button" class="btn btn-xs btn-ghost" id="btn-close-feasts" aria-label="Fechar guia das festas">×</button>
+      </div>
+      <p class="modal-intro">As 7 festas solenes do calendário sagrado e como apontam para Cristo no Novo Testamento. Nas 3 épocas de peregrinação (Páscoa/Pães Asmos, Pentecostes e Tabernáculos — <em>Deuteronômio 16:16</em>), judeus de várias nações subiam a Jerusalém.</p>
+      <div class="seg seg-sm feasts-filter-seg" id="feasts-filter-seg" role="group" aria-label="Filtrar festas bíblicas">
+        <button type="button" data-val="all" class="is-active">Todas (7)</button>
+        <button type="button" data-val="spring">Primavera (4)</button>
+        <button type="button" data-val="autumn">Outono (3)</button>
+        <button type="button" data-val="pilgrimage">Peregrinação (4)</button>
+      </div>
+      <div class="feasts-list" id="feasts-list"></div>
     </div>
   </div>
 
