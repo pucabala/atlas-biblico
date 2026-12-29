@@ -1053,6 +1053,23 @@
         'Jesus nos Evangelhos: Ressurreição usa resurrection_tomb.webp, Tentação corrigida para Deserto da Judeia e Grande Comissão presente'
       );
 
+      // 29) Caminho do Calvário (Carregando a Cruz) e Julgamento no Pretório na trilha de Jesus
+      resDoc.querySelector('#btn-filters').click();
+      resOmni.value = 'Carregando a Cruz';
+      resOmni.dispatchEvent(new resFrame.contentWindow.Event('input', { bubbles: true }));
+      Array.from(resDoc.querySelectorAll('[data-omni-ev]')).find(b => b.textContent.includes('Carregando a Cruz'))?.click();
+      const crossImg = await waitImgLoaded(resDoc, '#panel-body .detail-plate img', 'via_sacra_cross.webp');
+      resDoc.querySelector('#btn-filters').click();
+      resOmni.value = 'Pilatos no Pretório';
+      resOmni.dispatchEvent(new resFrame.contentWindow.Event('input', { bubbles: true }));
+      Array.from(resDoc.querySelectorAll('[data-omni-ev]')).find(b => b.textContent.includes('Pilatos no Pretório'))?.click();
+      const pilateImg = await waitImgLoaded(resDoc, '#panel-body .detail-plate img', 'ecce_homo.webp');
+      check(
+        Boolean(crossImg && crossImg.complete && crossImg.naturalWidth > 0 && crossImg.getAttribute('src')?.includes('via_sacra_cross.webp')) &&
+        Boolean(pilateImg && pilateImg.complete && pilateImg.naturalWidth > 0 && pilateImg.getAttribute('src')?.includes('ecce_homo.webp')),
+        'Trilha de Jesus exibe Caminho do Calvário (via_sacra_cross.webp) e Julgamento no Pretório (ecce_homo.webp)'
+      );
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }

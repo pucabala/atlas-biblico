@@ -243,6 +243,9 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'jesus', match: 'Zaqueu', id: 'jesus_healing_sick' },
   { charId: 'jesus', match: 'Tempestade', id: 'calming_tempest' },
   { charId: 'jesus', match: 'Multiplicação', id: 'feeding_multitude' },
+  { charId: 'jesus', match: 'Filha de Jairo', id: 'jairus_daughter' },
+  { charId: 'jesus', match: 'Parábolas no Mar da Galileia', id: 'galilee_sea' },
+  { charId: 'jesus', match: 'Filho Pródigo', id: 'prodigal_son' },
   { charId: 'jesus', match: 'Ministério na Galileia', id: 'jesus_healing_sick' },
   { charId: 'jesus', match: 'Galileia', id: 'galilee_sea' },
   { charId: 'jesus', match: 'Transfiguração', id: 'transfiguration' },
@@ -257,7 +260,10 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'jesus', match: 'Vendilhões', id: 'jesus_money_changers' },
   { charId: 'jesus', match: 'Santa Ceia', id: 'last_supper' },
   { charId: 'jesus', match: 'Getsêmani', id: 'gethsemane_kiss' },
+  { charId: 'jesus', match: 'Pilatos', id: 'ecce_homo' },
+  { charId: 'jesus', match: 'Carregando a Cruz', id: 'via_sacra_cross' },
   { charId: 'jesus', match: 'Crucificação', id: 'crucifixion' },
+  { charId: 'jesus', match: 'Sepultamento', id: 'burial_nicodemus' },
   { charId: 'jesus', match: 'Ressurreição e Túmulo Vazio', id: 'resurrection_tomb' },
   { charId: 'jesus', match: 'Emaús', id: 'disciples_emmaus' },
   { charId: 'jesus', match: 'Tomé', id: 'resurrection_tomb' },
@@ -388,6 +394,7 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('magos')) return ILLUSTRATIONS.wise_men_star;
   if (stepTitle.includes('fuga para o egito')) return ILLUSTRATIONS.flight_egypt;
   if (stepTitle.includes('patmos')) return ILLUSTRATIONS.patmos_vision;
+  if (stepTitle.includes('parábolas') || stepTitle.includes('ensino no mar da galileia')) return ILLUSTRATIONS.galilee_sea;
   if (stepTitle.includes('sermão da montanha')) return ILLUSTRATIONS.sermon_mount;
   if (stepTitle.includes('samaritana')) return ILLUSTRATIONS.samaritan_woman;
   if (stepTitle.includes('transfiguração')) return ILLUSTRATIONS.transfiguration;
