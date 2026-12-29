@@ -27,7 +27,7 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           mkdir -p preview
-          cp -R index.html styles.css manifest.webmanifest icon.svg icon-192.png icon-512.png apple-touch-icon.png og-cover.png sw.js .nojekyll assets data js test preview/
+          cp -R index.html styles.css manifest.webmanifest icon.svg icon-192.png icon-512.png apple-touch-icon.png og-cover.png robots.txt sitemap.xml sw.js .nojekyll assets data js roteiros test preview/
       - name: Upload pull request preview
         if: github.event_name == 'pull_request'
         uses: actions/upload-artifact@v4

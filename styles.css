@@ -2110,3 +2110,206 @@ svg [role="button"]:focus-visible .hit-area {
   stroke: var(--accent) !important;
   stroke-width: 2;
 }
+
+/* ===== FOLHA EDITORIAL IMPRIMÍVEL (EBD & CÉLULA) ===== */
+.print-handout { display: none; }
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  html, body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #181410 !important;
+  }
+  .app-shell,
+  .drawer-backdrop,
+  .filter-drawer,
+  .popover,
+  .modal-wrap,
+  .toast,
+  .pwa-status,
+  .pwa-update,
+  .startup-error,
+  .projection-qr {
+    display: none !important;
+  }
+  .print-handout {
+    display: block !important;
+    color: #181410;
+    font-family: var(--font-sans);
+  }
+  .print-sheet {
+    max-width: 100%;
+    padding: 0;
+  }
+  .print-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #8c2f14;
+    margin-bottom: 14px;
+  }
+  .print-eyebrow {
+    font-size: 9.5pt;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #8c2f14;
+    margin-bottom: 4px;
+  }
+  .print-head h1 {
+    font-family: var(--font-serif);
+    font-size: 20pt;
+    line-height: 1.15;
+    margin: 0 0 4px;
+    color: #181410;
+  }
+  .print-sub {
+    margin: 0;
+    font-size: 10pt;
+    color: #4f4439;
+  }
+  .print-qr-box {
+    flex-shrink: 0;
+    width: 78px;
+    text-align: center;
+    font-size: 7.5pt;
+    font-weight: 600;
+    color: #4f4439;
+  }
+  .print-qr-svg svg {
+    display: block;
+    width: 78px;
+    height: 78px;
+  }
+  .print-cover {
+    margin: 0 0 14px;
+    border: 1px solid #cfc4b0;
+    border-radius: 6px;
+    overflow: hidden;
+    break-inside: avoid;
+  }
+  .print-cover img {
+    display: block;
+    width: 100%;
+    max-height: 210px;
+    object-fit: cover;
+    object-position: center 30%;
+    filter: grayscale(1) contrast(1.06);
+  }
+  .print-cover figcaption {
+    padding: 5px 10px;
+    font-size: 8.5pt;
+    font-style: italic;
+    color: #4f4439;
+    border-top: 1px solid #ded5c4;
+    background: #faf7f0;
+  }
+  .print-section h2,
+  .print-notes h2 {
+    font-family: var(--font-serif);
+    font-size: 12.5pt;
+    margin: 12px 0 8px;
+    color: #181410;
+    border-bottom: 1px solid #d5cab6;
+    padding-bottom: 3px;
+  }
+  .print-lead {
+    font-size: 10.5pt;
+    line-height: 1.5;
+    margin: 0 0 10px;
+  }
+  .print-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 14px;
+    margin: 0 0 12px;
+    padding: 8px 10px;
+    border: 1px solid #d5cab6;
+    border-radius: 6px;
+    break-inside: avoid;
+  }
+  .print-meta dt {
+    font-size: 8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #6b5e4f;
+  }
+  .print-meta dd {
+    margin: 0;
+    font-size: 9.5pt;
+    font-weight: 600;
+    color: #181410;
+  }
+  .print-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+  .print-step {
+    border: 1px solid #d8cebd;
+    border-radius: 6px;
+    padding: 8px 10px;
+    break-inside: avoid;
+  }
+  .print-step-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 4px;
+    font-size: 9.5pt;
+  }
+  .print-step-head span {
+    font-size: 8.5pt;
+    color: #5c4f41;
+    white-space: nowrap;
+  }
+  .print-step-body {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+  }
+  .print-step-thumb {
+    width: 64px;
+    height: 48px;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 4px;
+    border: 1px solid #ccc2af;
+    flex-shrink: 0;
+    filter: grayscale(1) contrast(1.05);
+  }
+  .print-step-body p {
+    margin: 0;
+    font-size: 9pt;
+    line-height: 1.42;
+    color: #2c251d;
+  }
+  .print-notes {
+    margin-top: 14px;
+    break-inside: avoid;
+  }
+  .print-note-line {
+    height: 22px;
+    border-bottom: 1px dashed #bfb39d;
+  }
+  .print-foot {
+    margin-top: 16px;
+    padding-top: 6px;
+    border-top: 1px solid #cfc4b0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8pt;
+    color: #5c4f41;
+  }
+}

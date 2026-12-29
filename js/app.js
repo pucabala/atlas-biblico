@@ -7,8 +7,7 @@ import {
   CHARACTERS, CHAR_MAP, ROLES, CORPUS_LIST, ENCOUNTERS, TOURS, DID_YOU_KNOW
 } from '../data/characters.js';
 import { TimelineView, formatYear } from './timeline.js';
-import { AtlasMapView, haversineKm, lonLatToWorld } from './map.js';
-import { WORLD_LAND, WORLD_LAKES } from '../data/world-map.js';
+import { AtlasMapView, haversineKm } from './map.js';
 import { deserializeSceneHash, serializeSceneHash } from './scene-url.js';
 import { createAtlasState } from './atlas-state.js';
 import { ALL_EVENTS, CO_PRESENCE, getFilteredData, getStepperList, testamentChars } from './atlas-selectors.js';
@@ -23,11 +22,11 @@ import { describeBrazilianDistance } from './distance-compare.js';
 import {
   renderShareCardCanvas, downloadCanvasPng, shareCanvasPng
 } from './share-card.js';
-import {
-  getLocalDateKey, getChallengeNumber, generateDailyQuiz, formatQuizShareText, createQuizStore
-} from './daily-quiz.js';
+import { createQuizStore } from './daily-quiz.js';
 import { createProgressStore } from './progress.js';
-import { compareCharacters } from './compare.js';
+import { createCompareController } from './compare-ui.js';
+import { createQuizController } from './quiz-ui.js';
+import { buildTourHandoutHtml, buildEventHandoutHtml, printHandoutInContainer } from './print-ebd.js';
 import { renderQrSvg } from './qr-svg.js';
 import { iconSvg } from './icons.js';
 import {
@@ -190,72 +189,12 @@ function setProjectionMode(enabled) {
   });
 }
 
-function populateCompareSelects() {
-  const selA = $('compare-char-a');
-  const selB = $('compare-char-b');
-  if (!selA || !selB) return;
-  const sorted = CHARACTERS.slice().sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
-  const optsHtml = sorted.map(ch =>
-    `<option value="${escapeHtml(ch.id)}">${escapeHtml(ch.name)} (${ch.testament === 'ot' ? 'AT' : 'NT'})</option>`
-  ).join('');
-  selA.innerHTML = optsHtml;
-  selB.innerHTML = optsHtml;
-  if (!selA.dataset.ready) {
-    selA.value = 'jeremias';
-    selB.value = 'daniel';
-    selA.dataset.ready = '1';
-  }
-}
-
-function renderCompareResult() {
-  const box = $('compare-result');
-  const selA = $('compare-char-a');
-  const selB = $('compare-char-b');
-  if (!box || !selA || !selB) return;
-  const res = compareCharacters(selA.value, selB.value);
-  if (!res) {
-    box.innerHTML = '<div class="compare-card"><p class="compare-summary" style="margin:0;">Selecione dois personagens diferentes para comparar.</p></div>';
-    return;
-  }
-  const distHtml = res.distanceKm !== null && res.distanceKm > 0
-    ? `<div class="compare-stat-row"><span>Distância em ${formatYear(res.focusYear)}</span><strong>~${res.distanceKm.toLocaleString('pt-BR')} km</strong></div>
-       ${res.distanceBrazil ? `<div class="compare-stat-row"><span>Equivalência</span><strong>${escapeHtml(res.distanceBrazil.summary)}</strong></div>` : ''}`
-    : `<div class="compare-stat-row"><span>Proximidade em ${formatYear(res.focusYear)}</span><strong>Mesma região</strong></div>
-       ${res.maxDistanceKm > 0 ? `<div class="compare-stat-row"><span>Maior separação (${formatYear(res.maxDistanceYear)})</span><strong>~${res.maxDistanceKm.toLocaleString('pt-BR')} km (${escapeHtml(res.maxSubplaceA?.name.split(' (')[0] || '')} × ${escapeHtml(res.maxSubplaceB?.name.split(' (')[0] || '')})</strong></div>` : ''}
-       ${res.maxDistanceKm > 0 && res.maxDistanceBrazil ? `<div class="compare-stat-row"><span>Equivalência</span><strong>${escapeHtml(res.maxDistanceBrazil.summary)}</strong></div>` : ''}`;
-
-  const encHtml = res.sharedEncounters.length
-    ? `<div class="compare-stat-row"><span>Encontros</span><strong>${res.sharedEncounters.map(e => escapeHtml(e.title)).join(', ')}</strong></div>`
-    : '';
-
-  box.innerHTML = `
-    <div class="compare-card">
-      <span class="compare-status ${res.contemporaries ? 'is-yes' : 'is-no'}">
-        ${res.contemporaries ? `Contemporâneos (${res.overlapYears} ${res.overlapYears === 1 ? 'ano' : 'anos'} de sobreposição)` : `Separação de ~${res.gapYears.toLocaleString('pt-BR')} anos`}
-      </span>
-      <p class="compare-summary">${escapeHtml(res.summaryText)}</p>
-      <div class="compare-grid">
-        <div class="compare-col">
-          <strong><span class="color-dot" style="background:${res.charA.color}"></span>${escapeHtml(res.charA.short)}</strong>
-          <span>Período: ${formatYear(res.spanA.start)} – ${formatYear(res.spanA.end)}</span>
-          <span>Em ${formatYear(res.focusYear)}: ${escapeHtml(res.subplaceA?.name.split(' (')[0] || '—')}</span>
-        </div>
-        <div class="compare-col">
-          <strong><span class="color-dot" style="background:${res.charB.color}"></span>${escapeHtml(res.charB.short)}</strong>
-          <span>Período: ${formatYear(res.spanB.start)} – ${formatYear(res.spanB.end)}</span>
-          <span>Em ${formatYear(res.focusYear)}: ${escapeHtml(res.subplaceB?.name.split(' (')[0] || '—')}</span>
-        </div>
-      </div>
-      <div class="compare-stat-row"><span>Império vigente</span><strong>${escapeHtml(res.empireName)}</strong></div>
-      ${distHtml}
-      ${encHtml}
-      <div class="compare-actions">
-        <button type="button" class="btn btn-xs btn-accent" id="btn-compare-apply">Ver os dois juntos no Mapa →</button>
-      </div>
-    </div>
-  `;
-
-  $('btn-compare-apply')?.addEventListener('click', () => {
+const compareCtrl = createCompareController({
+  $,
+  escapeHtml,
+  showOverlay,
+  hideOverlay,
+  onApplyComparison: (res) => {
     const minY = Math.min(res.spanA.start, res.spanB.start);
     const maxY = Math.max(res.spanA.end, res.spanB.end);
     const pad = Math.max(10, Math.round((maxY - minY) * 0.12));
@@ -268,7 +207,6 @@ function renderCompareResult() {
     state.spotlightCharId = null;
     state.selectedEventKey = null;
     if (Math.max(res.distanceKm || 0, res.maxDistanceKm || 0) > 500) state.activeCamera = 'fertile';
-    hideOverlay('compare-modal', false);
     closeDrawer();
     timelineView.resetZoom();
     renderEraButtons();
@@ -277,14 +215,9 @@ function renderCompareResult() {
     syncCameraButtons();
     renderAll();
     updateUrlHash();
-  });
-}
+  }
+});
 
-function openCompareModal(returnFocus = document.activeElement) {
-  populateCompareSelects();
-  renderCompareResult();
-  showOverlay('compare-modal', '#compare-char-a', returnFocus);
-}
 const safeStorage = (() => {
   try {
     return window.localStorage;
@@ -298,7 +231,72 @@ const progressStore = createProgressStore(safeStorage, {
   totalTours: TOURS.length,
   totalRegions: REGIONS.length
 });
-let quizSession = null;
+const quizCtrl = createQuizController({
+  $,
+  escapeHtml,
+  iconSvg,
+  quizStore,
+  progressStore,
+  getIllustrationForEvent,
+  onShowEventKey: (eventKey) => {
+    const ev = ALL_EVENTS.find(e => e.key === eventKey);
+    if (ev) {
+      ensureEventVisible(ev);
+      refreshDrawerChips();
+      triggerPulse(ev.key);
+      selectEventByKey(ev.key, true);
+    }
+  },
+  showOverlay,
+  hideOverlay,
+  notifyNewBadges,
+  showToast
+});
+
+function printCurrentTourHandout() {
+  if (!state.activeTour?.tour) {
+    showToast('Inicie um roteiro para imprimir a folha de EBD.');
+    return;
+  }
+  updateUrlHash();
+  const { tour } = state.activeTour;
+  const coverIll = getIllustrationForTour(tour.id);
+  const stepIllustrations = tour.steps.map((_, i) => getIllustrationForTourStep(tour, i));
+  let qrSvg = '';
+  try { qrSvg = renderQrSvg(window.location.href); } catch (_) {}
+  const html = buildTourHandoutHtml({
+    tour,
+    coverIll,
+    stepIllustrations,
+    subplaces: SUBPLACES,
+    placeMap: PLACE_MAP,
+    formatYear,
+    qrSvg,
+    siteUrl: window.location.href,
+    escapeHtml
+  });
+  printHandoutInContainer($('print-handout'), html);
+}
+
+function printEventHandout(ev, ch, placeName, empire, distanceSummary, ill) {
+  if (!ev) return;
+  updateUrlHash();
+  let qrSvg = '';
+  try { qrSvg = renderQrSvg(window.location.href); } catch (_) {}
+  const html = buildEventHandoutHtml({
+    ev,
+    ch,
+    placeName,
+    empire,
+    distanceSummary,
+    ill,
+    qrSvg,
+    siteUrl: window.location.href,
+    escapeHtml,
+    formatYear
+  });
+  printHandoutInContainer($('print-handout'), html);
+}
 
 function notifyNewBadges(badges) {
   if (!badges?.length) return;
@@ -691,6 +689,7 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
       ${bibleLinksHtml}
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
         <button type="button" class="btn btn-xs" id="btn-open-card">${iconSvg('image', 13)}<span>Criar imagem</span></button>
+        <button type="button" class="btn btn-xs" id="btn-print-scene">Imprimir EBD</button>
         <button type="button" class="btn btn-xs" id="btn-toggle-spotlight">
           ${state.spotlightCharId === ch.id ? 'Remover foco de ' + escapeHtml(ch.short) : 'Destacar só ' + escapeHtml(ch.short)}
         </button>
@@ -718,6 +717,9 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
       });
     }
     $('btn-open-card')?.addEventListener('click', () => openCardModal(ev, distanceSummary));
+    $('btn-print-scene')?.addEventListener('click', () => printEventHandout(
+      ev, ch, sp ? sp.name : place.name, getEmpireForYear(ev.year), distanceSummary, evIll
+    ));
     $('btn-toggle-spotlight')?.addEventListener('click', () => {
       state.spotlightCharId = state.spotlightCharId === ch.id ? null : ch.id;
       renderAll();
@@ -1623,261 +1625,6 @@ function openCardModal(ev, distanceText = '') {
   renderCurrentCardPreview();
 }
 
-function openQuizModal(forcePractice = false) {
-  const dateKey = getLocalDateKey();
-  const saved = !forcePractice ? quizStore.getEntry(dateKey) : null;
-  if (saved) {
-    renderQuizSummary(saved, dateKey, false);
-    showOverlay('quiz-modal', '#btn-quiz-share', $('btn-quiz'));
-    return;
-  }
-  const salt = forcePractice ? `practice-${Date.now()}-${Math.random()}` : '';
-  quizSession = {
-    dateKey,
-    practice: forcePractice,
-    questions: generateDailyQuiz(dateKey, salt),
-    idx: 0,
-    results: [],
-    answered: false,
-    startedAt: Date.now()
-  };
-  renderQuizQuestion();
-  showOverlay('quiz-modal', '#quiz-body button', $('btn-quiz'));
-}
-
-function renderQuizMiniMapSvg(mapChoices) {
-  if (!Array.isArray(mapChoices) || !mapChoices.length) return '';
-  const pts = mapChoices.map(c => {
-    const [wx, wy] = lonLatToWorld(c.lng, c.lat);
-    return { ...c, wx, wy };
-  });
-  let minX = Math.min(...pts.map(p => p.wx));
-  let maxX = Math.max(...pts.map(p => p.wx));
-  let minY = Math.min(...pts.map(p => p.wy));
-  let maxY = Math.max(...pts.map(p => p.wy));
-  const spanX = Math.max(90, maxX - minX);
-  const spanY = Math.max(55, maxY - minY);
-  const padX = Math.max(42, spanX * 0.28);
-  const padY = Math.max(36, spanY * 0.36);
-  minX -= padX; maxX += padX; minY -= padY; maxY += padY;
-  const vbW = maxX - minX;
-  const vbH = maxY - minY;
-  const pinR = Math.max(4.8, Math.min(13.5, Math.max(vbW / 2.1, vbH) * 0.044));
-  const fontSize = (pinR * 1.05).toFixed(1);
-  const labelSize = (pinR * 0.9).toFixed(1);
-
-  const flatToD = (ring) => {
-    if (!ring || ring.length < 6) return '';
-    let d = '';
-    for (let i = 0; i < ring.length; i += 2) {
-      const [x, y] = lonLatToWorld(ring[i], ring[i + 1]);
-      d += `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
-    }
-    return d + 'Z';
-  };
-
-  let landD = '';
-  for (const poly of WORLD_LAND) {
-    for (const ring of poly) landD += flatToD(ring);
-  }
-  const lakesD = WORLD_LAKES.map(l => `<path d="${flatToD(l.ring)}" fill="var(--map-lake)" stroke="var(--map-river)" stroke-width="0.6" vector-effect="non-scaling-stroke"/>`).join('');
-  const pins = pts.map(p => `
-    <g class="quiz-map-pin" data-quiz-pin="${p.idx}" role="button" tabindex="0" aria-label="Opção ${p.letter}">
-      <circle class="quiz-map-pin-halo" cx="${p.wx.toFixed(1)}" cy="${p.wy.toFixed(1)}" r="${(pinR * 1.55).toFixed(1)}"/>
-      <circle class="quiz-map-pin-dot" cx="${p.wx.toFixed(1)}" cy="${p.wy.toFixed(1)}" r="${pinR.toFixed(1)}"/>
-      <text x="${p.wx.toFixed(1)}" y="${(p.wy + pinR * 0.36).toFixed(1)}" text-anchor="middle" font-size="${fontSize}" class="quiz-map-pin-letter">${p.letter}</text>
-      <text x="${p.wx.toFixed(1)}" y="${(p.wy - pinR * 1.38).toFixed(1)}" text-anchor="middle" font-size="${labelSize}" class="quiz-map-pin-name" hidden>${escapeHtml(p.label)}</text>
-    </g>
-  `).join('');
-
-  return `
-    <div class="quiz-map-wrap">
-      <svg class="quiz-map-svg" viewBox="${minX.toFixed(1)} ${minY.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}" preserveAspectRatio="xMidYMid meet" aria-label="Mini-mapa interativo com quatro locais candidatos">
-        <rect x="${(minX - vbW * 2).toFixed(1)}" y="${(minY - vbH * 2).toFixed(1)}" width="${(vbW * 5).toFixed(1)}" height="${(vbH * 5).toFixed(1)}" fill="var(--map-sea-1)"/>
-        <path d="${landD}" fill="var(--map-land)" fill-rule="evenodd" stroke="var(--map-land-stroke)" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
-        ${lakesD}
-        ${pins}
-      </svg>
-      <span class="quiz-map-hint">Toque em um pino no mapa (A–D) ou escolha abaixo</span>
-    </div>
-  `;
-}
-
-function renderQuizQuestion() {
-  if (!quizSession) return;
-  const body = $('quiz-body');
-  const q = quizSession.questions[quizSession.idx];
-  const titleEl = $('quiz-modal-title');
-  const num = getChallengeNumber(quizSession.dateKey);
-  if (titleEl) {
-    titleEl.textContent = quizSession.practice
-      ? 'Desafio Bíblico (Modo Treino)'
-      : `Desafio Diário #${num}`;
-  }
-  const dots = quizSession.questions.map((_, i) => {
-    if (i < quizSession.results.length) return quizSession.results[i] ? '🟩' : '🟥';
-    return i === quizSession.idx ? '🟨' : '⬜';
-  }).join('');
-  const hasMap = Array.isArray(q.mapChoices) && q.mapChoices.length > 0;
-  const letters = ['A', 'B', 'C', 'D'];
-
-  body.innerHTML = `
-    <div class="quiz-progress">
-      <span class="tour-tag">${escapeHtml(q.type)}</span>
-      <span class="quiz-dots" aria-label="Progresso">${dots}</span>
-      <strong>${quizSession.idx + 1} / ${quizSession.questions.length}</strong>
-    </div>
-    <p class="quiz-prompt">${escapeHtml(q.prompt)}</p>
-    ${hasMap ? renderQuizMiniMapSvg(q.mapChoices) : ''}
-    <div class="quiz-options ${hasMap ? 'quiz-options-grid' : ''}">
-      ${q.options.map((opt, i) => `
-        <button type="button" class="quiz-opt" data-quiz-opt="${i}">${hasMap ? `<span class="quiz-opt-letter">${letters[i]}</span>` : ''}${escapeHtml(opt)}</button>
-      `).join('')}
-    </div>
-    <div class="quiz-feedback" id="quiz-feedback" hidden></div>
-  `;
-
-  body.querySelectorAll('[data-quiz-opt]').forEach(btn => {
-    btn.addEventListener('click', () => handleQuizAnswer(Number(btn.dataset.quizOpt)));
-  });
-  body.querySelectorAll('[data-quiz-pin]').forEach(pin => {
-    const activate = () => handleQuizAnswer(Number(pin.dataset.quizPin));
-    pin.addEventListener('click', activate);
-    pin.addEventListener('keydown', (e) => {
-      if (e.key !== 'Enter' && e.key !== ' ') return;
-      e.preventDefault();
-      activate();
-    });
-  });
-}
-
-function handleQuizAnswer(selectedIdx) {
-  if (!quizSession || quizSession.answered) return;
-  quizSession.answered = true;
-  const q = quizSession.questions[quizSession.idx];
-  const ok = selectedIdx === q.answerIdx;
-  quizSession.results.push(ok);
-
-  const body = $('quiz-body');
-  body.querySelectorAll('[data-quiz-opt]').forEach(btn => {
-    const idx = Number(btn.dataset.quizOpt);
-    btn.disabled = true;
-    if (idx === q.answerIdx) btn.classList.add('is-correct');
-    else if (idx === selectedIdx && !ok) btn.classList.add('is-wrong');
-  });
-  let winningPin = null;
-  body.querySelectorAll('[data-quiz-pin]').forEach(pin => {
-    const idx = Number(pin.dataset.quizPin);
-    pin.setAttribute('aria-disabled', 'true');
-    pin.classList.add('is-locked');
-    if (idx === q.answerIdx) {
-      pin.classList.add('is-correct');
-      const nameEl = pin.querySelector('.quiz-map-pin-name');
-      if (nameEl) nameEl.removeAttribute('hidden');
-      winningPin = pin;
-    } else if (idx === selectedIdx && !ok) {
-      pin.classList.add('is-wrong');
-    }
-  });
-  if (winningPin?.parentNode) winningPin.parentNode.appendChild(winningPin);
-
-  const fb = $('quiz-feedback');
-  const isLast = quizSession.idx >= quizSession.questions.length - 1;
-  const fbIll = (q.charId && q.eventTitle) ? getIllustrationForEvent({ charId: q.charId, title: q.eventTitle }) : null;
-  fb.innerHTML = `
-    <div class="quiz-fb-row">
-      ${fbIll ? `<img class="quiz-fb-plate" src="${escapeHtml(fbIll.file)}" alt="${escapeHtml(fbIll.title)}" loading="lazy" />` : ''}
-      <div class="quiz-fb-copy">
-        <p><strong>${ok ? 'Correto.' : 'Quase lá.'}</strong> ${escapeHtml(q.explanation)}</p>
-        <div class="quiz-fb-actions">
-          ${q.eventKey ? '<button type="button" class="btn btn-xs" id="btn-quiz-see">Ver no mapa</button>' : ''}
-          <button type="button" class="btn btn-xs btn-accent" id="btn-quiz-next">${isLast ? 'Ver resultado →' : 'Próxima →'}</button>
-        </div>
-      </div>
-    </div>
-  `;
-  fb.hidden = false;
-
-  $('btn-quiz-see')?.addEventListener('click', () => {
-    const ev = ALL_EVENTS.find(e => e.key === q.eventKey);
-    hideOverlay('quiz-modal', false);
-    if (ev) {
-      ensureEventVisible(ev);
-      refreshDrawerChips();
-      triggerPulse(ev.key);
-      selectEventByKey(ev.key, true);
-    }
-  });
-
-  $('btn-quiz-next')?.addEventListener('click', () => {
-    if (isLast) {
-      const elapsedSec = Math.max(1, Math.round((Date.now() - quizSession.startedAt) / 1000));
-      const score = quizSession.results.filter(Boolean).length;
-      const total = quizSession.results.length;
-      const summaryEntry = { score, total, results: quizSession.results, elapsedSec };
-      if (!quizSession.practice) {
-        quizStore.saveEntry(quizSession.dateKey, summaryEntry);
-      }
-      notifyNewBadges(progressStore.recordQuizResult(score, total));
-      renderQuizSummary(summaryEntry, quizSession.dateKey, quizSession.practice);
-      quizSession = null;
-    } else {
-      quizSession.idx += 1;
-      quizSession.answered = false;
-      renderQuizQuestion();
-    }
-  });
-}
-
-function renderQuizSummary(entry, dateKey, isPractice) {
-  const num = getChallengeNumber(dateKey);
-  const streak = quizStore.getStreak(dateKey);
-  const emojis = entry.results.map(ok => (ok ? '🟩' : '🟥')).join('');
-  const titleEl = $('quiz-modal-title');
-  if (titleEl) {
-    titleEl.textContent = isPractice ? 'Resultado (Modo Treino)' : `Desafio Diário #${num}`;
-  }
-  const shareText = formatQuizShareText({
-    number: num,
-    results: entry.results,
-    elapsedSec: entry.elapsedSec,
-    streak: Math.max(1, streak),
-    siteUrl: window.location.href
-  });
-
-  const body = $('quiz-body');
-  body.innerHTML = `
-    <div class="quiz-summary">
-      <div class="quiz-score">${entry.score} / ${entry.total}</div>
-      <div class="quiz-emojis" aria-label="Resultado">${emojis}</div>
-      <p class="quiz-meta">${iconSvg('clock', 13)} ${entry.elapsedSec}s${isPractice ? ' · Modo Treino' : ` · ${iconSvg('flame', 13)} Sequência: ${streak} ${streak === 1 ? 'dia' : 'dias'}`}</p>
-      <div class="quiz-summary-actions">
-        <button type="button" class="btn btn-accent" id="btn-quiz-share">Compartilhar no WhatsApp</button>
-        <button type="button" class="btn" id="btn-quiz-practice">Jogar novamente (treino)</button>
-      </div>
-    </div>
-  `;
-
-  $('btn-quiz-share')?.addEventListener('click', async () => {
-    const isCoarsePointer = window.matchMedia?.('(pointer: coarse)').matches;
-    if (navigator.share && !navigator.webdriver && isCoarsePointer) {
-      try {
-        await navigator.share({ title: `Atlas Bíblico — Desafio #${num}`, text: shareText });
-        return;
-      } catch (err) {
-        if (err?.name === 'AbortError') return;
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(shareText);
-      showToast('Resultado copiado para colar no WhatsApp!');
-    } catch (_) {
-      showToast('Copie seu resultado acima para compartilhar.');
-    }
-  });
-  $('btn-quiz-practice')?.addEventListener('click', () => openQuizModal(true));
-}
-
 function showToast(msg) {
   const t = $('toast');
   t.textContent = msg;
@@ -2225,10 +1972,11 @@ function bindEvents() {
       exitTour();
     } else applyTourStep(state.activeTour.stepIdx + 1);
   });
+  $('btn-tour-print')?.addEventListener('click', printCurrentTourHandout);
   $('tour-exit').addEventListener('click', exitTour);
 
   // Desafio Diário Bíblico
-  $('btn-quiz')?.addEventListener('click', () => openQuizModal(false));
+  $('btn-quiz')?.addEventListener('click', () => quizCtrl.open(false));
   $('btn-close-quiz')?.addEventListener('click', () => hideOverlay('quiz-modal'));
 
   // Tema Escuro Devocional
@@ -2248,18 +1996,15 @@ function bindEvents() {
   });
 
   // Comparador "Quem Viveu Junto?"
-  $('btn-open-compare')?.addEventListener('click', (e) => openCompareModal(e.currentTarget));
+  $('btn-open-compare')?.addEventListener('click', (e) => compareCtrl.open(e.currentTarget));
   $('btn-close-compare')?.addEventListener('click', () => hideOverlay('compare-modal'));
-  $('compare-char-a')?.addEventListener('change', renderCompareResult);
-  $('compare-char-b')?.addEventListener('change', renderCompareResult);
+  $('compare-char-a')?.addEventListener('change', () => compareCtrl.renderResult());
+  $('compare-char-b')?.addEventListener('change', () => compareCtrl.renderResult());
   $('compare-presets')?.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-pair]');
     if (!btn) return;
     const [a, b] = btn.dataset.pair.split(',');
-    populateCompareSelects();
-    $('compare-char-a').value = a;
-    $('compare-char-b').value = b;
-    renderCompareResult();
+    compareCtrl.applyPair(a, b);
   });
 
   // Autoauditoria 9/9

@@ -1,0 +1,86 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { TOURS } from '../data/characters.js';
+import { buildTourHandoutHtml, buildEventHandoutHtml } from '../js/print-ebd.js';
+
+const EXPECTED_SLUGS = {
+  tour_seven_churches: '7-igrejas-do-apocalipse',
+  tour_passion_week: 'semana-da-paixao',
+  tour_via_sacra: 'via-sacra',
+  tour_christmas: 'jornada-do-natal',
+  tour_women: 'mulheres-da-biblia',
+  tour_galilee_miracles: 'milagres-mar-da-galileia',
+  tour_jesus_teachings: 'ensinos-e-sinais-de-jesus',
+  tour_ark: 'rota-da-arca-da-alianca',
+  tour_exodus: 'caminho-do-exodo',
+  tour_david: 'fuga-e-trono-de-davi',
+  tour_paul: 'viagens-de-paulo-ate-roma'
+};
+
+test('robots.txt and sitemap.xml expose canonical production URLs', async () => {
+  const robots = await readFile(new URL('../robots.txt', import.meta.url), 'utf8');
+  assert.match(robots, /Sitemap:\s*https:\/\/pucabala\.github\.io\/atlas-biblico\/sitemap\.xml/);
+
+  const sitemap = await readFile(new URL('../sitemap.xml', import.meta.url), 'utf8');
+  assert.match(sitemap, /<loc>https:\/\/pucabala\.github\.io\/atlas-biblico\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/pucabala\.github\.io\/atlas-biblico\/roteiros\/<\/loc>/);
+  for (const slug of Object.values(EXPECTED_SLUGS)) {
+    assert.ok(sitemap.includes(`/roteiros/${slug}/</loc>`), `sitemap missing ${slug}`);
+  }
+});
+
+test('all 11 static SEO tour pages and hub exist with OG, canonical and JSON-LD', async () => {
+  const hub = await readFile(new URL('../roteiros/index.html', import.meta.url), 'utf8');
+  assert.match(hub, /rel="canonical" href="https:\/\/pucabala\.github\.io\/atlas-biblico\/roteiros\/"/);
+  assert.match(hub, /application\/ld\+json/);
+
+  for (const tour of TOURS) {
+    const slug = EXPECTED_SLUGS[tour.id];
+    assert.ok(slug, `missing expected slug for ${tour.id}`);
+    const page = await readFile(new URL(`../roteiros/${slug}/index.html`, import.meta.url), 'utf8');
+    assert.match(page, new RegExp(`rel="canonical" href="https://pucabala\\.github\\.io/atlas-biblico/roteiros/${slug}/"`));
+    assert.match(page, /property="og:image" content="https:\/\/pucabala\.github\.io\/atlas-biblico\//);
+    assert.match(page, /application\/ld\+json/);
+    assert.ok(page.includes(`#tour=${tour.id}`), `${slug} must link back to #tour=${tour.id}`);
+    assert.ok(hub.includes(`./${slug}/`), `hub must link to ${slug}`);
+  }
+});
+
+test('print-ebd builders render escaped editorial HTML with Doré credit and QR SVG', () => {
+  const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const tour = {
+    id: 'tour_test',
+    title: 'Roteiro <Teste>',
+    subtitle: 'Subtítulo',
+    steps: [{ year: 30, place: 'jerusalem', subplace: 'cenaculo', title: '1. Ceia', text: 'Texto & contexto.' }]
+  };
+  const tourHtml = buildTourHandoutHtml({
+    tour,
+    coverIll: { file: './assets/illustrations/last_supper.webp', title: 'Última Ceia', artist: 'Gustave Doré', year: 1866 },
+    stepIllustrations: [],
+    subplaces: { cenaculo: { name: 'Cenáculo' } },
+    placeMap: { jerusalem: { name: 'Jerusalém' } },
+    formatYear: (y) => `${y} d.C.`,
+    qrSvg: '<svg viewBox="0 0 10 10"></svg>',
+    siteUrl: 'https://pucabala.github.io/atlas-biblico/#tour=tour_test',
+    escapeHtml: esc
+  });
+  assert.ok(tourHtml.includes('Roteiro &lt;Teste&gt;'));
+  assert.ok(tourHtml.includes('Gustave Doré, 1866'));
+  assert.ok(tourHtml.includes('<svg viewBox="0 0 10 10"></svg>'));
+  assert.ok(tourHtml.includes('Texto &amp; contexto.'));
+
+  const evHtml = buildEventHandoutHtml({
+    ev: { title: 'Sermão', year: 28, approx: true, desc: 'Bem-aventuranças', ref: 'Mateus 5–7', source: 'bible' },
+    ch: { name: 'Jesus' },
+    placeName: 'Cafarnaum',
+    empire: 'Roma',
+    ill: { file: './assets/illustrations/sermon_mount.webp', title: 'Sermão da Montanha', artist: 'Gustave Doré', year: 1866 },
+    qrSvg: '<svg></svg>',
+    siteUrl: 'https://pucabala.github.io/atlas-biblico/',
+    escapeHtml: esc,
+    formatYear: (y) => `${y} d.C.`
+  });
+  assert.ok(evHtml.includes('Sermão') && evHtml.includes('Mateus 5–7') && evHtml.includes('c. 28 d.C.'));
+});

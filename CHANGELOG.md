@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-29 — Bloco 3: SEO Estático, Folha EBD e Modularização
+
+- **SEO orgânico**: adicionados `robots.txt`, `sitemap.xml` (13 URLs canônicas), hub `roteiros/index.html` e 11 páginas estáticas dedicadas (`/roteiros/<slug>/index.html`) com Open Graph, Schema.org (`Article`, `BreadcrumbList`, `ItemList`) e links diretos para cada etapa no mapa interativo.
+- **Folha imprimível de EBD / PDF (`@media print`)**: novo módulo `js/print-ebd.js` e botões *Imprimir EBD* em roteiros e eventos com gravura de Gustave Doré, QR Code SVG e linhas de anotação em folha A4.
+- **Modularização**: extraídos `js/compare-ui.js` e `js/quiz-ui.js` de `js/app.js` (~255 linhas a menos no orquestrador central).
+- Workflows de CI/Pages (`ci.yml`, `pages.yml`), `sw.js` (`2026-12-29-4`) e `package.json` atualizados.
+
 ## 2026-12-29 — Evolução Editorial, Viralização e First-Load
 
 - Correção do bug de primeiro carregamento no desktop via `ResizeObserver` em `#timeline-stage` e `#map-stage` + `syncViewport()` em `js/map.js`.

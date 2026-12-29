@@ -689,6 +689,54 @@
       check(!fdDoc.querySelector('#quiz-feedback').hidden, 'Clique no pino do mini-mapa responde e exibe feedback');
       fdDoc.querySelector('#btn-close-quiz').click();
 
+      // 20) Bloco 3: compare-ui.js, Impressão EBD (@media print) e página estática de SEO
+      fdDoc.querySelector('#btn-filters').click();
+      fdDoc.querySelector('#btn-open-compare').click();
+      await waitMs(150);
+      check(!fdDoc.querySelector('#compare-modal').hidden && fdDoc.querySelector('#compare-result').textContent.includes('Jeremias'), 'Comparador modularizado abre e renderiza Jeremias x Daniel');
+      fdDoc.querySelector('#btn-close-compare').click();
+      fdDoc.querySelector('#btn-close-drawer').click();
+
+      let printedCount = 0;
+      freshDesk.contentWindow.print = () => { printedCount += 1; };
+      fdDoc.querySelector('#btn-print-scene').click();
+      check(
+        printedCount === 1 &&
+        fdDoc.querySelector('#print-handout').textContent.includes('Santa Ceia') &&
+        Boolean(fdDoc.querySelector('#print-handout svg')),
+        'Botão Imprimir EBD do evento preenche #print-handout com QR Code e dispara print()'
+      );
+
+      fdDoc.querySelector('#btn-tours').click();
+      await waitMs(150);
+      fdDoc.querySelector('#tours-list [data-tour-id="tour_seven_churches"]').click();
+      await waitMs(200);
+      fdDoc.querySelector('#btn-tour-print').click();
+      check(
+        printedCount === 2 &&
+        fdDoc.querySelector('#print-handout').textContent.includes('As 7 Igrejas do Apocalipse') &&
+        fdDoc.querySelectorAll('#print-handout .print-step').length === 8,
+        'Botão Imprimir EBD do roteiro gera folha completa com 8 etapas e dispara print()'
+      );
+      fdDoc.querySelector('#tour-exit').click();
+
+      const seoFrame = document.createElement('iframe');
+      seoFrame.style.width = '1280px';
+      seoFrame.style.height = '800px';
+      seoFrame.src = '../roteiros/7-igrejas-do-apocalipse/index.html';
+      document.body.appendChild(seoFrame);
+      await loadFrame(seoFrame);
+      await waitMs(250);
+      const seoDoc = seoFrame.contentDocument;
+      const seoImg = seoDoc.querySelector('.hero-plate img');
+      check(
+        seoDoc.querySelector('h1')?.textContent.includes('7 Igrejas do Apocalipse') &&
+        Boolean(seoImg && seoImg.complete && seoImg.naturalWidth > 0) &&
+        seoDoc.querySelectorAll('.step-card').length === 8 &&
+        Boolean(seoDoc.querySelector('a[href="../../#tour=tour_seven_churches&tourStep=0"]')),
+        'Página estática SEO das 7 Igrejas carrega gravura Doré, 8 etapas e link direto para o mapa'
+      );
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }

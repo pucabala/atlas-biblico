@@ -143,6 +143,7 @@
       </div>
       <p class="tour-text" id="tour-text"></p>
       <div class="tour-actions">
+        <button type="button" class="btn btn-xs" id="btn-tour-print" title="Imprimir ou salvar PDF para EBD">Imprimir EBD</button>
         <button type="button" class="btn btn-xs" id="tour-prev">← Anterior</button>
         <button type="button" class="btn btn-xs btn-accent" id="tour-next">Próximo →</button>
         <button type="button" class="btn btn-xs btn-ghost" id="tour-exit">Sair</button>
@@ -390,10 +391,10 @@
   <div class="modal-wrap" id="tours-modal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="tours-modal-title">
       <div class="popover-head">
-        <strong id="tours-modal-title">Roteiros Guiados (10 narrativas)</strong>
+        <strong id="tours-modal-title">Roteiros Guiados (11 narrativas)</strong>
         <button type="button" class="btn btn-xs btn-ghost" id="btn-close-tours" aria-label="Fechar roteiros">×</button>
       </div>
-      <p class="modal-intro">Escolha uma narrativa curta. O gráfico e o mapa acompanham cada etapa automaticamente e restauram seus filtros ao sair.</p>
+      <p class="modal-intro">Escolha uma narrativa curta. O gráfico e o mapa acompanham cada etapa automaticamente e restauram seus filtros ao sair. <a class="link-btn" href="./roteiros/" target="_blank" rel="noopener">Guias imprimíveis (EBD) ↗</a></p>
       <div class="tours-list" id="tours-list"></div>
     </div>
   </div>
@@ -501,6 +502,8 @@
     <span>Uma nova versão está pronta.</span>
     <button type="button" class="btn btn-xs btn-accent" id="pwa-update-apply">Atualizar</button>
   </div>
+
+  <section id="print-handout" class="print-handout" aria-hidden="true"></section>
 
   <script type="module" src="./js/app.js"></script>
 </body>

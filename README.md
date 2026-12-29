@@ -24,6 +24,9 @@ Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem depend�
 │   ├── share-card.js     # Card PNG client-side (1:1 e 9:16) com mapa vetorial + gravura Doré
 │   ├── daily-quiz.js     # Desafio Diário Bíblico determinístico com mini-mapa interativo
 │   ├── compare.js        # Comparador "Quem Viveu Junto?" (sincronismo e distância)
+│   ├── compare-ui.js     # Controlador de UI do comparador extraído de app.js
+│   ├── print-ebd.js      # Gerador de folha editorial imprimível (A4/PDF) para EBD e células
+│   ├── quiz-ui.js        # Controlador de UI do Desafio Diário com mini-mapa A–D
 │   ├── bible-links.js    # Parser de referências e links diretos para YouVersion
 │   ├── distance-compare.js # Equivalências brasileiras e estimativa a pé
 │   ├── progress.js       # Progresso local e selos (localStorage)
@@ -38,6 +41,9 @@ Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem depend�
 ├── test/                 # Testes unitários, credibilidade e smoke tests no Chrome
 ├── scripts/              # Executor dos smoke tests no Chrome headless
 ├── sw.js                 # Cache versionado (app shell + Google Fonts offline)
+├── robots.txt            # Diretivas para indexadores de busca
+├── sitemap.xml           # Mapa XML com home, /roteiros/ e 11 guias estáticos
+├── roteiros/             # Hub + 11 páginas HTML indexáveis e imprimíveis para EBD
 ├── manifest.webmanifest  # Metadados e screenshots de instalação PWA
 ├── og-cover.png          # Capa editorial 1200×630 para WhatsApp/Open Graph
 ├── CHANGELOG.md          # Histórico das mudanças publicadas
