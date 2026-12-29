@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { TOURS } from '../data/characters.js';
+import { CHARACTERS, TOURS } from '../data/characters.js';
 import { PLACES } from '../data/geography.js';
 import { buildTourHandoutHtml, buildEventHandoutHtml } from '../js/print-ebd.js';
 
@@ -16,7 +16,9 @@ const EXPECTED_SLUGS = {
   tour_ark: 'rota-da-arca-da-alianca',
   tour_exodus: 'caminho-do-exodo',
   tour_david: 'fuga-e-trono-de-davi',
-  tour_paul: 'viagens-de-paulo-ate-roma'
+  tour_paul: 'viagens-de-paulo-ate-roma',
+  tour_ot_miracles: 'milagres-do-antigo-testamento',
+  tour_acts_church: 'atos-dos-apostolos'
 };
 
 const EXPECTED_PLACE_SLUGS = {
@@ -54,13 +56,34 @@ test('robots.txt and sitemap.xml expose canonical production URLs', async () => 
   assert.match(sitemap, /<loc>https:\/\/pucabala\.github\.io\/atlas-biblico\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/pucabala\.github\.io\/atlas-biblico\/roteiros\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/pucabala\.github\.io\/atlas-biblico\/lugares\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/pucabala\.github\.io\/atlas-biblico\/personagens\/<\/loc>/);
   for (const slug of Object.values(EXPECTED_SLUGS)) {
     assert.ok(sitemap.includes(`/roteiros/${slug}/</loc>`), `sitemap missing ${slug}`);
   }
   for (const slug of Object.values(EXPECTED_PLACE_SLUGS)) {
     assert.ok(sitemap.includes(`/lugares/${slug}/</loc>`), `sitemap missing place ${slug}`);
   }
-  assert.equal((sitemap.match(/<url>/g) || []).length, 38, 'sitemap should list 38 canonical URLs');
+  for (const ch of CHARACTERS) {
+    const slug = ch.id.replace(/_/g, '-');
+    assert.ok(sitemap.includes(`/personagens/${slug}/</loc>`), `sitemap missing character ${slug}`);
+  }
+  assert.equal((sitemap.match(/<url>/g) || []).length, 114, 'sitemap should list 114 canonical URLs');
+});
+
+test('all 73 static SEO character pages and hub exist with Person JSON-LD and backlinks', async () => {
+  const hub = await readFile(new URL('../personagens/index.html', import.meta.url), 'utf8');
+  assert.match(hub, /rel="canonical" href="https:\/\/pucabala\.github\.io\/atlas-biblico\/personagens\/"/);
+  assert.match(hub, /application\/ld\+json/);
+
+  for (const ch of CHARACTERS) {
+    const slug = ch.id.replace(/_/g, '-');
+    const page = await readFile(new URL(`../personagens/${slug}/index.html`, import.meta.url), 'utf8');
+    assert.match(page, new RegExp(`rel="canonical" href="https://pucabala\\.github\\.io/atlas-biblico/personagens/${slug}/"`));
+    assert.match(page, /property="og:image" content="https:\/\/pucabala\.github\.io\/atlas-biblico\//);
+    assert.match(page, /"@type"\s*:\s*"Person"/);
+    assert.ok(page.includes(`#t=${ch.testament}&amp;c=${ch.id}&`) || page.includes(`#t=${ch.testament}&c=${ch.id}&`), `${slug} must link back to #t=${ch.testament}&c=${ch.id}`);
+    assert.ok(hub.includes(`./${slug}/`), `characters hub must link to ${slug}`);
+  }
 });
 
 test('all 24 static SEO place pages and hub exist with GeoCoordinates and backlinks', async () => {
@@ -80,7 +103,7 @@ test('all 24 static SEO place pages and hub exist with GeoCoordinates and backli
   }
 });
 
-test('all 11 static SEO tour pages and hub exist with OG, canonical and JSON-LD', async () => {
+test('all 13 static SEO tour pages and hub exist with OG, canonical and JSON-LD', async () => {
   const hub = await readFile(new URL('../roteiros/index.html', import.meta.url), 'utf8');
   assert.match(hub, /rel="canonical" href="https:\/\/pucabala\.github\.io\/atlas-biblico\/roteiros\/"/);
   assert.match(hub, /application\/ld\+json/);

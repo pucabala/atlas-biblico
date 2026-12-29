@@ -944,6 +944,24 @@
       sdDoc.querySelector('#btn-close-card').click();
       sdDoc.querySelector('#tour-exit')?.click();
 
+      // 24) Página estática SEO de personagem (/personagens/paulo/)
+      const pauloSeoFrame = document.createElement('iframe');
+      pauloSeoFrame.style.width = '1280px';
+      pauloSeoFrame.style.height = '800px';
+      pauloSeoFrame.src = '../personagens/paulo/index.html';
+      document.body.appendChild(pauloSeoFrame);
+      await loadFrame(pauloSeoFrame);
+      await waitMs(250);
+      const pauloDoc = pauloSeoFrame.contentDocument;
+      const pauloImg = pauloDoc.querySelector('.hero-plate img');
+      check(
+        pauloDoc.querySelector('h1')?.textContent.includes('Paulo') &&
+        Boolean(pauloImg && pauloImg.complete && pauloImg.naturalWidth > 0) &&
+        pauloDoc.querySelectorAll('.step-card').length >= 10 &&
+        Boolean(pauloDoc.querySelector('a[href*="#t=nt&c=paulo"]')),
+        'Página estática SEO de Paulo carrega gravura Doré, >= 10 marcos e link direto para o mapa'
+      );
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }
