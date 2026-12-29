@@ -109,6 +109,7 @@ export class AtlasMapView {
     this.lastCameraId = 'panoramic';
     this._lastViewport = { width: 0, height: 0 };
     this.pendingFocus = null;
+    this.customInitialFocus = null;
     this.lastFocusedPlaceId = null;
 
     // Estado de pan / pinch-to-zoom
@@ -327,6 +328,7 @@ export class AtlasMapView {
   setCamera(cameraId, animate = true) {
     this.lastCameraId = cameraId;
     this.pendingFocus = null;
+    this.customInitialFocus = null;
     this.lastFocusedPlaceId = null;
     this.expandedClusterKey = null;
     const cam = CAMERAS[cameraId] || CAMERAS.panoramic;
@@ -370,7 +372,14 @@ export class AtlasMapView {
     this._lastViewport = { width: rect.width, height: rect.height };
     this.svg.setAttribute('viewBox', `0 0 ${Math.max(260, rect.width)} ${Math.max(220, rect.height)}`);
     if (!this.hasUserInteracted) {
-      this.setCamera(cameraId, false);
+      if (this.customInitialFocus?.type === 'place') {
+        this.focusPlace(this.customInitialFocus.placeId, false);
+      } else if (this.customInitialFocus?.type === 'coords') {
+        const cf = this.customInitialFocus;
+        this.focusCoords(cf.lng, cf.lat, { maxK: cf.maxK, minK: cf.minK, animate: false });
+      } else {
+        this.setCamera(cameraId, false);
+      }
     } else if (this.lastRenderArgs) {
       this._applyTransformAndRedraw();
     }
@@ -386,6 +395,7 @@ export class AtlasMapView {
       return;
     }
     this.pendingFocus = null;
+    this.customInitialFocus = { type: 'coords', lng, lat, maxK, minK };
     const width = Math.max(260, rect.width);
     const height = Math.max(220, rect.height);
     const targetK = Math.min(maxK, Math.max(minK, this.k || minK));
@@ -414,6 +424,7 @@ export class AtlasMapView {
       return;
     }
     this.pendingFocus = null;
+    this.customInitialFocus = { type: 'place', placeId };
     this.lastFocusedPlaceId = placeId;
     let minLng = Math.min(...pts.map(p => p.lng));
     let maxLng = Math.max(...pts.map(p => p.lng));
