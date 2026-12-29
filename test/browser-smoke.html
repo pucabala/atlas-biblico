@@ -116,7 +116,7 @@
       doc.querySelector('#btn-close-card').click();
       doc.querySelector('#btn-share').click();
       const sharedScene = new URLSearchParams(app.location.hash.slice(1));
-      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 68, 'Botão de compartilhar inclui a seleção atual');
+      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 73, 'Botão de compartilhar inclui a seleção atual');
       check(sharedScene.has('scale') && sharedScene.has('min') && sharedScene.has('max'), 'Link compartilhado inclui escala e período');
 
       doc.querySelector('#tab-details').focus();
@@ -333,7 +333,7 @@
       regDoc.querySelector('#btn-close-audit').click();
       regDoc.querySelector('#btn-close-drawer').click();
       regDoc.querySelector('#btn-tours').click();
-      check(regDoc.querySelectorAll('#tours-list .tour-choice').length === 11, 'Modal exibe 11 roteiros guiados');
+      check(regDoc.querySelectorAll('#tours-list .tour-choice').length === 13, 'Modal exibe 13 roteiros guiados');
       regDoc.querySelector('[data-tour-id="tour_seven_churches"]').click();
       regDoc.querySelector('#tour-next').click();
       regDoc.querySelector('#tour-next').click();
@@ -347,7 +347,7 @@
 
       regDoc.querySelector('#btn-tours').click();
       regDoc.querySelector('[data-tour-id="tour_women"]').click();
-      check(regDoc.querySelector('#tour-step-badge').textContent === '1 / 9', 'Roteiro Mulheres da Bíblia inicia corretamente');
+      check(regDoc.querySelector('#tour-step-badge').textContent === '1 / 12', 'Roteiro Mulheres da Bíblia inicia corretamente');
       regDoc.querySelector('#tour-exit').click();
 
       // 6b) Evento dedicado da Santa Ceia (Omnibox) e Roteiro da Via Sacra
@@ -577,7 +577,7 @@
       sdDoc.querySelector('#btn-tours').click();
       await waitMs(350);
       const tourThumbs = Array.from(sdDoc.querySelectorAll('#tours-list .tour-thumb'));
-      check(tourThumbs.length === 11 && tourThumbs.every(img => img.complete && img.naturalWidth > 0), 'Capas de gravura Doré carregaram nos 11 roteiros');
+      check(tourThumbs.length === 13 && tourThumbs.every(img => img.complete && img.naturalWidth > 0), 'Capas de gravura Doré carregaram nos 13 roteiros');
       sdDoc.querySelector('#btn-close-tours').click();
 
       sdDoc.querySelector('#btn-filters').click();
@@ -803,11 +803,14 @@
       jpOmni.value = 'Estátua de Nabucodonosor';
       jpOmni.dispatchEvent(new jpFrame.contentWindow.Event('input', { bubbles: true }));
       Array.from(jpDoc.querySelectorAll('[data-omni-ev]')).find(b => b.textContent.includes('Nabucodonosor'))?.click();
-      await waitMs(650);
-      const kAfter = scaleOf(geoTransformOf(jpDoc.querySelector('#map-svg')));
+      let kAfter = scaleOf(geoTransformOf(jpDoc.querySelector('#map-svg')));
+      for (let i = 0; i < 10 && kAfter > 8.5; i += 1) {
+        await waitMs(150);
+        kAfter = scaleOf(geoTransformOf(jpDoc.querySelector('#map-svg')));
+      }
       check(
         kBefore > 20 && kAfter > 0 && kAfter <= 8.5,
-        'Viajar de Jerusalém (Paixão) para Babilônia recua zoom exagerado para contexto legível'
+        `Viajar de Jerusalém (Paixão) para Babilônia recua zoom exagerado para contexto legível (kBefore=${kBefore.toFixed(1)}, kAfter=${kAfter.toFixed(1)})`
       );
 
       // 21d) Cobertura estendida do mapa: em câmera Panorâmico (mesmo após zoom-out), continentes cobrem bordas superior e inferior sem faixas azuis
@@ -842,6 +845,52 @@
         topY <= 2 && botY >= panSvgRect.height - 2 && leftX <= 2 && rightX >= panSvgRect.width - 2 &&
         panLandRect.top <= panSvgRect.top + 2 && panLandRect.bottom >= panSvgRect.bottom - 2,
         `Cobertura estendida do mapa em Panorâmico (retrato 720×880, zoom-out k=${panK.toFixed(2)}) preenche todas as bordas sem faixas azuis`
+      );
+
+      // 22) Expansão Editorial v2: Fornalha Ardente, Caminho de Emaús e página SEO Milagres do AT
+      const waitImgLoaded = async (doc, sel, substr, tries = 18) => {
+        for (let i = 0; i < tries; i += 1) {
+          const img = doc.querySelector(sel);
+          if (img && img.getAttribute('src')?.includes(substr) && img.complete && img.naturalWidth > 0) return img;
+          await waitMs(150);
+        }
+        return doc.querySelector(sel);
+      };
+      sdDoc.querySelector('#testament-seg [data-val="all"]').click();
+      await waitMs(150);
+      sdOmni.value = 'Fornalha Ardente';
+      sdOmni.dispatchEvent(new splitDesktop.contentWindow.Event('input', { bubbles: true }));
+      Array.from(sdDoc.querySelectorAll('[data-omni-ev]')).find(b => b.textContent.includes('Fornalha'))?.click();
+      const furnaceImg = await waitImgLoaded(sdDoc, '#panel-body .detail-plate img', 'fiery_furnace.webp');
+      check(
+        Boolean(furnaceImg && furnaceImg.complete && furnaceImg.naturalWidth > 0 && furnaceImg.getAttribute('src')?.includes('fiery_furnace.webp')),
+        'Novo marco Fornalha Ardente carrega gravura Doré dedicada'
+      );
+
+      sdOmni.value = 'Caminho de Emaús';
+      sdOmni.dispatchEvent(new splitDesktop.contentWindow.Event('input', { bubbles: true }));
+      Array.from(sdDoc.querySelectorAll('[data-omni-ev]')).find(b => b.textContent.includes('Emaús'))?.click();
+      const emmausImg = await waitImgLoaded(sdDoc, '#panel-body .detail-plate img', 'disciples_emmaus.webp');
+      check(
+        Boolean(emmausImg && emmausImg.complete && emmausImg.naturalWidth > 0 && emmausImg.getAttribute('src')?.includes('disciples_emmaus.webp')) &&
+        sdDoc.querySelectorAll('#map-svg .map-marker').length >= 1,
+        `Novo marco Caminho de Emaús carrega gravura Doré (${emmausImg ? `${emmausImg.getAttribute('src')} complete=${emmausImg.complete} nw=${emmausImg.naturalWidth}` : 'NO_IMG'}) e exibe marcador no mapa`
+      );
+
+      const otMirFrame = document.createElement('iframe');
+      otMirFrame.style.width = '1280px';
+      otMirFrame.style.height = '800px';
+      otMirFrame.src = '../roteiros/milagres-do-antigo-testamento/index.html';
+      document.body.appendChild(otMirFrame);
+      await loadFrame(otMirFrame);
+      await waitMs(250);
+      const otMirDoc = otMirFrame.contentDocument;
+      const otMirImg = otMirDoc.querySelector('.hero-plate img');
+      check(
+        otMirDoc.querySelector('h1')?.textContent.includes('Milagres') &&
+        Boolean(otMirImg && otMirImg.complete && otMirImg.naturalWidth > 0) &&
+        otMirDoc.querySelectorAll('.step-card').length === 8,
+        'Nova página SEO Milagres do Antigo Testamento carrega gravura Doré e 8 etapas'
       );
 
       output.dataset.status = 'passed';

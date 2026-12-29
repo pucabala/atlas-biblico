@@ -74,6 +74,7 @@ export const SUBPLACES = {
   cades: { name: 'Cades-Barneia', place: 'sinai', lat: 30.65, lng: 34.42, priority: 2 },
   // Transjordânia & Sul
   moabe: { name: 'Planícies de Moabe', place: 'moabe', lat: 31.50, lng: 35.75, priority: 2 },
+  jaboque: { name: 'Vau de Jaboque (Peniel)', place: 'moabe', lat: 32.19, lng: 35.62, priority: 2 },
   nebo: { name: 'Monte Nebo', place: 'moabe', lat: 31.77, lng: 35.73, priority: 2 },
   berseba: { name: 'Berseba', place: 'neguebe', lat: 31.25, lng: 34.79, priority: 2 },
   ziclague: { name: 'Ziclague / Filístia', place: 'neguebe', lat: 31.40, lng: 34.70, priority: 3 },
@@ -132,6 +133,7 @@ export const SUBPLACES = {
   tabor: { name: 'Monte Tabor', place: 'galileia', lat: 32.69, lng: 35.39, priority: 3 },
   // Paixão & Betânia
   betania: { name: 'Betânia (Judeia)', place: 'jerusalem', lat: 31.77, lng: 35.26, priority: 2 },
+  emaus: { name: 'Emaús (Judeia)', place: 'jerusalem', lat: 31.84, lng: 35.09, priority: 2 },
   cenaculo: { name: 'Cenáculo (Monte Sião)', place: 'jerusalem', lat: 31.765, lng: 35.218, priority: 3 },
   getsemani: { name: 'Getsêmani (Monte das Oliveiras)', place: 'jerusalem', lat: 31.782, lng: 35.248, priority: 3 },
   pretorio: { name: 'Pretório / Fortaleza Antônia', place: 'jerusalem', lat: 31.786, lng: 35.232, priority: 3 },
@@ -229,17 +231,17 @@ export const ERAS = {
 export const PRESETS = {
   ot: [
     { id: 'ot_anchors', label: 'Âncoras do AT', chars: ['abraao', 'jaco', 'jose', 'moises', 'davi', 'elias', 'jeremias', 'daniel'], camera: 'fertile' },
-    { id: 'patriarchs_route', label: 'Rota dos Patriarcas', chars: ['abraao', 'sara', 'lo', 'isaque', 'jaco', 'jose'], era: [-2010, -1630], camera: 'fertile' },
+    { id: 'patriarchs_route', label: 'Rota dos Patriarcas', chars: ['abraao', 'sara', 'hagar_ismael', 'lo', 'isaque', 'rebeca', 'jaco', 'jose'], era: [-2010, -1630], camera: 'fertile' },
     { id: 'exodus_route', label: 'Do Egito à Terra Prometida', chars: ['moises', 'arao', 'miria', 'josue', 'calebe', 'raabe'], era: [-1530, -1370], camera: 'holy_land' },
-    { id: 'judges_heroes', label: 'Juízes de Israel', chars: ['debora', 'gideao', 'sansao', 'rute', 'samuel'], era: [-1250, -1040], camera: 'holy_land' },
-    { id: 'throne_israel', label: 'Trono de Israel', chars: ['rute', 'samuel', 'saul', 'davi', 'salomao'], era: [-1120, -925], camera: 'holy_land' },
+    { id: 'judges_heroes', label: 'Juízes de Israel', chars: ['debora', 'gideao', 'sansao', 'rute', 'ana', 'samuel'], era: [-1250, -1040], camera: 'holy_land' },
+    { id: 'throne_israel', label: 'Trono de Israel', chars: ['rute', 'ana', 'samuel', 'saul', 'davi', 'salomao'], era: [-1120, -925], camera: 'holy_land' },
     { id: 'elijah_elisha', label: 'Elias & Eliseu', chars: ['elias', 'eliseu', 'jonas', 'oseias', 'isaias', 'ezequias'], era: [-880, -680], camera: 'fertile' },
-    { id: 'exile_return', label: 'Exílio e Retorno', chars: ['jeremias', 'habacuque', 'ezequiel', 'daniel', 'ester', 'esdras', 'neemias', 'malaquias'], era: [-630, -415], camera: 'fertile' }
+    { id: 'exile_return', label: 'Exílio e Retorno', chars: ['jeremias', 'habacuque', 'ezequiel', 'daniel', 'sadraque_mesaque_abedenego', 'ester', 'esdras', 'neemias', 'malaquias'], era: [-630, -415], camera: 'fertile' }
   ],
   nt: [
     { id: 'nt_core', label: '8 Principais do NT', chars: ['jesus', 'maria', 'joao_batista', 'pedro', 'paulo', 'joao_apostolo', 'barnabe', 'lucas'], camera: 'mediterranean' },
     { id: 'twelve_apostles', label: 'Os 12 Apóstolos (Santa Ceia)', chars: ['jesus', 'pedro', 'andre', 'tiago_zebedeu', 'joao_apostolo', 'filipe_apostolo', 'bartolomeu', 'mateus', 'tome', 'tiago_alfeu', 'tadeu', 'simao_zelote', 'judas_iscariotes'], era: [26, 31], camera: 'jerusalem_passion' },
-    { id: 'gospels', label: 'Evangelhos', chars: ['jesus', 'maria', 'joao_batista', 'pedro', 'joao_apostolo', 'mateus', 'tome', 'maria_madalena', 'marta_maria_lazaro', 'nicodemos', 'zaqueu'], era: [-6, 31], camera: 'holy_land' },
+    { id: 'gospels', label: 'Evangelhos', chars: ['jesus', 'maria', 'jose_nazare', 'joao_batista', 'pedro', 'joao_apostolo', 'mateus', 'tome', 'maria_madalena', 'marta_maria_lazaro', 'nicodemos', 'zaqueu'], era: [-6, 31], camera: 'holy_land' },
     { id: 'peter_paul', label: 'Pedro × Paulo', chars: ['pedro', 'paulo', 'barnabe', 'tiago', 'cornelio'], era: [33, 68], camera: 'mediterranean' },
     { id: 'paul_missions', label: 'Viagens de Paulo', chars: ['paulo', 'barnabe', 'lucas', 'silas', 'timoteo', 'priscila_aquila', 'joao_marcos', 'lidia', 'apolo'], era: [45, 68], camera: 'mediterranean' },
     { id: 'seven_churches_preset', label: '7 Igrejas & Ásia', chars: ['joao_apostolo', 'paulo', 'timoteo', 'lidia', 'apolo'], era: [48, 98], camera: 'seven_churches' },
@@ -247,9 +249,9 @@ export const PRESETS = {
   ],
   all: [
     { id: 'bible_anchors', label: 'Âncoras da Bíblia', chars: ['abraao', 'moises', 'davi', 'daniel', 'jeremias', 'jesus', 'pedro', 'paulo'], camera: 'panoramic' },
-    { id: 'women_bible', label: 'Mulheres da Bíblia', chars: ['sara', 'miria', 'raabe', 'debora', 'rute', 'ester', 'maria', 'maria_madalena', 'lidia', 'priscila_aquila'], camera: 'panoramic' },
+    { id: 'women_bible', label: 'Mulheres da Bíblia', chars: ['sara', 'hagar_ismael', 'rebeca', 'miria', 'raabe', 'debora', 'rute', 'ana', 'ester', 'maria', 'maria_madalena', 'lidia', 'priscila_aquila'], camera: 'panoramic' },
     { id: 'bethlehem_thread', label: 'Fio de Belém', chars: ['rute', 'davi', 'jesus', 'maria'], place: 'hebrom_belem', camera: 'holy_land' },
-    { id: 'egypt_refuge', label: 'Egito como Refúgio', chars: ['abraao', 'jose', 'moises', 'jeremias', 'jesus', 'maria'], camera: 'fertile' },
+    { id: 'egypt_refuge', label: 'Egito como Refúgio', chars: ['abraao', 'jose', 'moises', 'jeremias', 'jesus', 'maria', 'jose_nazare'], camera: 'fertile' },
     { id: 'jerusalem_ages', label: 'Jerusalém: de Davi a Paulo', chars: ['davi', 'salomao', 'isaias', 'jeremias', 'neemias', 'jesus', 'pedro', 'paulo'], camera: 'holy_land' }
   ]
 };

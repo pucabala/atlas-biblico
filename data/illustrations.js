@@ -20,8 +20,13 @@ export const ILLUSTRATIONS = {
   abraham_canaan:        DORE('abraham_canaan',        'Abraão parte rumo à terra de Canaã',                   '011.Abraham Goes to the Land of Canaan.jpg', '45%'),
   abraham_angels:        DORE('abraham_angels',        'Abraão e os três visitantes em Manre',                 '012.Abraham and the Three Angels.jpg', '30%'),
   lot_sodom:             DORE('lot_sodom',             'Ló foge da destruição de Sodoma e Gomorra',            '013.Lot Flees as Sodom and Gomorrah Burn.jpg', '32%'),
+  hagar_ishmael:         DORE('hagar_ishmael',         'Hagar e Ismael no deserto de Berseba',                 '015.Hagar and Ishmael in the Wilderness.jpg', '42%'),
   isaac_moriah:          DORE('isaac_moriah',          'Abraão e Isaque subindo o Monte Moriá',                "016.The Testing of Abraham's Faith.jpg", '28%'),
+  rebekah_eliezer:       DORE('rebekah_eliezer',       'Eliezer e Rebeca junto ao poço em Harã',               '018.Eliezer and Rebekah at the Well.jpg', '34%'),
   jacob_ladder:          DORE('jacob_ladder',          'O sonho da escada de Jacó em Betel',                   "021.Jacob's Dream.jpg", '36%'),
+  jacob_wrestling:       DORE('jacob_wrestling',       'Jacó luta com o anjo no vau de Jaboque',               '024.Jacob Wrestles with the Angel.jpg', '34%'),
+  joseph_sold:           DORE('joseph_sold',           'José é vendido por seus irmãos em Dotã',               '026.Joseph Is Sold by His Brothers.jpg', '38%'),
+  joseph_pharaoh:        DORE('joseph_pharaoh',        'José interpreta o sonho de Faraó',                     "027.Joseph Interprets Pharaoh's Dream.jpg", '38%'),
   joseph_egypt:          DORE('joseph_egypt',          'José revela-se aos seus irmãos no Egito',              '028.Joseph Reveals Himself to His Brothers.jpg', '34%'),
   moses_nile:            DORE('moses_nile',            'O menino Moisés nas águas do Nilo',                    '030.The Child Moses on the Nile.jpg', '42%'),
   moses_pharaoh:         DORE('moses_pharaoh',         'Moisés e Arão diante de Faraó',                        '032.Moses and Aaron Appear before Pharaoh.jpg', '38%'),
@@ -36,8 +41,11 @@ export const ILLUSTRATIONS = {
   ark_covenant:          DORE('ark_covenant',          'O retorno da Arca da Aliança',                         '070.The Ark Is Returned to Beth-shemesh.jpg', '42%'),
   david_goliath:         DORE('david_goliath',         'Davi vence o gigante Golias',                          '071A.David Slays Goliath.jpg', '32%'),
   david_spares_saul:     DORE('david_spares_saul',     'Davi mostra a Saul que lhe poupou a vida',             '074.David Shows Saul How He Spared His Life.jpg', '38%'),
+  death_of_saul:         DORE('death_of_saul',         'A morte do rei Saul no Monte Gilboa',                  '076.The Death of Saul.jpg', '36%'),
+  judgment_solomon:      DORE('judgment_solomon',      'O Julgamento de Salomão',                              '084.The Judgment of Solomon.jpg', '34%'),
   solomon_temple:        DORE('solomon_temple',        'Salomão recebe a rainha de Sabá',                      '086.Solomon Receives the Queen of Sheba.jpg', '34%'),
   elijah_widow:          DORE('elijah_widow',          'Elias ressuscita o filho da viúva de Sarepta',         '089.Elijah Raises the Son of the Widow of Zarephath.jpg', '32%'),
+  elijah_carmel:         DORE('elijah_carmel',         'Elias e o desafio no Monte Carmelo',                   '090.The Prophets of Baal Are Slaughtered.jpg', '34%'),
   elijah_chariot:        DORE('elijah_chariot',        'Elias arrebatado no carro de fogo',                    '095.Elijah Ascends to Heaven in a Chariot of Fire.jpg', '30%'),
   sennacherib_destroyed: DORE('sennacherib_destroyed', 'O exército de Senaqueribe é derrotado',                "101.Sennacherib's Army Is Destroyed.jpg", '30%'),
   nehemiah_walls:        DORE('nehemiah_walls',        'Neemias inspeciona as ruínas dos muros de Jerusalém',  "108.Nehemiah Views the Ruins of Jerusalem's Walls.jpg", '36%'),
@@ -48,17 +56,23 @@ export const ILLUSTRATIONS = {
   baruch_jeremiah:       DORE('baruch_jeremiah',       'Baruque escreve as profecias de Jeremias',             "123.Baruch Writes Jeremiah's Prophecies.jpg", '28%'),
   jeremiah_prophet:      DORE('jeremiah_prophet',      'O profeta Jeremias em Judá',                           '123.The Prophet Jeremiah.jpg', '28%'),
   ezekiel_prophet:       DORE('ezekiel_prophet',       'O profeta Ezequiel junto aos exilados',                '126.The Prophet Ezekiel.jpg', '26%'),
+  ezekiel_dry_bones:     DORE('ezekiel_dry_bones',     'Visão do vale de ossos secos (Ezequiel 37)',           '127.Ezekiel’s Vision of the Valley of Dry Bones.jpg', '32%'),
+  fiery_furnace:         DORE('fiery_furnace',         'Sadraque, Mesaque e Abede-Nego na Fornalha Ardente',   '129.Shadrach, Meshach and Abednego in the Furnace.jpg', '36%'),
   daniel_writing_wall:   DORE('daniel_writing_wall',   'Daniel interpreta a escrita na parede',                '130.Daniel Interprets the Writing on the Wall.jpg', '34%'),
   daniel_lions:          DORE('daniel_lions',          'Daniel na cova dos leões',                             "131.Daniel in the Lions' Den.jpg", '32%'),
-  jonah_nineveh:          DORE('jonah_nineveh',          'Jonas prega o arrependimento em Nínive',               '138.Jonah Preaches to the Ninevites.jpg', '30%'),
+  jonah_whale:           DORE('jonah_whale',           'Jonas lançado à praia pelo grande peixe',              '137.Jonah Is Spewed Forth by the Whale.jpg', '38%'),
+  jonah_nineveh:         DORE('jonah_nineveh',         'Jonas prega o arrependimento em Nínive',               '138.Jonah Preaches to the Ninevites.jpg', '30%'),
   prophets_repentance:    DORE('prophets_repentance',    'Miqueias exorta Israel ao arrependimento',             '139.Micah Exhorts the Israelites to Repent.jpg', '30%'),
   zechariah_vision:       DORE('zechariah_vision',       'Visão profética dos quatro carros',                    "140.Zechariah's Vision of Four Chariots.jpg", '36%'),
   maccabean_revolt:       DORE('maccabean_revolt',       'Judas Macabeu diante do exército de Nicanor',          '145.Judas Maccabeus before the Army of Nicanor.jpg', '42%'),
   annunciation:           DORE('annunciation',           'A Anunciação a Maria em Nazaré',                       'Gustave Dore - The Annunciation.jpg', '34%'),
   nativity_bethlehem:     DORE('nativity_bethlehem',     'O nascimento de Jesus em Belém',                       'The Birth of Jesus.jpg', '36%'),
+  wise_men_star:          DORE('wise_men_star',          'Os Magos do Oriente guiados pela estrela',             'The Bible panorama (1891) — Wise Men Follow the Star', '34%'),
+  flight_egypt:           DORE('flight_egypt',           'A fuga para o Egito',                                  'The Bible panorama (1891) — Flight into Egypt', '34%'),
   jesus_temple_12:        DORE('jesus_temple_12',        'Jesus entre os mestres no Templo',                     'Gustave Dore - Jesus converses with the learned ones in the Temple.jpg', '34%'),
   john_baptist_wilderness: DORE('john_baptist_wilderness', 'João Batista prega no deserto da Judeia',             'DoreJohntheBaptistPreachingintheWilderness.jpg', '30%'),
   baptism_jordan:         DORE('baptism_jordan',         'Batismo de Jesus no Rio Jordão',                       'Gustave Dore - John the Baptist baptizes Jesus.jpg', '28%'),
+  jesus_temptation:       DORE('jesus_temptation',       'A Tentação de Jesus no deserto',                       'The Bible panorama (1891) — Temptation of Jesus', '30%'),
   sermon_mount:           DORE('sermon_mount',           'O Sermão da Montanha',                                 'Dore Bible Sermon on the Mount.jpg', '30%'),
   samaritan_woman:        DORE('samaritan_woman',        'Jesus e a Mulher Samaritana junto ao poço',            'Jesus asks the Samaritan woman for a draft from the well.jpg', '28%'),
   cana_galilee:           DORE('cana_galilee',           'As bodas de Caná da Galileia',                         'Marriage at Cana engraving by Gustave Doré.jpg', '36%'),
@@ -68,8 +82,10 @@ export const ILLUSTRATIONS = {
   feeding_multitude:      DORE('feeding_multitude',      'A multiplicação dos pães e peixes',                    'JesusFeedingMultitude.jpg', '36%'),
   transfiguration:        DORE('transfiguration',        'A Transfiguração de Jesus',                            'Gustave Dore - The Transfiguration.jpg', '26%'),
   mary_martha:            DORE('mary_martha',            'Jesus na casa de Marta e Maria em Betânia',            'Jesus talks with Mary and Martha in their house.jpg', '32%'),
+  raising_lazarus:        DORE('raising_lazarus',        'A ressurreição de Lázaro em Betânia',                  'The Bible panorama (1891) — Raising of Lazarus', '32%'),
   publican_prayer:        DORE('publican_prayer',        'O fariseu e o publicano em oração',                    'The Pharisee and the publican.jpg', '32%'),
   entry_jerusalem:        DORE('entry_jerusalem',        'Entrada triunfal em Jerusalém',                        "Gustave Doré - Christ's Entry into Jerusalem.jpg", '36%'),
+  jesus_money_changers:   DORE('jesus_money_changers',   'Expulsão dos vendilhões no Templo',                    'The Bible panorama (1891) — Cleansing of the Temple', '34%'),
   last_supper:            DORE('last_supper',            'A Última Ceia no Cenáculo',                            'Jesus and the disciples at the Last Supper.jpg', '38%'),
   gethsemane_kiss:        DORE('gethsemane_kiss',        'Traição e prisão no jardim do Getsêmani',              'Gustave Dore - Judas betrays Jesus with a kiss.jpg', '30%'),
   ecce_homo:              DORE('ecce_homo',              'Jesus apresentado ao povo diante de Pilatos',          'Christ Presented to the PeopleDore.jpg', '32%'),
@@ -77,7 +93,9 @@ export const ILLUSTRATIONS = {
   crucifixion:            DORE('crucifixion',            'A Crucificação no Gólgota',                            'Crucifixion-dore.jpg', '30%'),
   burial_nicodemus:       DORE('burial_nicodemus',       'A descida da cruz e o sepultamento',                   'DoreTheDeadchrist.jpg', '34%'),
   mary_magdalene:         DORE('mary_magdalene',         'Maria Madalena após a Páscoa',                         'DoréMaryMagdaleneRepentant.jpg', '34%'),
+  disciples_emmaus:       DORE('disciples_emmaus',       'Jesus e os discípulos a caminho de Emaús',             'The Bible panorama (1891) — Road to Emmaus', '34%'),
   ascension:              DORE('ascension',              'A Ascensão no Monte das Oliveiras',                    'Gusta Dore - The Ascension.jpg', '28%'),
+  pentecost_spirit:       DORE('pentecost_spirit',       'Pentecostes: a descida do Espírito Santo',             'The Bible panorama (1891) — Pentecost', '34%'),
   early_church_jerusalem: DORE('early_church_jerusalem', 'A igreja primitiva reunida em Jerusalém',              'DoreDeathofAnanias.jpg', '32%'),
   stephen_martyrdom:     DORE('stephen_martyrdom',     'O martírio de Estêvão em Jerusalém',                   'The Death of Stephen by Gustave Doré.jpg', '32%'),
   paul_conversion:       DORE('paul_conversion',       'Conversão de Saulo na estrada de Damasco',             'Doré Bible panorama — Conversion of Paul', '40%'),
@@ -85,11 +103,12 @@ export const ILLUSTRATIONS = {
   peter_prison_escape:   DORE('peter_prison_escape',   'O anjo liberta Pedro da prisão',                       "Peter'sEscapefromPrison.jpg", '34%'),
   paul_preaching:        DORE('paul_preaching',        'Paulo prega nas cidades do Mediterrâneo',              'DoreStPaulPreachingtotheThessalonians.jpg', '34%'),
   paul_arrest_jerusalem: DORE('paul_arrest_jerusalem', 'Paulo discursa à multidão após ser preso',             'Paul Addresses the Crowd After His Arrest by Gustave Doré.jpg', '32%'),
+  paul_shipwreck:        DORE('paul_shipwreck',        'Naufrágio de Paulo junto à ilha de Malta',             'The Bible panorama (1891) — Shipwreck at Melita', '38%'),
   paul_in_prison:        DORE('paul_in_prison',        'Paulo escreve cartas da prisão em Roma',               'St Paul in prison.jpg', '34%'),
   patmos_vision:         DORE('patmos_vision',         'João exilado na Ilha de Patmos',                       'St.JohnatPatmosDore.jpg', '26%')
 };
 
-// Capa de gravura para cada um dos 11 Roteiros Guiados
+// Capa de gravura para cada um dos 13 Roteiros Guiados
 export const TOUR_ILLUSTRATIONS = {
   tour_seven_churches:   'patmos_vision',
   tour_passion_week:     'last_supper',
@@ -101,7 +120,9 @@ export const TOUR_ILLUSTRATIONS = {
   tour_ark:              'ark_covenant',
   tour_exodus:           'exodus_red_sea',
   tour_david:            'david_goliath',
-  tour_paul:             'paul_conversion'
+  tour_paul:             'paul_conversion',
+  tour_ot_miracles:      'fiery_furnace',
+  tour_acts_church:      'pentecost_spirit'
 };
 
 // Gravuras para marcos do Contexto Histórico Mundial
@@ -119,10 +140,18 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'abraao', match: 'Harã', id: 'abraham_canaan' },
   { charId: 'abraao', match: 'Manre', id: 'abraham_angels' },
   { charId: 'sara', match: 'Manre', id: 'abraham_angels' },
+  { charId: 'hagar_ismael', match: 'Ismael', id: 'hagar_ishmael' },
+  { charId: 'hagar_ismael', match: 'Berseba', id: 'hagar_ishmael' },
   { charId: 'lo', match: 'Sodoma', id: 'lot_sodom' },
   { charId: 'abraao', match: 'Moriá', id: 'isaac_moriah' },
   { charId: 'isaque', match: 'Moriá', id: 'isaac_moriah' },
+  { charId: 'isaque', match: 'Rebeca', id: 'rebekah_eliezer' },
+  { charId: 'rebeca', match: 'poço', id: 'rebekah_eliezer' },
+  { charId: 'rebeca', match: 'Casamento', id: 'rebekah_eliezer' },
   { charId: 'jaco', match: 'Betel', id: 'jacob_ladder' },
+  { charId: 'jaco', match: 'Jaboque', id: 'jacob_wrestling' },
+  { charId: 'jose', match: 'Dotã', id: 'joseph_sold' },
+  { charId: 'jose', match: 'Governador', id: 'joseph_pharaoh' },
   { charId: 'jose', match: 'irmãos', id: 'joseph_egypt' },
   { charId: 'jose', match: 'Reencontro', id: 'joseph_egypt' },
   { charId: 'moises', match: 'Nilo', id: 'moses_nile' },
@@ -144,20 +173,28 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'sansao', match: 'Gaza', id: 'samson_gaza' },
   { charId: 'samuel', match: 'Arca', id: 'ark_covenant' },
   { charId: 'rute', match: 'Belém', id: 'ruth_boaz' },
+  { charId: 'ana', match: 'Siló', id: 'ark_covenant' },
   { charId: 'davi', match: 'Elá', id: 'david_goliath' },
   { charId: 'saul', match: 'Elá', id: 'david_goliath' },
+  { charId: 'saul', match: 'Gilboa', id: 'death_of_saul' },
   { charId: 'davi', match: 'En-Gedi', id: 'david_spares_saul' },
   { charId: 'saul', match: 'En-Gedi', id: 'david_spares_saul' },
+  { charId: 'salomao', match: 'Julgamento', id: 'judgment_solomon' },
   { charId: 'salomao', match: 'Templo', id: 'solomon_temple' },
   { charId: 'elias', match: 'Sarepta', id: 'elijah_widow' },
+  { charId: 'elias', match: 'Carmelo', id: 'elijah_carmel' },
   { charId: 'elias', match: 'Arrebatamento', id: 'elijah_chariot' },
   { charId: 'eliseu', match: 'Porção dobrada', id: 'elijah_chariot' },
+  { charId: 'jonas', match: 'Jope', id: 'jonah_whale' },
   { charId: 'jonas', match: 'Nínive', id: 'jonah_nineveh' },
   { charId: 'isaias', match: 'Visão', id: 'isaiah_vision' },
   { charId: 'isaias', match: 'Senaqueribe', id: 'sennacherib_destroyed' },
   { charId: 'ezequias', match: 'Senaqueribe', id: 'sennacherib_destroyed' },
   { charId: 'jeremias', match: 'Baruque', id: 'baruch_jeremiah' },
   { charId: 'ezequiel', match: 'Quebar', id: 'ezekiel_prophet' },
+  { charId: 'ezequiel', match: 'ossos secos', id: 'ezekiel_dry_bones' },
+  { charId: 'daniel', match: 'Fornalha', id: 'fiery_furnace' },
+  { charId: 'sadraque_mesaque_abedenego', match: 'Fornalha', id: 'fiery_furnace' },
   { charId: 'daniel', match: 'Escrita na parede', id: 'daniel_writing_wall' },
   { charId: 'daniel', match: 'cova dos leões', id: 'daniel_lions' },
   { charId: 'ester', match: 'Purim', id: 'esther_king' },
@@ -165,29 +202,43 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'neemias', match: 'Muros reconstruídos', id: 'nehemiah_walls' },
   { charId: 'maria', match: 'Anunciação', id: 'annunciation' },
   { charId: 'maria', match: 'Nascimento de Jesus', id: 'nativity_bethlehem' },
+  { charId: 'maria', match: 'Egito', id: 'flight_egypt' },
+  { charId: 'jose_nazare', match: 'Belém', id: 'nativity_bethlehem' },
+  { charId: 'jose_nazare', match: 'Egito', id: 'flight_egypt' },
+  { charId: 'jose_nazare', match: 'Templo', id: 'jesus_temple_12' },
   { charId: 'jesus', match: 'Nascimento em Belém', id: 'nativity_bethlehem' },
+  { charId: 'jesus', match: 'Magos', id: 'wise_men_star' },
+  { charId: 'jesus', match: 'Egito', id: 'flight_egypt' },
   { charId: 'jesus', match: '12 anos no Templo', id: 'jesus_temple_12' },
   { charId: 'joao_batista', match: 'deserto', id: 'john_baptist_wilderness' },
   { charId: 'joao_batista', match: 'Pregação', id: 'john_baptist_wilderness' },
   { charId: 'jesus', match: 'Batismo', id: 'baptism_jordan' },
+  { charId: 'jesus', match: 'Tentação', id: 'jesus_temptation' },
   { charId: 'joao_batista', match: 'Batismo', id: 'baptism_jordan' },
   { charId: 'pedro', match: 'Chamado', id: 'miraculous_catch' },
+  { charId: 'pedro', match: 'Pentecostes', id: 'pentecost_spirit' },
   { charId: 'andre', match: 'Chamado', id: 'miraculous_catch' },
   { charId: 'tiago_zebedeu', match: 'Chamado', id: 'miraculous_catch' },
   { charId: 'jesus', match: 'Sermão da Montanha', id: 'sermon_mount' },
   { charId: 'jesus', match: 'Samaritana', id: 'samaritan_woman' },
   { charId: 'jesus', match: 'Caná', id: 'cana_galilee' },
+  { charId: 'jesus', match: 'Tempestade', id: 'calming_tempest' },
+  { charId: 'jesus', match: 'Multiplicação', id: 'feeding_multitude' },
   { charId: 'jesus', match: 'Galileia', id: 'galilee_sea' },
   { charId: 'jesus', match: 'Transfiguração', id: 'transfiguration' },
+  { charId: 'jesus', match: 'Lázaro', id: 'raising_lazarus' },
   { charId: 'jesus', match: 'Betânia', id: 'mary_martha' },
+  { charId: 'marta_maria_lazaro', match: 'Lázaro', id: 'raising_lazarus' },
   { charId: 'marta_maria_lazaro', match: 'Betânia', id: 'mary_martha' },
-  { charId: 'marta_maria_lazaro', match: 'Lázaro', id: 'mary_martha' },
   { charId: 'zaqueu', match: 'Jericó', id: 'publican_prayer' },
   { charId: 'zaqueu', match: 'casa', id: 'publican_prayer' },
   { charId: 'nicodemos', match: 'Sepultamento', id: 'burial_nicodemus' },
+  { charId: 'jesus', match: 'Entrada Triunfal', id: 'entry_jerusalem' },
+  { charId: 'jesus', match: 'Vendilhões', id: 'jesus_money_changers' },
   { charId: 'jesus', match: 'Santa Ceia', id: 'last_supper' },
   { charId: 'jesus', match: 'Getsêmani', id: 'gethsemane_kiss' },
   { charId: 'jesus', match: 'Crucificação', id: 'crucifixion' },
+  { charId: 'jesus', match: 'Emaús', id: 'disciples_emmaus' },
   { charId: 'jesus', match: 'Ascensão', id: 'ascension' },
   { charId: 'barnabe', match: 'Generosidade', id: 'early_church_jerusalem' },
   { charId: 'maria_madalena', match: 'Ressurreição', id: 'mary_magdalene' },
@@ -201,6 +252,8 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'paulo', match: 'Tessalônica', id: 'paul_preaching' },
   { charId: 'paulo', match: 'Éfeso', id: 'paul_preaching' },
   { charId: 'paulo', match: 'Prisão em Jerusalém', id: 'paul_arrest_jerusalem' },
+  { charId: 'paulo', match: 'Malta', id: 'paul_shipwreck' },
+  { charId: 'lucas', match: 'Malta', id: 'paul_shipwreck' },
   { charId: 'paulo', match: 'Prisão domiciliar em Roma', id: 'paul_in_prison' },
   { charId: 'paulo', match: 'Última carta', id: 'paul_in_prison' },
   { charId: 'joao_apostolo', match: 'Patmos', id: 'patmos_vision' }
@@ -212,8 +265,10 @@ export const CHAR_ILLUSTRATIONS = {
   jo: 'job_friends',
   abraao: 'abraham_canaan',
   sara: 'abraham_angels',
+  hagar_ismael: 'hagar_ishmael',
   lo: 'lot_sodom',
   isaque: 'isaac_moriah',
+  rebeca: 'rebekah_eliezer',
   jaco: 'jacob_ladder',
   jose: 'joseph_egypt',
   moises: 'moses_sinai',
@@ -227,6 +282,7 @@ export const CHAR_ILLUSTRATIONS = {
   sansao: 'samson_gaza',
   samuel: 'ark_covenant',
   rute: 'ruth_boaz',
+  ana: 'ark_covenant',
   saul: 'david_goliath',
   davi: 'david_goliath',
   salomao: 'solomon_temple',
@@ -238,14 +294,16 @@ export const CHAR_ILLUSTRATIONS = {
   ezequias: 'sennacherib_destroyed',
   habacuque: 'zechariah_vision',
   jeremias: 'jeremiah_prophet',
-  ezequiel: 'ezekiel_prophet',
+  ezequiel: 'ezekiel_dry_bones',
   daniel: 'daniel_lions',
+  sadraque_mesaque_abedenego: 'fiery_furnace',
   ester: 'esther_king',
   esdras: 'ezra_law',
   neemias: 'nehemiah_walls',
   malaquias: 'zechariah_vision',
   jesus: 'sermon_mount',
   maria: 'annunciation',
+  jose_nazare: 'flight_egypt',
   joao_batista: 'john_baptist_wilderness',
   marta_maria_lazaro: 'mary_martha',
   nicodemos: 'burial_nicodemus',
@@ -304,15 +362,21 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   const step = tour.steps[Math.max(0, Math.min(tour.steps.length - 1, stepIdx))];
   const stepTitle = `${step.title || ''} ${step.eventTitle || ''}`.toLowerCase();
   if (stepTitle.includes('nascimento em belém')) return ILLUSTRATIONS.nativity_bethlehem;
+  if (stepTitle.includes('magos')) return ILLUSTRATIONS.wise_men_star;
+  if (stepTitle.includes('fuga para o egito')) return ILLUSTRATIONS.flight_egypt;
   if (stepTitle.includes('patmos')) return ILLUSTRATIONS.patmos_vision;
   if (stepTitle.includes('sermão da montanha')) return ILLUSTRATIONS.sermon_mount;
   if (stepTitle.includes('samaritana')) return ILLUSTRATIONS.samaritan_woman;
   if (stepTitle.includes('transfiguração')) return ILLUSTRATIONS.transfiguration;
-  if (stepTitle.includes('lázaro') || stepTitle.includes('unção em betânia')) return ILLUSTRATIONS.mary_martha;
+  if (stepTitle.includes('lázaro')) return ILLUSTRATIONS.raising_lazarus;
+  if (stepTitle.includes('unção em betânia')) return ILLUSTRATIONS.mary_martha;
+  if (stepTitle.includes('vendilhões')) return ILLUSTRATIONS.jesus_money_changers;
+  if (stepTitle.includes('emaús')) return ILLUSTRATIONS.disciples_emmaus;
   if (stepTitle.includes('getsêmani')) return ILLUSTRATIONS.gethsemane_kiss;
   if (stepTitle.includes('julgamento no pretório')) return ILLUSTRATIONS.ecce_homo;
   if (stepTitle.includes('descida da cruz') || stepTitle.includes('sepultamento')) return ILLUSTRATIONS.burial_nicodemus;
   if (stepTitle.includes('ascensão')) return ILLUSTRATIONS.ascension;
+  if (stepTitle.includes('jonas')) return ILLUSTRATIONS.jonah_whale;
   if (stepTitle.includes('gadara') || stepTitle.includes('tempestade')) return ILLUSTRATIONS.calming_tempest;
   if (stepTitle.includes('betsaida') || stepTitle.includes('multiplicação')) return ILLUSTRATIONS.feeding_multitude;
   if (stepTitle.includes('cruz') || stepTitle.includes('via dolorosa') || stepTitle.includes('quedas')) return ILLUSTRATIONS.via_sacra_cross;
@@ -321,13 +385,26 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('entrada triunfal')) return ILLUSTRATIONS.entry_jerusalem;
   if (stepTitle.includes('túmulo vazio') || stepTitle.includes('maria madalena')) return ILLUSTRATIONS.mary_magdalene;
   if (stepTitle.includes('caná')) return ILLUSTRATIONS.cana_galilee;
+  if (stepTitle.includes('ararate')) return ILLUSTRATIONS.noah_ark;
+  if (stepTitle.includes('sarça')) return ILLUSTRATIONS.moses_sinai;
   if (stepTitle.includes('mar vermelho')) return ILLUSTRATIONS.exodus_red_sea;
   if (stepTitle.includes('sinai')) return ILLUSTRATIONS.moses_sinai;
   if (stepTitle.includes('jericó')) return ILLUSTRATIONS.joshua_jericho;
+  if (stepTitle.includes('carmelo')) return ILLUSTRATIONS.elijah_carmel;
+  if (stepTitle.includes('fornalha')) return ILLUSTRATIONS.fiery_furnace;
+  if (stepTitle.includes('cova dos leões')) return ILLUSTRATIONS.daniel_lions;
+  if (stepTitle.includes('rebeca')) return ILLUSTRATIONS.rebekah_eliezer;
+  if (stepTitle.includes('hagar')) return ILLUSTRATIONS.hagar_ishmael;
+  if (stepTitle.includes('ana em siló')) return ILLUSTRATIONS.ark_covenant;
   if (stepTitle.includes('débora')) return ILLUSTRATIONS.deborah_jael;
   if (stepTitle.includes('en-gedi') || stepTitle.includes('caverna')) return ILLUSTRATIONS.david_spares_saul;
   if (stepTitle.includes('anunciação')) return ILLUSTRATIONS.annunciation;
+  if (stepTitle.includes('pentecostes')) return ILLUSTRATIONS.pentecost_spirit;
+  if (stepTitle.includes('estêvão')) return ILLUSTRATIONS.stephen_martyrdom;
+  if (stepTitle.includes('cornélio')) return ILLUSTRATIONS.peter_cornelius;
+  if (stepTitle.includes('malta')) return ILLUSTRATIONS.paul_shipwreck;
   if (stepTitle.includes('damasco')) return ILLUSTRATIONS.paul_conversion;
-  if (stepTitle.includes('prisão e testemunho em roma')) return ILLUSTRATIONS.paul_in_prison;
+  if (stepTitle.includes('prisão e testemunho em roma') || stepTitle.includes('testemunho em roma')) return ILLUSTRATIONS.paul_in_prison;
+  if (stepTitle.includes('retorno a nazaré')) return ILLUSTRATIONS.jesus_temple_12;
   return getIllustrationForTour(tour.id);
 }

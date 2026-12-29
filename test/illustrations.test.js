@@ -13,7 +13,7 @@ import {
 
 test('every illustration points to a real compact WebP asset with complete metadata', async () => {
   const entries = Object.values(ILLUSTRATIONS);
-  assert.ok(entries.length >= 70, `expected >= 70 plates, got ${entries.length}`);
+  assert.ok(entries.length >= 90, `expected >= 90 plates, got ${entries.length}`);
   for (const ill of entries) {
     assert.ok(ill.id && ill.title && ill.artist && ill.year && ill.license, `incomplete metadata for ${ill.id}`);
     assert.ok(ill.file.endsWith('.webp'), `${ill.id} must be WebP`);
@@ -23,8 +23,8 @@ test('every illustration points to a real compact WebP asset with complete metad
   }
 });
 
-test('all 11 guided tours resolve to a valid Gustave Doré engraving', () => {
-  assert.equal(TOURS.length, 11);
+test('all 13 guided tours resolve to a valid Gustave Doré engraving', () => {
+  assert.equal(TOURS.length, 13);
   for (const tour of TOURS) {
     const ill = getIllustrationForTour(tour.id);
     assert.ok(ill && ill.artist === 'Gustave Doré', `missing illustration for tour ${tour.id}`);
@@ -57,15 +57,44 @@ test('iconic events resolve to their dedicated engraving', () => {
   assert.equal(getIllustrationForEvent({ charId: 'paulo', title: 'Prisão domiciliar em Roma' })?.id, 'paul_in_prison');
   assert.equal(getIllustrationForEvent({ charId: 'joao_apostolo', title: 'Exílio na Ilha de Patmos' })?.id, 'patmos_vision');
   assert.equal(getIllustrationForEvent({ charId: 'jesus', title: 'Nascimento em Belém' })?.id, 'nativity_bethlehem');
-  assert.equal(getIllustrationForEvent({ charId: 'marta_maria_lazaro', title: 'Ressurreição de Lázaro' })?.id, 'mary_martha');
+  assert.equal(getIllustrationForEvent({ charId: 'jesus', title: 'Visita dos Magos do Oriente' })?.id, 'wise_men_star');
+  assert.equal(getIllustrationForEvent({ charId: 'jesus', title: 'Fuga para o Egito' })?.id, 'flight_egypt');
+  assert.equal(getIllustrationForEvent({ charId: 'jesus', title: 'Tentação no Deserto da Judeia' })?.id, 'jesus_temptation');
+  assert.equal(getIllustrationForEvent({ charId: 'jesus', title: 'Tempestade acalmada no lago' })?.id, 'calming_tempest');
+  assert.equal(getIllustrationForEvent({ charId: 'jesus', title: 'Multiplicação dos pães em Betsaida' })?.id, 'feeding_multitude');
+  assert.equal(getIllustrationForEvent({ charId: 'jesus', title: 'Entrada Triunfal em Jerusalém' })?.id, 'entry_jerusalem');
+  assert.equal(getIllustrationForEvent({ charId: 'jesus', title: 'Expulsão dos Vendilhões no Templo' })?.id, 'jesus_money_changers');
+  assert.equal(getIllustrationForEvent({ charId: 'jesus', title: 'Caminho de Emaús' })?.id, 'disciples_emmaus');
+  assert.equal(getIllustrationForEvent({ charId: 'marta_maria_lazaro', title: 'Ressurreição de Lázaro' })?.id, 'raising_lazarus');
   assert.equal(getIllustrationForEvent({ charId: 'nicodemos', title: 'Sepultamento de Jesus' })?.id, 'burial_nicodemus');
   assert.equal(getIllustrationForEvent({ charId: 'pedro', title: 'Chamado junto ao Mar da Galileia' })?.id, 'miraculous_catch');
+  assert.equal(getIllustrationForEvent({ charId: 'pedro', title: 'Pentecostes e liderança em Jerusalém' })?.id, 'pentecost_spirit');
+  assert.equal(getIllustrationForEvent({ charId: 'elias', title: 'Fogo no Monte Carmelo' })?.id, 'elijah_carmel');
+  assert.equal(getIllustrationForEvent({ charId: 'ezequiel', title: 'Vale de ossos secos e novo templo' })?.id, 'ezekiel_dry_bones');
+  assert.equal(getIllustrationForEvent({ charId: 'jaco', title: 'Luta no vau de Jaboque (Peniel)' })?.id, 'jacob_wrestling');
+  assert.equal(getIllustrationForEvent({ charId: 'paulo', title: 'Naufrágio em Malta (Melite)' })?.id, 'paul_shipwreck');
+  assert.equal(getIllustrationForEvent({ charId: 'lucas', title: 'Narra o naufrágio em Malta' })?.id, 'paul_shipwreck');
+  assert.equal(getIllustrationForEvent({ charId: 'jonas', title: 'Embarque em Jope rumo a Társis' })?.id, 'jonah_whale');
+  assert.equal(getIllustrationForEvent({ charId: 'jose', title: 'Vendido em Dotã (perto de Siquém)' })?.id, 'joseph_sold');
+  assert.equal(getIllustrationForEvent({ charId: 'jose', title: 'Governador do Egito' })?.id, 'joseph_pharaoh');
+  assert.equal(getIllustrationForEvent({ charId: 'saul', title: 'Batalha do Monte Gilboa' })?.id, 'death_of_saul');
+  assert.equal(getIllustrationForEvent({ charId: 'salomao', title: 'O Julgamento de Salomão' })?.id, 'judgment_solomon');
+  assert.equal(getIllustrationForEvent({ charId: 'daniel', title: 'A Fornalha Ardente (Daniel 3)' })?.id, 'fiery_furnace');
+  assert.equal(getIllustrationForEvent({ charId: 'sadraque_mesaque_abedenego', title: 'Livramento na Fornalha Ardente' })?.id, 'fiery_furnace');
+  assert.equal(getIllustrationForEvent({ charId: 'rebeca', title: 'Encontro no poço em Harã (Padã-Arã)' })?.id, 'rebekah_eliezer');
+  assert.equal(getIllustrationForEvent({ charId: 'hagar_ismael', title: 'Livramento no deserto de Berseba' })?.id, 'hagar_ishmael');
+  assert.equal(getIllustrationForEvent({ charId: 'ana', title: 'Dedicação de Samuel e cântico em Siló' })?.id, 'ark_covenant');
+  assert.equal(getIllustrationForEvent({ charId: 'jose_nazare', title: 'Fuga para o Egito' })?.id, 'flight_egypt');
   assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_via_sacra'), 1)?.id, 'ecce_homo');
   assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_galilee_miracles'), 3)?.id, 'calming_tempest');
   assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_galilee_miracles'), 4)?.id, 'feeding_multitude');
+  assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_ot_miracles'), 5)?.id, 'jonah_whale');
+  assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_ot_miracles'), 6)?.id, 'fiery_furnace');
+  assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_acts_church'), 0)?.id, 'pentecost_spirit');
+  assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_acts_church'), 7)?.id, 'paul_shipwreck');
 });
 
-test('all 68 characters have a Gustave Doré illustration across their events', () => {
+test('all 73 characters have a Gustave Doré illustration across their events', () => {
   for (const ch of CHARACTERS) {
     const covered = ch.events.some(ev => getIllustrationForEvent({ charId: ch.id, title: ev.title }));
     assert.ok(covered, `character ${ch.id} has no Doré illustration`);

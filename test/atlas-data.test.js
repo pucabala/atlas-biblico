@@ -34,11 +34,11 @@ function assertValidCoordinates(item, label) {
 }
 
 test('catalog sizes match the published atlas scope', () => {
-  assert.equal(CHARACTERS.length, 68);
-  assert.equal(CHARACTERS.filter(({ testament }) => testament === 'ot').length, 36);
-  assert.equal(CHARACTERS.filter(({ testament }) => testament === 'nt').length, 32);
+  assert.equal(CHARACTERS.length, 73);
+  assert.equal(CHARACTERS.filter(({ testament }) => testament === 'ot').length, 40);
+  assert.equal(CHARACTERS.filter(({ testament }) => testament === 'nt').length, 33);
   assert.equal(PLACES.length, 24);
-  assert.equal(TOURS.length, 11);
+  assert.equal(TOURS.length, 13);
 });
 
 test('Paul shipwreck events distinguish the three unlocated accounts from Malta', () => {
