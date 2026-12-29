@@ -87,7 +87,7 @@ function renderIllustrationPlate(ill, contextLabel = '') {
   return `
     <button type="button" class="detail-plate" data-open-ill="${escapeHtml(ill.id)}" title="Clique para ampliar a gravura">
       <div class="detail-plate-media">
-        <img src="${escapeHtml(ill.file)}" alt="${alt}" decoding="async" style="object-position:center ${escapeHtml(ill.focalY || '30%')}" />
+        <img src="${escapeHtml(ill.file)}" alt="${alt}" style="object-position:center ${escapeHtml(ill.focalY || '30%')}" />
       </div>
       <div class="detail-plate-cap">
         <em>${escapeHtml(ill.title)}</em>

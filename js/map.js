@@ -108,6 +108,7 @@ export class AtlasMapView {
     this.ty = 0;
     this.k = 1;
     this.animFrame = null;
+    this.animTimer = null;
     this.lastRenderArgs = null;
     this.geoBuilt = false;
     this.gGeo = null;
@@ -321,22 +322,50 @@ export class AtlasMapView {
     if (this.lastRenderArgs) this._renderOverlay(this.lastRenderArgs);
   }
 
+  _cancelAnim() {
+    if (this.animFrame) {
+      cancelAnimationFrame(this.animFrame);
+      this.animFrame = null;
+    }
+    if (this.animTimer) {
+      clearTimeout(this.animTimer);
+      this.animTimer = null;
+    }
+  }
+
   _animateTo(targetTx, targetTy, targetK, duration = 360) {
-    if (this.animFrame) cancelAnimationFrame(this.animFrame);
+    this._cancelAnim();
+    const reduceMotion = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+    if (reduceMotion || duration <= 0) {
+      this.tx = targetTx;
+      this.ty = targetTy;
+      this.k = targetK;
+      this._applyTransformAndRedraw();
+      return;
+    }
     const startTx = this.tx, startTy = this.ty, startK = this.k;
-    let t0 = null;
-    const step = (now) => {
-      if (t0 === null) t0 = now;
-      const p = Math.max(0, Math.min(1, (now - t0) / duration));
+    const t0 = performance.now();
+    const step = () => {
+      const p = Math.max(0, Math.min(1, (performance.now() - t0) / duration));
       const ease = 1 - Math.pow(1 - p, 3);
       this.tx = startTx + (targetTx - startTx) * ease;
       this.ty = startTy + (targetTy - startTy) * ease;
       this.k = startK + (targetK - startK) * ease;
       this._applyTransformAndRedraw();
-      if (p < 1) this.animFrame = requestAnimationFrame(step);
-      else this.animFrame = null;
+      if (p < 1) {
+        this.animFrame = requestAnimationFrame(step);
+      } else {
+        this._cancelAnim();
+      }
     };
     this.animFrame = requestAnimationFrame(step);
+    this.animTimer = setTimeout(() => {
+      this._cancelAnim();
+      this.tx = targetTx;
+      this.ty = targetTy;
+      this.k = targetK;
+      this._applyTransformAndRedraw();
+    }, duration + 80);
   }
 
   setCamera(cameraId, animate = true) {
@@ -360,6 +389,7 @@ export class AtlasMapView {
     if (animate && this.k > 0) {
       this._animateTo(targetTx, targetTy, targetK);
     } else {
+      this._cancelAnim();
       this.tx = targetTx;
       this.ty = targetTy;
       this.k = targetK;
@@ -419,6 +449,7 @@ export class AtlasMapView {
     if (animate && this.k > 0) {
       this._animateTo(targetTx, targetTy, targetK, 360);
     } else {
+      this._cancelAnim();
       this.tx = targetTx;
       this.ty = targetTy;
       this.k = targetK;
@@ -460,6 +491,7 @@ export class AtlasMapView {
     if (animate && this.k > 0) {
       this._animateTo(targetTx, targetTy, targetK, 380);
     } else {
+      this._cancelAnim();
       this.tx = targetTx;
       this.ty = targetTy;
       this.k = targetK;
@@ -511,7 +543,7 @@ export class AtlasMapView {
     this.svg.addEventListener('wheel', (e) => {
       e.preventDefault();
       this.hasUserInteracted = true;
-      if (this.animFrame) { cancelAnimationFrame(this.animFrame); this.animFrame = null; }
+      if (this.animFrame || this.animTimer) this._cancelAnim();
       const rect = this.svg.getBoundingClientRect();
       const mx = e.clientX - rect.left;
       const my = e.clientY - rect.top;
@@ -531,7 +563,7 @@ export class AtlasMapView {
     this.svg.addEventListener('pointerdown', (e) => {
       if (e.target.closest('[data-clickable="1"]')) return;
       if (e.button !== 0 && e.pointerType === 'mouse') return;
-      if (this.animFrame) { cancelAnimationFrame(this.animFrame); this.animFrame = null; }
+      if (this.animFrame || this.animTimer) this._cancelAnim();
       this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
       try { this.svg.setPointerCapture(e.pointerId); } catch (_) {}
 
