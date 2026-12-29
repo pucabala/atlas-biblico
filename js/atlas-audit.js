@@ -40,7 +40,7 @@ export function createAtlasAudit(document) {
     { id: 6, name: 'Marcadores Ícones/Iniciais/Pontos + espalhamento', pass: Boolean(document.getElementById('marker-seg') && document.getElementById('map-markers')), detail: '3 estilos + radial hub + cluster +N' },
     { id: 7, name: 'Navegação Anterior/Próximo + teclado', pass: Boolean(document.getElementById('btn-ev-prev') && document.getElementById('btn-ev-next') && document.getElementById('stepper-scope')), detail: 'Escopo Personagem/Cronologia + setas ← →' },
     { id: 8, name: 'UX: hit-area 44px, Spotlight, Empty State, Legenda ?', pass: (hasHitAreas || isEmptyVisible) && Boolean(document.getElementById('empty-state') && document.getElementById('legend-popover') && document.getElementById('tl-spotlight-clear')), detail: 'Alvos 44px, foco 17%, empty state acionável' },
-    { id: 9, name: 'Camadas: Impérios, 13 Roteiros, Contexto Mundial e Você sabia?', pass: EMPIRES.length >= 7 && TOURS.length === 13 && WORLD_EVENTS.length >= 10 && Boolean(document.getElementById('dyk-bar') && document.getElementById('tour-bar') && document.getElementById('world-context-toggle')), detail: `${EMPIRES.length} impérios, ${TOURS.length} roteiros, ${WORLD_EVENTS.length} marcos mundiais` }
+    { id: 9, name: 'Camadas: Impérios, 15 Roteiros, Contexto Mundial e Você sabia?', pass: EMPIRES.length >= 7 && TOURS.length === 15 && WORLD_EVENTS.length >= 10 && Boolean(document.getElementById('dyk-bar') && document.getElementById('tour-bar') && document.getElementById('world-context-toggle')), detail: `${EMPIRES.length} impérios, ${TOURS.length} roteiros, ${WORLD_EVENTS.length} marcos mundiais` }
   ];
 
   const passed = checks.filter(check => check.pass).length;

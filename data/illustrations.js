@@ -70,6 +70,7 @@ export const ILLUSTRATIONS = {
   wise_men_star:          DORE('wise_men_star',          'Os Magos do Oriente guiados pela estrela',             'The Bible panorama (1891) — Wise Men Follow the Star', '34%'),
   flight_egypt:           DORE('flight_egypt',           'A fuga para o Egito',                                  'The Bible panorama (1891) — Flight into Egypt', '34%'),
   jesus_temple_12:        DORE('jesus_temple_12',        'Jesus entre os mestres no Templo',                     'Gustave Dore - Jesus converses with the learned ones in the Temple.jpg', '34%'),
+  jesus_children:         DORE('jesus_children',         'Jesus abençoa as crianças',                            'Jésus et les Enfants.jpg', '34%'),
   john_baptist_wilderness: DORE('john_baptist_wilderness', 'João Batista prega no deserto da Judeia',             'DoreJohntheBaptistPreachingintheWilderness.jpg', '30%'),
   baptism_jordan:         DORE('baptism_jordan',         'Batismo de Jesus no Rio Jordão',                       'Gustave Dore - John the Baptist baptizes Jesus.jpg', '28%'),
   jesus_temptation:       DORE('jesus_temptation',       'A Tentação de Jesus no deserto',                       'The Bible panorama (1891) — Temptation of Jesus', '30%'),
@@ -78,11 +79,16 @@ export const ILLUSTRATIONS = {
   cana_galilee:           DORE('cana_galilee',           'As bodas de Caná da Galileia',                         'Marriage at Cana engraving by Gustave Doré.jpg', '36%'),
   miraculous_catch:       DORE('miraculous_catch',       'A pesca maravilhosa no Mar da Galileia',               'La pêche miraculeuse de Gustave Doré.jpg', '36%'),
   galilee_sea:            DORE('galilee_sea',            'Jesus ensina às margens do Mar da Galileia',           'DoreJesusSeaGalilee.jpg', '34%'),
+  jesus_healing_sick:     DORE('jesus_healing_sick',     'Jesus cura os enfermos',                               'Jesus healing the sick (89476181).jpg', '32%'),
+  jairus_daughter:        DORE('jairus_daughter',        'Jesus ressuscita a filha de Jairo',                    'Gustave Dore - Jesus raises the daughter of Jairus from the dead.jpg', '34%'),
+  jesus_walking_sea:      DORE('jesus_walking_sea',      'Jesus anda sobre as águas',                            'Jesus walks on the sea.jpg', '36%'),
   calming_tempest:        DORE('calming_tempest',        'Jesus acalma a tempestade no lago',                    'JesusCalmingtheTempestDore.jpg', '36%'),
   feeding_multitude:      DORE('feeding_multitude',      'A multiplicação dos pães e peixes',                    'JesusFeedingMultitude.jpg', '36%'),
   transfiguration:        DORE('transfiguration',        'A Transfiguração de Jesus',                            'Gustave Dore - The Transfiguration.jpg', '26%'),
   mary_martha:            DORE('mary_martha',            'Jesus na casa de Marta e Maria em Betânia',            'Jesus talks with Mary and Martha in their house.jpg', '32%'),
   raising_lazarus:        DORE('raising_lazarus',        'A ressurreição de Lázaro em Betânia',                  'The Bible panorama (1891) — Raising of Lazarus', '32%'),
+  prodigal_son:           DORE('prodigal_son',           'O retorno do filho pródigo',                           "Le retour de l'enfant prodigue, par Gustave Doré.jpg", '34%'),
+  jesus_pharisees:        DORE('jesus_pharisees',        'Jesus dialoga com mestres e fariseus',                 'Dispute of Jesus and the Pharisees (89477737).jpg', '30%'),
   publican_prayer:        DORE('publican_prayer',        'O fariseu e o publicano em oração',                    'The Pharisee and the publican.jpg', '32%'),
   entry_jerusalem:        DORE('entry_jerusalem',        'Entrada triunfal em Jerusalém',                        "Gustave Doré - Christ's Entry into Jerusalem.jpg", '36%'),
   jesus_money_changers:   DORE('jesus_money_changers',   'Expulsão dos vendilhões no Templo',                    'The Bible panorama (1891) — Cleansing of the Temple', '34%'),
@@ -92,6 +98,7 @@ export const ILLUSTRATIONS = {
   via_sacra_cross:        DORE('via_sacra_cross',        'Jesus a caminho do Calvário',                          'DoreArrivalatCalvary.jpg', '34%'),
   crucifixion:            DORE('crucifixion',            'A Crucificação no Gólgota',                            'Crucifixion-dore.jpg', '30%'),
   burial_nicodemus:       DORE('burial_nicodemus',       'A descida da cruz e o sepultamento',                   'DoreTheDeadchrist.jpg', '34%'),
+  resurrection_tomb:      DORE('resurrection_tomb',      'O anjo junto ao túmulo vazio (Ressurreição)',          'The Bible panorama (1891) — The Resurrection', '34%'),
   mary_magdalene:         DORE('mary_magdalene',         'Maria Madalena após a Páscoa',                         'DoréMaryMagdaleneRepentant.jpg', '34%'),
   disciples_emmaus:       DORE('disciples_emmaus',       'Jesus e os discípulos a caminho de Emaús',             'The Bible panorama (1891) — Road to Emmaus', '34%'),
   ascension:              DORE('ascension',              'A Ascensão no Monte das Oliveiras',                    'Gusta Dore - The Ascension.jpg', '28%'),
@@ -108,21 +115,23 @@ export const ILLUSTRATIONS = {
   patmos_vision:         DORE('patmos_vision',         'João exilado na Ilha de Patmos',                       'St.JohnatPatmosDore.jpg', '26%')
 };
 
-// Capa de gravura para cada um dos 13 Roteiros Guiados
+// Capa de gravura para cada um dos 15 Roteiros Guiados
 export const TOUR_ILLUSTRATIONS = {
-  tour_seven_churches:   'patmos_vision',
-  tour_passion_week:     'last_supper',
-  tour_via_sacra:        'via_sacra_cross',
-  tour_christmas:        'annunciation',
-  tour_women:            'ruth_boaz',
-  tour_galilee_miracles: 'galilee_sea',
-  tour_jesus_teachings:  'sermon_mount',
-  tour_ark:              'ark_covenant',
-  tour_exodus:           'exodus_red_sea',
-  tour_david:            'david_goliath',
-  tour_paul:             'paul_conversion',
-  tour_ot_miracles:      'fiery_furnace',
-  tour_acts_church:      'pentecost_spirit'
+  tour_seven_churches:     'patmos_vision',
+  tour_passion_week:       'last_supper',
+  tour_via_sacra:          'via_sacra_cross',
+  tour_christmas:          'annunciation',
+  tour_women:              'ruth_boaz',
+  tour_galilee_miracles:   'jesus_walking_sea',
+  tour_jesus_teachings:    'sermon_mount',
+  tour_resurrection_40days:'resurrection_tomb',
+  tour_jesus_encounters:   'samaritan_woman',
+  tour_ark:                'ark_covenant',
+  tour_exodus:             'exodus_red_sea',
+  tour_david:              'david_goliath',
+  tour_paul:               'paul_conversion',
+  tour_ot_miracles:        'fiery_furnace',
+  tour_acts_church:        'pentecost_spirit'
 };
 
 // Gravuras para marcos do Contexto Histórico Mundial
@@ -209,6 +218,8 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'jesus', match: 'Nascimento em Belém', id: 'nativity_bethlehem' },
   { charId: 'jesus', match: 'Magos', id: 'wise_men_star' },
   { charId: 'jesus', match: 'Egito', id: 'flight_egypt' },
+  { charId: 'jesus', match: 'Infância em Nazaré', id: 'jesus_children' },
+  { charId: 'jesus', match: 'Anos silenciosos', id: 'jesus_temple_12' },
   { charId: 'jesus', match: '12 anos no Templo', id: 'jesus_temple_12' },
   { charId: 'joao_batista', match: 'deserto', id: 'john_baptist_wilderness' },
   { charId: 'joao_batista', match: 'Pregação', id: 'john_baptist_wilderness' },
@@ -216,14 +227,23 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'jesus', match: 'Tentação', id: 'jesus_temptation' },
   { charId: 'joao_batista', match: 'Batismo', id: 'baptism_jordan' },
   { charId: 'pedro', match: 'Chamado', id: 'miraculous_catch' },
+  { charId: 'pedro', match: 'Restauração', id: 'miraculous_catch' },
   { charId: 'pedro', match: 'Pentecostes', id: 'pentecost_spirit' },
+  { charId: 'joao_apostolo', match: 'Reencontro com Jesus', id: 'miraculous_catch' },
   { charId: 'andre', match: 'Chamado', id: 'miraculous_catch' },
   { charId: 'tiago_zebedeu', match: 'Chamado', id: 'miraculous_catch' },
+  { charId: 'jesus', match: 'Nicodemos', id: 'jesus_pharisees' },
+  { charId: 'nicodemos', match: 'Diálogo noturno', id: 'jesus_pharisees' },
   { charId: 'jesus', match: 'Sermão da Montanha', id: 'sermon_mount' },
   { charId: 'jesus', match: 'Samaritana', id: 'samaritan_woman' },
   { charId: 'jesus', match: 'Caná', id: 'cana_galilee' },
+  { charId: 'maria', match: 'Caná', id: 'cana_galilee' },
+  { charId: 'jesus', match: 'anda sobre as águas', id: 'jesus_walking_sea' },
+  { charId: 'jesus', match: 'Confissão de Pedro', id: 'jesus_pharisees' },
+  { charId: 'jesus', match: 'Zaqueu', id: 'jesus_healing_sick' },
   { charId: 'jesus', match: 'Tempestade', id: 'calming_tempest' },
   { charId: 'jesus', match: 'Multiplicação', id: 'feeding_multitude' },
+  { charId: 'jesus', match: 'Ministério na Galileia', id: 'jesus_healing_sick' },
   { charId: 'jesus', match: 'Galileia', id: 'galilee_sea' },
   { charId: 'jesus', match: 'Transfiguração', id: 'transfiguration' },
   { charId: 'jesus', match: 'Lázaro', id: 'raising_lazarus' },
@@ -231,17 +251,20 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'marta_maria_lazaro', match: 'Lázaro', id: 'raising_lazarus' },
   { charId: 'marta_maria_lazaro', match: 'Betânia', id: 'mary_martha' },
   { charId: 'zaqueu', match: 'Jericó', id: 'publican_prayer' },
-  { charId: 'zaqueu', match: 'casa', id: 'publican_prayer' },
+  { charId: 'zaqueu', match: 'casa', id: 'prodigal_son' },
   { charId: 'nicodemos', match: 'Sepultamento', id: 'burial_nicodemus' },
   { charId: 'jesus', match: 'Entrada Triunfal', id: 'entry_jerusalem' },
   { charId: 'jesus', match: 'Vendilhões', id: 'jesus_money_changers' },
   { charId: 'jesus', match: 'Santa Ceia', id: 'last_supper' },
   { charId: 'jesus', match: 'Getsêmani', id: 'gethsemane_kiss' },
   { charId: 'jesus', match: 'Crucificação', id: 'crucifixion' },
+  { charId: 'jesus', match: 'Ressurreição e Túmulo Vazio', id: 'resurrection_tomb' },
   { charId: 'jesus', match: 'Emaús', id: 'disciples_emmaus' },
+  { charId: 'jesus', match: 'Tomé', id: 'resurrection_tomb' },
+  { charId: 'jesus', match: 'Grande Comissão', id: 'miraculous_catch' },
   { charId: 'jesus', match: 'Ascensão', id: 'ascension' },
   { charId: 'barnabe', match: 'Generosidade', id: 'early_church_jerusalem' },
-  { charId: 'maria_madalena', match: 'Ressurreição', id: 'mary_magdalene' },
+  { charId: 'maria_madalena', match: 'Ressurreição', id: 'resurrection_tomb' },
   { charId: 'estevao', match: 'martírio', id: 'stephen_martyrdom' },
   { charId: 'paulo', match: 'Estêvão', id: 'stephen_martyrdom' },
   { charId: 'paulo', match: 'Damasco', id: 'paul_conversion' },
@@ -373,8 +396,14 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('vendilhões')) return ILLUSTRATIONS.jesus_money_changers;
   if (stepTitle.includes('emaús')) return ILLUSTRATIONS.disciples_emmaus;
   if (stepTitle.includes('getsêmani')) return ILLUSTRATIONS.gethsemane_kiss;
-  if (stepTitle.includes('julgamento no pretório')) return ILLUSTRATIONS.ecce_homo;
+  if (stepTitle.includes('julgamento no pretório') || stepTitle.includes('julgamento diante de pilatos')) return ILLUSTRATIONS.ecce_homo;
   if (stepTitle.includes('descida da cruz') || stepTitle.includes('sepultamento')) return ILLUSTRATIONS.burial_nicodemus;
+  if (stepTitle.includes('túmulo vazio') || stepTitle.includes('ressurreição e túmulo') || stepTitle.includes('aparição no cenáculo')) return ILLUSTRATIONS.resurrection_tomb;
+  if (stepTitle.includes('restauração de pedro') || stepTitle.includes('grande comissão')) return ILLUSTRATIONS.miraculous_catch;
+  if (stepTitle.includes('nicodemos') || stepTitle.includes('confissão de pedro')) return ILLUSTRATIONS.jesus_pharisees;
+  if (stepTitle.includes('zaqueu') || stepTitle.includes('cafarnaum')) return ILLUSTRATIONS.jesus_healing_sick;
+  if (stepTitle.includes('naim')) return ILLUSTRATIONS.jairus_daughter;
+  if (stepTitle.includes('anda sobre as águas')) return ILLUSTRATIONS.jesus_walking_sea;
   if (stepTitle.includes('ascensão')) return ILLUSTRATIONS.ascension;
   if (stepTitle.includes('jonas')) return ILLUSTRATIONS.jonah_whale;
   if (stepTitle.includes('gadara') || stepTitle.includes('tempestade')) return ILLUSTRATIONS.calming_tempest;
@@ -383,7 +412,8 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('crucifica')) return ILLUSTRATIONS.crucifixion;
   if (stepTitle.includes('última ceia') || stepTitle.includes('santa ceia')) return ILLUSTRATIONS.last_supper;
   if (stepTitle.includes('entrada triunfal')) return ILLUSTRATIONS.entry_jerusalem;
-  if (stepTitle.includes('túmulo vazio') || stepTitle.includes('maria madalena')) return ILLUSTRATIONS.mary_magdalene;
+  if (stepTitle.includes('túmulo vazio')) return ILLUSTRATIONS.resurrection_tomb;
+  if (stepTitle.includes('maria madalena')) return ILLUSTRATIONS.mary_magdalene;
   if (stepTitle.includes('caná')) return ILLUSTRATIONS.cana_galilee;
   if (stepTitle.includes('ararate')) return ILLUSTRATIONS.noah_ark;
   if (stepTitle.includes('sarça')) return ILLUSTRATIONS.moses_sinai;

@@ -593,21 +593,29 @@ export const CHARACTERS = [
       { year: 8, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Aos 12 anos no Templo', desc: 'Encontrado ouvindo e interrogando os mestres na Páscoa.', ref: 'Lucas 2:41-50', source: 'bible' },
       { year: 12, approx: true, place: 'nazare', subplace: 'nazare', title: 'Anos silenciosos em Nazaré', desc: 'Período de vida reservada antes do ministério público.', ref: 'Lucas 2:51-52', source: 'bible', dashed: true },
       { year: 27, approx: true, place: 'deserto_judeia', subplace: 'jordao', title: 'Batismo no Rio Jordão', desc: 'Batizado por João Batista nas águas do Jordão no início de seu ministério público.', ref: 'Mateus 3:13-17', source: 'bible' },
-      { year: 27, approx: true, place: 'deserto_judeia', subplace: 'adulao', title: 'Tentação no Deserto da Judeia', desc: 'Conduzido pelo Espírito ao deserto, jejua quarenta dias e resiste às tentações com as Escrituras.', ref: 'Mateus 4:1-11; Lucas 4:1-13', source: 'bible' },
+      { year: 27, approx: true, place: 'deserto_judeia', subplace: 'deserto_tentacao', title: 'Tentação no Deserto da Judeia', desc: 'Conduzido pelo Espírito ao deserto próximo a Jericó, jejua quarenta dias e resiste às tentações com as Escrituras.', ref: 'Mateus 4:1-11; Lucas 4:1-13', source: 'bible' },
+      { year: 28, approx: true, place: 'galileia', subplace: 'cana', title: 'Bodas de Caná — Primeiro Sinal', desc: 'Transforma água em vinho em um casamento na Galileia, manifestando sua glória diante dos discípulos.', ref: 'João 2:1-11', source: 'bible' },
+      { year: 28, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Encontro com Nicodemos (João 3:16)', desc: 'Ensina ao mestre fariseu sobre nascer de novo e anuncia o amor de Deus pelo mundo.', ref: 'João 3:1-21', source: 'bible' },
       { year: 28, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Ministério na Galileia', desc: 'Chama os discípulos, ensina às margens do lago e realiza milagres em Cafarnaum.', ref: 'Marcos 1–5', source: 'bible' },
       { year: 28, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Sermão da Montanha', desc: 'Proclama as Bem-Aventuranças, o Pai-Nosso e a ética do Reino nas colinas próximas a Cafarnaum.', ref: 'Mateus 5–7; Lucas 6:17-49', source: 'bible' },
       { year: 28, approx: true, place: 'samaria_cesareia', subplace: 'siquem', title: 'A Mulher Samaritana no Poço de Jacó', desc: 'Conversa junto a Siquém sobre a água viva e revela sua identidade messiânica.', ref: 'João 4:1-42', source: 'bible' },
       { year: 28, approx: true, place: 'galileia', subplace: 'gadara', title: 'Tempestade acalmada no lago', desc: 'Repreende os ventos e as ondas na travessia rumo a Gadara e liberta o homem na margem oriental.', ref: 'Marcos 4:35-41; 5:1-20', source: 'bible' },
       { year: 29, approx: true, place: 'galileia', subplace: 'betsaida', title: 'Multiplicação dos pães em Betsaida', desc: 'Alimenta mais de cinco mil pessoas com cinco pães e dois peixes nas cercanias de Betsaida.', ref: 'Lucas 9:10-17; João 6:1-14', source: 'bible' },
+      { year: 29, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Jesus anda sobre as águas', desc: 'Caminha sobre o Mar da Galileia durante a tempestade noturna e estende a mão a Pedro.', ref: 'Mateus 14:22-33; Marcos 6:45-52', source: 'bible' },
+      { year: 29, approx: true, place: 'galileia', subplace: 'cesareia_filipe', title: 'Confissão de Pedro em Cesareia de Filipe', desc: 'Ao pé do Hermom, Pedro declara: “Tu és o Cristo, o Filho do Deus vivo”, e Jesus anuncia a edificação da sua Igreja.', ref: 'Mateus 16:13-20; Marcos 8:27-30', source: 'bible' },
       { year: 29, approx: true, place: 'galileia', subplace: 'tabor', title: 'A Transfiguração', desc: 'Revela sua glória diante de Pedro, Tiago e João, conversando com Moisés e Elias.', ref: 'Mateus 17:1-9; Marcos 9:2-8', source: 'bible' },
+      { year: 30, approx: true, place: 'deserto_judeia', subplace: 'jerico', title: 'Zaqueu e o Cego Bartimeu em Jericó', desc: 'Na subida final a Jerusalém, restaura a visão de Bartimeu e traz salvação à casa do publicano Zaqueu.', ref: 'Lucas 18:35–19:10; Marcos 10:46-52', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'betania', title: 'Ressurreição de Lázaro e unção em Betânia', desc: 'Ressuscita Lázaro e é ungido por Maria na casa de Marta, Maria e Lázaro antes da Páscoa.', ref: 'João 11:1-44; 12:1-8', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Entrada Triunfal em Jerusalém', desc: 'Aclamado com ramos de palmeira sobre um jumentinho, entra em Jerusalém cumprindo Zacarias 9:9.', ref: 'Mateus 21:1-11; Zacarias 9:9', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Expulsão dos Vendilhões no Templo', desc: 'Purifica o pátio do Templo e afirma: “A minha casa será chamada casa de oração”.', ref: 'Mateus 21:12-17; Marcos 11:15-18', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia (Última Ceia no Cenáculo)', desc: 'Jesus celebra a Páscoa com os Doze no Cenáculo, lava os pés dos discípulos e institui a Nova Aliança no pão e no cálice.', ref: 'Mateus 26:17-30; Lucas 22:7-20; 1 Coríntios 11:23-26', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'getsemani', title: 'Agonia no Getsêmani e Prisão', desc: 'Ora em angústia no Monte das Oliveiras, é traído com um beijo por Judas e preso pelos guardas.', ref: 'Mateus 26:36-56; Lucas 22:39-53', source: 'bible' },
-      { year: 30, approx: true, place: 'jerusalem', subplace: 'golgota', title: 'Crucificação e Ressurreição no Gólgota', desc: 'Julgado por Pilatos, crucificado no Gólgota e ressuscitado ao terceiro dia diante do túmulo vazio.', ref: 'Mateus 27–28; João 19–20', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'golgota', title: 'Crucificação no Gólgota', desc: 'Julgado por Pilatos e crucificado no Calvário entre dois malfeitores; entrega o espírito declarando “Está consumado!” e é sepultado num túmulo novo.', ref: 'Mateus 27:32-61; João 19:17-42', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'golgota', title: 'Ressurreição e Túmulo Vazio', desc: 'Na madrugada do terceiro dia vence a morte, aparece a Maria Madalena junto ao sepulcro vazio e envia a boa-nova aos discípulos.', ref: 'Mateus 28:1-10; João 20:1-18; 1 Coríntios 15:3-8', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'emaus', title: 'Caminho de Emaús', desc: 'Caminha com dois discípulos até Emaús explicando as Escrituras e é reconhecido ao partir o pão.', ref: 'Lucas 24:13-35', source: 'bible' },
-      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Ascensão no Monte das Oliveiras', desc: 'Após aparecer por quarenta dias aos discípulos, abençoa os apóstolos e ascende aos céus.', ref: 'Lucas 24:50-53; Atos 1:9-11', source: 'bible' }
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Aparição no Cenáculo a Tomé', desc: 'Aparece aos discípulos a portas fechadas em Jerusalém e leva Tomé à confissão: “Senhor meu e Deus meu!”.', ref: 'João 20:19-29', source: 'bible' },
+      { year: 30, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'A Grande Comissão e Restauração de Pedro', desc: 'Reencontra os discípulos na Galileia, restaura Pedro às margens do lago e ordena: “Ide, portanto, fazei discípulos de todas as nações”.', ref: 'Mateus 28:16-20; João 21:1-19', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'monte_oliveiras', title: 'Ascensão no Monte das Oliveiras', desc: 'Após aparecer por quarenta dias aos discípulos, abençoa os apóstolos e ascende aos céus.', ref: 'Lucas 24:50-53; Atos 1:9-11', source: 'bible' }
     ]
   },
   {
@@ -620,7 +628,7 @@ export const CHARACTERS = [
       { year: -5, approx: true, place: 'hebrom_belem', subplace: 'belem', title: 'Nascimento de Jesus em Belém', desc: 'Dá à luz em Belém e recebe os pastores.', ref: 'Lucas 2:4-19', source: 'bible' },
       { year: -4, approx: true, place: 'egito', subplace: 'egito_refugio', title: 'Refúgio no Egito', desc: 'Foge com José e o menino Jesus até a morte de Herodes.', ref: 'Mateus 2:13-21', source: 'bible' },
       { year: -2, approx: true, place: 'nazare', subplace: 'nazare', title: 'Vida familiar em Nazaré', desc: 'Cria Jesus na Galileia.', ref: 'Lucas 2:39-40', source: 'bible' },
-      { year: 28, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Bodas de Caná e Galileia', desc: 'Presente no primeiro sinal de Jesus na Galileia.', ref: 'João 2:1-12', source: 'bible' },
+      { year: 28, approx: true, place: 'galileia', subplace: 'cana', title: 'Bodas de Caná e Galileia', desc: 'Presente no primeiro sinal de Jesus na Galileia.', ref: 'João 2:1-12', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Aos pés da cruz e no Cenáculo', desc: 'Confiada ao apóstolo João e reunida em oração antes de Pentecostes.', ref: 'João 19:25-27; Atos 1:14', source: 'bible' },
       { year: 48, approx: true, place: 'efeso', subplace: 'efeso', title: 'Tradição de estadia em Éfeso', desc: 'Tradição antiga associa seus últimos anos à companhia do apóstolo João em Éfeso.', ref: 'Tradição histórica (Éfeso)', source: 'tradition', dashed: true }
     ]
@@ -658,6 +666,7 @@ export const CHARACTERS = [
     events: [
       { year: 27, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado junto ao Mar da Galileia', desc: 'Deixa as redes em Cafarnaum para seguir Jesus.', ref: 'Marcos 1:16-18', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia no Cenáculo', desc: 'Participa da Última Ceia com Jesus e os Doze; tem os pés lavados pelo Mestre.', ref: 'Lucas 22:8-14; João 13:6-9', source: 'bible' },
+      { year: 30, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Restauração no Mar da Galileia', desc: 'Após a ressurreição, Jesus reencontra os discípulos na pesca e restaura Pedro três vezes: “Apascenta as minhas ovelhas”.', ref: 'João 21:1-19', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Pentecostes e liderança em Jerusalém', desc: 'Prega no Pentecostes (3.000 conversões) e lidera a comunidade inicial.', ref: 'Atos 2–5', source: 'bible' },
       { year: 36, approx: true, place: 'samaria_cesareia', subplace: 'samaria', title: 'Missão em Samaria', desc: 'Confirma a obra de Filipe em Samaria ao lado de João.', ref: 'Atos 8:14-17', source: 'bible' },
       { year: 40, approx: true, place: 'samaria_cesareia', subplace: 'cesareia', title: 'Casa de Cornélio em Cesareia', desc: 'Após a visão em Jope, abre oficialmente a fé aos gentios.', ref: 'Atos 10:1-48', source: 'bible' },
@@ -699,6 +708,7 @@ export const CHARACTERS = [
     events: [
       { year: 27, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado no Mar da Galileia', desc: 'Filho de Zebedeu, deixa o barco com seu irmão Tiago para seguir Jesus.', ref: 'Marcos 1:19-20', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia no Cenáculo', desc: 'Prepara a Páscoa com Pedro e reclina-se junto a Jesus na Última Ceia.', ref: 'Lucas 22:8; João 13:23-25', source: 'bible' },
+      { year: 30, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Reencontro com Jesus na Galileia', desc: 'Reconhece o Senhor na margem do Mar da Galileia (“É o Senhor!”) e testemunha a restauração de Pedro e a Grande Comissão.', ref: 'João 21:1-24; Mateus 28:16-20', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Aos pés da cruz e Igreja inicial', desc: 'Acolhe Maria, corre ao túmulo vazio e cura o coxo com Pedro no Templo.', ref: 'João 19–20; Atos 3', source: 'bible' },
       { year: 36, approx: true, place: 'samaria_cesareia', subplace: 'samaria', title: 'Missão em Samaria com Pedro', desc: 'Ora para que os samaritanos recebam o Espírito Santo.', ref: 'Atos 8:14-17', source: 'bible' },
       { year: 49, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Coluna da Igreja em Jerusalém', desc: 'Reconhecido por Paulo como uma das colunas ao lado de Tiago e Pedro.', ref: 'Gálatas 2:9', source: 'bible' },
@@ -1035,10 +1045,13 @@ export const ENCOUNTERS = [
   { id: 'enc_betania_30', year: 30, place: 'jerusalem', subplace: 'betania', testament: 'nt', title: 'Jesus na casa de Marta, Maria e Lázaro', desc: 'Milagre da ressurreição de Lázaro e unção em Betânia poucos dias antes da Páscoa (com protesto de Judas Iscariotes).', ref: 'João 11–12', chars: ['jesus', 'marta_maria_lazaro', 'judas_iscariotes'] },
   { id: 'enc_cesareia_40', year: 40, place: 'samaria_cesareia', subplace: 'cesareia', testament: 'nt', title: 'Pedro na casa de Cornélio', desc: 'Encontro histórico em Cesareia que oficializa a abertura do Evangelho aos gentios.', ref: 'Atos 10:1-48', chars: ['pedro', 'cornelio'] },
   { id: 'enc_filipos_lidia', year: 50, place: 'grecia', subplace: 'filipos', testament: 'nt', title: 'Paulo e Lídia em Filipos', desc: 'Primeira comunidade cristã europeia acolhida na casa de Lídia.', ref: 'Atos 16:14-15, 40', chars: ['paulo', 'silas', 'timoteo', 'lucas', 'lidia'] },
-  { id: 'enc_efeso_apolo', year: 53, place: 'efeso', subplace: 'efeso', testament: 'nt', title: 'Priscila, Áquila e Apolo em Éfeso', desc: 'O casal de fabricantes de tendas instrui Apolo com maior exatidão no caminho de Deus.', ref: 'Atos 18:24-26', chars: ['priscila_aquila', 'apolo'] }
+  { id: 'enc_efeso_apolo', year: 53, place: 'efeso', subplace: 'efeso', testament: 'nt', title: 'Priscila, Áquila e Apolo em Éfeso', desc: 'O casal de fabricantes de tendas instrui Apolo com maior exatidão no caminho de Deus.', ref: 'Atos 18:24-26', chars: ['priscila_aquila', 'apolo'] },
+  { id: 'enc_nicodemos_jesus', year: 28, place: 'jerusalem', subplace: 'jerusalem', testament: 'nt', title: 'Jesus e Nicodemos (João 3:16)', desc: 'Em diálogo noturno em Jerusalém, Jesus explica o novo nascimento e revela o amor salvador de Deus.', ref: 'João 3:1-21', chars: ['jesus', 'nicodemos'] },
+  { id: 'enc_jerico_zaqueu', year: 30, place: 'deserto_judeia', subplace: 'jerico', testament: 'nt', title: 'Jesus e Zaqueu em Jericó', desc: 'Ao passar por Jericó rumo a Jerusalém, Jesus chama Zaqueu do sicômoro e transforma sua casa.', ref: 'Lucas 19:1-10', chars: ['jesus', 'zaqueu'] },
+  { id: 'enc_galileia_comissao', year: 30, place: 'galileia', subplace: 'cafarnaum', testament: 'nt', title: 'Restauração de Pedro e Grande Comissão na Galileia', desc: 'Jesus ressurreto reencontra os discípulos na Galileia, restaura Pedro e comissiona a Igreja às nações.', ref: 'Mateus 28:16-20; João 21:1-19', chars: ['jesus', 'pedro', 'joao_apostolo'] }
 ];
 
-// 13 Roteiros Guiados (sazonais, temáticos e narrativos)
+// 15 Roteiros Guiados (sazonais, temáticos e narrativos)
 /** @type {AtlasTour[]} */
 export const TOURS = [
   {
@@ -1072,26 +1085,26 @@ export const TOURS = [
       { year: 30, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', char: 'jesus', eventTitle: 'Expulsão dos Vendilhões no Templo', title: '3. Expulsão dos Vendilhões no Templo', text: 'Purifica o pátio do Templo, responde aos mestres da Lei e anuncia a nova aliança às portas da Páscoa.' },
       { year: 30, place: 'jerusalem', subplace: 'cenaculo', camera: 'holy_land', char: 'jesus', eventTitle: 'Santa Ceia (Última Ceia no Cenáculo)', title: '4. Última Ceia e Getsêmani', text: 'No Cenáculo, Jesus lava os pés dos discípulos e institui a Ceia; depois ora em angústia no jardim do Getsêmani.' },
       { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'holy_land', char: 'nicodemos', title: '5. Crucificação e Sepultamento', text: 'Crucificado no Gólgota aos olhos de Maria e João; Nicodemos e José de Arimateia o sepultam em um túmulo novo.' },
-      { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'holy_land', char: 'maria_madalena', title: '6. Túmulo Vazio e Ressurreição', text: 'Na madrugada do terceiro dia, Maria Madalena anuncia aos apóstolos a vitória da ressurreição: “Vi o Senhor!”' },
+      { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'holy_land', char: 'jesus', eventTitle: 'Ressurreição e Túmulo Vazio', title: '6. Túmulo Vazio e Ressurreição', text: 'Na madrugada do terceiro dia, Jesus vence a morte e anuncia a boa-nova da ressurreição por meio de Maria Madalena: “Vi o Senhor!”' },
       { year: 30, place: 'jerusalem', subplace: 'emaus', camera: 'holy_land', char: 'jesus', eventTitle: 'Caminho de Emaús', title: '7. Caminho de Emaús', text: 'Na tarde da ressurreição, Jesus caminha com dois discípulos até Emaús e é reconhecido ao partir o pão (Lucas 24:13-35).' }
     ]
   },
   {
     id: 'tour_via_sacra',
     tag: 'Páscoa',
-    title: 'A Via Sacra (Caminho da Cruz)',
-    subtitle: '8 passos · Do Getsêmani ao Gólgota e ao Túmulo (Bíblia & Tradição, ~30 d.C.)',
+    title: 'O Caminho da Cruz (Via Dolorosa)',
+    subtitle: '8 passos · Do Getsêmani ao Gólgota e ao Túmulo Vazio (~30 d.C.)',
     testament: 'nt',
     chars: ['jesus', 'maria', 'maria_madalena', 'pedro', 'joao_apostolo', 'nicodemos'],
     steps: [
       { year: 30, place: 'jerusalem', subplace: 'getsemani', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Agonia no Getsêmani e Prisão', title: '1. Agonia no Getsêmani e Prisão', text: 'Confirmação bíblica: após a Santa Ceia, Jesus ora em angústia no Monte das Oliveiras e é preso (Lucas 22:39-53; Marcos 14:32-50).' },
-      { year: 30, place: 'jerusalem', subplace: 'pretorio', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação e Ressurreição no Gólgota', title: '2. Julgamento no Pretório (1ª Estação)', text: 'Confirmação bíblica: diante de Pilatos na Fortaleza Antônia, Jesus é flagelado e condenado à cruz (João 19:1-16; Mateus 27:24-31).' },
-      { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação e Ressurreição no Gólgota', title: '3. Jesus carrega a cruz (2ª Estação)', text: 'Confirmação bíblica: carregando sua própria cruz, sai da fortaleza rumo ao lugar chamado Gólgota (João 19:17).' },
-      { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'maria', narrativeOnly: true, title: '4. Quedas, Maria e Verônica (Tradição)', text: 'Tradição histórica: as três quedas (3ª, 7ª e 9ª estações), o encontro com Maria no trajeto (4ª) e Verônica (6ª) pertencem à devoção histórica da Via Dolorosa e não são detalhados nos Evangelhos.' },
-      { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação e Ressurreição no Gólgota', title: '5. Simão de Cirene e as Mulheres (5ª e 8ª Estações)', text: 'Confirmação bíblica: os soldados obrigam Simão de Cirene a carregar a cruz e Jesus consola as mulheres de Jerusalém (Lucas 23:26-31).' },
-      { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação e Ressurreição no Gólgota', title: '6. Crucificação no Gólgota (10ª a 12ª Estações)', text: 'Confirmação bíblica: crucificado entre dois malfeitores, perdoa seus algozes e exclama “Está consumado!” (Lucas 23:33-46; João 19:25-30).' },
-      { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'jerusalem_passion', char: 'nicodemos', title: '7. Descida da Cruz e Sepultamento (13ª e 14ª Estações)', text: 'Confirmação bíblica: José de Arimateia e Nicodemos retiram o corpo de Jesus e o depositam em um sepulcro novo (João 19:38-42).' },
-      { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'jerusalem_passion', char: 'maria_madalena', title: '8. A Vitória do Túmulo Vazio (15ª Estação)', text: 'Confirmação bíblica: na madrugada do primeiro dia da semana, Maria Madalena encontra o túmulo vazio e vê o Ressuscitado (João 20:1-18).' }
+      { year: 30, place: 'jerusalem', subplace: 'pretorio', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação no Gólgota', title: '2. Julgamento diante de Pilatos', text: 'Confirmação bíblica: diante de Pilatos na Fortaleza Antônia, Jesus é flagelado e condenado à cruz (João 19:1-16; Mateus 27:24-31).' },
+      { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação no Gólgota', title: '3. Jesus carrega a cruz', text: 'Confirmação bíblica: carregando sua própria cruz, sai da fortaleza rumo ao lugar chamado Gólgota (João 19:17).' },
+      { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'maria', narrativeOnly: true, title: '4. Quedas e Verônica (Tradição Devocional)', text: 'Nota histórica: as quedas no trajeto e o episódio de Verônica pertencem à tradição devocional medieval da Via Sacra e não são registrados nos quatro Evangelhos; os demais passos deste roteiro seguem diretamente o texto bíblico.' },
+      { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação no Gólgota', title: '5. Simão de Cirene e as Mulheres', text: 'Confirmação bíblica: os soldados obrigam Simão de Cirene a carregar a cruz e Jesus consola as mulheres de Jerusalém (Lucas 23:26-31).' },
+      { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação no Gólgota', title: '6. Crucificação no Gólgota', text: 'Confirmação bíblica: crucificado entre dois malfeitores, perdoa seus algozes e exclama “Está consumado!” (Lucas 23:33-46; João 19:25-30).' },
+      { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'jerusalem_passion', char: 'nicodemos', title: '7. Descida da Cruz e Sepultamento', text: 'Confirmação bíblica: José de Arimateia e Nicodemos retiram o corpo de Jesus e o depositam em um sepulcro novo (João 19:38-42).' },
+      { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Ressurreição e Túmulo Vazio', title: '8. A Vitória do Túmulo Vazio', text: 'Confirmação bíblica: na madrugada do primeiro dia da semana, o sepulcro é encontrado vazio e Maria Madalena anuncia o Cristo ressurreto (Mateus 28:1-10; João 20:1-18).' }
     ]
   },
   {
@@ -1139,7 +1152,7 @@ export const TOURS = [
     testament: 'nt',
     chars: ['jesus', 'maria', 'pedro', 'joao_apostolo', 'mateus'],
     steps: [
-      { year: 28, place: 'galileia', subplace: 'cana', camera: 'galilee', char: 'maria', title: '1. Caná da Galileia', text: 'Primeiro sinal público de Jesus: transformação da água em vinho durante as bodas (João 2:1-11).' },
+      { year: 28, place: 'galileia', subplace: 'cana', camera: 'galilee', char: 'jesus', eventTitle: 'Bodas de Caná — Primeiro Sinal', title: '1. Caná da Galileia', text: 'Primeiro sinal público de Jesus: transformação da água em vinho durante as bodas (João 2:1-11).' },
       { year: 28, place: 'galileia', subplace: 'cafarnaum', camera: 'galilee', char: 'jesus', eventTitle: 'Ministério na Galileia', title: '2. Cafarnaum', text: 'Base do ministério galileu: cura do paralítico, da sogra de Pedro e do servo do centurião (Marcos 1–2).' },
       { year: 28, place: 'galileia', subplace: 'naim', camera: 'galilee', char: 'jesus', title: '3. Naim', text: 'Movido de compaixão, Jesus ressuscita o filho único da viúva às portas da cidade (Lucas 7:11-17).' },
       { year: 28, place: 'galileia', subplace: 'gadara', camera: 'galilee', char: 'jesus', eventTitle: 'Tempestade acalmada no lago', title: '4. Gadara / Decápolis', text: 'Após acalmar a tempestade no lago, Jesus liberta o homem atormentado na margem oriental (Marcos 5).' },
@@ -1159,7 +1172,39 @@ export const TOURS = [
       { year: 28, place: 'galileia', subplace: 'cafarnaum', camera: 'galilee', char: 'jesus', eventTitle: 'Ministério na Galileia', title: '3. Ensino no Mar da Galileia', text: 'Parábolas do Reino e curas nas margens de Cafarnaum diante das multidões (Marcos 1–5).' },
       { year: 29, place: 'galileia', subplace: 'tabor', camera: 'galilee', char: 'jesus', eventTitle: 'A Transfiguração', title: '4. A Transfiguração', text: 'Diante de Pedro, Tiago e João, Jesus manifesta sua glória e conversa com Moisés e Elias (Mateus 17:1-9).' },
       { year: 30, place: 'jerusalem', subplace: 'betania', camera: 'holy_land', char: 'jesus', eventTitle: 'Ressurreição de Lázaro e unção em Betânia', title: '5. Lázaro em Betânia', text: '“Eu sou a ressurreição e a vida”: o maior sinal público de Jesus antes da Páscoa (João 11:1-44).' },
-      { year: 30, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', char: 'jesus', eventTitle: 'Ascensão no Monte das Oliveiras', title: '6. Ascensão no Monte das Oliveiras', text: 'Após quarenta dias ressurreto, Jesus comissiona os apóstolos e ascende aos céus (Lucas 24:50-53; Atos 1:9-11).' }
+      { year: 30, place: 'jerusalem', subplace: 'monte_oliveiras', camera: 'holy_land', char: 'jesus', eventTitle: 'Ascensão no Monte das Oliveiras', title: '6. Ascensão no Monte das Oliveiras', text: 'Após quarenta dias ressurreto, Jesus comissiona os apóstolos e ascende aos céus (Lucas 24:50-53; Atos 1:9-11).' }
+    ]
+  },
+  {
+    id: 'tour_resurrection_40days',
+    tag: 'Ressurreição',
+    title: 'Os 40 Dias de Jesus Ressurreto',
+    subtitle: '6 passos · Do Túmulo Vazio à Grande Comissão e Ascensão (~30 d.C.)',
+    testament: 'nt',
+    chars: ['jesus', 'maria_madalena', 'tome', 'pedro', 'joao_apostolo'],
+    steps: [
+      { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'holy_land', char: 'jesus', eventTitle: 'Ressurreição e Túmulo Vazio', title: '1. Túmulo Vazio em Jerusalém', text: 'Na madrugada do terceiro dia, o anjo anuncia que Cristo ressuscitou; Maria Madalena leva a boa-nova aos discípulos (Mateus 28:1-10; João 20:1-18).' },
+      { year: 30, place: 'jerusalem', subplace: 'emaus', camera: 'holy_land', char: 'jesus', eventTitle: 'Caminho de Emaús', title: '2. Caminho de Emaús', text: 'Explicando as Escrituras pela estrada, Jesus é reconhecido pelos dois discípulos ao partir o pão (Lucas 24:13-35).' },
+      { year: 30, place: 'jerusalem', subplace: 'cenaculo', camera: 'holy_land', char: 'jesus', eventTitle: 'Aparição no Cenáculo a Tomé', title: '3. Aparição no Cenáculo a Tomé', text: 'A portas fechadas em Jerusalém, Jesus mostra as mãos e o lado e ouve de Tomé: “Senhor meu e Deus meu!” (João 20:19-29).' },
+      { year: 30, place: 'galileia', subplace: 'cafarnaum', camera: 'galilee', char: 'pedro', eventTitle: 'Restauração no Mar da Galileia', title: '4. Restauração de Pedro na Galileia', text: 'Às margens do Mar da Galileia, Jesus restaura Pedro três vezes: “Apascenta as minhas ovelhas” (João 21:1-19).' },
+      { year: 30, place: 'galileia', subplace: 'cafarnaum', camera: 'galilee', char: 'jesus', eventTitle: 'A Grande Comissão e Restauração de Pedro', title: '5. A Grande Comissão', text: 'Com toda autoridade no céu e na terra, Jesus envia os discípulos a fazer discípulos de todas as nações (Mateus 28:16-20).' },
+      { year: 30, place: 'jerusalem', subplace: 'monte_oliveiras', camera: 'holy_land', char: 'jesus', eventTitle: 'Ascensão no Monte das Oliveiras', title: '6. Ascensão no Monte das Oliveiras', text: 'Abençoa os apóstolos, promete o Espírito Santo e ascende aos céus diante de suas testemunhas (Lucas 24:50-53; Atos 1:8-11).' }
+    ]
+  },
+  {
+    id: 'tour_jesus_encounters',
+    tag: 'Evangelhos',
+    title: 'Encontros com Jesus que Transformaram Vidas',
+    subtitle: '6 passos · De Nicodemos (João 3:16) à Restauração de Pedro (~28–30 d.C.)',
+    testament: 'nt',
+    chars: ['jesus', 'nicodemos', 'zaqueu', 'marta_maria_lazaro', 'pedro'],
+    steps: [
+      { year: 28, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', char: 'jesus', eventTitle: 'Encontro com Nicodemos (João 3:16)', title: '1. Nicodemos à noite (João 3:16)', text: 'Diante do mestre fariseu, Jesus ensina sobre nascer de novo e declara o amor redentor de Deus (João 3:1-21).' },
+      { year: 28, place: 'samaria_cesareia', subplace: 'siquem', camera: 'holy_land', char: 'jesus', eventTitle: 'A Mulher Samaritana no Poço de Jacó', title: '2. Mulher Samaritana no Poço', text: 'Quebrando barreiras culturais junto a Siquém, Jesus oferece a água viva e transforma uma cidade inteira (João 4:1-42).' },
+      { year: 29, place: 'galileia', subplace: 'cesareia_filipe', camera: 'holy_land', char: 'jesus', eventTitle: 'Confissão de Pedro em Cesareia de Filipe', title: '3. Confissão de Pedro', text: 'Ao pé do Hermom, Pedro confessa: “Tu és o Cristo, o Filho do Deus vivo!” (Mateus 16:13-20).' },
+      { year: 30, place: 'deserto_judeia', subplace: 'jerico', camera: 'holy_land', char: 'jesus', eventTitle: 'Zaqueu e o Cego Bartimeu em Jericó', title: '4. Zaqueu e o Cego Bartimeu', text: 'Subindo a Jerusalém, Jesus cura Bartimeu e leva salvação à casa de Zaqueu em Jericó (Lucas 18:35–19:10).' },
+      { year: 30, place: 'jerusalem', subplace: 'betania', camera: 'holy_land', char: 'jesus', eventTitle: 'Ressurreição de Lázaro e unção em Betânia', title: '5. Marta, Maria e Lázaro em Betânia', text: 'Na dor da perda, Jesus declara “Eu sou a ressurreição e a vida” e chama Lázaro para fora do sepulcro (João 11:1-44).' },
+      { year: 30, place: 'galileia', subplace: 'cafarnaum', camera: 'galilee', char: 'pedro', eventTitle: 'Restauração no Mar da Galileia', title: '6. Restauração de Pedro na Galileia', text: 'Após a negação e a cruz, Jesus acolhe Pedro na praia e o confirma na missão (João 21:15-19).' }
     ]
   },
   {

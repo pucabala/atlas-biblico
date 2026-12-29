@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-29 — Bloco 10: Pacote Completo "Jesus nos Evangelhos" (15 roteiros · 98 gravuras · 171 URLs)
+
+- **Geografia corrigida**: adicionados `Deserto da Judeia (Tentação)` (corrige o marco da Tentação de Jesus que antes apontava para *Adulão/En-Gedi*), `Cesareia de Filipe (Hermom)` e `Monte das Oliveiras`.
+- **Jesus nos Evangelhos (`22 → 30` marcos)**: `Crucificação` e `Ressurreição e Túmulo Vazio` separados em marcos próprios; adicionados *Bodas de Caná*, *Encontro com Nicodemos (João 3:16)*, *Jesus anda sobre as águas*, *Confissão de Pedro em Cesareia de Filipe*, *Zaqueu e o Cego Bartimeu em Jericó*, *Aparição no Cenáculo a Tomé* e *A Grande Comissão e Restauração de Pedro*; `ENCOUNTERS` expandido (`26 → 29`).
+- **Sensibilidade evangélica**: roteiro `tour_via_sacra` renomeado para **O Caminho da Cruz (Via Dolorosa)** (mantendo slug `/roteiros/via-sacra/`), priorizando os textos bíblicos diretos e identificando claramente tradições devocionais medievais.
+- **2 novos roteiros (`13 → 15`)**: **Os 40 Dias de Jesus Ressurreto** (`/roteiros/40-dias-jesus-ressurreto/`) e **Encontros com Jesus que Transformaram Vidas** (`/roteiros/encontros-com-jesus/`).
+- **7 novas gravuras autênticas de Gustave Doré (`91 → 98`)**: *O anjo junto ao túmulo vazio (Ressurreição)*, *Jesus abençoa as crianças*, *Jesus anda sobre as águas*, *Jesus cura os enfermos*, *Jesus ressuscita a filha de Jairo*, *Jesus dialoga com mestres e fariseus* e *O retorno do filho pródigo*.
+- `sitemap.xml` expandido para **171 URLs canônicas**; `og-cover.png` atualizada; `sw.js` em `2026-12-29-12`.
+
 ## 2026-12-29 — Bloco 9: SEO `/livros/` (169 URLs), Desafios Temáticos, Performance 4G & Kit de Divulgação
 
 - **Performance 4G**: `og-cover.png` recomprimida (`465,6 KB → 125,6 KB`, `-73%`, mantendo `1200×630` PNG) e carregamento não-bloqueante do CSS do Google Fonts em `index.html`.

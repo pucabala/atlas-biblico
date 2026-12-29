@@ -19,7 +19,9 @@ const EXPECTED_SLUGS = {
   tour_david: 'fuga-e-trono-de-davi',
   tour_paul: 'viagens-de-paulo-ate-roma',
   tour_ot_miracles: 'milagres-do-antigo-testamento',
-  tour_acts_church: 'atos-dos-apostolos'
+  tour_acts_church: 'atos-dos-apostolos',
+  tour_resurrection_40days: '40-dias-jesus-ressurreto',
+  tour_jesus_encounters: 'encontros-com-jesus'
 };
 
 const EXPECTED_PLACE_SLUGS = {
@@ -75,7 +77,7 @@ test('robots.txt and sitemap.xml expose canonical production URLs', async () => 
     const slug = slugifyPt(b.name);
     assert.ok(sitemap.includes(`/livros/${slug}/</loc>`), `sitemap missing book ${slug}`);
   }
-  assert.equal((sitemap.match(/<url>/g) || []).length, 169, 'sitemap should list 169 canonical URLs');
+  assert.equal((sitemap.match(/<url>/g) || []).length, 171, 'sitemap should list 171 canonical URLs');
 });
 
 test('all 54 static SEO book pages and hub exist with Book JSON-LD and map backlink', async () => {
@@ -130,7 +132,7 @@ test('all 24 static SEO place pages and hub exist with GeoCoordinates and backli
   }
 });
 
-test('all 13 static SEO tour pages and hub exist with OG, canonical and JSON-LD', async () => {
+test('all 15 static SEO tour pages and hub exist with OG, canonical and JSON-LD', async () => {
   const hub = await readFile(new URL('../roteiros/index.html', import.meta.url), 'utf8');
   assert.match(hub, /rel="canonical" href="https:\/\/pucabala\.github\.io\/atlas-biblico\/roteiros\/"/);
   assert.match(hub, /application\/ld\+json/);

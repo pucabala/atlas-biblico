@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Atlas Cronológico & Geográfico da Bíblia",
   "short_name": "Atlas Bíblico",
-  "description": "Linha do tempo e mapa bíblico interativos com 73 personagens, 13 roteiros guiados e gravuras de Gustave Doré.",
+  "description": "Linha do tempo e mapa bíblico interativos com 73 personagens, 15 roteiros guiados e gravuras de Gustave Doré.",
   "lang": "pt-BR",
   "dir": "ltr",
   "categories": ["education", "books", "reference"],
