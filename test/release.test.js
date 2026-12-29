@@ -12,6 +12,7 @@ test('release policy and changelog document the delivery process', async () => {
   assert.match(policy, /GitHub Pages/);
   assert.match(policy, /Privacidade/);
   assert.match(changelog, /Fase 8/);
+  assert.match(changelog, /personagens/);
 });
 
 test('CI validates pull requests and produces a preview artifact', async () => {
@@ -19,6 +20,7 @@ test('CI validates pull requests and produces a preview artifact', async () => {
 
   assert.match(ci, /pull_request/);
   assert.match(ci, /npm run test:browser/);
+  assert.match(ci, /roteiros lugares personagens/);
   assert.match(ci, /actions\/upload-artifact@v4/);
   assert.match(ci, /atlas-preview-pr-/);
 });
@@ -29,6 +31,7 @@ test('main branch has an explicit GitHub Pages deployment workflow', async () =>
   assert.match(pages, /branches: \[main\]/);
   assert.match(pages, /needs: validate/);
   assert.match(pages, /npm run test:browser/);
+  assert.match(pages, /roteiros lugares personagens/);
   assert.match(pages, /path: dist/);
   assert.match(pages, /actions\/upload-pages-artifact@v3/);
   assert.match(pages, /actions\/deploy-pages@v4/);

@@ -2,6 +2,24 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-29 — Bloco 8: SEO de Personagens (73 páginas · 114 URLs) & Polimento CI/CD
+
+- **SEO biográfico (`/personagens/`)**: gerados hub `personagens/index.html` e **73 páginas estáticas** em `personagens/<slug>/index.html` com Schema.org (`Person`, `Article`, `BreadcrumbList`), links diretos para leitura na YouVersion, contemporâneos e encontros clicáveis, lugares e roteiros relacionados.
+- **Cross-linking completo**: `/roteiros/`, `/lugares/` e `/personagens/` interligados entre si e com links de retorno para o mapa interativo; `sitemap.xml` expandido para **114 URLs canônicas**.
+- **CI/CD**: inclusão de `personagens/` no preview de pull request em `.github/workflows/ci.yml`, asserções correspondentes em `test/release.test.js`, resolução de rotas `/` → `index.html` e folga no timeout (`60000 ms`) em `scripts/browser-smoke.js`.
+
+## 2026-12-29 — Bloco 7: Busca sem Acentos, Filtro "Estou lendo agora" & Compartilhamento 1-Toque
+
+- **Busca e leitura por livro**: normalização sem acentos na Omnibox e filtros, seletor **Por Livro** (`#book=USFM`) integrado ao link YouVersion e grupo `Livros da Bíblia` na Omnibox.
+- **Compartilhamento viral**: suporte a 1-toque (`WhatsApp / Stories` via Web Share API com fallback) e geração de Cards PNG para o **Comparador**, **Roteiros** e **Curiosidades**.
+- `sw.js` atualizado para `2026-12-29-9`.
+
+## 2026-12-29 — Bloco 6: Mapa Estendido Natural Earth 1:10m & Expansão Editorial (73 personagens · 13 roteiros · 91 gravuras Doré)
+
+- **Cartografia estendida**: `data/world-map.js` reconstruído (`BBOX -24, -18, 82, 72`), eliminando faixas azuis no modo panorâmico/retrato, com grade e rótulos ampliados e desfoque de relevo suavizado.
+- **Expansão do catálogo**: adicionados **5 personagens** (`Hagar e Ismael`, `Rebeca`, `Ana`, `Sadraque, Mesaque e Abede-Nego`, `José de Nazaré`), **2 roteiros** (`Grandes Milagres do Antigo Testamento`, `Atos dos Apóstolos`), novos marcos cirúrgicos (Julgamento de Salomão, Fornalha Ardente, Magos do Oriente, Expulsão dos Vendilhões, Caminho de Emaús) e os sublocais `Emaús` e `Jaboque` (**73 personagens**, **26 encontros**, **13 roteiros**).
+- **91 gravuras de Gustave Doré (1866 · Domínio Público)**: adicionadas 19 novas pranchas autênticas (`72 → 91`), além da conexão de pranchas existentes aos eventos correspondentes.
+
 ## 2026-12-29 — Bloco 5: SEO de Lugares Bíblicos (24 polos) & og-cover 72 gravuras
 
 - **SEO geográfico (`/lugares/`)**: gerados hub `lugares/index.html` (agrupado pelas 8 regiões bíblicas) e **24 páginas estáticas** em `lugares/<slug>/index.html` com gravura Doré, sublocais incluídos, linha do tempo completa do local, encontros históricos, roteiros relacionados e Schema.org (`Place` com `GeoCoordinates`, `Article`, `BreadcrumbList`).

@@ -1,6 +1,6 @@
 # Atlas Cronológico & Geográfico da Bíblia
 
-Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem dependências em produção) com **68 personagens** do Antigo (`36`) e Novo Testamento (`32`), incluindo os 12 Apóstolos, linha do tempo espaço-temporal, camada opcional de **Contexto Histórico Mundial**, **11 roteiros guiados**, cartografia vetorial **Natural Earth 1:10m** e **72 gravuras clássicas de Gustave Doré (1866 · Domínio Público)**.
+Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem dependências em produção) com **73 personagens** do Antigo (`40`) e Novo Testamento (`33`), incluindo os 12 Apóstolos, linha do tempo espaço-temporal, camada opcional de **Contexto Histórico Mundial**, **13 roteiros guiados**, cartografia vetorial **Natural Earth 1:10m** e **91 gravuras clássicas de Gustave Doré (1866 · Domínio Público)**.
 
 ## Estrutura modular
 
@@ -11,23 +11,23 @@ Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem depend�
 ├── package.json          # Scripts de validação e testes (sem dependências npm)
 ├── .nojekyll             # Desativa processamento Jekyll no GitHub Pages
 ├── assets/
-│   ├── illustrations/    # 72 gravuras WebP de Gustave Doré (carregamento sob demanda, 68/68 personagens)
+│   ├── illustrations/    # 91 gravuras WebP de Gustave Doré (carregamento sob demanda, 73/73 personagens)
 │   └── screenshots/      # Capturas desktop/mobile para instalação PWA rica
 ├── data/
 │   ├── geography.js      # 24 polos canônicos, sublocais reais, impérios, marcos mundiais e presets
 │   ├── world-map.js      # Costas, lagos, rios, relevo e estradas antigas (Natural Earth 1:10m)
-│   ├── characters.js     # 68 personagens (36 AT + 32 NT), 22 encontros, 11 roteiros e curiosidades
-│   └── illustrations.js  # Catálogo e associação das 72 gravuras a eventos, roteiros e contexto mundial
+│   ├── characters.js     # 73 personagens (40 AT + 33 NT), 26 encontros, 13 roteiros e curiosidades
+│   └── illustrations.js  # Catálogo e associação das 91 gravuras a eventos, roteiros e contexto mundial
 ├── js/
 │   ├── timeline.js       # Linha do tempo em SVG, escalas, faixa de impérios e hit-area 44px
 │   ├── map.js            # Mapa vetorial em pixels reais (#map-geo / #map-overlay), curvas Bézier e ResizeObserver
-│   ├── share-card.js     # Card PNG client-side (1:1 e 9:16) com mapa vetorial + gravura Doré
+│   ├── share-card.js     # Card PNG client-side (1:1 e 9:16), 1-toque Web Share / WhatsApp e cards de Comparador, Roteiros e Curiosidades
 │   ├── daily-quiz.js     # Desafio Diário Bíblico determinístico com mini-mapa interativo
 │   ├── compare.js        # Comparador "Quem Viveu Junto?" (sincronismo e distância)
 │   ├── compare-ui.js     # Controlador de UI do comparador extraído de app.js
 │   ├── print-ebd.js      # Gerador de folha editorial imprimível (A4/PDF) para EBD e células
 │   ├── quiz-ui.js        # Controlador de UI do Desafio Diário com mini-mapa A–D
-│   ├── bible-links.js    # Parser de referências e links diretos para YouVersion
+│   ├── bible-links.js    # Parser de referências, índice por livro ("Estou lendo agora"), busca sem acentos e links YouVersion
 │   ├── distance-compare.js # Equivalências brasileiras e estimativa a pé
 │   ├── progress.js       # Progresso local e selos (localStorage)
 │   ├── qr-svg.js         # Gerador QR Code SVG zero-dependências (Modo Projeção)
@@ -42,9 +42,10 @@ Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem depend�
 ├── scripts/              # Executor dos smoke tests no Chrome headless
 ├── sw.js                 # Cache versionado (app shell + Google Fonts offline)
 ├── robots.txt            # Diretivas para indexadores de busca
-├── sitemap.xml           # Mapa XML com home, /roteiros/ (11) e /lugares/ (24) — 38 URLs
-├── roteiros/             # Hub + 11 páginas HTML indexáveis e imprimíveis para EBD
+├── sitemap.xml           # Mapa XML com home, /roteiros/ (13), /lugares/ (24), /personagens/ (73) e 3 hubs — 114 URLs
+├── roteiros/             # Hub + 13 páginas HTML indexáveis e imprimíveis para EBD
 ├── lugares/              # Hub + 24 páginas HTML de polos geográficos bíblicos
+├── personagens/          # Hub + 73 páginas HTML de personagens bíblicos (Person JSON-LD)
 ├── manifest.webmanifest  # Metadados e screenshots de instalação PWA
 ├── og-cover.png          # Capa editorial 1200×630 para WhatsApp/Open Graph
 ├── CHANGELOG.md          # Histórico das mudanças publicadas
@@ -72,7 +73,7 @@ O teste de navegador requer o Google Chrome instalado. GitHub Actions executa as
 
 ## Offline e instalação
 
-Após a primeira visita por HTTP(S), o Service Worker instala o shell da aplicação, dados e cache dedicado para tipografia editorial (`Newsreader` e `Plus Jakarta Sans`). As 72 gravuras WebP carregam sob demanda e ficam em cache após a primeira visualização. A versão do cache está centralizada em `sw.js`.
+Após a primeira visita por HTTP(S), o Service Worker instala o shell da aplicação, dados e cache dedicado para tipografia editorial (`Newsreader` e `Plus Jakarta Sans`). As 91 gravuras WebP carregam sob demanda e ficam em cache após a primeira visualização. A versão do cache está centralizada em `sw.js`.
 
 ## Metodologia histórica
 

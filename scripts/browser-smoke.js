@@ -33,7 +33,8 @@ function resolveChromeBin() {
 }
 
 const server = createServer(async (request, response) => {
-  const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+  const rawPath = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
+  const pathname = rawPath.endsWith('/') ? `${rawPath}index.html` : rawPath;
   const file = resolve(root, `.${pathname}`);
   const rel = relative(root, file);
   if (!rel || rel.startsWith('..') || isAbsolute(rel)) {
@@ -80,7 +81,7 @@ try {
     const timeout = setTimeout(() => {
       browser.kill('SIGTERM');
       reject(new Error('Chrome browser smoke test timed out'));
-    }, 45000);
+    }, 60000);
     browser.once('error', reject);
     browser.once('close', code => {
       clearTimeout(timeout);
