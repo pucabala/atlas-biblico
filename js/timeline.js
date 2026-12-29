@@ -424,12 +424,47 @@ export class TimelineView {
     if (showWorldContext) {
       const gWorld = el('g', { id: 'tl-world-events' }, gPlot);
       const visibleWorld = WORLD_EVENTS.filter(we => we.year >= domainMin && we.year <= domainMax);
-      let lastWorldLabelX = -999;
+      const worldItems = [];
       for (const we of visibleWorld) {
         const wx = xOf(we.year);
         if (wx < this.margin.left - 8 || wx > this.margin.left + plotW + 8) continue;
         const isSel = selectedWorldEventId === we.id;
+        let anchor = 'middle';
+        let lx = wx;
+        if (wx < this.margin.left + 44) {
+          anchor = 'start';
+          lx = this.margin.left + 4;
+        } else if (wx > this.margin.left + plotW - 44) {
+          anchor = 'end';
+          lx = this.margin.left + plotW - 4;
+        }
+        const w = Math.max(46, String(we.short || '').length * 6.8 + 12);
+        const x0 = anchor === 'start' ? lx : (anchor === 'end' ? lx - w : lx - w / 2);
+        const x1 = x0 + w;
+        worldItems.push({ we, wx, isSel, anchor, lx, x0, x1 });
+      }
 
+      const labeledIds = new Set();
+      const placedLabelBoxes = [];
+      const selectedItem = worldItems.find(item => item.isSel);
+      if (selectedItem) {
+        labeledIds.add(selectedItem.we.id);
+        placedLabelBoxes.push({ x0: selectedItem.x0, x1: selectedItem.x1 });
+      }
+      for (const item of worldItems) {
+        if (item.isSel) continue;
+        const collides = placedLabelBoxes.some(box => !(item.x1 + 8 < box.x0 || item.x0 - 8 > box.x1));
+        if (!collides) {
+          labeledIds.add(item.we.id);
+          placedLabelBoxes.push({ x0: item.x0, x1: item.x1 });
+        }
+      }
+
+      const orderedItems = [
+        ...worldItems.filter(item => !item.isSel),
+        ...worldItems.filter(item => item.isSel)
+      ];
+      for (const { we, wx, isSel, anchor, lx } of orderedItems) {
         // Linha guia vertical discreta
         el('line', {
           x1: wx, y1: this.margin.top - 2, x2: wx, y2: this.margin.top + plotH,
@@ -453,17 +488,7 @@ export class TimelineView {
           'stroke-width': 1.2
         }, gW);
 
-        if (wx - lastWorldLabelX >= 68 || isSel) {
-          lastWorldLabelX = wx;
-          let anchor = 'middle';
-          let lx = wx;
-          if (wx < this.margin.left + 44) {
-            anchor = 'start';
-            lx = this.margin.left + 4;
-          } else if (wx > this.margin.left + plotW - 44) {
-            anchor = 'end';
-            lx = this.margin.left + plotW - 4;
-          }
+        if (labeledIds.has(we.id)) {
           const lbl = el('text', {
             x: lx, y: this.margin.top + 12,
             'text-anchor': anchor,
