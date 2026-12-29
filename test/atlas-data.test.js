@@ -59,9 +59,12 @@ test('Paul shipwreck events distinguish the three unlocated accounts from Malta'
   assert.ok(maltaWreck.approx);
 });
 
-test('characters have unique initials', () => {
+test('characters have unique initials and at least two events each', () => {
   const initials = CHARACTERS.map(({ initials }) => initials);
   assert.equal(new Set(initials).size, initials.length, 'character initials must be unique');
+  for (const ch of CHARACTERS) {
+    assert.ok(ch.events.length >= 2, `${ch.id} should have at least 2 events`);
+  }
 });
 
 test('world context events have unique IDs and valid metadata', () => {

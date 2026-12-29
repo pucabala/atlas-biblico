@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { stat } from 'node:fs/promises';
-import { TOURS } from '../data/characters.js';
+import { CHARACTERS, TOURS } from '../data/characters.js';
 import { WORLD_EVENTS } from '../data/geography.js';
 import {
   ILLUSTRATIONS,
@@ -13,7 +13,7 @@ import {
 
 test('every illustration points to a real compact WebP asset with complete metadata', async () => {
   const entries = Object.values(ILLUSTRATIONS);
-  assert.ok(entries.length >= 55, `expected >= 55 plates, got ${entries.length}`);
+  assert.ok(entries.length >= 70, `expected >= 70 plates, got ${entries.length}`);
   for (const ill of entries) {
     assert.ok(ill.id && ill.title && ill.artist && ill.year && ill.license, `incomplete metadata for ${ill.id}`);
     assert.ok(ill.file.endsWith('.webp'), `${ill.id} must be WebP`);
@@ -56,4 +56,18 @@ test('iconic events resolve to their dedicated engraving', () => {
   assert.equal(getIllustrationForEvent({ charId: 'paulo', title: 'Conversão na estrada de Damasco' })?.id, 'paul_conversion');
   assert.equal(getIllustrationForEvent({ charId: 'paulo', title: 'Prisão domiciliar em Roma' })?.id, 'paul_in_prison');
   assert.equal(getIllustrationForEvent({ charId: 'joao_apostolo', title: 'Exílio na Ilha de Patmos' })?.id, 'patmos_vision');
+  assert.equal(getIllustrationForEvent({ charId: 'jesus', title: 'Nascimento em Belém' })?.id, 'nativity_bethlehem');
+  assert.equal(getIllustrationForEvent({ charId: 'marta_maria_lazaro', title: 'Ressurreição de Lázaro' })?.id, 'mary_martha');
+  assert.equal(getIllustrationForEvent({ charId: 'nicodemos', title: 'Sepultamento de Jesus' })?.id, 'burial_nicodemus');
+  assert.equal(getIllustrationForEvent({ charId: 'pedro', title: 'Chamado junto ao Mar da Galileia' })?.id, 'miraculous_catch');
+  assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_via_sacra'), 1)?.id, 'ecce_homo');
+  assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_galilee_miracles'), 3)?.id, 'calming_tempest');
+  assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_galilee_miracles'), 4)?.id, 'feeding_multitude');
+});
+
+test('all 68 characters have a Gustave Doré illustration across their events', () => {
+  for (const ch of CHARACTERS) {
+    const covered = ch.events.some(ev => getIllustrationForEvent({ charId: ch.id, title: ev.title }));
+    assert.ok(covered, `character ${ch.id} has no Doré illustration`);
+  }
 });

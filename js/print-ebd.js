@@ -28,7 +28,8 @@ export function buildTourHandoutHtml({
     const sp = subplaces[step.subplace];
     const pl = placeMap[step.place];
     const locName = sp ? sp.name : (pl?.name || 'Terra Bíblica');
-    const stepIll = stepIllustrations[i] || null;
+    const rawStepIll = stepIllustrations[i] || null;
+    const stepIll = (rawStepIll && coverIll && rawStepIll.id === coverIll.id) ? null : rawStepIll;
     return `
       <li class="print-step">
         <div class="print-step-head">

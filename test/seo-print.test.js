@@ -56,10 +56,19 @@ test('print-ebd builders render escaped editorial HTML with Doré credit and QR 
     steps: [{ year: 30, place: 'jerusalem', subplace: 'cenaculo', title: '1. Ceia', text: 'Texto & contexto.' }]
   };
   const tourHtml = buildTourHandoutHtml({
-    tour,
-    coverIll: { file: './assets/illustrations/last_supper.webp', title: 'Última Ceia', artist: 'Gustave Doré', year: 1866 },
-    stepIllustrations: [],
-    subplaces: { cenaculo: { name: 'Cenáculo' } },
+    tour: {
+      ...tour,
+      steps: [
+        { year: 30, place: 'jerusalem', subplace: 'cenaculo', title: '1. Ceia', text: 'Texto & contexto.' },
+        { year: 30, place: 'jerusalem', subplace: 'golgota', title: '2. Cruz', text: 'Outro passo.' }
+      ]
+    },
+    coverIll: { id: 'last_supper', file: './assets/illustrations/last_supper.webp', title: 'Última Ceia', artist: 'Gustave Doré', year: 1866 },
+    stepIllustrations: [
+      { id: 'last_supper', file: './assets/illustrations/last_supper.webp', title: 'Última Ceia', artist: 'Gustave Doré', year: 1866 },
+      { id: 'crucifixion', file: './assets/illustrations/crucifixion.webp', title: 'Crucificação', artist: 'Gustave Doré', year: 1866 }
+    ],
+    subplaces: { cenaculo: { name: 'Cenáculo' }, golgota: { name: 'Gólgota' } },
     placeMap: { jerusalem: { name: 'Jerusalém' } },
     formatYear: (y) => `${y} d.C.`,
     qrSvg: '<svg viewBox="0 0 10 10"></svg>',
@@ -70,6 +79,8 @@ test('print-ebd builders render escaped editorial HTML with Doré credit and QR 
   assert.ok(tourHtml.includes('Gustave Doré, 1866'));
   assert.ok(tourHtml.includes('<svg viewBox="0 0 10 10"></svg>'));
   assert.ok(tourHtml.includes('Texto &amp; contexto.'));
+  assert.equal((tourHtml.match(/class="print-step-thumb"/g) || []).length, 1, 'should omit thumbnail matching coverIll');
+  assert.ok(tourHtml.includes('crucifixion.webp'), 'distinct step thumbnail must remain rendered');
 
   const evHtml = buildEventHandoutHtml({
     ev: { title: 'Sermão', year: 28, approx: true, desc: 'Bem-aventuranças', ref: 'Mateus 5–7', source: 'bible' },

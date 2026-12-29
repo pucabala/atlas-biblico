@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-29 — Bloco 4: 100% de Gravuras Doré (72 pranchas) & Polimento EBD
+
+- **72 gravuras de Gustave Doré (1866 · Domínio Público)**: adicionadas 13 novas pranchas (Nascimento em Belém, Jesus aos 12 anos no Templo, Marta e Maria em Betânia, Multiplicação dos pães, Tempestade acalmada, Pesca maravilhosa, João Batista no deserto, Ecce Homo, Sepultamento, Igreja primitiva, O fariseu e o publicano, Miqueias e Visão de Zacarias) atingindo **68/68 personagens cobertos (100%)**.
+- **Profundidade mínima garantida**: Malaquias, Zaqueu e Cornélio enriquecidos para que todos os 68 personagens tenham `>= 2` eventos cronológicos.
+- **Folha EBD mais limpa**: `js/print-ebd.js` omite miniaturas de etapas quando a gravura é idêntica à capa do roteiro.
+- `sw.js` atualizado para `2026-12-29-5`.
+
 ## 2026-12-29 — Bloco 3: SEO Estático, Folha EBD e Modularização
 
 - **SEO orgânico**: adicionados `robots.txt`, `sitemap.xml` (13 URLs canônicas), hub `roteiros/index.html` e 11 páginas estáticas dedicadas (`/roteiros/<slug>/index.html`) com Open Graph, Schema.org (`Article`, `BreadcrumbList`, `ItemList`) e links diretos para cada etapa no mapa interativo.

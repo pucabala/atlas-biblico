@@ -530,7 +530,8 @@ export const CHARACTERS = [
     corpus: ['profetas_menores'],
     bio: 'Último profeta do Antigo Testamento; exortou a comunidade pós-exílica e anunciou o mensageiro da aliança.',
     events: [
-      { year: -430, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Profecia no Segundo Templo', desc: 'Combate a apatia espiritual em Jerusalém e anuncia o “Sol da Justiça”.', ref: 'Malaquias 1–4', source: 'bible', books: ['Malaquias'] }
+      { year: -430, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Profecia no Segundo Templo', desc: 'Combate a apatia espiritual em Jerusalém e anuncia o “Sol da Justiça”.', ref: 'Malaquias 1–4', source: 'bible', books: ['Malaquias'] },
+      { year: -425, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Promessa do Mensageiro da Aliança', desc: 'Encerra o Antigo Testamento apontando para o precursor que preparará o caminho do Senhor.', ref: 'Malaquias 3:1; 4:2-5', source: 'bible' }
     ]
   },
 
@@ -891,7 +892,8 @@ export const CHARACTERS = [
     corpus: ['evangelhos'],
     bio: 'Chefe dos publicanos em Jericó cuja vida foi transformada após receber Jesus em sua casa.',
     events: [
-      { year: 30, approx: true, place: 'deserto_judeia', subplace: 'jerico', title: 'Encontro no sicômoro em Jericó', desc: 'Sobe numa árvore para ver Jesus, hospeda-o e restitui os bens com generosidade.', ref: 'Lucas 19:1-10', source: 'bible' }
+      { year: 30, approx: true, place: 'deserto_judeia', subplace: 'jerico', title: 'Encontro no sicômoro em Jericó', desc: 'Sobe numa árvore para ver Jesus em meio à multidão e é chamado pelo nome.', ref: 'Lucas 19:1-6', source: 'bible' },
+      { year: 30, approx: true, place: 'deserto_judeia', subplace: 'jerico', title: 'Restituição e salvação em sua casa', desc: 'Hospeda Jesus em Jericó, compromete-se a restituir os bens e ouve: “Hoje houve salvação nesta casa”.', ref: 'Lucas 19:7-10', source: 'bible' }
     ]
   },
   {
@@ -900,7 +902,8 @@ export const CHARACTERS = [
     corpus: ['atos'],
     bio: 'Centurião romano em Cesareia Marítima; primeiro gentio convertido com sua casa pelo ministério de Pedro.',
     events: [
-      { year: 40, approx: true, place: 'samaria_cesareia', subplace: 'cesareia', title: 'Abertura da fé aos gentios', desc: 'Recebe Pedro em Cesareia; o Espírito Santo cai sobre todos os que ouvem a palavra.', ref: 'Atos 10:1-48', source: 'bible' }
+      { year: 40, approx: true, place: 'samaria_cesareia', subplace: 'cesareia', title: 'Visão do anjo e envio a Jope', desc: 'Homem temente a Deus, recebe visão em Cesareia e envia mensageiros a Jope para chamar Pedro.', ref: 'Atos 10:1-8', source: 'bible' },
+      { year: 40, approx: true, place: 'samaria_cesareia', subplace: 'cesareia', title: 'Abertura da fé aos gentios', desc: 'Recebe Pedro em Cesareia; o Espírito Santo cai sobre todos os que ouvem a palavra.', ref: 'Atos 10:24-48', source: 'bible' }
     ]
   },
   {

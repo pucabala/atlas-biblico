@@ -1,6 +1,6 @@
 # Atlas Cronológico & Geográfico da Bíblia
 
-Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem dependências em produção) com **68 personagens** do Antigo (`36`) e Novo Testamento (`32`), incluindo os 12 Apóstolos, linha do tempo espaço-temporal, camada opcional de **Contexto Histórico Mundial**, **11 roteiros guiados**, cartografia vetorial **Natural Earth 1:10m** e **59 gravuras clássicas de Gustave Doré (1866 · Domínio Público)**.
+Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem dependências em produção) com **68 personagens** do Antigo (`36`) e Novo Testamento (`32`), incluindo os 12 Apóstolos, linha do tempo espaço-temporal, camada opcional de **Contexto Histórico Mundial**, **11 roteiros guiados**, cartografia vetorial **Natural Earth 1:10m** e **72 gravuras clássicas de Gustave Doré (1866 · Domínio Público)**.
 
 ## Estrutura modular
 
@@ -11,13 +11,13 @@ Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem depend�
 ├── package.json          # Scripts de validação e testes (sem dependências npm)
 ├── .nojekyll             # Desativa processamento Jekyll no GitHub Pages
 ├── assets/
-│   ├── illustrations/    # 59 gravuras WebP de Gustave Doré (carregamento sob demanda)
+│   ├── illustrations/    # 72 gravuras WebP de Gustave Doré (carregamento sob demanda, 68/68 personagens)
 │   └── screenshots/      # Capturas desktop/mobile para instalação PWA rica
 ├── data/
 │   ├── geography.js      # 24 polos canônicos, sublocais reais, impérios, marcos mundiais e presets
 │   ├── world-map.js      # Costas, lagos, rios, relevo e estradas antigas (Natural Earth 1:10m)
 │   ├── characters.js     # 68 personagens (36 AT + 32 NT), 22 encontros, 11 roteiros e curiosidades
-│   └── illustrations.js  # Catálogo e associação das 59 gravuras a eventos, roteiros e contexto mundial
+│   └── illustrations.js  # Catálogo e associação das 72 gravuras a eventos, roteiros e contexto mundial
 ├── js/
 │   ├── timeline.js       # Linha do tempo em SVG, escalas, faixa de impérios e hit-area 44px
 │   ├── map.js            # Mapa vetorial em pixels reais (#map-geo / #map-overlay), curvas Bézier e ResizeObserver
@@ -71,7 +71,7 @@ O teste de navegador requer o Google Chrome instalado. GitHub Actions executa as
 
 ## Offline e instalação
 
-Após a primeira visita por HTTP(S), o Service Worker instala o shell da aplicação, dados e cache dedicado para tipografia editorial (`Newsreader` e `Plus Jakarta Sans`). As 59 gravuras WebP carregam sob demanda e ficam em cache após a primeira visualização. A versão do cache está centralizada em `sw.js`.
+Após a primeira visita por HTTP(S), o Service Worker instala o shell da aplicação, dados e cache dedicado para tipografia editorial (`Newsreader` e `Plus Jakarta Sans`). As 72 gravuras WebP carregam sob demanda e ficam em cache após a primeira visualização. A versão do cache está centralizada em `sw.js`.
 
 ## Metodologia histórica
 
