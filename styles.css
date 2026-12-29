@@ -1632,6 +1632,135 @@ body.is-projection .projection-qr { display: flex; }
 .tour-choice strong { display: block; font-family: var(--font-serif); font-size: 14.5px; }
 .tour-choice span { font-size: 11.5px; color: var(--ink-muted); }
 
+/* ===== PRANCHAS EDITORIAIS & GRAVURAS (GUSTAVE DORÉ, 1866) ===== */
+.tour-choice.has-thumb {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 8px;
+}
+.tour-thumb-wrap {
+  width: 92px;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+.tour-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: sepia(0.24) contrast(1.04);
+  mix-blend-mode: multiply;
+}
+.tour-choice-body { min-width: 0; }
+
+.detail-plate {
+  width: 100%;
+  display: block;
+  margin: 0 0 11px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  background: var(--bg);
+  cursor: zoom-in;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.detail-plate:hover { border-color: var(--accent-border); box-shadow: 0 4px 12px rgba(34, 27, 20, 0.08); }
+.detail-plate-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #ebe2cf;
+}
+.detail-plate-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: sepia(0.26) contrast(1.05);
+  mix-blend-mode: multiply;
+}
+.detail-plate-cap {
+  padding: 5px 9px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+.detail-plate-cap em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--ink);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.detail-plate-cap span { flex-shrink: 0; white-space: nowrap; }
+
+.illustration-modal-box { width: min(760px, 94vw); }
+.illustration-stage {
+  background: #ebe2cf;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-height: 70dvh;
+}
+.illustration-stage img {
+  max-width: 100%;
+  max-height: 70dvh;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  filter: sepia(0.22) contrast(1.04);
+  mix-blend-mode: multiply;
+}
+.illustration-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.illustration-meta p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+:root[data-theme="dark"] .tour-thumb-wrap,
+:root[data-theme="dark"] .detail-plate-media,
+:root[data-theme="dark"] .illustration-stage {
+  background: #272019;
+}
+:root[data-theme="dark"] .tour-thumb,
+:root[data-theme="dark"] .detail-plate-media img,
+:root[data-theme="dark"] .illustration-stage img {
+  filter: sepia(0.32) brightness(0.84) contrast(1.06);
+  mix-blend-mode: normal;
+}
+
 .audit-row {
   display: flex;
   align-items: center;

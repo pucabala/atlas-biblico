@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'atlas-biblico';
-const CACHE_VERSION = '2026-12-28-13';
+const CACHE_VERSION = '2026-12-29-1';
 const CACHE_NAME = `${CACHE_PREFIX}-${CACHE_VERSION}`;
 
 const APP_SHELL = [
@@ -14,6 +14,7 @@ const APP_SHELL = [
   './og-cover.png',
   './data/characters.js',
   './data/geography.js',
+  './data/illustrations.js',
   './data/world-map.js',
   './js/app.js',
   './js/atlas-audit.js',

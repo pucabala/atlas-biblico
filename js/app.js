@@ -29,6 +29,9 @@ import { createProgressStore } from './progress.js';
 import { compareCharacters } from './compare.js';
 import { renderQrSvg } from './qr-svg.js';
 import { iconSvg } from './icons.js';
+import {
+  getIllustrationForEvent, getIllustrationForTour, getIllustrationForTourStep
+} from '../data/illustrations.js';
 
 const BADGE_ICON_MAP = {
   first_step: 'compass',
@@ -75,6 +78,38 @@ let bibleVersionId = (() => {
 let cardFormat = 'square';
 let currentCardPayload = null;
 let projectionQrHidden = false;
+
+function renderIllustrationPlate(ill, contextLabel = '') {
+  if (!ill) return '';
+  const alt = escapeHtml(ill.title || contextLabel);
+  return `
+    <button type="button" class="detail-plate" data-open-ill="${escapeHtml(ill.id)}" title="Clique para ampliar a gravura">
+      <div class="detail-plate-media">
+        <img src="${escapeHtml(ill.file)}" alt="${alt}" loading="lazy" decoding="async" style="object-position:center ${escapeHtml(ill.focalY || '30%')}" />
+      </div>
+      <div class="detail-plate-cap">
+        <em>${escapeHtml(ill.title)}</em>
+        <span>${escapeHtml(ill.artist)}, ${ill.year}</span>
+      </div>
+    </button>
+  `;
+}
+
+function openIllustrationLightbox(ill, contextLabel = '', returnFocus = document.activeElement) {
+  if (!ill) return;
+  const img = $('illustration-modal-img');
+  if (img) {
+    img.src = ill.file;
+    img.alt = ill.title || contextLabel;
+  }
+  const titleEl = $('illustration-modal-title');
+  if (titleEl) titleEl.textContent = contextLabel || ill.title;
+  const capEl = $('illustration-modal-caption');
+  if (capEl) capEl.textContent = ill.title;
+  const creditEl = $('illustration-modal-credit');
+  if (creditEl) creditEl.textContent = `${ill.artist} (${ill.year}) · ${ill.license}`;
+  showOverlay('illustration-modal', '#btn-close-illustration', returnFocus);
+}
 
 function getPreferredTheme() {
   try {
@@ -519,7 +554,9 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
         const step = tour.steps[stepIdx];
         const stepSp = SUBPLACES[step.subplace];
         const stepPlace = PLACE_MAP[step.place];
+        const stepIll = getIllustrationForTourStep(tour, stepIdx);
         body.innerHTML = `
+          ${renderIllustrationPlate(stepIll, step.title)}
           <div class="detail-card-head">
             <span class="world-card-badge">${escapeHtml(tour.tag || 'Roteiro')}</span>
             <span class="detail-year-pill">${formatYear(step.year)}</span>
@@ -533,6 +570,11 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
             <div class="meta-row"><span>Império vigente</span><strong>${escapeHtml(getEmpireForYear(step.year))}</strong></div>
           </div>
         `;
+        if (stepIll) {
+          body.querySelector('[data-open-ill]')?.addEventListener('click', (e) => {
+            openIllustrationLightbox(stepIll, step.title, e.currentTarget);
+          });
+        }
         return;
       }
       const sample = visibleEvents.slice(0, 6);
@@ -617,7 +659,9 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
       }
     }
 
+    const evIll = getIllustrationForEvent(ev);
     body.innerHTML = `
+      ${renderIllustrationPlate(evIll, ev.title)}
       <div class="detail-card-head">
         <span class="color-dot" style="background:${ch.color}"></span>
         <span class="detail-char">${escapeHtml(ch.name)}</span>
@@ -658,6 +702,11 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
       <p class="list-item-sub" style="margin:0;">${escapeHtml(ch.bio)}</p>
     `;
 
+    if (evIll) {
+      body.querySelector('[data-open-ill]')?.addEventListener('click', (e) => {
+        openIllustrationLightbox(evIll, ev.title, e.currentTarget);
+      });
+    }
     $('btn-open-card')?.addEventListener('click', () => openCardModal(ev, distanceSummary));
     $('btn-toggle-spotlight')?.addEventListener('click', () => {
       state.spotlightCharId = state.spotlightCharId === ch.id ? null : ch.id;
@@ -2021,19 +2070,32 @@ function bindEvents() {
   // Roteiros Guiados
   $('btn-tours').addEventListener('click', () => {
     const list = $('tours-list');
-    list.innerHTML = TOURS.map(t => `
-      <button type="button" class="tour-choice" data-tour-id="${t.id}">
-        <span class="tour-tag">${escapeHtml(t.tag || 'Roteiro')}</span>
-        <strong>${escapeHtml(t.title)}</strong>
-        <span>${escapeHtml(t.subtitle)}</span>
-      </button>
-    `).join('');
+    list.innerHTML = TOURS.map(t => {
+      const ill = getIllustrationForTour(t.id);
+      const thumbHtml = ill
+        ? `<div class="tour-thumb-wrap"><img class="tour-thumb" src="${escapeHtml(ill.file)}" alt="" loading="lazy" decoding="async" style="object-position:center ${escapeHtml(ill.focalY || '30%')}" /></div>`
+        : '';
+      return `
+        <button type="button" class="tour-choice ${ill ? 'has-thumb' : ''}" data-tour-id="${t.id}">
+          ${thumbHtml}
+          <div class="tour-choice-body">
+            <span class="tour-tag">${escapeHtml(t.tag || 'Roteiro')}</span>
+            <strong>${escapeHtml(t.title)}</strong>
+            <span>${escapeHtml(t.subtitle)}</span>
+          </div>
+        </button>
+      `;
+    }).join('');
     list.querySelectorAll('[data-tour-id]').forEach(btn => {
       btn.addEventListener('click', () => startTour(btn.dataset.tourId));
     });
     showOverlay('tours-modal', '.tour-choice', $('btn-tours'));
   });
   $('btn-close-tours').addEventListener('click', () => hideOverlay('tours-modal'));
+  $('btn-close-illustration')?.addEventListener('click', () => hideOverlay('illustration-modal'));
+  $('illustration-modal')?.addEventListener('click', (e) => {
+    if (e.target === $('illustration-modal')) hideOverlay('illustration-modal');
+  });
   $('tour-prev').addEventListener('click', () => applyTourStep((state.activeTour?.stepIdx || 0) - 1));
   $('tour-next').addEventListener('click', () => {
     if (!state.activeTour) return;
@@ -2131,6 +2193,7 @@ function bindEvents() {
   // Atalhos de teclado (← →, Espaço, /, Esc em camadas)
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (!$('illustration-modal').hidden) { hideOverlay('illustration-modal'); return; }
       if (!$('compare-modal').hidden) { hideOverlay('compare-modal'); return; }
       if (!$('quiz-modal').hidden) { hideOverlay('quiz-modal'); return; }
       if (!$('card-modal').hidden) { hideOverlay('card-modal'); return; }

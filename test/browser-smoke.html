@@ -567,6 +567,31 @@
         'Mapa exibe relevo físico, estradas antigas, barra de escala em km e regiões históricas'
       );
 
+      // 17) Galeria Editorial de Gravuras Gustave Doré (Roteiros + Painel + Lightbox)
+      sdDoc.querySelector('#btn-tours').click();
+      await waitMs(350);
+      const tourThumbs = Array.from(sdDoc.querySelectorAll('#tours-list .tour-thumb'));
+      check(tourThumbs.length === 10 && tourThumbs.every(img => img.complete && img.naturalWidth > 0), 'Capas de gravura Doré carregaram nos 10 roteiros');
+      sdDoc.querySelector('#btn-close-tours').click();
+
+      sdDoc.querySelector('#btn-filters').click();
+      const sdOmni = sdDoc.querySelector('#omnibox-input');
+      sdOmni.value = 'Santa Ceia';
+      sdOmni.dispatchEvent(new splitDesktop.contentWindow.Event('input', { bubbles: true }));
+      const sdCeia = Array.from(sdDoc.querySelectorAll('[data-omni-ev]')).find(b => b.textContent.includes('Santa Ceia'));
+      sdCeia?.click();
+      await waitMs(300);
+      const plateImg = sdDoc.querySelector('#panel-body .detail-plate img');
+      check(
+        Boolean(plateImg && plateImg.complete && plateImg.naturalWidth > 0) &&
+        sdDoc.querySelector('#panel-body .detail-plate-cap').textContent.includes('Gustave Doré'),
+        'Prancha editorial de Gustave Doré carregou no painel da Santa Ceia'
+      );
+      sdDoc.querySelector('#panel-body .detail-plate').click();
+      check(!sdDoc.querySelector('#illustration-modal').hidden && sdDoc.querySelector('#illustration-modal-img').getAttribute('src')?.endsWith('.webp'), 'Lightbox abriu a gravura ampliada');
+      sdDoc.defaultView.dispatchEvent(new splitDesktop.contentWindow.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      check(sdDoc.querySelector('#illustration-modal').hidden, 'Escape fecha o lightbox de gravura');
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }
