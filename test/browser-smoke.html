@@ -810,6 +810,40 @@
         'Viajar de Jerusalém (Paixão) para Babilônia recua zoom exagerado para contexto legível'
       );
 
+      // 21d) Cobertura estendida do mapa: em câmera Panorâmico (mesmo após zoom-out), continentes cobrem bordas superior e inferior sem faixas azuis
+      const panFrame = document.createElement('iframe');
+      panFrame.style.width = '720px';
+      panFrame.style.height = '880px';
+      panFrame.src = '../index.html#t=all&v=map&camera=panoramic';
+      document.body.appendChild(panFrame);
+      await loadFrame(panFrame);
+      await waitMs(350);
+      const panDoc = panFrame.contentDocument;
+      const panZoomOut = panDoc.querySelector('#map-zoom-out');
+      check(Boolean(panZoomOut), 'Botão #map-zoom-out existe para testar zoom-out máximo');
+      for (let i = 0; i < 8; i += 1) {
+        panZoomOut?.click();
+        await waitMs(280);
+      }
+      await waitMs(350);
+      const panSvgRect = panDoc.querySelector('#map-svg').getBoundingClientRect();
+      const panLandRect = panDoc.querySelector('#map-geo .map-land').getBoundingClientRect();
+      const panLandBox = panDoc.querySelector('#map-geo .map-land').getBBox();
+      const panGeoTf = panDoc.querySelector('#map-geo').getAttribute('transform') || '';
+      const panMatch = /translate\(([-\d.]+),\s*([-\d.]+)\)\s*scale\(([-\d.]+)\)/.exec(panGeoTf);
+      const panTx = panMatch ? Number(panMatch[1]) : 0;
+      const panTy = panMatch ? Number(panMatch[2]) : 0;
+      const panK = panMatch ? Number(panMatch[3]) : 1;
+      const topY = panLandBox.y * panK + panTy;
+      const botY = (panLandBox.y + panLandBox.height) * panK + panTy;
+      const leftX = panLandBox.x * panK + panTx;
+      const rightX = (panLandBox.x + panLandBox.width) * panK + panTx;
+      check(
+        topY <= 2 && botY >= panSvgRect.height - 2 && leftX <= 2 && rightX >= panSvgRect.width - 2 &&
+        panLandRect.top <= panSvgRect.top + 2 && panLandRect.bottom >= panSvgRect.bottom - 2,
+        `Cobertura estendida do mapa em Panorâmico (retrato 720×880, zoom-out k=${panK.toFixed(2)}) preenche todas as bordas sem faixas azuis`
+      );
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }

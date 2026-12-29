@@ -63,6 +63,14 @@ export function lonLatToWorld(lng, lat) {
   return [wx, wy];
 }
 
+// Limites estendidos do mapa real (correspondem ao BBOX de data/world-map.js)
+const EXT_MIN_LNG = -24;
+const EXT_MAX_LNG = 82;
+const EXT_MIN_LAT = -18;
+const EXT_MAX_LAT = 72;
+const [EXT_X0, EXT_Y0] = lonLatToWorld(EXT_MIN_LNG, EXT_MAX_LAT);
+const [EXT_X1, EXT_Y1] = lonLatToWorld(EXT_MAX_LNG, EXT_MIN_LAT);
+
 // Curva Bézier quadrática (Q) calculada em pixels de tela com leque anti-sobreposição
 export function buildCurvedPath(x1, y1, x2, y2, curveSign = 1, slotIndex = 0) {
   const dx = x2 - x1;
@@ -135,8 +143,8 @@ export class AtlasMapView {
     const shadow = el('filter', { id: 'marker-shadow', x: '-40%', y: '-40%', width: '180%', height: '180%' }, defs);
     el('feDropShadow', { dx: '0', dy: '1.4', stdDeviation: '1.6', 'flood-color': '#120d08', 'flood-opacity': '0.24' }, shadow);
 
-    const terrainBlur = el('filter', { id: 'terrain-blur', x: '-15%', y: '-15%', width: '130%', height: '130%' }, defs);
-    el('feGaussianBlur', { stdDeviation: '2.6' }, terrainBlur);
+    const terrainBlur = el('filter', { id: 'terrain-blur', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
+    el('feGaussianBlur', { stdDeviation: '6.0' }, terrainBlur);
 
     el('rect', { x: 0, y: 0, width: '100%', height: '100%', fill: 'url(#atlas-sea-grad)' }, this.svg);
 
@@ -184,16 +192,16 @@ export class AtlasMapView {
     const landClip = el('clipPath', { id: 'map-land-clip' }, geoDefs);
     el('path', { d: landPathD, 'clip-rule': 'evenodd' }, landClip);
 
-    // Grade geográfica sutil (5°)
+    // Grade geográfica sutil (5°) cobrindo todo o recorte estendido
     const gGrid = el('g', { class: 'map-grid' }, g);
-    for (let lng = -5; lng <= 60; lng += 5) {
-      const [x1, y1] = lonLatToWorld(lng, 14);
-      const [x2, y2] = lonLatToWorld(lng, 52);
+    for (let lng = -20; lng <= 80; lng += 5) {
+      const [x1, y1] = lonLatToWorld(lng, EXT_MIN_LAT);
+      const [x2, y2] = lonLatToWorld(lng, EXT_MAX_LAT);
       el('line', { x1, y1, x2, y2, stroke: 'var(--map-grid)', 'stroke-width': 0.6, 'stroke-opacity': 0.24, 'vector-effect': 'non-scaling-stroke' }, gGrid);
     }
-    for (let lat = 15; lat <= 50; lat += 5) {
-      const [x1, y1] = lonLatToWorld(-6, lat);
-      const [x2, y2] = lonLatToWorld(62, lat);
+    for (let lat = -15; lat <= 70; lat += 5) {
+      const [x1, y1] = lonLatToWorld(EXT_MIN_LNG, lat);
+      const [x2, y2] = lonLatToWorld(EXT_MAX_LNG, lat);
       el('line', { x1, y1, x2, y2, stroke: 'var(--map-grid)', 'stroke-width': 0.6, 'stroke-opacity': 0.24, 'vector-effect': 'non-scaling-stroke' }, gGrid);
     }
 
@@ -288,17 +296,22 @@ export class AtlasMapView {
     return { width: Math.max(260, rect.width || 640), height: Math.max(220, rect.height || 360) };
   }
 
+  _minZoom(width, height) {
+    const coverK = Math.max(width / (EXT_X1 - EXT_X0), height / (EXT_Y1 - EXT_Y0));
+    const fitK = Math.min((width * 0.88) / WORLD_W, (height * 0.88) / WORLD_H);
+    return Math.max(coverK, Math.min(0.55, fitK), 0.24);
+  }
+
   _clampTransform() {
     const { width, height } = this._viewport();
-    const fitK = Math.min((width * 0.88) / WORLD_W, (height * 0.88) / WORLD_H);
-    const minK = Math.max(0.22, Math.min(0.55, fitK));
+    const minK = this._minZoom(width, height);
     this.k = Math.max(minK, Math.min(MAX_MAP_ZOOM, this.k));
-    const mapW = WORLD_W * this.k;
-    const mapH = WORLD_H * this.k;
-    const padX = Math.max(80, width * 0.25);
-    const padY = Math.max(80, height * 0.25);
-    this.tx = Math.min(padX, Math.max(width - mapW - padX, this.tx));
-    this.ty = Math.min(padY, Math.max(height - mapH - padY, this.ty));
+    const minTx = width - EXT_X1 * this.k;
+    const maxTx = -EXT_X0 * this.k;
+    const minTy = height - EXT_Y1 * this.k;
+    const maxTy = -EXT_Y0 * this.k;
+    this.tx = minTx <= maxTx ? Math.min(maxTx, Math.max(minTx, this.tx)) : (minTx + maxTx) / 2;
+    this.ty = minTy <= maxTy ? Math.min(maxTy, Math.max(minTy, this.ty)) : (minTy + maxTy) / 2;
   }
 
   _applyTransformAndRedraw() {
@@ -483,8 +496,7 @@ export class AtlasMapView {
     this.hasUserInteracted = true;
     const { width, height } = this._viewport();
     const cx = width / 2, cy = height / 2;
-    const fitK = Math.min((width * 0.88) / WORLD_W, (height * 0.88) / WORLD_H);
-    const minK = Math.max(0.22, Math.min(0.55, fitK));
+    const minK = this._minZoom(width, height);
     const newK = Math.max(minK, Math.min(MAX_MAP_ZOOM, this.k * factor));
     const wx = (cx - this.tx) / this.k;
     const wy = (cy - this.ty) / this.k;
@@ -504,8 +516,7 @@ export class AtlasMapView {
       const my = e.clientY - rect.top;
       const factor = e.deltaY < 0 ? 1.2 : 0.84;
       const { width, height } = this._viewport();
-      const fitK = Math.min((width * 0.88) / WORLD_W, (height * 0.88) / WORLD_H);
-      const minK = Math.max(0.22, Math.min(0.55, fitK));
+      const minK = this._minZoom(width, height);
       const newK = Math.max(minK, Math.min(MAX_MAP_ZOOM, this.k * factor));
       const wx = (mx - this.tx) / this.k;
       const wy = (my - this.ty) / this.k;
@@ -555,8 +566,7 @@ export class AtlasMapView {
         const midY = (pts[0].y + pts[1].y) / 2 - rect.top;
         const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
         const { width, height } = this._viewport();
-        const fitK = Math.min((width * 0.88) / WORLD_W, (height * 0.88) / WORLD_H);
-        const minK = Math.max(0.22, Math.min(0.55, fitK));
+        const minK = this._minZoom(width, height);
         const newK = Math.max(minK, Math.min(MAX_MAP_ZOOM, this.pinchStart.k * (dist / this.pinchStart.dist)));
         this.k = newK;
         this.tx = midX - this.pinchStart.wx * newK;
@@ -1030,21 +1040,21 @@ export class AtlasMapView {
 
     // 5) Instrumentos cartográficos: coordenadas de borda, barra de escala dinâmica (km) e rosa dos ventos
     const gCoords = el('g', { class: 'map-coord-labels', 'pointer-events': 'none' }, g);
-    for (let lat = 15; lat <= 50; lat += 5) {
+    for (let lat = -15; lat <= 70; lat += 5) {
       const [, sy] = this.lonLatToScreen(WORLD_MIN_LNG, lat);
       if (sy < 68 || sy > height - 48) continue;
       const cLbl = el('text', { x: 8, y: sy - 3, class: 'map-coord-label' }, gCoords);
-      cLbl.textContent = `${lat}°N`;
+      cLbl.textContent = lat === 0 ? '0°' : `${Math.abs(lat)}°${lat > 0 ? 'N' : 'S'}`;
     }
-    for (let lng = 10; lng <= 55; lng += 5) {
+    for (let lng = -20; lng <= 80; lng += 5) {
       const [sx] = this.lonLatToScreen(lng, WORLD_MIN_LAT);
       if (sx < 140 || sx > width - 160) continue;
       const cLbl = el('text', { x: sx + 3, y: height - 8, class: 'map-coord-label' }, gCoords);
-      cLbl.textContent = `${lng}°E`;
+      cLbl.textContent = lng === 0 ? '0°' : `${Math.abs(lng)}°${lng > 0 ? 'E' : 'W'}`;
     }
 
     // Barra de escala dinâmica em km na latitude central visível
-    const centerLat = Math.max(15, Math.min(50, WORLD_MAX_LAT - ((height / 2 - this.ty) / this.k) * ((WORLD_MAX_LAT - WORLD_MIN_LAT) / WORLD_H)));
+    const centerLat = Math.max(-15, Math.min(68, WORLD_MAX_LAT - ((height / 2 - this.ty) / this.k) * ((WORLD_MAX_LAT - WORLD_MIN_LAT) / WORLD_H)));
     const kmPerWorldUnit = (111.32 * Math.cos((centerLat * Math.PI) / 180) * (WORLD_MAX_LNG - WORLD_MIN_LNG)) / WORLD_W;
     const kmPerPx = kmPerWorldUnit / this.k;
     const targetKm = kmPerPx * 92;
