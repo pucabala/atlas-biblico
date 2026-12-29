@@ -120,6 +120,15 @@ test('all 13 static SEO tour pages and hub exist with OG, canonical and JSON-LD'
   }
 });
 
+test('index exposes visible footer links to the 3 static SEO hubs', async () => {
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const match = html.match(/<nav class="panel-seo-footer"[\s\S]*?<\/nav>/);
+  assert.ok(match, 'index.html must include visible .panel-seo-footer nav');
+  assert.ok(match[0].includes('href="./roteiros/"'), 'footer must link to ./roteiros/');
+  assert.ok(match[0].includes('href="./lugares/"'), 'footer must link to ./lugares/');
+  assert.ok(match[0].includes('href="./personagens/"'), 'footer must link to ./personagens/');
+});
+
 test('print-ebd builders render escaped editorial HTML with Doré credit and QR SVG', () => {
   const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   const tour = {

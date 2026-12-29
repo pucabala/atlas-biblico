@@ -962,6 +962,25 @@
         'Página estática SEO de Paulo carrega gravura Doré, >= 10 marcos e link direto para o mapa'
       );
 
+      // 25) Micro-rodapé SEO visível no painel lateral + link contextual Ficha do personagem
+      const seoFooter = sdDoc.querySelector('#detail-panel .panel-seo-footer');
+      const seoFooterRect = seoFooter?.getBoundingClientRect();
+      const footerHrefs = seoFooter ? Array.from(seoFooter.querySelectorAll('a')).map(a => a.getAttribute('href')) : [];
+      sdDoc.querySelector('#btn-filters').click();
+      sdOmni.value = 'Fornalha Ardente';
+      sdOmni.dispatchEvent(new splitDesktop.contentWindow.Event('input', { bubbles: true }));
+      Array.from(sdDoc.querySelectorAll('[data-omni-ev]')).find(b => b.textContent.includes('Fornalha'))?.click();
+      await waitMs(200);
+      const fichaLink = sdDoc.querySelector('#panel-body a[href^="./personagens/"]');
+      check(
+        Boolean(seoFooter && seoFooterRect && seoFooterRect.height > 0) &&
+        footerHrefs.includes('./roteiros/') &&
+        footerHrefs.includes('./lugares/') &&
+        footerHrefs.includes('./personagens/') &&
+        Boolean(fichaLink && /Ficha de /.test(fichaLink.textContent || '')),
+        'Micro-rodapé EBD visível com os 3 hubs e link contextual Ficha do personagem ativo'
+      );
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }

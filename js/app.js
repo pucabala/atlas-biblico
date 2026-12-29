@@ -716,6 +716,7 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
     }
 
     const evIll = getIllustrationForEvent(ev);
+    const charSlug = ch.id.replace(/_/g, '-');
     body.innerHTML = `
       ${renderIllustrationPlate(evIll, ev.title)}
       <div class="detail-card-head">
@@ -742,6 +743,7 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
           ${state.spotlightCharId === ch.id ? 'Remover foco de ' + escapeHtml(ch.short) : 'Destacar só ' + escapeHtml(ch.short)}
         </button>
         <button type="button" class="btn btn-xs" id="btn-filter-this-place">Filtrar ${escapeHtml(place.name)}</button>
+        <a class="btn btn-xs" href="./personagens/${escapeHtml(charSlug)}/" target="_blank" rel="noopener" title="Abrir página completa e imprimível de ${escapeHtml(ch.name)}">Ficha de ${escapeHtml(ch.short)} ↗</a>
       </div>
       ${uniqueCo.length ? `
         <div class="section-mini-title">Também em ${escapeHtml((sp ? sp.name : place.name).split(' (')[0])} nesta época</div>
