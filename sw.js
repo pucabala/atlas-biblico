@@ -1,6 +1,7 @@
 const CACHE_PREFIX = 'atlas-biblico';
-const CACHE_VERSION = '2026-12-29-2';
+const CACHE_VERSION = '2026-12-29-3';
 const CACHE_NAME = `${CACHE_PREFIX}-${CACHE_VERSION}`;
+const FONTS_CACHE = 'atlas-biblico-fonts-v1';
 
 const APP_SHELL = [
   './',
@@ -61,6 +62,24 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const requestUrl = new URL(event.request.url);
+
+  // Cache dedicado stale-while-revalidate para tipografia Google Fonts (offline editorial)
+  if (requestUrl.origin === 'https://fonts.googleapis.com' || requestUrl.origin === 'https://fonts.gstatic.com') {
+    event.respondWith(
+      caches.open(FONTS_CACHE).then(async (cache) => {
+        const cached = await cache.match(event.request);
+        const networkPromise = fetch(event.request).then((response) => {
+          if (response.ok || response.type === 'opaque') {
+            cache.put(event.request, response.clone());
+          }
+          return response;
+        }).catch(() => cached);
+        return cached || networkPromise;
+      })
+    );
+    return;
+  }
+
   if (requestUrl.origin !== self.location.origin) return;
 
   if (event.request.mode === 'navigate') {

@@ -7,7 +7,8 @@ import {
   CHARACTERS, CHAR_MAP, ROLES, CORPUS_LIST, ENCOUNTERS, TOURS, DID_YOU_KNOW
 } from '../data/characters.js';
 import { TimelineView, formatYear } from './timeline.js';
-import { AtlasMapView, haversineKm } from './map.js';
+import { AtlasMapView, haversineKm, lonLatToWorld } from './map.js';
+import { WORLD_LAND, WORLD_LAKES } from '../data/world-map.js';
 import { deserializeSceneHash, serializeSceneHash } from './scene-url.js';
 import { createAtlasState } from './atlas-state.js';
 import { ALL_EVENTS, CO_PRESENCE, getFilteredData, getStepperList, testamentChars } from './atlas-selectors.js';
@@ -77,6 +78,7 @@ let bibleVersionId = (() => {
   }
 })();
 let cardFormat = 'square';
+let cardIncludeIll = true;
 let currentCardPayload = null;
 let projectionQrHidden = false;
 
@@ -1546,6 +1548,7 @@ async function renderCurrentCardPreview() {
     canvas,
     format: cardFormat,
     ...currentCardPayload,
+    includeIllustration: cardIncludeIll,
     svgEl,
     theme: activeTheme,
     siteUrl: window.location.href
@@ -1558,6 +1561,7 @@ function openCardModal(ev, distanceText = '') {
     const ch = CHAR_MAP[ev.charId];
     const sp = SUBPLACES[ev.subplace];
     const pl = PLACE_MAP[ev.place];
+    const ill = getIllustrationForEvent(ev);
     currentCardPayload = {
       title: ev.title,
       charName: ch ? ch.name : ev.charName,
@@ -1567,11 +1571,16 @@ function openCardModal(ev, distanceText = '') {
       desc: ev.desc,
       ref: ev.ref,
       distanceText,
+      illustrationUrl: ill?.file || '',
+      illustrationTitle: ill?.title || '',
+      illustrationCredit: ill ? `${ill.artist}, ${ill.year}` : '',
+      illustrationFocalY: ill?.focalY || '30%',
       accentColor: ch ? ch.color : '#9a3412'
     };
   } else if (state.activeTour) {
     const step = state.activeTour.tour.steps[state.activeTour.stepIdx];
     const sp = SUBPLACES[step.subplace];
+    const ill = getIllustrationForTourStep(state.activeTour.tour, state.activeTour.stepIdx);
     currentCardPayload = {
       title: step.title,
       charName: state.activeTour.tour.title,
@@ -1581,21 +1590,34 @@ function openCardModal(ev, distanceText = '') {
       desc: step.text,
       ref: '',
       distanceText: '',
+      illustrationUrl: ill?.file || '',
+      illustrationTitle: ill?.title || '',
+      illustrationCredit: ill ? `${ill.artist}, ${ill.year}` : '',
+      illustrationFocalY: ill?.focalY || '30%',
       accentColor: '#9a3412'
     };
   } else {
+    const worldEv = state.selectedWorldEventId ? WORLD_EVENTS.find(w => w.id === state.selectedWorldEventId) : null;
+    const ill = worldEv ? getIllustrationForWorldEvent(worldEv.id) : null;
     currentCardPayload = {
-      title: 'Atlas Cronológico & Geográfico da Bíblia',
-      charName: '68 personagens · 11 roteiros',
-      yearLabel: formatYear(state.currentYear),
-      empire: getEmpireForYear(state.currentYear),
-      placeName: CAMERAS[state.activeCamera]?.label || 'Mapa Bíblico',
-      desc: 'Explore a história bíblica sincronizando linha do tempo e mapa em tempo real.',
+      title: worldEv ? worldEv.title : 'Atlas Cronológico & Geográfico da Bíblia',
+      charName: worldEv ? 'Contexto Histórico Mundial' : '68 personagens · 11 roteiros',
+      yearLabel: worldEv ? `${worldEv.approx ? 'c. ' : ''}${formatYear(worldEv.year)}` : formatYear(state.currentYear),
+      empire: getEmpireForYear(worldEv ? worldEv.year : state.currentYear),
+      placeName: worldEv ? worldEv.region : (CAMERAS[state.activeCamera]?.label || 'Mapa Bíblico'),
+      desc: worldEv ? worldEv.desc : 'Explore a história bíblica sincronizando linha do tempo e mapa em tempo real.',
       ref: '',
       distanceText: '',
+      illustrationUrl: ill?.file || '',
+      illustrationTitle: ill?.title || '',
+      illustrationCredit: ill ? `${ill.artist}, ${ill.year}` : '',
+      illustrationFocalY: ill?.focalY || '30%',
       accentColor: '#9a3412'
     };
   }
+  const illSeg = $('card-ill-seg');
+  if (illSeg) illSeg.hidden = !currentCardPayload.illustrationUrl;
+  syncSegmented('card-ill-seg', cardIncludeIll ? 'both' : 'map');
   syncSegmented('card-format-seg', cardFormat);
   showOverlay('card-modal', '#btn-close-card', $('btn-open-card') || $('btn-share'));
   renderCurrentCardPreview();
@@ -1623,6 +1645,64 @@ function openQuizModal(forcePractice = false) {
   showOverlay('quiz-modal', '#quiz-body button', $('btn-quiz'));
 }
 
+function renderQuizMiniMapSvg(mapChoices) {
+  if (!Array.isArray(mapChoices) || !mapChoices.length) return '';
+  const pts = mapChoices.map(c => {
+    const [wx, wy] = lonLatToWorld(c.lng, c.lat);
+    return { ...c, wx, wy };
+  });
+  let minX = Math.min(...pts.map(p => p.wx));
+  let maxX = Math.max(...pts.map(p => p.wx));
+  let minY = Math.min(...pts.map(p => p.wy));
+  let maxY = Math.max(...pts.map(p => p.wy));
+  const spanX = Math.max(90, maxX - minX);
+  const spanY = Math.max(55, maxY - minY);
+  const padX = Math.max(42, spanX * 0.28);
+  const padY = Math.max(36, spanY * 0.36);
+  minX -= padX; maxX += padX; minY -= padY; maxY += padY;
+  const vbW = maxX - minX;
+  const vbH = maxY - minY;
+  const pinR = Math.max(4.8, Math.min(13.5, Math.max(vbW / 2.1, vbH) * 0.044));
+  const fontSize = (pinR * 1.05).toFixed(1);
+  const labelSize = (pinR * 0.9).toFixed(1);
+
+  const flatToD = (ring) => {
+    if (!ring || ring.length < 6) return '';
+    let d = '';
+    for (let i = 0; i < ring.length; i += 2) {
+      const [x, y] = lonLatToWorld(ring[i], ring[i + 1]);
+      d += `${i === 0 ? 'M' : 'L'}${x.toFixed(1)} ${y.toFixed(1)}`;
+    }
+    return d + 'Z';
+  };
+
+  let landD = '';
+  for (const poly of WORLD_LAND) {
+    for (const ring of poly) landD += flatToD(ring);
+  }
+  const lakesD = WORLD_LAKES.map(l => `<path d="${flatToD(l.ring)}" fill="var(--map-lake)" stroke="var(--map-river)" stroke-width="0.6" vector-effect="non-scaling-stroke"/>`).join('');
+  const pins = pts.map(p => `
+    <g class="quiz-map-pin" data-quiz-pin="${p.idx}" role="button" tabindex="0" aria-label="Opção ${p.letter}">
+      <circle class="quiz-map-pin-halo" cx="${p.wx.toFixed(1)}" cy="${p.wy.toFixed(1)}" r="${(pinR * 1.55).toFixed(1)}"/>
+      <circle class="quiz-map-pin-dot" cx="${p.wx.toFixed(1)}" cy="${p.wy.toFixed(1)}" r="${pinR.toFixed(1)}"/>
+      <text x="${p.wx.toFixed(1)}" y="${(p.wy + pinR * 0.36).toFixed(1)}" text-anchor="middle" font-size="${fontSize}" class="quiz-map-pin-letter">${p.letter}</text>
+      <text x="${p.wx.toFixed(1)}" y="${(p.wy - pinR * 1.38).toFixed(1)}" text-anchor="middle" font-size="${labelSize}" class="quiz-map-pin-name" hidden>${escapeHtml(p.label)}</text>
+    </g>
+  `).join('');
+
+  return `
+    <div class="quiz-map-wrap">
+      <svg class="quiz-map-svg" viewBox="${minX.toFixed(1)} ${minY.toFixed(1)} ${vbW.toFixed(1)} ${vbH.toFixed(1)}" preserveAspectRatio="xMidYMid meet" aria-label="Mini-mapa interativo com quatro locais candidatos">
+        <rect x="${(minX - vbW * 2).toFixed(1)}" y="${(minY - vbH * 2).toFixed(1)}" width="${(vbW * 5).toFixed(1)}" height="${(vbH * 5).toFixed(1)}" fill="var(--map-sea-1)"/>
+        <path d="${landD}" fill="var(--map-land)" fill-rule="evenodd" stroke="var(--map-land-stroke)" stroke-width="0.9" vector-effect="non-scaling-stroke"/>
+        ${lakesD}
+        ${pins}
+      </svg>
+      <span class="quiz-map-hint">Toque em um pino no mapa (A–D) ou escolha abaixo</span>
+    </div>
+  `;
+}
+
 function renderQuizQuestion() {
   if (!quizSession) return;
   const body = $('quiz-body');
@@ -1638,6 +1718,8 @@ function renderQuizQuestion() {
     if (i < quizSession.results.length) return quizSession.results[i] ? '🟩' : '🟥';
     return i === quizSession.idx ? '🟨' : '⬜';
   }).join('');
+  const hasMap = Array.isArray(q.mapChoices) && q.mapChoices.length > 0;
+  const letters = ['A', 'B', 'C', 'D'];
 
   body.innerHTML = `
     <div class="quiz-progress">
@@ -1646,9 +1728,10 @@ function renderQuizQuestion() {
       <strong>${quizSession.idx + 1} / ${quizSession.questions.length}</strong>
     </div>
     <p class="quiz-prompt">${escapeHtml(q.prompt)}</p>
-    <div class="quiz-options">
+    ${hasMap ? renderQuizMiniMapSvg(q.mapChoices) : ''}
+    <div class="quiz-options ${hasMap ? 'quiz-options-grid' : ''}">
       ${q.options.map((opt, i) => `
-        <button type="button" class="quiz-opt" data-quiz-opt="${i}">${escapeHtml(opt)}</button>
+        <button type="button" class="quiz-opt" data-quiz-opt="${i}">${hasMap ? `<span class="quiz-opt-letter">${letters[i]}</span>` : ''}${escapeHtml(opt)}</button>
       `).join('')}
     </div>
     <div class="quiz-feedback" id="quiz-feedback" hidden></div>
@@ -1656,6 +1739,15 @@ function renderQuizQuestion() {
 
   body.querySelectorAll('[data-quiz-opt]').forEach(btn => {
     btn.addEventListener('click', () => handleQuizAnswer(Number(btn.dataset.quizOpt)));
+  });
+  body.querySelectorAll('[data-quiz-pin]').forEach(pin => {
+    const activate = () => handleQuizAnswer(Number(pin.dataset.quizPin));
+    pin.addEventListener('click', activate);
+    pin.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      activate();
+    });
   });
 }
 
@@ -1673,14 +1765,35 @@ function handleQuizAnswer(selectedIdx) {
     if (idx === q.answerIdx) btn.classList.add('is-correct');
     else if (idx === selectedIdx && !ok) btn.classList.add('is-wrong');
   });
+  let winningPin = null;
+  body.querySelectorAll('[data-quiz-pin]').forEach(pin => {
+    const idx = Number(pin.dataset.quizPin);
+    pin.setAttribute('aria-disabled', 'true');
+    pin.classList.add('is-locked');
+    if (idx === q.answerIdx) {
+      pin.classList.add('is-correct');
+      const nameEl = pin.querySelector('.quiz-map-pin-name');
+      if (nameEl) nameEl.removeAttribute('hidden');
+      winningPin = pin;
+    } else if (idx === selectedIdx && !ok) {
+      pin.classList.add('is-wrong');
+    }
+  });
+  if (winningPin?.parentNode) winningPin.parentNode.appendChild(winningPin);
 
   const fb = $('quiz-feedback');
   const isLast = quizSession.idx >= quizSession.questions.length - 1;
+  const fbIll = (q.charId && q.eventTitle) ? getIllustrationForEvent({ charId: q.charId, title: q.eventTitle }) : null;
   fb.innerHTML = `
-    <p><strong>${ok ? 'Correto.' : 'Quase lá.'}</strong> ${escapeHtml(q.explanation)}</p>
-    <div class="quiz-fb-actions">
-      ${q.eventKey ? '<button type="button" class="btn btn-xs" id="btn-quiz-see">Ver no mapa</button>' : ''}
-      <button type="button" class="btn btn-xs btn-accent" id="btn-quiz-next">${isLast ? 'Ver resultado →' : 'Próxima →'}</button>
+    <div class="quiz-fb-row">
+      ${fbIll ? `<img class="quiz-fb-plate" src="${escapeHtml(fbIll.file)}" alt="${escapeHtml(fbIll.title)}" loading="lazy" />` : ''}
+      <div class="quiz-fb-copy">
+        <p><strong>${ok ? 'Correto.' : 'Quase lá.'}</strong> ${escapeHtml(q.explanation)}</p>
+        <div class="quiz-fb-actions">
+          ${q.eventKey ? '<button type="button" class="btn btn-xs" id="btn-quiz-see">Ver no mapa</button>' : ''}
+          <button type="button" class="btn btn-xs btn-accent" id="btn-quiz-next">${isLast ? 'Ver resultado →' : 'Próxima →'}</button>
+        </div>
+      </div>
     </div>
   `;
   fb.hidden = false;
@@ -2162,6 +2275,13 @@ function bindEvents() {
     syncSegmented('card-format-seg', cardFormat);
     renderCurrentCardPreview();
   });
+  $('card-ill-seg')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-val]');
+    if (!btn) return;
+    cardIncludeIll = btn.dataset.val === 'both';
+    syncSegmented('card-ill-seg', cardIncludeIll ? 'both' : 'map');
+    renderCurrentCardPreview();
+  });
   $('btn-card-download')?.addEventListener('click', () => {
     const canvas = $('share-card-preview');
     if (!canvas) return;
@@ -2250,14 +2370,31 @@ function bindEvents() {
     }
   });
 
-  // Responsividade ao redimensionar tela
+  // Responsividade ao redimensionar tela e ResizeObserver nos estágios (corrige first-load desktop)
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     if (resizeTimer) clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => {
+      mapView?.syncViewport(state.activeCamera);
       renderAll();
     }, 120);
   });
+
+  if (typeof ResizeObserver !== 'undefined') {
+    let roRaf = null;
+    const ro = new ResizeObserver(() => {
+      if (roRaf) return;
+      roRaf = requestAnimationFrame(() => {
+        roRaf = null;
+        mapView?.syncViewport(state.activeCamera);
+        renderAll();
+      });
+    });
+    const tlStage = $('timeline-stage');
+    const mpStage = $('map-stage');
+    if (tlStage) ro.observe(tlStage);
+    if (mpStage) ro.observe(mpStage);
+  }
 }
 
 function init() {
@@ -2298,8 +2435,23 @@ function init() {
     if (!restored && window.innerWidth <= 900) {
       setSheetMode('collapsed');
     }
+    if (!restored && window.innerWidth <= 768) {
+      state.viewMode = 'map';
+      state.activeCamera = 'holy_land';
+      $('workspace').dataset.view = state.viewMode;
+      syncSegmented('view-seg', state.viewMode);
+      syncCameraButtons();
+    }
     mapView.setCamera(state.activeCamera, false);
     renderAll();
+    requestAnimationFrame(() => {
+      mapView?.syncViewport(state.activeCamera);
+      renderAll();
+    });
+    document.fonts?.ready?.then(() => {
+      mapView?.syncViewport(state.activeCamera);
+      renderAll();
+    });
 
     // Executar autoauditoria anti-regressão 9/9 após primeira renderização
     runAtlasSelfAudit();

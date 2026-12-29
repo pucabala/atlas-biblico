@@ -1,55 +1,55 @@
 # Atlas Cronológico & Geográfico da Bíblia
 
-Dashboard interativo 100% offline/estático (HTML5 + CSS + ES Modules puros, sem dependências externas) com **65 personagens** do Antigo (incluindo Noé, Jó, Juízes, Profetas) e Novo Testamento (incluindo todos os 12 Apóstolos), linha do tempo espaço-temporal, camada opcional de **Contexto Histórico Mundial**, **10 roteiros guiados** e mapa vetorial editorial sincronizados.
+Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem dependências em produção) com **68 personagens** do Antigo (`36`) e Novo Testamento (`32`), incluindo os 12 Apóstolos, linha do tempo espaço-temporal, camada opcional de **Contexto Histórico Mundial**, **11 roteiros guiados**, cartografia vetorial **Natural Earth 1:10m** e **59 gravuras clássicas de Gustave Doré (1866 · Domínio Público)**.
 
 ## Estrutura modular
 
 ```text
 .
-├── index.html          # Estrutura enxuta e semântica
-├── styles.css          # Visual editorial responsivo + bottom sheet mobile
-├── package.json        # Scripts de validação e testes (sem dependências npm)
-├── .nojekyll           # Desativa processamento Jekyll no GitHub Pages
+├── index.html            # Estrutura semântica + Open Graph absoluto / Schema.org
+├── styles.css            # Visual editorial mineral (claro/escuro) + bottom sheet mobile
+├── package.json          # Scripts de validação e testes (sem dependências npm)
+├── .nojekyll             # Desativa processamento Jekyll no GitHub Pages
+├── assets/
+│   ├── illustrations/    # 59 gravuras WebP de Gustave Doré (carregamento sob demanda)
+│   └── screenshots/      # Capturas desktop/mobile para instalação PWA rica
 ├── data/
-│   ├── geography.js # 24 polos canônicos, sublocais reais, mapa vetorial, rios, impérios, marcos mundiais e presets
-│   └── characters.js   # 65 personagens (33 AT + 32 NT), encontros, 10 roteiros e curiosidades
+│   ├── geography.js      # 24 polos canônicos, sublocais reais, impérios, marcos mundiais e presets
+│   ├── world-map.js      # Costas, lagos, rios, relevo e estradas antigas (Natural Earth 1:10m)
+│   ├── characters.js     # 68 personagens (36 AT + 32 NT), 22 encontros, 11 roteiros e curiosidades
+│   └── illustrations.js  # Catálogo e associação das 59 gravuras a eventos, roteiros e contexto mundial
 ├── js/
-│   ├── timeline.js     # Linha do tempo em SVG, escalas, faixa de impérios e hit-area 44px
-│   ├── map.js          # Mapa vetorial em pixels reais (#map-geo / #map-overlay), curvas Bézier e pinch-to-zoom
-│   ├── atlas-state.js  # Estado inicial isolado dos componentes visuais
+│   ├── timeline.js       # Linha do tempo em SVG, escalas, faixa de impérios e hit-area 44px
+│   ├── map.js            # Mapa vetorial em pixels reais (#map-geo / #map-overlay), curvas Bézier e ResizeObserver
+│   ├── share-card.js     # Card PNG client-side (1:1 e 9:16) com mapa vetorial + gravura Doré
+│   ├── daily-quiz.js     # Desafio Diário Bíblico determinístico com mini-mapa interativo
+│   ├── compare.js        # Comparador "Quem Viveu Junto?" (sincronismo e distância)
+│   ├── bible-links.js    # Parser de referências e links diretos para YouVersion
+│   ├── distance-compare.js # Equivalências brasileiras e estimativa a pé
+│   ├── progress.js       # Progresso local e selos (localStorage)
+│   ├── qr-svg.js         # Gerador QR Code SVG zero-dependências (Modo Projeção)
+│   ├── atlas-state.js    # Estado inicial isolado dos componentes visuais
 │   ├── atlas-selectors.js # Índices, conexões e filtros derivados sem dependência do DOM
-│   ├── atlas-audit.js  # Diagnósticos estruturados da integridade da interface e dos dados
-│   ├── pwa.js          # Registro offline, estado de conexão e ativação de atualização
+│   ├── atlas-audit.js    # Diagnósticos estruturados da integridade da interface e dos dados
+│   ├── pwa.js            # Registro offline, estado de conexão e ativação de atualização
 │   ├── content-quality.js # Classificação textual, tradicional e editorial dos marcos
-│   ├── scene-url.js    # Serialização e validação dos deep-links de cenas
-│   └── app.js          # Orquestra eventos, renderização e sincronização da interface
-├── test/               # Testes de dados, filtros, deep-links e fluxos de interface
-├── scripts/            # Executor dos smoke tests no Chrome headless
-├── sw.js               # Cache versionado e estratégias de disponibilidade offline
-├── manifest.webmanifest # Metadados de instalação PWA
-├── icon.svg            # Ícone vetorial do aplicativo
-├── CHANGELOG.md        # Histórico das mudanças publicadas
-├── RELEASE.md          # Política de versões, validação e privacidade
-└── .github/workflows/  # CI de sintaxe, testes de dados e navegador
+│   ├── scene-url.js      # Serialização e validação dos deep-links de cenas
+│   └── app.js            # Orquestra eventos, renderização, modais e sincronização da UI
+├── test/                 # Testes unitários, credibilidade e smoke tests no Chrome
+├── scripts/              # Executor dos smoke tests no Chrome headless
+├── sw.js                 # Cache versionado (app shell + Google Fonts offline)
+├── manifest.webmanifest  # Metadados e screenshots de instalação PWA
+├── og-cover.png          # Capa editorial 1200×630 para WhatsApp/Open Graph
+├── CHANGELOG.md          # Histórico das mudanças publicadas
+├── RELEASE.md            # Política de versões, validação e privacidade
+└── .github/workflows/    # CI de sintaxe, testes de dados e publicação GitHub Pages
 ```
 
 ## Publicação no GitHub Pages
 
-1. Crie um repositório público no GitHub (ex.: `atlas-biblico`).
-2. Envie todos os arquivos mantendo a estrutura de pastas na raiz:
-   ```bash
-   git init
-   git add .
-   git commit -m "Versão modular do Atlas Bíblico"
-   git branch -M main
-   git remote add origin https://github.com/SEU-USUARIO/atlas-biblico.git
-   git push -u origin main
-   ```
-3. No GitHub, abra **Settings → Pages**.
-4. Em **Build and deployment**, selecione **Deploy from a branch**, escolha `main` e `/ (root)` e clique em **Save**.
-5. Em cerca de 1 minuto o Atlas ficará disponível em `https://SEU-USUARIO.github.io/atlas-biblico/`.
+Publicado em `https://pucabala.github.io/atlas-biblico/` via workflow `.github/workflows/pages.yml` após validação da branch `main`.
 
-> **Dica para testar localmente:** por usar ES Modules (`type="module"`), abra com um servidor local simples (`python3 -m http.server 8000` ou extensão *Live Server* no VS Code) em vez de clicar duas vezes no `index.html` via `file://`.
+> **Dica para testar localmente:** por usar ES Modules (`type="module"`), abra com um servidor local simples (`python3 -m http.server 8000`) em vez de abrir o `index.html` via `file://`.
 
 ## Testes locais
 
@@ -65,23 +65,11 @@ O teste de navegador requer o Google Chrome instalado. GitHub Actions executa as
 
 ## Offline e instalação
 
-Após a primeira visita por HTTP(S), o Service Worker instala o shell da aplicação e seus dados no cache. A aplicação continua utilizável sem conexão e mostra o estado offline. Novas versões ficam como uma atualização aguardando confirmação; ao escolher **Atualizar**, o worker antigo é substituído, os caches obsoletos são removidos e a página é recarregada. A versão do cache está centralizada em `sw.js`.
-
-## Organização interna
-
-`js/atlas-state.js` cria o estado inicial; `js/atlas-selectors.js` deriva eventos, encontros e locais visíveis a partir desse estado; `js/scene-url.js` codifica e valida cenas compartilhadas; e `js/atlas-audit.js` avalia os diagnósticos da interface. A camada visual (`app.js`, `timeline.js` e `map.js`) consome essas interfaces. Os formatos centrais de personagem, evento, encontro, roteiro e local estão descritos em JSDoc junto aos módulos de dados.
-
-## Acessibilidade
-
-Eventos e locais no mapa e na linha do tempo podem ser percorridos com **Tab** e ativados com **Enter** ou **Espaço**. Abas aceitam as setas; filtros e diálogos mantêm o foco dentro da camada aberta e o devolvem ao controle de origem ao fechar.
-
-## Compartilhamento de cenas
-
-O botão de compartilhar inclui filtros, personagens selecionados, período, escala, opções do mapa, evento em foco e etapa de roteiro na URL. Links antigos com Testamento, visualização, ano, evento e local continuam sendo restaurados.
+Após a primeira visita por HTTP(S), o Service Worker instala o shell da aplicação, dados e cache dedicado para tipografia editorial (`Newsreader` e `Plus Jakarta Sans`). As 59 gravuras WebP carregam sob demanda e ficam em cache após a primeira visualização. A versão do cache está centralizada em `sw.js`.
 
 ## Metodologia histórica
 
-Cada marco é distinguido como confirmação textual, tradição histórica ou reconstrução editorial. Datas marcadas como aproximadas são exibidas com `c.`; fontes extra-bíblicas são identificadas separadamente. Os polos geográficos são regiões canônicas e os sublocais são posições ilustrativas usadas para representar diferentes pontos sem apresentar coordenadas modernas como confirmação bíblica direta.
+Cada marco é distinguido como confirmação textual, tradição histórica ou reconstrução editorial. Datas marcadas como aproximadas são exibidas com `c.`; fontes extra-bíblicas são identificadas separadamente.
 
 ## Evolução planejada
 

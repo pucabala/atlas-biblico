@@ -40,7 +40,8 @@
       check(doc.querySelector('meta[name="apple-mobile-web-app-capable"]')?.content === 'yes', 'Meta tag iOS standalone configurada');
       check(doc.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href') === './apple-touch-icon.png', 'Ícone Apple Touch PNG configurado');
       check(Boolean(doc.querySelector('#btn-install')?.hidden), 'Botão de instalação PWA presente e inicialmente oculto');
-      check(doc.querySelector('meta[property="og:image"]')?.getAttribute('content') === './og-cover.png', 'Meta tag Open Graph og:image configurada');
+      check(doc.querySelector('meta[property="og:image"]')?.getAttribute('content') === 'https://pucabala.github.io/atlas-biblico/og-cover.png', 'Meta tag Open Graph og:image configurada com URL absoluta');
+      check(doc.querySelector('link[rel="canonical"]')?.getAttribute('href') === 'https://pucabala.github.io/atlas-biblico/', 'Link canonical configurado');
       check(doc.querySelector('meta[name="twitter:card"]')?.content === 'summary_large_image', 'Meta tag Twitter Card configurada');
       check(Boolean(doc.querySelector('script[type="application/ld+json"]')), 'Schema.org JSON-LD presente');
       check(app.__ATLAS_AUDIT__?.ok, 'Autoauditoria passou');
@@ -176,11 +177,16 @@
       await loadFrame(mobile);
       const mobileDoc = mobile.contentDocument;
       check(mobile.contentWindow.innerWidth <= 900, 'Viewport móvel ativou o layout responsivo');
+      check(mobileDoc.querySelector('#workspace').dataset.view === 'map', 'Mobile inicia no modo Mapa para protagonismo visual imediato');
+      check(mobileDoc.defaultView.getComputedStyle(mobileDoc.querySelector('#btn-projection')).display === 'none', 'Botão de projeção oculto em telas estreitas');
       check(mobileDoc.querySelector('#detail-panel').classList.contains('is-collapsed'), 'Bottom sheet inicia recolhido no mobile para exibir o mapa');
       check(mobileDoc.documentElement.scrollWidth <= 390, 'Sem overflow horizontal em 390px');
+      const mMapInitRect = mobileDoc.querySelector('#map-stage').getBoundingClientRect();
+      check(mMapInitRect.height >= 320, 'Mapa ocupa área generosa na abertura mobile');
+      mobileDoc.querySelector('#view-seg [data-val="split"]').click();
       const mTlRect = mobileDoc.querySelector('#timeline-stage').getBoundingClientRect();
       const mMapRect = mobileDoc.querySelector('#map-stage').getBoundingClientRect();
-      check(mTlRect.height >= 140 && mMapRect.height >= 140, 'Linha do tempo e mapa têm altura mínima visível em 390x844');
+      check(mTlRect.height >= 140 && mMapRect.height >= 140, 'Linha do tempo e mapa têm altura mínima visível em modo dividido 390x844');
       const camRect = mobileDoc.querySelector('#map-cameras').getBoundingClientRect();
       const modesRect = mobileDoc.querySelector('.map-modes').getBoundingClientRect();
       check(camRect.bottom <= modesRect.top + 1, 'Controles de câmera e modos do mapa não se sobrepõem em 390px');
@@ -629,6 +635,59 @@
       await waitMs(250);
       check(sdDoc.querySelector('#tour-step-badge')?.textContent === '1 / 6', '11º roteiro abre na etapa 1/6');
       sdDoc.querySelector('#tour-exit')?.click();
+
+      // 19) First-load ResizeObserver, Card PNG com gravura Doré e Desafio Diário 2.0 (mini-mapa)
+      const freshDesk = document.createElement('iframe');
+      freshDesk.style.width = '1280px';
+      freshDesk.style.height = '800px';
+      freshDesk.src = '../index.html';
+      document.body.appendChild(freshDesk);
+      await loadFrame(freshDesk);
+      await waitMs(350);
+      const fdDoc = freshDesk.contentDocument;
+      const fdTlSvg = fdDoc.querySelector('#timeline-svg');
+      const fdMapSvg = fdDoc.querySelector('#map-svg');
+      const fdTlRect = fdTlSvg.getBoundingClientRect();
+      const fdMapRect = fdMapSvg.getBoundingClientRect();
+      const fdTlVb = fdTlSvg.getAttribute('viewBox').split(/\s+/).map(Number);
+      const fdMapVb = fdMapSvg.getAttribute('viewBox').split(/\s+/).map(Number);
+      check(
+        Math.abs(fdTlVb[2] - fdTlRect.width) <= 4 && Math.abs(fdTlVb[3] - fdTlRect.height) <= 4 &&
+        Math.abs(fdMapVb[2] - fdMapRect.width) <= 4 && Math.abs(fdMapVb[3] - fdMapRect.height) <= 4,
+        'First-load desktop sincroniza viewBox de linha do tempo e mapa com dimensões reais'
+      );
+
+      // Card PNG com gravura Doré + alternância Só Mapa
+      fdDoc.querySelector('#btn-filters').click();
+      const fdOmni = fdDoc.querySelector('#omnibox-input');
+      fdOmni.value = 'Santa Ceia';
+      fdOmni.dispatchEvent(new freshDesk.contentWindow.Event('input', { bubbles: true }));
+      Array.from(fdDoc.querySelectorAll('[data-omni-ev]')).find(b => b.textContent.includes('Santa Ceia'))?.click();
+      await waitMs(300);
+      fdDoc.querySelector('#btn-open-card').click();
+      await waitMs(350);
+      check(!fdDoc.querySelector('#card-ill-seg').hidden, 'Seletor Mapa + Gravura visível para eventos ilustrados');
+      fdDoc.querySelector('#card-ill-seg [data-val="map"]').click();
+      await waitMs(150);
+      fdDoc.querySelector('#card-ill-seg [data-val="both"]').click();
+      await waitMs(200);
+      check(fdDoc.querySelector('#share-card-preview').width === 1080, 'Card PNG com gravura Doré renderizou em 1080px');
+      fdDoc.querySelector('#btn-close-card').click();
+
+      // Desafio Diário 2.0 (mini-mapa clicável A–D)
+      fdDoc.querySelector('#btn-quiz').click();
+      await waitMs(200);
+      const practiceBtn = fdDoc.querySelector('#btn-quiz-practice');
+      if (practiceBtn) {
+        practiceBtn.click();
+        await waitMs(200);
+      }
+      const qPins = Array.from(fdDoc.querySelectorAll('#quiz-body .quiz-map-pin'));
+      check(Boolean(fdDoc.querySelector('#quiz-body .quiz-map-svg')) && qPins.length === 4, 'Pergunta de Geografia exibe mini-mapa interativo com 4 pinos');
+      qPins[0].dispatchEvent(new freshDesk.contentWindow.MouseEvent('click', { bubbles: true }));
+      await waitMs(150);
+      check(!fdDoc.querySelector('#quiz-feedback').hidden, 'Clique no pino do mini-mapa responde e exibe feedback');
+      fdDoc.querySelector('#btn-close-quiz').click();
 
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');

@@ -18,6 +18,9 @@ test('PWA manifest uses the application icon and install metadata', async () => 
   assert.ok(manifest.icons.some(icon =>
     icon.src === './icon-512.png' && icon.sizes === '512x512' && icon.type === 'image/png'
   ));
+  assert.ok(Array.isArray(manifest.screenshots) && manifest.screenshots.length >= 2, 'manifest must expose wide and narrow screenshots');
+  assert.ok(manifest.screenshots.some(s => s.form_factor === 'wide'), 'missing wide screenshot');
+  assert.ok(manifest.screenshots.some(s => s.form_factor === 'narrow'), 'missing narrow screenshot');
 });
 
 test('service worker precaches every app-shell module and data file', async () => {
@@ -45,6 +48,7 @@ test('service worker precaches every app-shell module and data file', async () =
   }
   assert.match(source, /SKIP_WAITING/, 'worker must support an explicit update');
   assert.match(source, /caches\.keys/, 'worker must invalidate old versioned caches');
+  assert.match(source, /fonts\.googleapis\.com/, 'worker must cache editorial Google Fonts');
 });
 
 test('index exposes PWA install, offline status, and update surfaces', async () => {
@@ -54,7 +58,10 @@ test('index exposes PWA install, offline status, and update surfaces', async () 
   assert.match(html, /name="theme-color"/);
   assert.match(html, /name="apple-mobile-web-app-capable"/);
   assert.match(html, /apple-touch-icon\.png/);
-  assert.match(html, /property="og:image" content="\.\/og-cover\.png"/);
+  assert.match(html, /property="og:image" content="https:\/\/pucabala\.github\.io\/atlas-biblico\/og-cover\.png"/);
+  assert.match(html, /property="og:url" content="https:\/\/pucabala\.github\.io\/atlas-biblico\/"/);
+  assert.match(html, /rel="canonical" href="https:\/\/pucabala\.github\.io\/atlas-biblico\/"/);
+  assert.match(html, /id="card-ill-seg"/);
   assert.match(html, /name="twitter:card"/);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /id="bible-version-select"/);

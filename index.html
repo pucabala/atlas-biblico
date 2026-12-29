@@ -5,19 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Atlas Cronológico &amp; Geográfico da Bíblia</title>
   <meta name="description" content="Linha do tempo interativa e mapa histórico sincronizado com 68 personagens do Antigo e Novo Testamento." />
+  <link rel="canonical" href="https://pucabala.github.io/atlas-biblico/" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Atlas Bíblico" />
+  <meta property="og:url" content="https://pucabala.github.io/atlas-biblico/" />
   <meta property="og:title" content="Atlas Cronológico &amp; Geográfico da Bíblia" />
-  <meta property="og:description" content="Explore 68 personagens (incluindo os 12 Apóstolos), 11 roteiros guiados e mapa vetorial sincronizado com a linha do tempo — gratuito e offline." />
-  <meta property="og:image" content="./og-cover.png" />
+  <meta property="og:description" content="Explore 68 personagens (incluindo os 12 Apóstolos), 11 roteiros guiados, 59 gravuras clássicas e mapa vetorial sincronizado com a linha do tempo — gratuito e offline." />
+  <meta property="og:image" content="https://pucabala.github.io/atlas-biblico/og-cover.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Atlas Cronológico e Geográfico da Bíblia com rotas de Roma a Babilônia" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Atlas Cronológico &amp; Geográfico da Bíblia" />
-  <meta name="twitter:description" content="68 personagens, 11 roteiros guiados, 12 Apóstolos na Santa Ceia e Contexto Histórico Mundial — gratuito e offline." />
-  <meta name="twitter:image" content="./og-cover.png" />
+  <meta name="twitter:description" content="68 personagens, 11 roteiros guiados, 59 gravuras de Gustave Doré e mapa vetorial sincronizado — gratuito e offline." />
+  <meta name="twitter:image" content="https://pucabala.github.io/atlas-biblico/og-cover.png" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -415,9 +417,15 @@
         <button type="button" class="btn btn-xs btn-ghost" id="btn-close-card" aria-label="Fechar gerador de card">×</button>
       </div>
       <div class="card-toolbar">
-        <div class="seg seg-sm" id="card-format-seg" role="group" aria-label="Formato do card">
-          <button type="button" data-val="square" class="is-active">Quadrado 1:1</button>
-          <button type="button" data-val="story">Stories 9:16</button>
+        <div class="card-toolbar-segs">
+          <div class="seg seg-sm" id="card-format-seg" role="group" aria-label="Formato do card">
+            <button type="button" data-val="square" class="is-active">Quadrado 1:1</button>
+            <button type="button" data-val="story">Stories 9:16</button>
+          </div>
+          <div class="seg seg-xs" id="card-ill-seg" role="group" aria-label="Composição visual do card" hidden>
+            <button type="button" data-val="both" class="is-active">Mapa + Gravura</button>
+            <button type="button" data-val="map">Só Mapa</button>
+          </div>
         </div>
         <div class="card-actions">
           <button type="button" class="btn btn-xs" id="btn-card-download">Baixar PNG</button>

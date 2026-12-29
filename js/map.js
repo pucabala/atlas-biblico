@@ -105,6 +105,9 @@ export class AtlasMapView {
     this.gGeo = null;
     this.gOverlay = null;
     this.expandedClusterKey = null;
+    this.hasUserInteracted = false;
+    this.lastCameraId = 'panoramic';
+    this._lastViewport = { width: 0, height: 0 };
 
     // Estado de pan / pinch-to-zoom
     this.pointers = new Map();
@@ -320,6 +323,7 @@ export class AtlasMapView {
   }
 
   setCamera(cameraId, animate = true) {
+    this.lastCameraId = cameraId;
     this.expandedClusterKey = null;
     const cam = CAMERAS[cameraId] || CAMERAS.panoramic;
     const { width, height } = this._viewport();
@@ -343,6 +347,22 @@ export class AtlasMapView {
     }
   }
 
+  syncViewport(cameraId = this.lastCameraId || 'panoramic') {
+    const rect = this.svg.getBoundingClientRect();
+    if (rect.width < 100 || rect.height < 100) return false;
+    const dw = Math.abs(rect.width - this._lastViewport.width);
+    const dh = Math.abs(rect.height - this._lastViewport.height);
+    if (dw <= 3 && dh <= 3) return false;
+    this._lastViewport = { width: rect.width, height: rect.height };
+    this.svg.setAttribute('viewBox', `0 0 ${Math.max(260, rect.width)} ${Math.max(220, rect.height)}`);
+    if (!this.hasUserInteracted) {
+      this.setCamera(cameraId, false);
+    } else if (this.lastRenderArgs) {
+      this._applyTransformAndRedraw();
+    }
+    return true;
+  }
+
   // Auto-pan suave ao avançar Anterior/Próximo mantendo exatamente o nível de zoom escolhido pelo usuário
   panToSubplaceKeepZoom(subplaceKey) {
     const sp = SUBPLACES[subplaceKey];
@@ -355,6 +375,7 @@ export class AtlasMapView {
   }
 
   zoomBy(factor) {
+    this.hasUserInteracted = true;
     const { width, height } = this._viewport();
     const cx = width / 2, cy = height / 2;
     const fitK = Math.min((width * 0.88) / WORLD_W, (height * 0.88) / WORLD_H);
@@ -371,6 +392,7 @@ export class AtlasMapView {
     // Roda do mouse para zoom centrado no cursor
     this.svg.addEventListener('wheel', (e) => {
       e.preventDefault();
+      this.hasUserInteracted = true;
       if (this.animFrame) { cancelAnimationFrame(this.animFrame); this.animFrame = null; }
       const rect = this.svg.getBoundingClientRect();
       const mx = e.clientX - rect.left;
@@ -421,6 +443,7 @@ export class AtlasMapView {
       this.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
 
       if (this.pointers.size === 2 && this.pinchStart) {
+        this.hasUserInteracted = true;
         const pts = Array.from(this.pointers.values());
         const rect = this.svg.getBoundingClientRect();
         const midX = (pts[0].x + pts[1].x) / 2 - rect.left;
@@ -435,6 +458,7 @@ export class AtlasMapView {
         this.ty = midY - this.pinchStart.wy * newK;
         this._applyTransformAndRedraw();
       } else if (this.pointers.size === 1 && this.dragAnchor) {
+        this.hasUserInteracted = true;
         this.tx = this.dragAnchor.tx + (e.clientX - this.dragAnchor.x);
         this.ty = this.dragAnchor.ty + (e.clientY - this.dragAnchor.y);
         this._applyTransformAndRedraw();
@@ -455,6 +479,10 @@ export class AtlasMapView {
 
   render(args) {
     this.lastRenderArgs = args;
+    const rect = this.svg.getBoundingClientRect();
+    if (rect.width >= 100 && rect.height >= 100) {
+      this._lastViewport = { width: rect.width, height: rect.height };
+    }
     const { width, height } = this._viewport();
     this.svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
     this.gGeo.setAttribute('transform', `translate(${this.tx.toFixed(2)}, ${this.ty.toFixed(2)}) scale(${this.k.toFixed(4)})`);

@@ -231,6 +231,73 @@ function rasterizeSvgElement(svgEl, theme = 'light') {
   });
 }
 
+export function computeCardMediaLayout(format = 'square', hasIllustration = false, innerW = 932) {
+  const isStory = format === 'story';
+  const imgH = isStory ? 900 : 466;
+  if (!hasIllustration) {
+    return {
+      mode: 'map_only',
+      totalH: imgH,
+      map: { x: 0, y: 0, w: innerW, h: imgH },
+      illustration: null
+    };
+  }
+  if (isStory) {
+    const gap = 18;
+    const illH = 490;
+    const mapH = imgH - illH - gap;
+    return {
+      mode: 'stacked',
+      totalH: imgH,
+      illustration: { x: 0, y: 0, w: innerW, h: illH },
+      map: { x: 0, y: illH + gap, w: innerW, h: mapH }
+    };
+  }
+  const gap = 16;
+  const illW = Math.round((innerW - gap) * 0.42);
+  const mapW = innerW - gap - illW;
+  return {
+    mode: 'split',
+    totalH: imgH,
+    illustration: { x: 0, y: 0, w: illW, h: imgH },
+    map: { x: illW + gap, y: 0, w: mapW, h: imgH }
+  };
+}
+
+function loadRasterImage(url) {
+  return new Promise((resolve) => {
+    if (!url) { resolve(null); return; }
+    let settled = false;
+    const finish = (val) => {
+      if (settled) return;
+      settled = true;
+      resolve(val);
+    };
+    const timer = setTimeout(() => finish(null), 4000);
+    try {
+      const img = new Image();
+      img.onload = () => { clearTimeout(timer); finish(img); };
+      img.onerror = () => { clearTimeout(timer); finish(null); };
+      img.src = url;
+    } catch (_) {
+      clearTimeout(timer);
+      finish(null);
+    }
+  });
+}
+
+function drawCoverImage(ctx, img, x, y, w, h, focalY = 0.3) {
+  const iw = img.naturalWidth || img.width;
+  const ih = img.naturalHeight || img.height;
+  if (!iw || !ih) return;
+  const scale = Math.max(w / iw, h / ih);
+  const dw = iw * scale;
+  const dh = ih * scale;
+  const dx = x + (w - dw) / 2;
+  const dy = y + (h - dh) * Math.max(0, Math.min(1, focalY));
+  ctx.drawImage(img, dx, dy, dw, dh);
+}
+
 export async function renderShareCardCanvas({
   canvas = null,
   format = 'square',
@@ -243,6 +310,11 @@ export async function renderShareCardCanvas({
   ref = '',
   distanceText = '',
   svgEl = null,
+  illustrationUrl = '',
+  illustrationTitle = '',
+  illustrationCredit = '',
+  illustrationFocalY = 0.3,
+  includeIllustration = true,
   accentColor = '#9a3412',
   siteUrl = '',
   theme = ''
@@ -326,29 +398,73 @@ export async function renderShareCardCanvas({
 
   y += isStory ? 70 : 48;
 
-  // Quadro do mapa / linha do tempo (protagonista)
-  const imgH = isStory ? 900 : 466;
-  roundRect(ctx, pad, y, innerW, imgH, 18);
+  // Quadro visual editorial (gravura de Doré opcional + recorte do mapa/linha do tempo)
+  const [svgImg, illImg] = await Promise.all([
+    rasterizeSvgElement(svgEl, resolvedTheme),
+    (includeIllustration && illustrationUrl) ? loadRasterImage(illustrationUrl) : Promise.resolve(null)
+  ]);
+  const hasIll = Boolean(illImg && illImg.naturalWidth > 0);
+  const mediaLayout = computeCardMediaLayout(format, hasIll, innerW);
+  const imgH = mediaLayout.totalH;
+
+  if (mediaLayout.illustration) {
+    const ib = mediaLayout.illustration;
+    const ix = pad + ib.x;
+    const iy = y + ib.y;
+    roundRect(ctx, ix, iy, ib.w, ib.h, 16);
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = resolvedTheme === 'dark' ? '#1c1713' : '#e9dfd0';
+    ctx.fillRect(ix, iy, ib.w, ib.h);
+    const parsedFocal = typeof illustrationFocalY === 'string'
+      ? (parseFloat(illustrationFocalY) / 100)
+      : Number(illustrationFocalY);
+    const safeFocal = Number.isFinite(parsedFocal) ? parsedFocal : 0.3;
+    ctx.filter = resolvedTheme === 'dark'
+      ? 'grayscale(1) sepia(0.24) brightness(0.9) contrast(1.06)'
+      : 'grayscale(1) sepia(0.18) contrast(1.04)';
+    drawCoverImage(ctx, illImg, ix, iy, ib.w, ib.h, safeFocal);
+    ctx.filter = 'none';
+    const creditGrad = ctx.createLinearGradient(0, iy + ib.h - 56, 0, iy + ib.h);
+    creditGrad.addColorStop(0, 'rgba(20, 15, 11, 0)');
+    creditGrad.addColorStop(1, 'rgba(20, 15, 11, 0.74)');
+    ctx.fillStyle = creditGrad;
+    ctx.fillRect(ix, iy + ib.h - 56, ib.w, 56);
+    ctx.fillStyle = 'rgba(248, 243, 232, 0.94)';
+    ctx.font = '600 15px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(illustrationCredit || 'Gustave Doré, 1866', ix + ib.w - 14, iy + ib.h - 10, ib.w - 28);
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
+    ctx.restore();
+    roundRect(ctx, ix, iy, ib.w, ib.h, 16);
+    ctx.strokeStyle = palette.mapFrame;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  }
+
+  const mb = mediaLayout.map;
+  const mx = pad + mb.x;
+  const my = y + mb.y;
+  roundRect(ctx, mx, my, mb.w, mb.h, hasIll ? 16 : 18);
   ctx.save();
   ctx.clip();
   ctx.fillStyle = palette.mapFallback;
-  ctx.fillRect(pad, y, innerW, imgH);
-
-  const svgImg = await rasterizeSvgElement(svgEl, resolvedTheme);
+  ctx.fillRect(mx, my, mb.w, mb.h);
   if (svgImg && svgImg.naturalWidth > 0 && svgImg.naturalHeight > 0) {
-    const scale = Math.max(innerW / svgImg.naturalWidth, imgH / svgImg.naturalHeight);
-    const dw = svgImg.naturalWidth * scale;
-    const dh = svgImg.naturalHeight * scale;
-    ctx.drawImage(svgImg, pad + (innerW - dw) / 2, y + (imgH - dh) / 2, dw, dh);
+    drawCoverImage(ctx, svgImg, mx, my, mb.w, mb.h, 0.5);
   } else {
     ctx.fillStyle = palette.muted;
     ctx.font = '500 28px "Newsreader", Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('Linha do Tempo & Mapa Sincronizados', W / 2, y + imgH / 2);
+    ctx.textBaseline = 'middle';
+    ctx.fillText('Linha do Tempo & Mapa Sincronizados', mx + mb.w / 2, my + mb.h / 2);
     ctx.textAlign = 'left';
+    ctx.textBaseline = 'top';
   }
   ctx.restore();
-  roundRect(ctx, pad, y, innerW, imgH, 18);
+  roundRect(ctx, mx, my, mb.w, mb.h, hasIll ? 16 : 18);
   ctx.strokeStyle = palette.mapFrame;
   ctx.lineWidth = 2;
   ctx.stroke();

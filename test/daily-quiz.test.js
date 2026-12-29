@@ -38,6 +38,14 @@ test('generateDailyQuiz is deterministic per date and produces 5 valid questions
           !norm(q.prompt).includes(norm(q.options[q.answerIdx])),
           `geography prompt leaks answer in ${d}: ${q.prompt}`
         );
+        assert.equal(q.mapChoices?.length, 4, `geography missing 4 mapChoices in ${d}`);
+        assert.deepEqual(q.mapChoices.map(c => c.letter), ['A', 'B', 'C', 'D']);
+        for (const c of q.mapChoices) {
+          assert.ok(Number.isFinite(c.lat) && Number.isFinite(c.lng), `invalid coords for ${c.label}`);
+        }
+      }
+      if (q.eventKey) {
+        assert.ok(q.charId && q.eventTitle, `missing illustration lookup fields in ${d} ${q.type}`);
       }
     }
   }
@@ -56,6 +64,7 @@ test('formatQuizShareText emits emoji grid and challenge number without spoilers
   assert.match(text, /4\/5/);
   assert.match(text, /🟩🟩🟥🟩🟩/);
   assert.match(text, /3 dias/);
+  assert.ok(!text.includes('✦'), 'share text should not contain legacy star glyph');
   assert.ok(!text.includes('#foo'));
 });
 

@@ -84,20 +84,53 @@ function buildGeographyQuestion(rng) {
     return true;
   });
   const target = pick(pool.length ? pool : ALL_EVENTS.filter(ev => ev.source === 'bible'), rng);
+  const targetSp = SUBPLACES[target.subplace];
   const correct = shortPlaceName(target.subplace);
-  const allPlaceNames = Array.from(new Set(Object.keys(SUBPLACES).map(shortPlaceName)))
-    .filter(name => name !== correct);
-  const distractors = shuffle(allPlaceNames, rng).slice(0, 3);
-  const options = shuffle([correct, ...distractors], rng);
+
+  // Deduplica polos por shortPlaceName e prioriza separação geográfica ampla (>= 2.0°) para pinos bem distribuídos no mini-mapa
+  const uniqueEntries = [];
+  const seenNames = new Set([correct]);
+  for (const [spKey, sp] of Object.entries(SUBPLACES)) {
+    const label = shortPlaceName(spKey);
+    if (seenNames.has(label)) continue;
+    seenNames.add(label);
+    uniqueEntries.push({ subplace: spKey, label, lat: sp.lat, lng: sp.lng });
+  }
+  const chosen = [{ subplace: target.subplace, label: correct, lat: targetSp.lat, lng: targetSp.lng }];
+  const shuffledEntries = shuffle(uniqueEntries, rng);
+  for (const minDist of [2.2, 1.2, 0.7]) {
+    if (chosen.length >= 4) break;
+    for (const cand of shuffledEntries) {
+      if (chosen.length >= 4) break;
+      if (chosen.some(c => c.label === cand.label)) continue;
+      if (chosen.every(c => Math.hypot(cand.lat - c.lat, cand.lng - c.lng) >= minDist)) {
+        chosen.push(cand);
+      }
+    }
+  }
+  const mixed = shuffle(chosen, rng);
+  const options = mixed.map(item => item.label);
+  const letters = ['A', 'B', 'C', 'D'];
+  const mapChoices = mixed.map((item, idx) => ({
+    idx,
+    letter: letters[idx],
+    label: item.label,
+    subplace: item.subplace,
+    lat: item.lat,
+    lng: item.lng
+  }));
   return {
     id: `geo_${target.key}`,
     type: 'Geografia',
     prompt: `Onde aconteceu «${target.title}» (${target.charShort})?`,
     options,
+    mapChoices,
     answerIdx: options.indexOf(correct),
     explanation: `${target.charName} esteve em ${correct} (${target.approx ? 'c. ' : ''}${formatYear(target.year)}).`,
     ref: target.ref,
-    eventKey: target.key
+    eventKey: target.key,
+    charId: target.charId,
+    eventTitle: target.title
   };
 }
 
@@ -122,7 +155,9 @@ function buildChronologyQuestion(rng) {
     answerIdx: options.indexOf(correctText),
     explanation: `${earlier.charShort} (${formatYear(earlier.year)}) veio antes de ${later.charShort} (${formatYear(later.year)}).`,
     ref: `${earlier.ref}; ${later.ref}`,
-    eventKey: earlier.key
+    eventKey: earlier.key,
+    charId: earlier.charId,
+    eventTitle: earlier.title
   };
 }
 
@@ -153,7 +188,9 @@ function buildCharacterQuestion(rng) {
     answerIdx: options.indexOf(correct),
     explanation: `Foi ${target.charName} em ${shortPlaceName(target.subplace)} (${target.approx ? 'c. ' : ''}${formatYear(target.year)}).`,
     ref: target.ref,
-    eventKey: target.key
+    eventKey: target.key,
+    charId: target.charId,
+    eventTitle: target.title
   };
 }
 
@@ -177,7 +214,9 @@ function buildEmpireQuestion(rng) {
     answerIdx: options.indexOf(correct),
     explanation: `Em ${target.approx ? 'c. ' : ''}${formatYear(target.year)}, vigorava ${empire.name}.`,
     ref: target.ref,
-    eventKey: target.key
+    eventKey: target.key,
+    charId: target.charId,
+    eventTitle: target.title
   };
 }
 
@@ -215,7 +254,9 @@ function buildSynchronismQuestion(rng) {
       ? `${choice.ch.short} e ${mate.short} estiveram juntos em «${sharedEnc.title}» (${formatYear(sharedEnc.year)}).`
       : `${choice.ch.short} e ${mate.short} foram contemporâneos no mesmo local e período.`,
     ref: sharedEnc ? sharedEnc.ref : (evRef?.ref || ''),
-    eventKey: evRef?.key || null
+    eventKey: evRef?.key || null,
+    charId: evRef?.charId || choice.ch.id,
+    eventTitle: evRef?.title || ''
   };
 }
 
@@ -238,7 +279,7 @@ export function formatQuizShareText({ number, results, elapsedSec = 0, streak = 
   const cleanUrl = siteUrl ? siteUrl.split('#')[0] : '';
   const streakLabel = streak === 1 ? '1 dia' : `${streak} dias`;
   return [
-    `✦ Atlas Bíblico — Desafio #${number}`,
+    `Atlas Bíblico — Desafio #${number}`,
     `🗺️ ${score}/${total} · ⏱️ ${Math.max(1, Math.round(elapsedSec))}s · 🔥 Sequência: ${streakLabel}`,
     blocks,
     cleanUrl ? `Consegue bater? 👉 ${cleanUrl}` : 'Consegue bater?'
