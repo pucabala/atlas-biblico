@@ -67,7 +67,7 @@ function emptyData() {
   };
 }
 
-export function createProgressStore(storage, totals = { totalChars: 65, totalTours: 10, totalRegions: 8 }) {
+export function createProgressStore(storage, totals = { totalChars: 68, totalTours: 11, totalRegions: 8 }) {
   function read() {
     try {
       const raw = storage?.getItem(STORAGE_KEY);

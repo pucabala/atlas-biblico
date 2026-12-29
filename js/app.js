@@ -30,7 +30,8 @@ import { compareCharacters } from './compare.js';
 import { renderQrSvg } from './qr-svg.js';
 import { iconSvg } from './icons.js';
 import {
-  getIllustrationForEvent, getIllustrationForTour, getIllustrationForTourStep
+  getIllustrationForEvent, getIllustrationForTour, getIllustrationForTourStep,
+  getIllustrationForWorldEvent
 } from '../data/illustrations.js';
 
 const BADGE_ICON_MAP = {
@@ -509,7 +510,9 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
         const contemporary = ALL_EVENTS.filter(item => Math.abs(item.year - we.year) <= 40)
           .sort((a, b) => Math.abs(a.year - we.year) - Math.abs(b.year - we.year))
           .slice(0, 6);
+        const worldIll = getIllustrationForWorldEvent(we.id);
         body.innerHTML = `
+          ${renderIllustrationPlate(worldIll, we.title)}
           <div class="detail-card-head">
             <span class="world-card-badge">Contexto Mundial</span>
             <span class="detail-year-pill">${we.approx ? 'c. ' : ''}${formatYear(we.year)}</span>
@@ -533,6 +536,11 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
             `).join('')}
           ` : ''}
         `;
+        if (worldIll) {
+          body.querySelector('[data-open-ill]')?.addEventListener('click', (e) => {
+            openIllustrationLightbox(worldIll, we.title, e.currentTarget);
+          });
+        }
         body.querySelectorAll('[data-world-ev]').forEach(btn => {
           btn.addEventListener('click', () => {
             const target = ALL_EVENTS.find(e => e.key === btn.dataset.worldEv);
@@ -1578,7 +1586,7 @@ function openCardModal(ev, distanceText = '') {
   } else {
     currentCardPayload = {
       title: 'Atlas Cronológico & Geográfico da Bíblia',
-      charName: '65 personagens · 10 roteiros',
+      charName: '68 personagens · 11 roteiros',
       yearLabel: formatYear(state.currentYear),
       empire: getEmpireForYear(state.currentYear),
       placeName: CAMERAS[state.activeCamera]?.label || 'Mapa Bíblico',

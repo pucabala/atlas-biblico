@@ -1,4 +1,4 @@
-// data/characters.js — 38 personagens bíblicos (22 AT a partir de Abraão + 16 NT), encontros, roteiros e curiosidades
+// data/characters.js — 68 personagens bíblicos (36 AT + 32 NT), encontros, roteiros e curiosidades
 
 /**
  * @typedef {Object} CharacterEvent
@@ -94,10 +94,10 @@ export const ROLE_ICONS = {
   cross: 'M10 3h4v6h6v4h-6v8h-4v-8H4V9h6V3z'
 };
 
-// 38 Personagens completos: 22 do Antigo Testamento + 16 do Novo Testamento
+// 68 Personagens completos: 36 do Antigo Testamento + 32 do Novo Testamento
 /** @type {AtlasCharacter[]} */
 export const CHARACTERS = [
-  // ===================== ANTIGO TESTAMENTO (33) =====================
+  // ===================== ANTIGO TESTAMENTO (36) =====================
   {
     id: 'noe', name: 'Noé', short: 'Noé', initials: 'NO', testament: 'ot',
     role: 'patriarca', icon: 'tent', color: '#475569', anchor: false,
@@ -146,6 +146,17 @@ export const CHARACTERS = [
       { year: -1975, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Promessa em Manre', desc: 'Ouve a promessa do nascimento de Isaque na velhice.', ref: 'Gênesis 18:9-15', source: 'bible' },
       { year: -1966, approx: true, place: 'neguebe', subplace: 'berseba', title: 'Nascimento de Isaque', desc: 'Dá à luz Isaque aos 90 anos na região do Neguebe.', ref: 'Gênesis 21:1-7', source: 'bible' },
       { year: -1929, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Morte em Quiriate-Arba (Hebrom)', desc: 'Falece aos 127 anos e é sepultada na caverna de Macpela.', ref: 'Gênesis 23:1-19', source: 'bible', dashed: true }
+    ]
+  },
+  {
+    id: 'lo', name: 'Ló', short: 'Ló', initials: 'LO', testament: 'ot',
+    role: 'patriarca', icon: 'tent', color: '#854d0e', anchor: false,
+    corpus: ['pentateuco'],
+    bio: 'Sobrinho de Abraão que escolheu a campina do Jordão e foi poupado na destruição de Sodoma e Gomorra.',
+    events: [
+      { year: -1990, approx: true, place: 'hara', subplace: 'hara', title: 'Partida de Harã com Abraão', desc: 'Acompanha Abraão e Sara na jornada da Mesopotâmia até Canaã.', ref: 'Gênesis 12:4-5', source: 'bible' },
+      { year: -1975, approx: true, place: 'deserto_judeia', subplace: 'sodoma', title: 'Escolha da planície do Jordão', desc: 'Separa-se pacificamente de Abraão e arma suas tendas perto de Sodoma.', ref: 'Gênesis 13:10-13', source: 'bible' },
+      { year: -1965, approx: true, place: 'deserto_judeia', subplace: 'sodoma', title: 'Fuga de Sodoma e Gomorra', desc: 'Resgatado pelos mensageiros antes da destruição das cidades da planície.', ref: 'Gênesis 19:1-29', source: 'bible' }
     ]
   },
   {
@@ -257,6 +268,16 @@ export const CHARACTERS = [
       { year: -1446, approx: true, place: 'sinai', subplace: 'mar_vermelho', title: 'Travessia do Mar Vermelho', desc: 'Acompanha Moisés, Arão e Miriã no livramento do Mar Vermelho.', ref: 'Êxodo 14:21-31', source: 'bible' },
       { year: -1444, approx: true, place: 'sinai', subplace: 'cades', title: 'Relatório fiel em Cades', desc: 'Acalma o povo em Cades-Barneia afirmando que Israel pode conquistar a Terra Prometida.', ref: 'Números 13:30; 14:24', source: 'bible' },
       { year: -1400, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: '“Dá-me este monte” (Hebrom)', desc: 'Aos 85 anos, recebe Hebrom por herança por ter perseverado fielmente.', ref: 'Josué 14:6-14', source: 'bible' }
+    ]
+  },
+  {
+    id: 'raabe', name: 'Raabe', short: 'Raabe', initials: 'RB', testament: 'ot',
+    role: 'exodo', icon: 'shield', color: '#be123c', anchor: false,
+    corpus: ['historicos'],
+    bio: 'Mulher de Jericó que abrigou os espias de Israel pela fé; foi poupada na conquista e entrou na linhagem messiânica.',
+    events: [
+      { year: -1405, approx: true, place: 'deserto_judeia', subplace: 'jerico', title: 'Acolhe os espias e o cordão escarlate', desc: 'Esconde os mensageiros enviados por Josué em Jericó e firma aliança de proteção.', ref: 'Josué 2:1-24', source: 'bible' },
+      { year: -1405, approx: true, place: 'deserto_judeia', subplace: 'jerico', title: 'Poupada na queda de Jericó', desc: 'Sua casa junto à muralha é preservada quando os muros caem; citada na genealogia de Cristo.', ref: 'Josué 6:22-25; Hebreus 11:31', source: 'bible' }
     ]
   },
   {
@@ -413,6 +434,17 @@ export const CHARACTERS = [
     ]
   },
   {
+    id: 'ezequias', name: 'Ezequias', short: 'Ezequias', initials: 'EK', testament: 'ot',
+    role: 'juiz_rei', icon: 'crown', color: '#b45309', anchor: false,
+    corpus: ['historicos'],
+    bio: 'Rei reformador de Judá que reabriu o Templo, construiu o túnel de Siloé e orou com Isaías no cerco de Senaqueribe.',
+    events: [
+      { year: -715, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Reforma e reabertura do Templo', desc: 'Purifica o santuário em Jerusalém e restaura a celebração nacional da Páscoa.', ref: '2 Crônicas 29–31', source: 'bible' },
+      { year: -701, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Túnel de Siloé e cerco de Senaqueribe', desc: 'Assegura a água de Jerusalém e busca oração junto a Isaías até o livramento da Assíria.', ref: '2 Reis 18–19; Isaías 36–37', source: 'bible' },
+      { year: -687, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Cura e últimos anos em Judá', desc: 'Após doença grave, recebe quinze anos extras de vida e encerra seu reinado em Jerusalém.', ref: '2 Reis 20:1-21', source: 'bible' }
+    ]
+  },
+  {
     id: 'habacuque', name: 'Habacuque', short: 'Habacuque', initials: 'HB', testament: 'ot',
     role: 'profeta', icon: 'scroll', color: '#86198f', anchor: false,
     corpus: ['profetas_menores'],
@@ -515,11 +547,15 @@ export const CHARACTERS = [
       { year: 8, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Aos 12 anos no Templo', desc: 'Encontrado ouvindo e interrogando os mestres na Páscoa.', ref: 'Lucas 2:41-50', source: 'bible' },
       { year: 12, approx: true, place: 'nazare', subplace: 'nazare', title: 'Anos silenciosos em Nazaré', desc: 'Período de vida reservada antes do ministério público.', ref: 'Lucas 2:51-52', source: 'bible', dashed: true },
       { year: 27, approx: true, place: 'deserto_judeia', subplace: 'jordao', title: 'Batismo no Jordão e tentação', desc: 'Batizado por João Batista e conduzido pelo Espírito ao deserto.', ref: 'Mateus 3–4', source: 'bible' },
-      { year: 28, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Ministério na Galileia', desc: 'Chama os discípulos, prega o Sermão do Monte e realiza milagres em Cafarnaum.', ref: 'Marcos 1–5; Mateus 5–7', source: 'bible' },
-      { year: 29, approx: true, place: 'samaria_cesareia', subplace: 'samaria', title: 'Passagem por Samaria e viagens', desc: 'Conversa junto ao poço de Jacó e intensifica o caminho rumo a Jerusalém.', ref: 'João 4; Lucas 9:51', source: 'bible' },
+      { year: 28, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Ministério na Galileia', desc: 'Chama os discípulos, ensina às margens do lago e realiza milagres em Cafarnaum.', ref: 'Marcos 1–5', source: 'bible' },
+      { year: 28, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Sermão da Montanha', desc: 'Proclama as Bem-Aventuranças, o Pai-Nosso e a ética do Reino nas colinas próximas a Cafarnaum.', ref: 'Mateus 5–7; Lucas 6:17-49', source: 'bible' },
+      { year: 28, approx: true, place: 'samaria_cesareia', subplace: 'siquem', title: 'A Mulher Samaritana no Poço de Jacó', desc: 'Conversa junto a Siquém sobre a água viva e revela sua identidade messiânica.', ref: 'João 4:1-42', source: 'bible' },
+      { year: 29, approx: true, place: 'galileia', subplace: 'tabor', title: 'A Transfiguração', desc: 'Revela sua glória diante de Pedro, Tiago e João, conversando com Moisés e Elias.', ref: 'Mateus 17:1-9; Marcos 9:2-8', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'betania', title: 'Ressurreição de Lázaro e unção em Betânia', desc: 'Ressuscita Lázaro e é ungido por Maria na casa de Marta, Maria e Lázaro antes da Páscoa.', ref: 'João 11:1-44; 12:1-8', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia (Última Ceia no Cenáculo)', desc: 'Jesus celebra a Páscoa com os Doze no Cenáculo, lava os pés dos discípulos e institui a Nova Aliança no pão e no cálice.', ref: 'Mateus 26:17-30; Lucas 22:7-20; 1 Coríntios 11:23-26', source: 'bible' },
-      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Crucificação, Ressurreição e Ascensão', desc: 'Última Ceia, cruz no Gólgota, túmulo vazio e ascensão no Monte das Oliveiras.', ref: 'Mateus 26–28; Atos 1:9', source: 'bible' }
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'getsemani', title: 'Agonia no Getsêmani e Prisão', desc: 'Ora em angústia no Monte das Oliveiras, é traído com um beijo por Judas e preso pelos guardas.', ref: 'Mateus 26:36-56; Lucas 22:39-53', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'golgota', title: 'Crucificação e Ressurreição no Gólgota', desc: 'Julgado por Pilatos, crucificado no Gólgota e ressuscitado ao terceiro dia diante do túmulo vazio.', ref: 'Mateus 27–28; João 19–20', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Ascensão no Monte das Oliveiras', desc: 'Após aparecer por quarenta dias aos discípulos, abençoa os apóstolos e ascende aos céus.', ref: 'Lucas 24:50-53; Atos 1:9-11', source: 'bible' }
     ]
   },
   {
@@ -911,8 +947,10 @@ export const ENCOUNTERS = [
   { id: 'enc_gosen', year: -1770, place: 'egito', subplace: 'gosen', testament: 'ot', title: 'Reencontro de Jacó e José no Egito', desc: 'Após mais de 20 anos separados, pai e filho se abraçam em Gósen, iniciando a permanência de Israel no Egito.', ref: 'Gênesis 46:28-30', chars: ['jaco', 'jose'] },
   { id: 'enc_sinai', year: -1445, place: 'sinai', subplace: 'monte_sinai', testament: 'ot', title: 'A Aliança no Monte Sinai', desc: 'Moisés, Arão e Josué juntos na entrega da Lei e na montagem do Tabernáculo.', ref: 'Êxodo 19–24; 40', chars: ['moises', 'arao', 'josue'] },
   { id: 'enc_mar_vermelho', year: -1446, place: 'sinai', subplace: 'mar_vermelho', testament: 'ot', title: 'Travessia e cântico no Mar Vermelho', desc: 'Moisés, Arão, Miriã, Josué e Calebe celebram juntos a libertação do Egito.', ref: 'Êxodo 14–15', chars: ['moises', 'arao', 'miria', 'josue', 'calebe'] },
+  { id: 'enc_jerico_1405', year: -1405, place: 'deserto_judeia', subplace: 'jerico', testament: 'ot', title: 'Josué e Raabe na tomada de Jericó', desc: 'Pela fé e pelo cordão escarlate na janela, Raabe e sua família são preservadas quando os muros de Jericó caem.', ref: 'Josué 2; 6:22-25', chars: ['josue', 'raabe'] },
   { id: 'enc_belem_davi', year: -1025, place: 'hebrom_belem', subplace: 'belem', testament: 'ot', title: 'Samuel unge Davi em Belém', desc: 'O último juiz de Israel unge em segredo o jovem pastor de Belém que substituiria Saul.', ref: '1 Samuel 16:1-13', chars: ['samuel', 'davi'] },
   { id: 'enc_jordao_elias', year: -852, place: 'deserto_judeia', subplace: 'jordao', testament: 'ot', title: 'Manto de Elias passado a Eliseu', desc: 'Junto às águas do Rio Jordão, Eliseu recebe porção dobrada antes do arrebatamento de Elias.', ref: '2 Reis 2:1-15', chars: ['elias', 'eliseu'] },
+  { id: 'enc_senaqueribe_701', year: -701, place: 'jerusalem', subplace: 'jerusalem', testament: 'ot', title: 'Isaías e Ezequias no cerco de Senaqueribe', desc: 'Quando o exército assírio cerca Jerusalém, o rei Ezequias e o profeta Isaías clamam ao Senhor e testemunham o livramento da cidade.', ref: '2 Reis 19; Isaías 36–37', chars: ['isaias', 'ezequias'] },
   { id: 'enc_exilio_605', year: -605, place: 'jerusalem', subplace: 'jerusalem', testament: 'ot', title: 'Jeremias e Daniel na crise de 605 a.C.', desc: 'No mesmo ano em que Jeremias profetiza os 70 anos, o jovem Daniel é deportado de Jerusalém para a Babilônia.', ref: 'Jeremias 25:11; Daniel 1:1', chars: ['jeremias', 'daniel'] },
   { id: 'enc_esdras_neemias', year: -444, place: 'jerusalem', subplace: 'jerusalem', testament: 'ot', title: 'Esdras e Neemias na Porta das Águas', desc: 'Muros reconstruídos e leitura solene da Lei para o povo restaurado em Jerusalém.', ref: 'Neemias 8:1-9', chars: ['esdras', 'neemias'] },
   { id: 'enc_jordao_jesus', year: 27, place: 'deserto_judeia', subplace: 'jordao', testament: 'nt', title: 'Batismo de Jesus por João Batista', desc: 'Início do ministério público de Jesus no Rio Jordão.', ref: 'Mateus 3:13-17', chars: ['jesus', 'joao_batista'] },
@@ -929,7 +967,7 @@ export const ENCOUNTERS = [
   { id: 'enc_efeso_apolo', year: 53, place: 'efeso', subplace: 'efeso', testament: 'nt', title: 'Priscila, Áquila e Apolo em Éfeso', desc: 'O casal de fabricantes de tendas instrui Apolo com maior exatidão no caminho de Deus.', ref: 'Atos 18:24-26', chars: ['priscila_aquila', 'apolo'] }
 ];
 
-// 10 Roteiros Guiados (sazonais, temáticos e narrativos)
+// 11 Roteiros Guiados (sazonais, temáticos e narrativos)
 /** @type {AtlasTour[]} */
 export const TOURS = [
   {
@@ -959,8 +997,8 @@ export const TOURS = [
     chars: ['jesus', 'maria', 'maria_madalena', 'pedro', 'joao_apostolo', 'marta_maria_lazaro', 'nicodemos'],
     steps: [
       { year: 30, place: 'jerusalem', subplace: 'betania', camera: 'holy_land', char: 'marta_maria_lazaro', title: '1. Unção em Betânia', text: 'Na casa de Marta, Maria e Lázaro, Maria unge os pés de Jesus preparando-o para a sepultura (João 12:1-8).' },
-      { year: 30, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', char: 'jesus', eventTitle: 'Crucificação, Ressurreição e Ascensão', title: '2. Entrada Triunfal', text: 'Aclamado com ramos de palmeira sobre um jumentinho, Jesus entra em Jerusalém cumprindo Zacarias 9:9.' },
-      { year: 30, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', char: 'jesus', eventTitle: 'Crucificação, Ressurreição e Ascensão', title: '3. Ensino no Templo', text: 'Purifica o pátio do Templo, responde aos mestres da Lei e anuncia a nova aliança às portas da Páscoa.' },
+      { year: 30, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', char: 'jesus', eventTitle: 'Crucificação e Ressurreição no Gólgota', title: '2. Entrada Triunfal', text: 'Aclamado com ramos de palmeira sobre um jumentinho, Jesus entra em Jerusalém cumprindo Zacarias 9:9.' },
+      { year: 30, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', char: 'jesus', eventTitle: 'Crucificação e Ressurreição no Gólgota', title: '3. Ensino no Templo', text: 'Purifica o pátio do Templo, responde aos mestres da Lei e anuncia a nova aliança às portas da Páscoa.' },
       { year: 30, place: 'jerusalem', subplace: 'cenaculo', camera: 'holy_land', char: 'jesus', eventTitle: 'Santa Ceia (Última Ceia no Cenáculo)', title: '4. Última Ceia e Getsêmani', text: 'No Cenáculo, Jesus lava os pés dos discípulos e institui a Ceia; depois ora em angústia no jardim do Getsêmani.' },
       { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'holy_land', char: 'nicodemos', title: '5. Crucificação e Sepultamento', text: 'Crucificado no Gólgota aos olhos de Maria e João; Nicodemos e José de Arimateia o sepultam em um túmulo novo.' },
       { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'holy_land', char: 'maria_madalena', title: '6. Túmulo Vazio e Ressurreição', text: 'Na madrugada do terceiro dia, Maria Madalena anuncia aos apóstolos a vitória da ressurreição: “Vi o Senhor!”' }
@@ -974,12 +1012,12 @@ export const TOURS = [
     testament: 'nt',
     chars: ['jesus', 'maria', 'maria_madalena', 'pedro', 'joao_apostolo', 'nicodemos'],
     steps: [
-      { year: 30, place: 'jerusalem', subplace: 'getsemani', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação, Ressurreição e Ascensão', title: '1. Agonia no Getsêmani e Prisão', text: 'Confirmação bíblica: após a Santa Ceia, Jesus ora em angústia no Monte das Oliveiras e é preso (Lucas 22:39-53; Marcos 14:32-50).' },
-      { year: 30, place: 'jerusalem', subplace: 'pretorio', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação, Ressurreição e Ascensão', title: '2. Julgamento no Pretório (1ª Estação)', text: 'Confirmação bíblica: diante de Pilatos na Fortaleza Antônia, Jesus é flagelado e condenado à cruz (João 19:1-16; Mateus 27:24-31).' },
-      { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação, Ressurreição e Ascensão', title: '3. Jesus carrega a cruz (2ª Estação)', text: 'Confirmação bíblica: carregando sua própria cruz, sai da fortaleza rumo ao lugar chamado Gólgota (João 19:17).' },
+      { year: 30, place: 'jerusalem', subplace: 'getsemani', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Agonia no Getsêmani e Prisão', title: '1. Agonia no Getsêmani e Prisão', text: 'Confirmação bíblica: após a Santa Ceia, Jesus ora em angústia no Monte das Oliveiras e é preso (Lucas 22:39-53; Marcos 14:32-50).' },
+      { year: 30, place: 'jerusalem', subplace: 'pretorio', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação e Ressurreição no Gólgota', title: '2. Julgamento no Pretório (1ª Estação)', text: 'Confirmação bíblica: diante de Pilatos na Fortaleza Antônia, Jesus é flagelado e condenado à cruz (João 19:1-16; Mateus 27:24-31).' },
+      { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação e Ressurreição no Gólgota', title: '3. Jesus carrega a cruz (2ª Estação)', text: 'Confirmação bíblica: carregando sua própria cruz, sai da fortaleza rumo ao lugar chamado Gólgota (João 19:17).' },
       { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'maria', narrativeOnly: true, title: '4. Quedas, Maria e Verônica (Tradição)', text: 'Tradição histórica: as três quedas (3ª, 7ª e 9ª estações), o encontro com Maria no trajeto (4ª) e Verônica (6ª) pertencem à devoção histórica da Via Dolorosa e não são detalhados nos Evangelhos.' },
-      { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação, Ressurreição e Ascensão', title: '5. Simão de Cirene e as Mulheres (5ª e 8ª Estações)', text: 'Confirmação bíblica: os soldados obrigam Simão de Cirene a carregar a cruz e Jesus consola as mulheres de Jerusalém (Lucas 23:26-31).' },
-      { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação, Ressurreição e Ascensão', title: '6. Crucificação no Gólgota (10ª a 12ª Estações)', text: 'Confirmação bíblica: crucificado entre dois malfeitores, perdoa seus algozes e exclama “Está consumado!” (Lucas 23:33-46; João 19:25-30).' },
+      { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação e Ressurreição no Gólgota', title: '5. Simão de Cirene e as Mulheres (5ª e 8ª Estações)', text: 'Confirmação bíblica: os soldados obrigam Simão de Cirene a carregar a cruz e Jesus consola as mulheres de Jerusalém (Lucas 23:26-31).' },
+      { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação e Ressurreição no Gólgota', title: '6. Crucificação no Gólgota (10ª a 12ª Estações)', text: 'Confirmação bíblica: crucificado entre dois malfeitores, perdoa seus algozes e exclama “Está consumado!” (Lucas 23:33-46; João 19:25-30).' },
       { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'jerusalem_passion', char: 'nicodemos', title: '7. Descida da Cruz e Sepultamento (13ª e 14ª Estações)', text: 'Confirmação bíblica: José de Arimateia e Nicodemos retiram o corpo de Jesus e o depositam em um sepulcro novo (João 19:38-42).' },
       { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'jerusalem_passion', char: 'maria_madalena', title: '8. A Vitória do Túmulo Vazio (15ª Estação)', text: 'Confirmação bíblica: na madrugada do primeiro dia da semana, Maria Madalena encontra o túmulo vazio e vê o Ressuscitado (João 20:1-18).' }
     ]
@@ -1030,6 +1068,22 @@ export const TOURS = [
       { year: 28, place: 'galileia', subplace: 'naim', camera: 'galilee', char: 'jesus', title: '3. Naim', text: 'Movido de compaixão, Jesus ressuscita o filho único da viúva às portas da cidade (Lucas 7:11-17).' },
       { year: 28, place: 'galileia', subplace: 'gadara', camera: 'galilee', char: 'jesus', title: '4. Gadara / Decápolis', text: 'Após acalmar a tempestade no lago, Jesus liberta o homem atormentado na margem oriental (Marcos 5).' },
       { year: 29, place: 'galileia', subplace: 'betsaida', camera: 'galilee', char: 'jesus', title: '5. Betsaida', text: 'Cenário da multiplicação dos pães e da cura gradual do cego de Betsaida (Lucas 9:10; Marcos 8:22).' }
+    ]
+  },
+  {
+    id: 'tour_jesus_teachings',
+    tag: 'Evangelhos',
+    title: 'Ensinos & Sinais de Jesus',
+    subtitle: '6 passos · Do Sermão da Montanha à Ascensão (~28–30 d.C.)',
+    testament: 'nt',
+    chars: ['jesus', 'maria_madalena', 'marta_maria_lazaro', 'pedro', 'joao_apostolo'],
+    steps: [
+      { year: 28, place: 'galileia', subplace: 'cafarnaum', camera: 'galilee', char: 'jesus', eventTitle: 'Sermão da Montanha', title: '1. Sermão da Montanha', text: 'As Bem-Aventuranças, o Pai-Nosso e a ética do Reino proclamadas nas colinas da Galileia (Mateus 5–7).' },
+      { year: 28, place: 'samaria_cesareia', subplace: 'siquem', camera: 'holy_land', char: 'jesus', eventTitle: 'A Mulher Samaritana no Poço de Jacó', title: '2. Mulher Samaritana no Poço', text: 'Junto a Siquém, Jesus oferece a água viva e revela sua identidade messiânica além das barreiras culturais (João 4:1-42).' },
+      { year: 28, place: 'galileia', subplace: 'cafarnaum', camera: 'galilee', char: 'jesus', eventTitle: 'Ministério na Galileia', title: '3. Ensino no Mar da Galileia', text: 'Parábolas do Reino e curas nas margens de Cafarnaum diante das multidões (Marcos 1–5).' },
+      { year: 29, place: 'galileia', subplace: 'tabor', camera: 'galilee', char: 'jesus', eventTitle: 'A Transfiguração', title: '4. A Transfiguração', text: 'Diante de Pedro, Tiago e João, Jesus manifesta sua glória e conversa com Moisés e Elias (Mateus 17:1-9).' },
+      { year: 30, place: 'jerusalem', subplace: 'betania', camera: 'holy_land', char: 'jesus', eventTitle: 'Ressurreição de Lázaro e unção em Betânia', title: '5. Lázaro em Betânia', text: '“Eu sou a ressurreição e a vida”: o maior sinal público de Jesus antes da Páscoa (João 11:1-44).' },
+      { year: 30, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', char: 'jesus', eventTitle: 'Ascensão no Monte das Oliveiras', title: '6. Ascensão no Monte das Oliveiras', text: 'Após quarenta dias ressurreto, Jesus comissiona os apóstolos e ascende aos céus (Lucas 24:50-53; Atos 1:9-11).' }
     ]
   },
   {

@@ -124,7 +124,8 @@ test('every tour step resolves coherently without anachronisms or mismatched eve
   }
 
   const viaSacra = TOURS.find(t => t.id === 'tour_via_sacra');
-  assert.equal(viaSacra.steps[5].eventTitle, 'Crucificação, Ressurreição e Ascensão');
+  assert.equal(viaSacra.steps[0].eventTitle, 'Agonia no Getsêmani e Prisão');
+  assert.equal(viaSacra.steps[5].eventTitle, 'Crucificação e Ressurreição no Gólgota');
   assert.equal(viaSacra.steps[3].narrativeOnly, true);
 
   const sevenChurches = TOURS.find(t => t.id === 'tour_seven_churches');

@@ -34,11 +34,11 @@ function assertValidCoordinates(item, label) {
 }
 
 test('catalog sizes match the published atlas scope', () => {
-  assert.equal(CHARACTERS.length, 65);
-  assert.equal(CHARACTERS.filter(({ testament }) => testament === 'ot').length, 33);
+  assert.equal(CHARACTERS.length, 68);
+  assert.equal(CHARACTERS.filter(({ testament }) => testament === 'ot').length, 36);
   assert.equal(CHARACTERS.filter(({ testament }) => testament === 'nt').length, 32);
   assert.equal(PLACES.length, 24);
-  assert.equal(TOURS.length, 10);
+  assert.equal(TOURS.length, 11);
 });
 
 test('Paul shipwreck events distinguish the three unlocated accounts from Malta', () => {
@@ -65,7 +65,7 @@ test('characters have unique initials', () => {
 });
 
 test('world context events have unique IDs and valid metadata', () => {
-  assert.ok(WORLD_EVENTS.length >= 8);
+  assert.ok(WORLD_EVENTS.length >= 10);
   assertUniqueIds(WORLD_EVENTS, 'world events');
   for (const item of WORLD_EVENTS) {
     assert.ok(Number.isFinite(item.year), `${item.id} year must be finite`);

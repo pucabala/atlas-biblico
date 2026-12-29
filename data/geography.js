@@ -84,6 +84,7 @@ export const SUBPLACES = {
   jerico: { name: 'Jericó', place: 'deserto_judeia', lat: 31.86, lng: 35.46, priority: 2 },
   jordao: { name: 'Rio Jordão (Betânia)', place: 'deserto_judeia', lat: 31.84, lng: 35.55, priority: 2 },
   adulao: { name: 'Caverna de Adulão / En-Gedi', place: 'deserto_judeia', lat: 31.46, lng: 35.38, priority: 3 },
+  sodoma: { name: 'Sodoma / Vale de Sidim', place: 'deserto_judeia', lat: 31.22, lng: 35.42, priority: 3 },
   jerusalem: { name: 'Jerusalém', place: 'jerusalem', lat: 31.78, lng: 35.23, priority: 1 },
   betel: { name: 'Betel', place: 'benjamim_efraim', lat: 31.93, lng: 35.22, priority: 2 },
   silo: { name: 'Siló', place: 'benjamim_efraim', lat: 32.05, lng: 35.29, priority: 2 },
@@ -173,6 +174,7 @@ export const EMPIRES = [
 // Marcos opcionais de Contexto Histórico Mundial (exibidos na faixa de impérios)
 export const WORLD_EVENTS = [
   { id: 'we_pyramids', year: -2560, approx: true, short: 'Pirâmides', title: 'Grande Pirâmide de Gizé', region: 'Egito Antigo', desc: 'Construção da Grande Pirâmide sob Quéops (IV Dinastia), testemunhando o auge do Reino Antigo egípcio.' },
+  { id: 'we_babel', year: -2200, approx: true, short: 'Babel', title: 'Torre de Babel (Mesopotâmia)', region: 'Sinear / Babilônia', desc: 'A narrativa de Gênesis 11 situa em Sinear a construção da torre e a dispersão dos povos, ecoando os grandes zigurates da Antiga Mesopotâmia.' },
   { id: 'we_hammurabi', year: -1750, approx: true, short: 'Hamurabi', title: 'Código de Hamurabi', region: 'Babilônia', desc: 'Um dos mais antigos conjuntos de leis escritas da Antiguidade, contemporâneo ao contexto cultural dos patriarcas.' },
   { id: 'we_kadesh', year: -1274, approx: false, short: 'Cades', title: 'Batalha de Cades (Egito × Hititas)', region: 'Levante', desc: 'Grande confronto militar entre Ramsés II e os hititas na Síria, seguido pelo tratado de paz mais antigo preservado.' },
   { id: 'we_olympics', year: -776, approx: false, short: 'Olimpíadas', title: 'Primeiros Jogos Olímpicos', region: 'Grécia', desc: 'Início tradicional dos Jogos Olímpicos na Grécia Antiga, na época dos profetas Jonas, Oséias e Isaías.' },
@@ -180,6 +182,7 @@ export const WORLD_EVENTS = [
   { id: 'we_nineveh_fall', year: -612, approx: false, short: 'Nínive cai', title: 'Queda de Nínive (Fim da Assíria)', region: 'Mesopotâmia', desc: 'Coalizão de babilônios e medos destrói a capital assíria, inaugurando a supremacia neobabilônica (Naum / Sofonias).' },
   { id: 'we_cyrus_edict', year: -539, approx: false, short: 'Ciro', title: 'Queda da Babilônia e Cilindro de Ciro', region: 'Pérsia', desc: 'Ciro, o Grande, toma a Babilônia e autoriza o retorno de povos exilados, permitindo a reconstrução do Templo.' },
   { id: 'we_alexander', year: -332, approx: false, short: 'Alexandre', title: 'Alexandre, o Grande no Levante', region: 'Macedônia / Pérsia', desc: 'A campanha de Alexandre difunde a língua e cultura grega (koiné) pelo Mediterrâneo, preparando o mundo do NT.' },
+  { id: 'we_maccabees', year: -167, approx: false, short: 'Macabeus', title: 'Revolta dos Macabeus', region: 'Judeia', desc: 'Levante da família hasmoneia contra Antíoco IV Epifânio durante o Período Intertestamentário, culminando na rededicação do Templo (Chanucá).' },
   { id: 'we_julius_caesar', year: -44, approx: false, short: 'Júlio César', title: 'Morte de Júlio César e Transição Imperial', region: 'Roma', desc: 'O assassinato de Júlio César desencadeia as guerras civis que levam Otávio (César Augusto) ao poder em Roma.' },
   { id: 'we_temple_70', year: 70, approx: false, short: 'Templo 70 d.C.', title: 'Destruição do Segundo Templo por Tito', region: 'Jerusalém / Roma', desc: 'Legiões romanas lideradas por Tito incendeiam o Templo de Jerusalém durante a Primeira Guerra Judaico-Romana.' }
 ];
@@ -226,11 +229,11 @@ export const ERAS = {
 export const PRESETS = {
   ot: [
     { id: 'ot_anchors', label: 'Âncoras do AT', chars: ['abraao', 'jaco', 'jose', 'moises', 'davi', 'elias', 'jeremias', 'daniel'], camera: 'fertile' },
-    { id: 'patriarchs_route', label: 'Rota dos Patriarcas', chars: ['abraao', 'sara', 'isaque', 'jaco', 'jose'], era: [-2010, -1630], camera: 'fertile' },
-    { id: 'exodus_route', label: 'Do Egito à Terra Prometida', chars: ['moises', 'arao', 'miria', 'josue', 'calebe'], era: [-1530, -1370], camera: 'holy_land' },
+    { id: 'patriarchs_route', label: 'Rota dos Patriarcas', chars: ['abraao', 'sara', 'lo', 'isaque', 'jaco', 'jose'], era: [-2010, -1630], camera: 'fertile' },
+    { id: 'exodus_route', label: 'Do Egito à Terra Prometida', chars: ['moises', 'arao', 'miria', 'josue', 'calebe', 'raabe'], era: [-1530, -1370], camera: 'holy_land' },
     { id: 'judges_heroes', label: 'Juízes de Israel', chars: ['debora', 'gideao', 'sansao', 'rute', 'samuel'], era: [-1250, -1040], camera: 'holy_land' },
     { id: 'throne_israel', label: 'Trono de Israel', chars: ['rute', 'samuel', 'saul', 'davi', 'salomao'], era: [-1120, -925], camera: 'holy_land' },
-    { id: 'elijah_elisha', label: 'Elias & Eliseu', chars: ['elias', 'eliseu', 'jonas', 'oseias', 'isaias'], era: [-880, -680], camera: 'fertile' },
+    { id: 'elijah_elisha', label: 'Elias & Eliseu', chars: ['elias', 'eliseu', 'jonas', 'oseias', 'isaias', 'ezequias'], era: [-880, -680], camera: 'fertile' },
     { id: 'exile_return', label: 'Exílio e Retorno', chars: ['jeremias', 'habacuque', 'ezequiel', 'daniel', 'ester', 'esdras', 'neemias', 'malaquias'], era: [-630, -415], camera: 'fertile' }
   ],
   nt: [
@@ -244,7 +247,7 @@ export const PRESETS = {
   ],
   all: [
     { id: 'bible_anchors', label: 'Âncoras da Bíblia', chars: ['abraao', 'moises', 'davi', 'daniel', 'jeremias', 'jesus', 'pedro', 'paulo'], camera: 'panoramic' },
-    { id: 'women_bible', label: 'Mulheres da Bíblia', chars: ['sara', 'miria', 'debora', 'rute', 'ester', 'maria', 'maria_madalena', 'lidia', 'priscila_aquila'], camera: 'panoramic' },
+    { id: 'women_bible', label: 'Mulheres da Bíblia', chars: ['sara', 'miria', 'raabe', 'debora', 'rute', 'ester', 'maria', 'maria_madalena', 'lidia', 'priscila_aquila'], camera: 'panoramic' },
     { id: 'bethlehem_thread', label: 'Fio de Belém', chars: ['rute', 'davi', 'jesus', 'maria'], place: 'hebrom_belem', camera: 'holy_land' },
     { id: 'egypt_refuge', label: 'Egito como Refúgio', chars: ['abraao', 'jose', 'moises', 'jeremias', 'jesus', 'maria'], camera: 'fertile' },
     { id: 'jerusalem_ages', label: 'Jerusalém: de Davi a Paulo', chars: ['davi', 'salomao', 'isaias', 'jeremias', 'neemias', 'jesus', 'pedro', 'paulo'], camera: 'holy_land' }

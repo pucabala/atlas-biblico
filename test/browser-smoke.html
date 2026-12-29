@@ -115,7 +115,7 @@
       doc.querySelector('#btn-close-card').click();
       doc.querySelector('#btn-share').click();
       const sharedScene = new URLSearchParams(app.location.hash.slice(1));
-      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 65, 'Botão de compartilhar inclui a seleção atual');
+      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 68, 'Botão de compartilhar inclui a seleção atual');
       check(sharedScene.has('scale') && sharedScene.has('min') && sharedScene.has('max'), 'Link compartilhado inclui escala e período');
 
       doc.querySelector('#tab-details').focus();
@@ -327,7 +327,7 @@
       regDoc.querySelector('#btn-close-audit').click();
       regDoc.querySelector('#btn-close-drawer').click();
       regDoc.querySelector('#btn-tours').click();
-      check(regDoc.querySelectorAll('#tours-list .tour-choice').length === 10, 'Modal exibe 10 roteiros guiados');
+      check(regDoc.querySelectorAll('#tours-list .tour-choice').length === 11, 'Modal exibe 11 roteiros guiados');
       regDoc.querySelector('[data-tour-id="tour_seven_churches"]').click();
       regDoc.querySelector('#tour-next').click();
       regDoc.querySelector('#tour-next').click();
@@ -377,7 +377,7 @@
       regDoc.querySelector('#tour-next').click();
       check(
         regDoc.querySelector('#tour-step-badge').textContent === '6 / 8' &&
-        regDoc.querySelector('#panel-body').textContent.includes('Crucificação, Ressurreição e Ascensão') &&
+        regDoc.querySelector('#panel-body').textContent.includes('Crucificação e Ressurreição no Gólgota') &&
         !regDoc.querySelector('#panel-body').textContent.includes('Santa Ceia (Última Ceia'),
         'Passo 6 da Via Sacra exibe Crucificação e não Santa Ceia'
       );
@@ -571,7 +571,7 @@
       sdDoc.querySelector('#btn-tours').click();
       await waitMs(350);
       const tourThumbs = Array.from(sdDoc.querySelectorAll('#tours-list .tour-thumb'));
-      check(tourThumbs.length === 10 && tourThumbs.every(img => img.complete && img.naturalWidth > 0), 'Capas de gravura Doré carregaram nos 10 roteiros');
+      check(tourThumbs.length === 11 && tourThumbs.every(img => img.complete && img.naturalWidth > 0), 'Capas de gravura Doré carregaram nos 11 roteiros');
       sdDoc.querySelector('#btn-close-tours').click();
 
       sdDoc.querySelector('#btn-filters').click();
@@ -591,6 +591,44 @@
       check(!sdDoc.querySelector('#illustration-modal').hidden && sdDoc.querySelector('#illustration-modal-img').getAttribute('src')?.endsWith('.webp'), 'Lightbox abriu a gravura ampliada');
       sdDoc.defaultView.dispatchEvent(new splitDesktop.contentWindow.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
       check(sdDoc.querySelector('#illustration-modal').hidden, 'Escape fecha o lightbox de gravura');
+
+      // 18) Expansão Doré 1B + 2A: Sermão da Montanha, 11º roteiro e Contexto Mundial com gravura
+      sdOmni.value = 'Sermão da Montanha';
+      sdOmni.dispatchEvent(new splitDesktop.contentWindow.Event('input', { bubbles: true }));
+      const sdSermon = Array.from(sdDoc.querySelectorAll('[data-omni-ev]')).find(b => b.textContent.includes('Sermão da Montanha'));
+      sdSermon?.click();
+      await waitMs(350);
+      const sermonImg = sdDoc.querySelector('#panel-body .detail-plate img');
+      check(
+        Boolean(sermonImg && sermonImg.complete && sermonImg.naturalWidth > 0 && sermonImg.getAttribute('src')?.includes('sermon_mount.webp')),
+        'Novo marco Sermão da Montanha carrega gravura Doré recortada'
+      );
+
+      sdDoc.querySelector('#testament-seg [data-val="all"]').click();
+      await waitMs(200);
+      sdDoc.querySelector('#world-context-toggle').checked = true;
+      sdDoc.querySelector('#world-context-toggle').dispatchEvent(new splitDesktop.contentWindow.Event('change', { bubbles: true }));
+      await waitMs(250);
+      const macPin = sdDoc.querySelector('#tl-world-events .tl-world-node[data-world-id="we_maccabees"]');
+      if (macPin) {
+        macPin.dispatchEvent(new splitDesktop.contentWindow.MouseEvent('click', { bubbles: true }));
+        await waitMs(400);
+      }
+      const macImg = sdDoc.querySelector('#panel-body .detail-plate img');
+      check(
+        Boolean(macPin && macImg && macImg.complete && macImg.naturalWidth > 0 && macImg.getAttribute('src')?.includes('maccabean_revolt.webp')),
+        'Card de Contexto Mundial (Revolta dos Macabeus) exibe gravura Doré'
+      );
+
+      sdDoc.querySelector('#btn-tours').click();
+      await waitMs(200);
+      const teachingsBtn = Array.from(sdDoc.querySelectorAll('#tours-list .tour-choice'))
+        .find(b => b.textContent.includes('Ensinos & Sinais de Jesus'));
+      check(Boolean(teachingsBtn), '11º roteiro Ensinos & Sinais de Jesus listado');
+      teachingsBtn?.click();
+      await waitMs(250);
+      check(sdDoc.querySelector('#tour-step-badge')?.textContent === '1 / 6', '11º roteiro abre na etapa 1/6');
+      sdDoc.querySelector('#tour-exit')?.click();
 
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
