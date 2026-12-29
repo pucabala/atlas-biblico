@@ -11,7 +11,7 @@ Link principal: `https://pucabala.github.io/atlas-biblico/`
 ### A) Professores de EBD & Ministério de Ensino
 > Gente, encontrei um recurso gratuito que ajuda **demais** a preparar aula de EBD: o **Atlas Bíblico Interativo**.
 >
-> Ele mostra 73 personagens, 15 roteiros guiados, 54 livros da Bíblia e 98 gravuras clássicas de Gustave Doré sincronizados no mapa real — com botão **Imprimir Folha EBD (A4)** e **Modo Projeção** para telão/TV.
+> Ele mostra 73 personagens, 15 roteiros guiados, 54 livros da Bíblia e 99 gravuras clássicas de Gustave Doré sincronizados no mapa real — com botão **Imprimir Folha EBD (A4)** e **Modo Projeção** para telão/TV.
 >
 > Funciona direto no celular (e até offline):
 > https://pucabala.github.io/atlas-biblico/

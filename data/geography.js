@@ -83,6 +83,7 @@ export const SUBPLACES = {
   hebrom: { name: 'Hebrom', place: 'hebrom_belem', lat: 31.53, lng: 35.10, priority: 2 },
   belem: { name: 'Belém', place: 'hebrom_belem', lat: 31.70, lng: 35.20, priority: 1 },
   jerico: { name: 'Jericó', place: 'deserto_judeia', lat: 31.86, lng: 35.46, priority: 2 },
+  estrada_jerico: { name: 'Estrada Jerusalém–Jericó', place: 'deserto_judeia', lat: 31.82, lng: 35.36, priority: 2 },
   deserto_tentacao: { name: 'Deserto da Judeia (Tentação)', place: 'deserto_judeia', lat: 31.87, lng: 35.42, priority: 2 },
   jordao: { name: 'Rio Jordão (Betânia)', place: 'deserto_judeia', lat: 31.84, lng: 35.55, priority: 2 },
   adulao: { name: 'Caverna de Adulão / En-Gedi', place: 'deserto_judeia', lat: 31.46, lng: 35.38, priority: 3 },

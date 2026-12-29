@@ -76,6 +76,7 @@ export const ILLUSTRATIONS = {
   jesus_temptation:       DORE('jesus_temptation',       'A Tentação de Jesus no deserto',                       'The Bible panorama (1891) — Temptation of Jesus', '30%'),
   sermon_mount:           DORE('sermon_mount',           'O Sermão da Montanha',                                 'Dore Bible Sermon on the Mount.jpg', '30%'),
   samaritan_woman:        DORE('samaritan_woman',        'Jesus e a Mulher Samaritana junto ao poço',            'Jesus asks the Samaritan woman for a draft from the well.jpg', '28%'),
+  good_samaritan:         DORE('good_samaritan',         'A Parábola do Bom Samaritano',                         'The Bible panorama (1891) — The Good Samaritan', '34%'),
   cana_galilee:           DORE('cana_galilee',           'As bodas de Caná da Galileia',                         'Marriage at Cana engraving by Gustave Doré.jpg', '36%'),
   miraculous_catch:       DORE('miraculous_catch',       'A pesca maravilhosa no Mar da Galileia',               'La pêche miraculeuse de Gustave Doré.jpg', '36%'),
   galilee_sea:            DORE('galilee_sea',            'Jesus ensina às margens do Mar da Galileia',           'DoreJesusSeaGalilee.jpg', '34%'),
@@ -235,6 +236,7 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'jesus', match: 'Nicodemos', id: 'jesus_pharisees' },
   { charId: 'nicodemos', match: 'Diálogo noturno', id: 'jesus_pharisees' },
   { charId: 'jesus', match: 'Sermão da Montanha', id: 'sermon_mount' },
+  { charId: 'jesus', match: 'Bom Samaritano', id: 'good_samaritan' },
   { charId: 'jesus', match: 'Samaritana', id: 'samaritan_woman' },
   { charId: 'jesus', match: 'Caná', id: 'cana_galilee' },
   { charId: 'maria', match: 'Caná', id: 'cana_galilee' },
@@ -396,6 +398,7 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('patmos')) return ILLUSTRATIONS.patmos_vision;
   if (stepTitle.includes('parábolas') || stepTitle.includes('ensino no mar da galileia')) return ILLUSTRATIONS.galilee_sea;
   if (stepTitle.includes('sermão da montanha')) return ILLUSTRATIONS.sermon_mount;
+  if (stepTitle.includes('bom samaritano')) return ILLUSTRATIONS.good_samaritan;
   if (stepTitle.includes('samaritana')) return ILLUSTRATIONS.samaritan_woman;
   if (stepTitle.includes('transfiguração')) return ILLUSTRATIONS.transfiguration;
   if (stepTitle.includes('lázaro')) return ILLUSTRATIONS.raising_lazarus;

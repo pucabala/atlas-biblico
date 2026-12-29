@@ -606,6 +606,7 @@ export const CHARACTERS = [
       { year: 29, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Jesus anda sobre as águas', desc: 'Caminha sobre o Mar da Galileia durante a tempestade noturna e estende a mão a Pedro.', ref: 'Mateus 14:22-33; Marcos 6:45-52', source: 'bible' },
       { year: 29, approx: true, place: 'galileia', subplace: 'cesareia_filipe', title: 'Confissão de Pedro em Cesareia de Filipe', desc: 'Ao pé do Hermom, Pedro declara: “Tu és o Cristo, o Filho do Deus vivo”, e Jesus anuncia a edificação da sua Igreja.', ref: 'Mateus 16:13-20; Marcos 8:27-30', source: 'bible' },
       { year: 29, approx: true, place: 'galileia', subplace: 'tabor', title: 'A Transfiguração', desc: 'Revela sua glória diante de Pedro, Tiago e João, conversando com Moisés e Elias.', ref: 'Mateus 17:1-9; Marcos 9:2-8', source: 'bible' },
+      { year: 29, approx: true, place: 'deserto_judeia', subplace: 'estrada_jerico', title: 'Parábola do Bom Samaritano', desc: 'Na íngreme estrada desértica que desce cerca de mil metros de Jerusalém a Jericó, Jesus responde “quem é o meu próximo?” com a parábola da misericórdia sem fronteiras.', ref: 'Lucas 10:25-37', source: 'bible' },
       { year: 29, approx: true, place: 'deserto_judeia', subplace: 'jordao', title: 'Parábolas da Graça (O Filho Pródigo)', desc: 'No caminho além do Jordão rumo a Jerusalém, revela a misericórdia do Pai nas parábolas da Ovelha Perdida e do Filho Pródigo.', ref: 'Lucas 15:1-32', source: 'bible' },
       { year: 30, approx: true, place: 'deserto_judeia', subplace: 'jerico', title: 'Zaqueu e o Cego Bartimeu em Jericó', desc: 'Na subida final a Jerusalém, restaura a visão de Bartimeu e traz salvação à casa do publicano Zaqueu.', ref: 'Lucas 18:35–19:10; Marcos 10:46-52', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'betania', title: 'Ressurreição de Lázaro e unção em Betânia', desc: 'Ressuscita Lázaro e é ungido por Maria na casa de Marta, Maria e Lázaro antes da Páscoa.', ref: 'João 11:1-44; 12:1-8', source: 'bible' },
@@ -1169,7 +1170,7 @@ export const TOURS = [
     id: 'tour_jesus_teachings',
     tag: 'Evangelhos',
     title: 'Ensinos & Sinais de Jesus',
-    subtitle: '6 passos · Do Sermão da Montanha à Ascensão (~28–30 d.C.)',
+    subtitle: '7 passos · Do Sermão da Montanha à Ascensão (~28–30 d.C.)',
     testament: 'nt',
     chars: ['jesus', 'maria_madalena', 'marta_maria_lazaro', 'pedro', 'joao_apostolo'],
     steps: [
@@ -1177,8 +1178,9 @@ export const TOURS = [
       { year: 28, place: 'samaria_cesareia', subplace: 'siquem', camera: 'holy_land', char: 'jesus', eventTitle: 'A Mulher Samaritana no Poço de Jacó', title: '2. Mulher Samaritana no Poço', text: 'Junto a Siquém, Jesus oferece a água viva e revela sua identidade messiânica além das barreiras culturais (João 4:1-42).' },
       { year: 28, place: 'galileia', subplace: 'cafarnaum', camera: 'galilee', char: 'jesus', eventTitle: 'Parábolas no Mar da Galileia (O Semeador)', title: '3. Ensino no Mar da Galileia', text: 'Parábolas do Reino e curas nas margens de Cafarnaum diante das multidões (Marcos 1–5).' },
       { year: 29, place: 'galileia', subplace: 'tabor', camera: 'galilee', char: 'jesus', eventTitle: 'A Transfiguração', title: '4. A Transfiguração', text: 'Diante de Pedro, Tiago e João, Jesus manifesta sua glória e conversa com Moisés e Elias (Mateus 17:1-9).' },
-      { year: 30, place: 'jerusalem', subplace: 'betania', camera: 'holy_land', char: 'jesus', eventTitle: 'Ressurreição de Lázaro e unção em Betânia', title: '5. Lázaro em Betânia', text: '“Eu sou a ressurreição e a vida”: o maior sinal público de Jesus antes da Páscoa (João 11:1-44).' },
-      { year: 30, place: 'jerusalem', subplace: 'monte_oliveiras', camera: 'holy_land', char: 'jesus', eventTitle: 'Ascensão no Monte das Oliveiras', title: '6. Ascensão no Monte das Oliveiras', text: 'Após quarenta dias ressurreto, Jesus comissiona os apóstolos e ascende aos céus (Lucas 24:50-53; Atos 1:9-11).' }
+      { year: 29, place: 'deserto_judeia', subplace: 'estrada_jerico', camera: 'holy_land', char: 'jesus', eventTitle: 'Parábola do Bom Samaritano', title: '5. Parábola do Bom Samaritano', text: '“Descia um homem de Jerusalém para Jericó”: na descida desértica de quase mil metros, Jesus ensina o amor prático ao próximo (Lucas 10:25-37).' },
+      { year: 30, place: 'jerusalem', subplace: 'betania', camera: 'holy_land', char: 'jesus', eventTitle: 'Ressurreição de Lázaro e unção em Betânia', title: '6. Lázaro em Betânia', text: '“Eu sou a ressurreição e a vida”: o maior sinal público de Jesus antes da Páscoa (João 11:1-44).' },
+      { year: 30, place: 'jerusalem', subplace: 'monte_oliveiras', camera: 'holy_land', char: 'jesus', eventTitle: 'Ascensão no Monte das Oliveiras', title: '7. Ascensão no Monte das Oliveiras', text: 'Após quarenta dias ressurreto, Jesus comissiona os apóstolos e ascende aos céus (Lucas 24:50-53; Atos 1:9-11).' }
     ]
   },
   {
@@ -1536,5 +1538,16 @@ export const DID_YOU_KNOW = [
     selectChar: 'jesus',
     selectYear: 30,
     selectTitle: 'Caminho de Emaús'
+  },
+  {
+    id: 'dyk_bom_samaritano',
+    text: 'A estrada de Jerusalém a Jericó da Parábola do Bom Samaritano desce cerca de 1.000 metros em 25 km pelo Deserto da Judeia — motivo real das emboscadas de salteadores (Lucas 10:30).',
+    testament: 'nt',
+    chars: ['jesus'],
+    year: 29,
+    camera: 'holy_land',
+    selectChar: 'jesus',
+    selectYear: 29,
+    selectTitle: 'Parábola do Bom Samaritano'
   }
 ];

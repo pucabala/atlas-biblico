@@ -633,7 +633,7 @@
       check(Boolean(teachingsBtn), '11º roteiro Ensinos & Sinais de Jesus listado');
       teachingsBtn?.click();
       await waitMs(250);
-      check(sdDoc.querySelector('#tour-step-badge')?.textContent === '1 / 6', '11º roteiro abre na etapa 1/6');
+      check(sdDoc.querySelector('#tour-step-badge')?.textContent === '1 / 7', '11º roteiro abre na etapa 1/7');
       sdDoc.querySelector('#tour-exit')?.click();
 
       // 19) First-load ResizeObserver, Card PNG com gravura Doré e Desafio Diário 2.0 (mini-mapa)
@@ -1068,6 +1068,19 @@
         Boolean(crossImg && crossImg.complete && crossImg.naturalWidth > 0 && crossImg.getAttribute('src')?.includes('via_sacra_cross.webp')) &&
         Boolean(pilateImg && pilateImg.complete && pilateImg.naturalWidth > 0 && pilateImg.getAttribute('src')?.includes('ecce_homo.webp')),
         'Trilha de Jesus exibe Caminho do Calvário (via_sacra_cross.webp) e Julgamento no Pretório (ecce_homo.webp)'
+      );
+
+      // 30) Parábola do Bom Samaritano (Estrada Jerusalém–Jericó + good_samaritan.webp)
+      resDoc.querySelector('#btn-filters').click();
+      resOmni.value = 'Bom Samaritano';
+      resOmni.dispatchEvent(new resFrame.contentWindow.Event('input', { bubbles: true }));
+      Array.from(resDoc.querySelectorAll('[data-omni-ev]')).find(b => b.textContent.includes('Bom Samaritano'))?.click();
+      const gsImg = await waitImgLoaded(resDoc, '#panel-body .detail-plate img', 'good_samaritan.webp');
+      const gsText = resDoc.querySelector('#panel-body')?.textContent || '';
+      check(
+        Boolean(gsImg && gsImg.complete && gsImg.naturalWidth > 0 && gsImg.getAttribute('src')?.includes('good_samaritan.webp')) &&
+        gsText.includes('Estrada Jerusalém–Jericó'),
+        'Parábola do Bom Samaritano carrega Estrada Jerusalém–Jericó e gravura good_samaritan.webp'
       );
 
       output.dataset.status = 'passed';
