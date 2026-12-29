@@ -324,9 +324,10 @@ export class AtlasMapView {
   _animateTo(targetTx, targetTy, targetK, duration = 360) {
     if (this.animFrame) cancelAnimationFrame(this.animFrame);
     const startTx = this.tx, startTy = this.ty, startK = this.k;
-    const t0 = performance.now();
+    let t0 = null;
     const step = (now) => {
-      const p = Math.min(1, (now - t0) / duration);
+      if (t0 === null) t0 = now;
+      const p = Math.max(0, Math.min(1, (now - t0) / duration));
       const ease = 1 - Math.pow(1 - p, 3);
       this.tx = startTx + (targetTx - startTx) * ease;
       this.ty = startTy + (targetTy - startTy) * ease;
