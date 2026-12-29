@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-29 — Bloco 5: SEO de Lugares Bíblicos (24 polos) & og-cover 72 gravuras
+
+- **SEO geográfico (`/lugares/`)**: gerados hub `lugares/index.html` (agrupado pelas 8 regiões bíblicas) e **24 páginas estáticas** em `lugares/<slug>/index.html` com gravura Doré, sublocais incluídos, linha do tempo completa do local, encontros históricos, roteiros relacionados e Schema.org (`Place` com `GeoCoordinates`, `Article`, `BreadcrumbList`).
+- **Cross-links**: etapas em `/roteiros/` agora apontam para suas respectivas páginas em `/lugares/`; modal de roteiros no app oferece acesso direto a `/lugares/`.
+- **`sitemap.xml` expandido para 38 URLs** e **`og-cover.png` atualizada** para refletir `72 gravuras clássicas`.
+- Workflows (`pages.yml`, `ci.yml`), `test/seo-print.test.js` e `test/browser-smoke.html` atualizados.
+
 ## 2026-12-29 — Bloco 4: 100% de Gravuras Doré (72 pranchas) & Polimento EBD
 
 - **72 gravuras de Gustave Doré (1866 · Domínio Público)**: adicionadas 13 novas pranchas (Nascimento em Belém, Jesus aos 12 anos no Templo, Marta e Maria em Betânia, Multiplicação dos pães, Tempestade acalmada, Pesca maravilhosa, João Batista no deserto, Ecce Homo, Sepultamento, Igreja primitiva, O fariseu e o publicano, Miqueias e Visão de Zacarias) atingindo **68/68 personagens cobertos (100%)**.

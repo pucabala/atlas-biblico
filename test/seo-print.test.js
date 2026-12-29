@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { TOURS } from '../data/characters.js';
+import { PLACES } from '../data/geography.js';
 import { buildTourHandoutHtml, buildEventHandoutHtml } from '../js/print-ebd.js';
 
 const EXPECTED_SLUGS = {
@@ -18,6 +19,33 @@ const EXPECTED_SLUGS = {
   tour_paul: 'viagens-de-paulo-ate-roma'
 };
 
+const EXPECTED_PLACE_SLUGS = {
+  egito: 'egito',
+  sinai: 'monte-sinai',
+  moabe: 'moabe-transjordania',
+  neguebe: 'neguebe-filistia',
+  hebrom_belem: 'hebrom-e-belem',
+  deserto_judeia: 'jerico-e-rio-jordao',
+  jerusalem: 'jerusalem',
+  benjamim_efraim: 'betel-silo-e-rama',
+  samaria_cesareia: 'samaria-e-cesareia',
+  nazare: 'nazare',
+  galileia: 'mar-da-galileia-e-cafarnaum',
+  fenicia_damasco: 'fenicia-e-damasco',
+  antioquia: 'antioquia-da-siria',
+  chipre: 'chipre',
+  hara: 'hara',
+  ninive: 'ninive',
+  ur_babilonia: 'ur-e-babilonia',
+  susa: 'susa',
+  asia_menor: 'tarso-e-asia-menor',
+  efeso: 'efeso',
+  patmos: 'ilha-de-patmos',
+  grecia: 'grecia-filipos-e-corinto',
+  malta: 'ilha-de-malta',
+  roma: 'roma'
+};
+
 test('robots.txt and sitemap.xml expose canonical production URLs', async () => {
   const robots = await readFile(new URL('../robots.txt', import.meta.url), 'utf8');
   assert.match(robots, /Sitemap:\s*https:\/\/pucabala\.github\.io\/atlas-biblico\/sitemap\.xml/);
@@ -25,8 +53,30 @@ test('robots.txt and sitemap.xml expose canonical production URLs', async () => 
   const sitemap = await readFile(new URL('../sitemap.xml', import.meta.url), 'utf8');
   assert.match(sitemap, /<loc>https:\/\/pucabala\.github\.io\/atlas-biblico\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/pucabala\.github\.io\/atlas-biblico\/roteiros\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/pucabala\.github\.io\/atlas-biblico\/lugares\/<\/loc>/);
   for (const slug of Object.values(EXPECTED_SLUGS)) {
     assert.ok(sitemap.includes(`/roteiros/${slug}/</loc>`), `sitemap missing ${slug}`);
+  }
+  for (const slug of Object.values(EXPECTED_PLACE_SLUGS)) {
+    assert.ok(sitemap.includes(`/lugares/${slug}/</loc>`), `sitemap missing place ${slug}`);
+  }
+  assert.equal((sitemap.match(/<url>/g) || []).length, 38, 'sitemap should list 38 canonical URLs');
+});
+
+test('all 24 static SEO place pages and hub exist with GeoCoordinates and backlinks', async () => {
+  const hub = await readFile(new URL('../lugares/index.html', import.meta.url), 'utf8');
+  assert.match(hub, /rel="canonical" href="https:\/\/pucabala\.github\.io\/atlas-biblico\/lugares\/"/);
+  assert.match(hub, /application\/ld\+json/);
+
+  for (const place of PLACES) {
+    const slug = EXPECTED_PLACE_SLUGS[place.id];
+    assert.ok(slug, `missing expected slug for place ${place.id}`);
+    const page = await readFile(new URL(`../lugares/${slug}/index.html`, import.meta.url), 'utf8');
+    assert.match(page, new RegExp(`rel="canonical" href="https://pucabala\\.github\\.io/atlas-biblico/lugares/${slug}/"`));
+    assert.match(page, /property="og:image" content="https:\/\/pucabala\.github\.io\/atlas-biblico\//);
+    assert.match(page, /"GeoCoordinates"/);
+    assert.ok(page.includes(`#p=${place.id}&`), `${slug} must link back to #p=${place.id}`);
+    assert.ok(hub.includes(`./${slug}/`), `places hub must link to ${slug}`);
   }
 });
 

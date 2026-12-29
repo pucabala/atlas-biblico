@@ -42,8 +42,9 @@ Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem depend�
 ├── scripts/              # Executor dos smoke tests no Chrome headless
 ├── sw.js                 # Cache versionado (app shell + Google Fonts offline)
 ├── robots.txt            # Diretivas para indexadores de busca
-├── sitemap.xml           # Mapa XML com home, /roteiros/ e 11 guias estáticos
+├── sitemap.xml           # Mapa XML com home, /roteiros/ (11) e /lugares/ (24) — 38 URLs
 ├── roteiros/             # Hub + 11 páginas HTML indexáveis e imprimíveis para EBD
+├── lugares/              # Hub + 24 páginas HTML de polos geográficos bíblicos
 ├── manifest.webmanifest  # Metadados e screenshots de instalação PWA
 ├── og-cover.png          # Capa editorial 1200×630 para WhatsApp/Open Graph
 ├── CHANGELOG.md          # Histórico das mudanças publicadas

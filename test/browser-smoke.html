@@ -737,6 +737,23 @@
         'Página estática SEO das 7 Igrejas carrega gravura Doré, 8 etapas e link direto para o mapa'
       );
 
+      const placeFrame = document.createElement('iframe');
+      placeFrame.style.width = '1280px';
+      placeFrame.style.height = '800px';
+      placeFrame.src = '../lugares/jerusalem/index.html';
+      document.body.appendChild(placeFrame);
+      await loadFrame(placeFrame);
+      await waitMs(250);
+      const placeDoc = placeFrame.contentDocument;
+      const placeImg = placeDoc.querySelector('.hero-plate img');
+      check(
+        placeDoc.querySelector('h1')?.textContent.includes('Jerusalém') &&
+        Boolean(placeImg && placeImg.complete && placeImg.naturalWidth > 0) &&
+        placeDoc.querySelectorAll('.step-card').length >= 10 &&
+        Boolean(placeDoc.querySelector('a[href="../../#p=jerusalem&v=split"]')),
+        'Página estática SEO de Jerusalém carrega gravura Doré, linha do tempo (>= 10) e link direto para o mapa'
+      );
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }

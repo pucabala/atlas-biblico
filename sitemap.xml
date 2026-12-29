@@ -11,6 +11,11 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://pucabala.github.io/atlas-biblico/roteiros/7-igrejas-do-apocalipse/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
@@ -64,5 +69,125 @@
     <loc>https://pucabala.github.io/atlas-biblico/roteiros/viagens-de-paulo-ate-roma/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/egito/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/monte-sinai/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/moabe-transjordania/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/neguebe-filistia/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/hebrom-e-belem/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/jerico-e-rio-jordao/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/jerusalem/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/betel-silo-e-rama/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/samaria-e-cesareia/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/nazare/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/mar-da-galileia-e-cafarnaum/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/fenicia-e-damasco/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/antioquia-da-siria/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/chipre/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/hara/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/ninive/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/ur-e-babilonia/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/susa/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/tarso-e-asia-menor/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/efeso/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/ilha-de-patmos/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/grecia-filipos-e-corinto/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/ilha-de-malta/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/lugares/roma/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>
