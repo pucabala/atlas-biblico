@@ -241,8 +241,8 @@ export const PRESETS = {
     { id: 'exodus_route', label: 'Do Egito à Terra Prometida', chars: ['moises', 'arao', 'miria', 'josue', 'calebe', 'raabe'], era: [-1530, -1370], camera: 'holy_land' },
     { id: 'judges_heroes', label: 'Juízes de Israel', chars: ['debora', 'gideao', 'sansao', 'rute', 'ana', 'samuel'], era: [-1250, -1040], camera: 'holy_land' },
     { id: 'throne_israel', label: 'Trono de Israel', chars: ['rute', 'ana', 'samuel', 'saul', 'davi', 'salomao'], era: [-1120, -925], camera: 'holy_land' },
-    { id: 'elijah_elisha', label: 'Elias & Eliseu', chars: ['elias', 'eliseu', 'jonas', 'oseias', 'isaias', 'ezequias'], era: [-880, -680], camera: 'fertile' },
-    { id: 'exile_return', label: 'Exílio e Retorno', chars: ['jeremias', 'habacuque', 'ezequiel', 'daniel', 'sadraque_mesaque_abedenego', 'ester', 'esdras', 'neemias', 'malaquias'], era: [-630, -415], camera: 'fertile' }
+    { id: 'elijah_elisha', label: 'Elias & Eliseu', chars: ['elias', 'eliseu', 'jonas', 'amos', 'oseias', 'miqueias', 'isaias', 'ezequias'], era: [-880, -680], camera: 'fertile' },
+    { id: 'exile_return', label: 'Exílio e Retorno', chars: ['naum_sofonias', 'jeremias', 'habacuque', 'ezequiel', 'daniel', 'sadraque_mesaque_abedenego', 'joel_obadias', 'ester', 'ageu_zacarias', 'esdras', 'neemias', 'malaquias'], era: [-640, -415], camera: 'fertile' }
   ],
   nt: [
     { id: 'nt_core', label: '8 Principais do NT', chars: ['jesus', 'maria', 'joao_batista', 'pedro', 'paulo', 'joao_apostolo', 'barnabe', 'lucas'], camera: 'mediterranean' },

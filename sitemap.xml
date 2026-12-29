@@ -371,7 +371,17 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://pucabala.github.io/atlas-biblico/personagens/amos/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://pucabala.github.io/atlas-biblico/personagens/oseias/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/personagens/miqueias/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>
@@ -382,6 +392,11 @@
   </url>
   <url>
     <loc>https://pucabala.github.io/atlas-biblico/personagens/ezequias/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/personagens/naum-sofonias/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>
@@ -411,7 +426,17 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://pucabala.github.io/atlas-biblico/personagens/joel-obadias/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://pucabala.github.io/atlas-biblico/personagens/ester/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/personagens/ageu-zacarias/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>
@@ -656,6 +681,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://pucabala.github.io/atlas-biblico/livros/1-cronicas/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://pucabala.github.io/atlas-biblico/livros/2-cronicas/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
@@ -731,12 +761,47 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://pucabala.github.io/atlas-biblico/livros/joel/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/livros/amos/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/livros/obadias/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://pucabala.github.io/atlas-biblico/livros/jonas/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://pucabala.github.io/atlas-biblico/livros/miqueias/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/livros/naum/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://pucabala.github.io/atlas-biblico/livros/habacuque/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/livros/sofonias/</loc>
+    <lastmod>2026-12-29</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/livros/ageu/</loc>
     <lastmod>2026-12-29</lastmod>
     <priority>0.7</priority>
   </url>

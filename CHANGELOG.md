@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-29 — Bloco 12: Cânon Completo 66/66 Livros & Guias BibleProject PT-BR em Todo o AT (190 URLs)
+
+- **Bíblia completa no mapa (`58 → 66/66` livros · `39/39 AT + 27/27 NT`)**: adicionados 5 perfis proféticos enxutos em suas datas históricas reais em `data/characters.js` (**Amós**, **Miqueias**, **Naum & Sofonias**, **Joel & Obadias**, **Ageu & Zacarias** — `73 → 78` personagens, `0 KB` de novas imagens), além de referências canônicas exatas em **Davi** (`1 Crônicas 15–17; 28–29`), **Jesus** (`Miqueias 5:2`) e **Pedro** (`Joel 2:28-32`).
+- **Zacarias no pós-exílio**: além da citação messiânica na Entrada Triunfal (`30 d.C.`), Zacarias e Ageu agora têm seu contexto histórico original em Jerusalém (`520–518 a.C.`, reconstrução do Segundo Templo).
+- **100% BibleProject PT-BR (`AT + NT`)**: `data/book-guides.js` ampliado com os 8 novos resumos autorais e links oficiais `/guides/...` do BibleProject PT-BR para todos os **39 livros do Antigo Testamento** (incluindo slugs combinados e a grafia oficial `/guides/deutoronomio/`).
+- **SEO & PWA**: `sitemap.xml` expandido para **190 URLs canônicas** (`78` personagens + `66` livros + `24` lugares + `17` roteiros + 4 hubs + home); `og-cover.png` atualizada; `sw.js` em `2026-12-29-16`.
+
 ## 2026-12-29 — Bloco 11: 27/27 do NT (58 livros), Guias Autorais + BibleProject PT-BR & 2 Novos Roteiros (177 URLs)
 
 - **Novo Testamento completo (`23 → 27/27` livros · `54 → 58` totais)**: corrigida a expansão de intervalos em `js/bible-links.js` (`'1-3 João'` → `1JN`, `2JN`, `3JN`) e adicionado o marco da *Epístola de Judas* na linha de Tiago (`data/characters.js`).

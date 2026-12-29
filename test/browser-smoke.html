@@ -116,7 +116,7 @@
       doc.querySelector('#btn-close-card').click();
       doc.querySelector('#btn-share').click();
       const sharedScene = new URLSearchParams(app.location.hash.slice(1));
-      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 73, 'Botão de compartilhar inclui a seleção atual');
+      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 78, 'Botão de compartilhar inclui a seleção atual');
       check(sharedScene.has('scale') && sharedScene.has('min') && sharedScene.has('max'), 'Link compartilhado inclui escala e período');
 
       doc.querySelector('#tab-details').focus();
@@ -1121,6 +1121,33 @@
         romBpLinks === 2 &&
         jn1Ok && judOk,
         'Card editorial de Romanos exibe rota, estrutura e 2 vídeos BibleProject; páginas 1 João e Judas válidas'
+      );
+
+      // 32) Antigo Testamento completo (66/66): filtro de Miqueias + /guides/ BibleProject + página estática de Ageu
+      const micFrame = document.createElement('iframe');
+      micFrame.style.width = '1280px';
+      micFrame.style.height = '800px';
+      micFrame.src = '../index.html#t=ot&book=MIC&v=split';
+      document.body.appendChild(micFrame);
+      await loadFrame(micFrame);
+      await waitMs(250);
+      const micDoc = micFrame.contentDocument;
+      const micGuideLink = micDoc.querySelector('.book-guide-card a[href="https://bibleproject.com/pt-br/guides/miqueias/"]');
+      const micCardText = micDoc.querySelector('.book-guide-card')?.textContent || '';
+
+      const hagFrame = document.createElement('iframe');
+      hagFrame.style.width = '1280px';
+      hagFrame.style.height = '800px';
+      hagFrame.src = '../livros/ageu/index.html';
+      document.body.appendChild(hagFrame);
+      await loadFrame(hagFrame);
+      await waitMs(200);
+      const hagOk = Boolean(hagFrame.contentDocument.querySelector('h1')?.textContent.includes('Ageu')) &&
+        Boolean(hagFrame.contentDocument.querySelector('a[href="https://bibleproject.com/pt-br/guides/ageu/"]'));
+
+      check(
+        Boolean(micGuideLink) && micCardText.includes('Belém') && hagOk,
+        'Card editorial de Miqueias exibe guia BibleProject AT e página estática de Ageu válida'
       );
 
       output.dataset.status = 'passed';

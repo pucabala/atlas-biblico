@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { CHARACTERS, TOURS } from '../data/characters.js';
+import { BOOK_GUIDES } from '../data/book-guides.js';
 import { PLACES } from '../data/geography.js';
 import { buildBibleBookIndex, getEventBookUsfms } from '../js/bible-links.js';
 import { buildTourHandoutHtml, buildEventHandoutHtml } from '../js/print-ebd.js';
@@ -79,29 +80,33 @@ test('robots.txt and sitemap.xml expose canonical production URLs', async () => 
     const slug = slugifyPt(b.name);
     assert.ok(sitemap.includes(`/livros/${slug}/</loc>`), `sitemap missing book ${slug}`);
   }
-  assert.equal((sitemap.match(/<url>/g) || []).length, 177, 'sitemap should list 177 canonical URLs');
+  assert.equal((sitemap.match(/<url>/g) || []).length, 190, 'sitemap should list 190 canonical URLs');
 });
 
-test('all 58 static SEO book pages and hub exist with Book JSON-LD and map backlink', async () => {
+test('all 66 static SEO book pages and hub exist with Book JSON-LD, BibleProject links and map backlink', async () => {
   const hub = await readFile(new URL('../livros/index.html', import.meta.url), 'utf8');
   assert.match(hub, /rel="canonical" href="https:\/\/pucabala\.github\.io\/atlas-biblico\/livros\/"/);
   assert.match(hub, /application\/ld\+json/);
 
   const books = buildBibleBookIndex(CHARACTERS.flatMap(ch => ch.events.map(ev => ({ ...ev, charId: ch.id, bookUsfms: getEventBookUsfms(ev) }))));
-  assert.equal(books.length, 58, 'expected 58 Bible books with Atlas events (31 OT + 27 NT)');
+  assert.equal(books.length, 66, 'expected 66 Bible books with Atlas events (39 OT + 27 NT)');
   const slugifyPt = (raw) => String(raw || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
   for (const b of books) {
+    const guide = BOOK_GUIDES[b.usfm];
+    assert.ok(guide && Array.isArray(guide.videos) && guide.videos.length > 0, `expected BibleProject link for ${b.usfm}`);
+    assert.ok(guide.videos.every(v => v.url.startsWith('https://bibleproject.com/pt-br/')), `invalid BibleProject URL for ${b.usfm}`);
     const slug = slugifyPt(b.name);
     const page = await readFile(new URL(`../livros/${slug}/index.html`, import.meta.url), 'utf8');
     assert.match(page, new RegExp(`rel="canonical" href="https://pucabala\\.github\\.io/atlas-biblico/livros/${slug}/"`));
     assert.match(page, /property="og:image" content="https:\/\/pucabala\.github\.io\/atlas-biblico\//);
     assert.match(page, /"@type"\s*:\s*"Book"/);
     assert.ok(page.includes(`book=${b.usfm}`), `${slug} must link back with book=${b.usfm}`);
+    assert.ok(page.includes('https://bibleproject.com/pt-br/'), `${slug} must include BibleProject PT-BR link`);
     assert.ok(hub.includes(`./${slug}/`), `books hub must link to ${slug}`);
   }
 });
 
-test('all 73 static SEO character pages and hub exist with Person JSON-LD and backlinks', async () => {
+test('all 78 static SEO character pages and hub exist with Person JSON-LD and backlinks', async () => {
   const hub = await readFile(new URL('../personagens/index.html', import.meta.url), 'utf8');
   assert.match(hub, /rel="canonical" href="https:\/\/pucabala\.github\.io\/atlas-biblico\/personagens\/"/);
   assert.match(hub, /application\/ld\+json/);

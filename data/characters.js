@@ -94,10 +94,10 @@ export const ROLE_ICONS = {
   cross: 'M10 3h4v6h6v4h-6v8h-4v-8H4V9h6V3z'
 };
 
-// 73 Personagens completos: 40 do Antigo Testamento + 33 do Novo Testamento
+// 78 Personagens completos: 45 do Antigo Testamento + 33 do Novo Testamento
 /** @type {AtlasCharacter[]} */
 export const CHARACTERS = [
-  // ===================== ANTIGO TESTAMENTO (40) =====================
+  // ===================== ANTIGO TESTAMENTO (45) =====================
   {
     id: 'noe', name: 'Noé', short: 'Noé', initials: 'NO', testament: 'ot',
     role: 'patriarca', icon: 'tent', color: '#475569', anchor: false,
@@ -390,8 +390,8 @@ export const CHARACTERS = [
       { year: -1016, approx: true, place: 'deserto_judeia', subplace: 'adulao', title: 'Fugitivo em Adulão e En-Gedi', desc: 'Refugia-se nas cavernas da Judeia e poupa a vida de Saul.', ref: '1 Samuel 22–24', source: 'bible', books: ['Salmos (caverna)'] },
       { year: -1012, approx: true, place: 'neguebe', subplace: 'ziclague', title: 'Exílio em Ziclague (Filístia)', desc: 'Abriga seus 600 homens na fronteira sul até a morte de Saul.', ref: '1 Samuel 27:5-7', source: 'bible' },
       { year: -1010, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Rei de Judá em Hebrom', desc: 'Reina 7 anos e meio em Hebrom antes de unificar todas as tribos.', ref: '2 Samuel 2:1-4', source: 'bible' },
-      { year: -1003, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Conquista de Jerusalém (Sião)', desc: 'Toma a fortaleza de Jebus, traz a Arca e recebe a Aliança Davídica.', ref: '2 Samuel 5–7', source: 'bible', books: ['Salmos de Sião'] },
-      { year: -970, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Sucessão a Salomão', desc: 'Consagra Salomão rei e prepara os planos do Templo em Jerusalém.', ref: '1 Reis 1–2', source: 'bible' }
+      { year: -1003, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Conquista de Jerusalém (Sião)', desc: 'Toma a fortaleza de Jebus, traz a Arca e recebe a Aliança Davídica.', ref: '2 Samuel 5–7; 1 Crônicas 15–17', source: 'bible', books: ['Salmos de Sião'] },
+      { year: -970, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Sucessão a Salomão', desc: 'Consagra Salomão rei e prepara os planos do Templo em Jerusalém.', ref: '1 Reis 1–2; 1 Crônicas 28–29', source: 'bible' }
     ]
   },
   {
@@ -445,6 +445,16 @@ export const CHARACTERS = [
     ]
   },
   {
+    id: 'amos', name: 'Amós', short: 'Amós', initials: 'AM', testament: 'ot',
+    role: 'profeta', icon: 'scroll', color: '#b45309', anchor: false,
+    corpus: ['profetas_menores'],
+    bio: 'Pastor e cultivador de sicômoros de Tecoa, enviado a denunciar a injustiça social e a falsa religiosidade em Betel e Samaria.',
+    events: [
+      { year: -762, approx: true, place: 'hebrom_belem', subplace: 'belem', title: 'Chamado entre os pastores de Tecoa', desc: 'Pastor e cultivador de sicômoros de Tecoa, próximo a Belém, chamado para profetizar ao Reino do Norte.', ref: 'Amós 1:1; 7:14-15', source: 'bible' },
+      { year: -760, approx: true, place: 'benjamim_efraim', subplace: 'betel', title: 'Denúncia da injustiça em Betel e Samaria', desc: 'Proclama em Betel nos dias de Jeroboão II: “corra o juízo como as águas, e a justiça como ribeiro perene”.', ref: 'Amós 5:24; 7:10-13', source: 'bible', books: ['Amós'] }
+    ]
+  },
+  {
     id: 'oseias', name: 'Oséias', short: 'Oséias', initials: 'OS', testament: 'ot',
     role: 'profeta', icon: 'scroll', color: '#0e7490', anchor: false,
     corpus: ['profetas_menores'],
@@ -452,6 +462,16 @@ export const CHARACTERS = [
     events: [
       { year: -750, approx: true, place: 'galileia', subplace: 'jezreel', title: 'Ministério em Jezreel e Samaria', desc: 'Inicia sua pregação nos dias de Jeroboão II anunciando juízo e restauração.', ref: 'Oséias 1:1-4', source: 'bible', books: ['Oséias'] },
       { year: -725, approx: true, place: 'samaria_cesareia', subplace: 'samaria', title: 'Apelo final antes da queda', desc: 'Clama pelo arrependimento de Efraim às vésperas da invasão assíria.', ref: 'Oséias 11–14', source: 'bible' }
+    ]
+  },
+  {
+    id: 'miqueias', name: 'Miqueias', short: 'Miqueias', initials: 'MC', testament: 'ot',
+    role: 'profeta', icon: 'scroll', color: '#9a3412', anchor: false,
+    corpus: ['profetas_menores'],
+    bio: 'Profeta contemporâneo de Isaías nas colinas de Judá; denunciou opressão e anunciou o nascimento do Messias em Belém.',
+    events: [
+      { year: -735, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Profeta de Moresete e a promessa de Belém', desc: 'Contemporâneo de Isaías nas colinas de Judá; anuncia que o governante de Israel nasceria em Belém Efrata.', ref: 'Miqueias 1:1; 5:2', source: 'bible', books: ['Miqueias'] },
+      { year: -715, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Exortação à justiça nos dias de Ezequias', desc: 'Convoca Judá a praticar a justiça, amar a misericórdia e andar humildemente com Deus, comovendo o rei Ezequias (cf. Jeremias 26:18).', ref: 'Miqueias 6:8; Jeremias 26:18', source: 'bible' }
     ]
   },
   {
@@ -475,6 +495,16 @@ export const CHARACTERS = [
       { year: -715, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Reforma e reabertura do Templo', desc: 'Purifica o santuário em Jerusalém e restaura a celebração nacional da Páscoa.', ref: '2 Crônicas 29–31', source: 'bible' },
       { year: -701, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Túnel de Siloé e cerco de Senaqueribe', desc: 'Assegura a água de Jerusalém e busca oração junto a Isaías até o livramento da Assíria.', ref: '2 Reis 18–19; Isaías 36–37', source: 'bible' },
       { year: -687, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Cura e últimos anos em Judá', desc: 'Após doença grave, recebe quinze anos extras de vida e encerra seu reinado em Jerusalém.', ref: '2 Reis 20:1-21', source: 'bible' }
+    ]
+  },
+  {
+    id: 'naum_sofonias', name: 'Naum & Sofonias', short: 'Naum & Sof.', initials: 'NS', testament: 'ot',
+    role: 'profeta', icon: 'scroll', color: '#6d28d9', anchor: false,
+    corpus: ['profetas_menores'],
+    bio: 'Profetas do fim do século VII a.C.: Sofonias clamou por reforma em Jerusalém e Naum anunciou a queda de Nínive.',
+    events: [
+      { year: -630, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Sofonias clama por reforma nos dias de Josias', desc: 'Em Jerusalém, Sofonias adverte sobre o Dia do Senhor e anuncia restauração para o remanescente fiel.', ref: 'Sofonias 1:1; 3:14-17', source: 'bible', books: ['Sofonias'] },
+      { year: -612, approx: true, place: 'ninive', subplace: 'ninive', title: 'Oráculo de Naum e a queda de Nínive', desc: 'Cerca de um século após Jonas, Naum anuncia o juízo sobre a opressão assíria, cumprido na queda de Nínive em 612 a.C.', ref: 'Naum 1:1-7; 3:1-7', source: 'bible', books: ['Naum'] }
     ]
   },
   {
@@ -535,6 +565,16 @@ export const CHARACTERS = [
     ]
   },
   {
+    id: 'joel_obadias', name: 'Joel & Obadias', short: 'Joel & Ob.', initials: 'JL', testament: 'ot',
+    role: 'exilio', icon: 'flame', color: '#be123c', anchor: false,
+    corpus: ['profetas_menores'],
+    bio: 'Joel anunciou o derramamento do Espírito (citado em Pentecostes) e Obadias proclamou o juízo sobre Edom e a soberania do Senhor.',
+    events: [
+      { year: -590, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Joel e a promessa do derramamento do Espírito', desc: 'Diante de uma praga devastadora em Judá (datação aberta entre estudiosos), Joel convoca ao arrependimento e anuncia o derramamento do Espírito citado por Pedro no Pentecostes.', ref: 'Joel 1:1-4; 2:12-13, 28-32', source: 'bible', books: ['Joel'] },
+      { year: -586, approx: true, place: 'moabe', subplace: 'moabe', title: 'Obadias: juízo sobre Edom e o Reino do Senhor', desc: 'No livro mais breve do Antigo Testamento, Obadias denuncia a hostilidade de Edom na queda de Jerusalém e assegura que “o reino será do Senhor”.', ref: 'Obadias 1:1-15, 21', source: 'bible', books: ['Obadias'] }
+    ]
+  },
+  {
     id: 'ester', name: 'Ester', short: 'Ester', initials: 'ET', testament: 'ot',
     role: 'exilio', icon: 'crown', color: '#a21caf', anchor: false,
     corpus: ['historicos'],
@@ -542,6 +582,16 @@ export const CHARACTERS = [
     events: [
       { year: -479, approx: false, place: 'susa', subplace: 'susa', title: 'Coroada rainha na cidadela de Susã', desc: 'Sob orientação de Mardoqueu, é escolhida pelo rei Assuero (Xerxes I).', ref: 'Ester 2:16-18', source: 'bible' },
       { year: -474, approx: false, place: 'susa', subplace: 'susa', title: 'Intercessão e livramento de Purim', desc: '“Se perecer, pereci”; desmascara Hamã e garante a sobrevivência dos judeus.', ref: 'Ester 4–9', source: 'bible' }
+    ]
+  },
+  {
+    id: 'ageu_zacarias', name: 'Ageu & Zacarias', short: 'Ageu & Zac.', initials: 'AZ', testament: 'ot',
+    role: 'exilio', icon: 'flame', color: '#0f766e', anchor: false,
+    corpus: ['profetas_menores'],
+    bio: 'Profetas do retorno da Babilônia que encorajaram a reconstrução do Segundo Templo e anunciaram o Rei humilde.',
+    events: [
+      { year: -520, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Reconstrução do Segundo Templo (Ageu e Zacarias)', desc: 'No 2º ano do rei persa Dario I, Ageu e Zacarias encorajam Zorobabel e o povo retornado a retomar a obra do Templo em Jerusalém.', ref: 'Esdras 5:1-2; Ageu 1:1-15; Zacarias 1:1-6', source: 'bible', books: ['Ageu', 'Zacarias'] },
+      { year: -518, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Visões de Zacarias e a promessa do Rei humilde', desc: 'Zacarias proclama visões de restauração e a profecia messiânica do Rei que entraria em Jerusalém montado num jumentinho.', ref: 'Zacarias 4:6; 6:1-8; 9:9', source: 'bible' }
     ]
   },
   {
@@ -586,7 +636,7 @@ export const CHARACTERS = [
     corpus: ['evangelhos'],
     bio: 'Centro dos Evangelhos e de toda a história bíblica; nascido em Belém, criado em Nazaré, crucificado e ressurreto em Jerusalém.',
     events: [
-      { year: -5, approx: true, place: 'hebrom_belem', subplace: 'belem', title: 'Nascimento em Belém', desc: 'Nasce na cidade de Davi durante o censo nos dias de Herodes.', ref: 'Lucas 2:1-7; Mateus 2:1', source: 'bible' },
+      { year: -5, approx: true, place: 'hebrom_belem', subplace: 'belem', title: 'Nascimento em Belém', desc: 'Nasce na cidade de Davi durante o censo nos dias de Herodes.', ref: 'Lucas 2:1-7; Mateus 2:1-6; Miqueias 5:2', source: 'bible' },
       { year: -5, approx: true, place: 'hebrom_belem', subplace: 'belem', title: 'Visita dos Magos do Oriente', desc: 'Guiados pela estrela até Belém, magos do Oriente adoram o menino e oferecem ouro, incenso e mirra.', ref: 'Mateus 2:1-12', source: 'bible' },
       { year: -4, approx: true, place: 'egito', subplace: 'egito_refugio', title: 'Fuga para o Egito', desc: 'José e Maria levam o menino ao Egito para escapar de Herodes.', ref: 'Mateus 2:13-15', source: 'bible' },
       { year: -2, approx: true, place: 'nazare', subplace: 'nazare', title: 'Infância em Nazaré', desc: 'Cresce na Galileia aprendendo o ofício de carpinteiro.', ref: 'Mateus 2:23; Lucas 2:39', source: 'bible' },
@@ -674,7 +724,7 @@ export const CHARACTERS = [
       { year: 27, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado junto ao Mar da Galileia', desc: 'Deixa as redes em Cafarnaum para seguir Jesus.', ref: 'Marcos 1:16-18', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia no Cenáculo', desc: 'Participa da Última Ceia com Jesus e os Doze; tem os pés lavados pelo Mestre.', ref: 'Lucas 22:8-14; João 13:6-9', source: 'bible' },
       { year: 30, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Restauração no Mar da Galileia', desc: 'Após a ressurreição, Jesus reencontra os discípulos na pesca e restaura Pedro três vezes: “Apascenta as minhas ovelhas”.', ref: 'João 21:1-19', source: 'bible' },
-      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Pentecostes e liderança em Jerusalém', desc: 'Prega no Pentecostes (3.000 conversões) e lidera a comunidade inicial.', ref: 'Atos 2–5', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Pentecostes e liderança em Jerusalém', desc: 'Prega no Pentecostes (3.000 conversões) e lidera a comunidade inicial.', ref: 'Atos 2–5; Joel 2:28-32', source: 'bible' },
       { year: 36, approx: true, place: 'samaria_cesareia', subplace: 'samaria', title: 'Missão em Samaria', desc: 'Confirma a obra de Filipe em Samaria ao lado de João.', ref: 'Atos 8:14-17', source: 'bible' },
       { year: 40, approx: true, place: 'samaria_cesareia', subplace: 'cesareia', title: 'Casa de Cornélio em Cesareia', desc: 'Após a visão em Jope, abre oficialmente a fé aos gentios.', ref: 'Atos 10:1-48', source: 'bible' },
       { year: 44, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Libertação da prisão de Herodes', desc: 'Libertado milagrosamente da prisão em Jerusalém.', ref: 'Atos 12:1-17', source: 'bible' },
