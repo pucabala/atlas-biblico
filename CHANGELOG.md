@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-29 — Sincronização Completa de Trilhas Compartilhadas (`33` encontros)
+
+- **Simetria de trilhas bíblicas (`data/characters.js`)**: fechadas lacunas onde um episódio aparecia em apenas um dos participantes em **24 personagens** nos 5 grupos: *Patriarcas* (**Sara** em Siquém, **Ló** em Ur e Egito, **Rebeca** em Macpela), *Êxodo* (**Miriã** e **Calebe** no Sinai, **Moisés** em Moabe), *Profetas & Monarquia* (**Elias** chamando Eliseu em Jezreel, **Josias** coroado em 640 a.C.), *Sagrada Família* (**Maria** na Visitação, aos 12 anos no Templo e no Gólgota), *Jesus & Apóstolos* (**Pedro** em Cesareia de Filipe, **Pedro/Tiago/João** na Transfiguração e Getsêmani, **Tiago/Tomé/Bartolomeu** em João 21, e os 11 apóstolos fiéis em Atos 1–2) e *Equipe de Paulo* (**Paulo** em Antioquia 49, Trôade 50, Filipos 57 e separado em Jerusalém/Cesareia 58; **Silas** e **Timóteo** em Trôade 50; **João Marcos** em Antioquia 45).
+- **Sublocais alinhados & `ENCOUNTERS` (`29 → 33`)**: **Tomé** alinhado em `cenaculo` e **Nicodemos** em `golgota`; expandidos `enc_sinai`, `enc_concilio_49`, `enc_roma_61` e `enc_galileia_comissao`; adicionados *Visita de Maria a Isabel*, *Transfiguração no Monte*, *Encontro em Antioquia* e *Visão da Macedônia em Trôade*.
+- **Blindagem anti-regressão**: novo teste automatizado de simetria de trilhas em `test/atlas-credibility.test.js`; páginas SEO regeneradas (`195` URLs); `sw.js` em `2026-12-29-21`.
+
 ## 2026-12-29 — Guia das 7 Festas Bíblicas & Calendário (`Levítico 23`)
 
 - **Catálogo [`data/feasts.js`](data/feasts.js)**: as 7 festas solenes (*Páscoa, Pães Asmos, Primícias, Pentecostes, Trombetas, Dia da Expiação e Tabernáculos*) com data hebraica, época aproximada, significado no AT, conexão com Cristo/NT, links YouVersion e atalho direto **`Ver no mapa →`**.

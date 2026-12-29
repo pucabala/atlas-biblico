@@ -149,6 +149,7 @@ export const CHARACTERS = [
     events: [
       { year: -2000, approx: true, place: 'ur_babilonia', subplace: 'ur', title: 'Partida de Ur', desc: 'Ainda chamada Sarai, acompanha Abrão na migração da Baixa Mesopotâmia.', ref: 'Gênesis 11:31', source: 'bible' },
       { year: -1990, approx: true, place: 'hara', subplace: 'hara', title: 'Estadia em Harã', desc: 'Parte de Harã com Abrão e Ló rumo a Canaã.', ref: 'Gênesis 12:5', source: 'bible' },
+      { year: -1985, approx: true, place: 'samaria_cesareia', subplace: 'siquem', title: 'Chegada a Canaã (Siquém e Betel)', desc: 'Ainda chamada Sarai, acompanha Abrão na entrada em Canaã junto a Siquém e Betel.', ref: 'Gênesis 12:5-8', source: 'bible' },
       { year: -1982, approx: true, place: 'egito', subplace: 'menfis', title: 'No Egito com Abrão', desc: 'Episódio na corte do Faraó durante a fome em Canaã.', ref: 'Gênesis 12:14-20', source: 'bible' },
       { year: -1975, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Promessa em Manre', desc: 'Recebe o novo nome de Sara (antes Sarai) e ouve a promessa do nascimento de Isaque na velhice.', ref: 'Gênesis 17:15; 18:9-15', source: 'bible' },
       { year: -1966, approx: true, place: 'neguebe', subplace: 'berseba', title: 'Nascimento de Isaque', desc: 'Dá à luz Isaque aos 90 anos na região do Neguebe.', ref: 'Gênesis 21:1-7', source: 'bible' },
@@ -172,7 +173,9 @@ export const CHARACTERS = [
     corpus: ['pentateuco'],
     bio: 'Sobrinho de Abraão que escolheu a campina do Jordão e foi poupado na destruição de Sodoma e Gomorra.',
     events: [
+      { year: -2000, approx: true, place: 'ur_babilonia', subplace: 'ur', title: 'Saída de Ur dos Caldeus com Terá e Abrão', desc: 'Parte de Ur dos Caldeus na caravana familiar de Terá, Abrão e Sarai rumo a Harã.', ref: 'Gênesis 11:31', source: 'bible' },
       { year: -1990, approx: true, place: 'hara', subplace: 'hara', title: 'Partida de Harã com Abraão', desc: 'Acompanha Abraão e Sara na jornada da Mesopotâmia até Canaã.', ref: 'Gênesis 12:4-5', source: 'bible' },
+      { year: -1982, approx: true, place: 'egito', subplace: 'menfis', title: 'Estadia e retorno do Egito com Abrão', desc: 'Desce ao Egito durante a fome em Canaã e retorna ao Neguebe com Abrão e grandes rebanhos.', ref: 'Gênesis 12:10; 13:1-5', source: 'bible' },
       { year: -1975, approx: true, place: 'deserto_judeia', subplace: 'sodoma', title: 'Escolha da planície do Jordão', desc: 'Separa-se pacificamente de Abraão e arma suas tendas perto de Sodoma.', ref: 'Gênesis 13:10-13', source: 'bible' },
       { year: -1965, approx: true, place: 'deserto_judeia', subplace: 'sodoma', title: 'Fuga de Sodoma e Gomorra', desc: 'Resgatado pelos mensageiros antes da destruição das cidades da planície.', ref: 'Gênesis 19:1-29', source: 'bible' }
     ]
@@ -198,7 +201,8 @@ export const CHARACTERS = [
     events: [
       { year: -1926, approx: true, place: 'hara', subplace: 'hara', title: 'Encontro no poço em Harã (Padã-Arã)', desc: 'Oferece água ao servo Eliezer e aos camelos e decide partir rumo a Canaã.', ref: 'Gênesis 24:15-61', source: 'bible' },
       { year: -1926, approx: true, place: 'neguebe', subplace: 'berseba', title: 'Casamento com Isaque no Neguebe', desc: 'Encontra Isaque no campo e é recebida na tenda de Sara como esposa e matriarca.', ref: 'Gênesis 24:62-67', source: 'bible' },
-      { year: -1906, approx: true, place: 'neguebe', subplace: 'berseba', title: 'Nascimento de Esaú e Jacó', desc: 'Após anos de espera e oração, dá à luz os gêmeos Esaú e Jacó no Neguebe.', ref: 'Gênesis 25:21-26', source: 'bible' }
+      { year: -1906, approx: true, place: 'neguebe', subplace: 'berseba', title: 'Nascimento de Esaú e Jacó', desc: 'Após anos de espera e oração, dá à luz os gêmeos Esaú e Jacó no Neguebe.', ref: 'Gênesis 25:21-26', source: 'bible' },
+      { year: -1830, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Sepultamento em Macpela (Hebrom)', desc: 'Sepultada ao lado de Isaque, Abraão e Sara na caverna de Macpela em Hebrom.', ref: 'Gênesis 49:31', source: 'bible', dashed: true }
     ]
   },
   {
@@ -247,6 +251,7 @@ export const CHARACTERS = [
       { year: -1446, approx: true, place: 'sinai', subplace: 'mar_vermelho', title: 'Travessia do Mar Vermelho', desc: 'Estende o cajado, abre as águas e conduz Israel para fora da perseguição egípcia.', ref: 'Êxodo 14:21-31', source: 'bible' },
       { year: -1445, approx: true, place: 'sinai', subplace: 'monte_sinai', title: 'Aliança e Lei no Monte Sinai', desc: 'Recebe os Dez Mandamentos e ergue o Tabernáculo no deserto.', ref: 'Êxodo 19–20; 40', source: 'bible', books: ['Êxodo', 'Levítico'] },
       { year: -1444, approx: true, place: 'sinai', subplace: 'cades', title: 'Cades-Barneia e 40 anos no deserto', desc: 'Envio dos 12 espias e peregrinação pelo deserto até a nova geração.', ref: 'Números 13–14', source: 'bible', books: ['Números'] },
+      { year: -1406, approx: true, place: 'moabe', subplace: 'moabe', title: 'Comissão a Josué nas planícies de Moabe', desc: 'Diante de todo Israel, impõe as mãos sobre Josué e o fortalece: “Sê forte e corajoso”.', ref: 'Deuteronômio 31:7-8, 23', source: 'bible' },
       { year: -1406, approx: true, place: 'moabe', subplace: 'nebo', title: 'Discursos em Moabe e Monte Nebo', desc: 'Renova a aliança, contempla a Terra Prometida e passa a liderança a Josué.', ref: 'Deuteronômio 34:1-8', source: 'bible', books: ['Deuteronômio'] }
     ]
   },
@@ -290,6 +295,7 @@ export const CHARACTERS = [
     events: [
       { year: -1526, approx: true, place: 'egito', subplace: 'gosen', title: 'Vigia o cesto de Moisés no Nilo', desc: 'Intermedia corajosamente junto à filha de Faraó para que a própria mãe amamente Moisés.', ref: 'Êxodo 2:4-8', source: 'bible' },
       { year: -1446, approx: true, place: 'sinai', subplace: 'mar_vermelho', title: 'Cântico no Mar Vermelho', desc: 'Entoa com tamborins o cântico de vitória após a libertação do Egito.', ref: 'Êxodo 15:20-21', source: 'bible' },
+      { year: -1445, approx: true, place: 'sinai', subplace: 'monte_sinai', title: 'Acampamento e Aliança no Monte Sinai', desc: 'Permanece com Moisés, Arão e toda a congregação de Israel no Sinai durante a entrega da Lei.', ref: 'Êxodo 19:1-8; Miqueias 6:4', source: 'bible' },
       { year: -1407, approx: true, place: 'sinai', subplace: 'cades', title: 'Morte em Cades-Barneia', desc: 'Encerra sua peregrinação no deserto de Zim após décadas de liderança entre o povo.', ref: 'Números 20:1', source: 'bible' }
     ]
   },
@@ -301,6 +307,7 @@ export const CHARACTERS = [
     events: [
       { year: -1446, approx: true, place: 'egito', subplace: 'gosen', title: 'Saída do Egito', desc: 'Integra a geração do Êxodo que atravessa o Mar Vermelho rumo ao Sinai.', ref: 'Êxodo 12:37; Números 13:6', source: 'bible' },
       { year: -1446, approx: true, place: 'sinai', subplace: 'mar_vermelho', title: 'Travessia do Mar Vermelho', desc: 'Acompanha Moisés, Arão e Miriã no livramento do Mar Vermelho.', ref: 'Êxodo 14:21-31', source: 'bible' },
+      { year: -1445, approx: true, place: 'sinai', subplace: 'monte_sinai', title: 'Aliança no Monte Sinai', desc: 'Acompanha a tribo de Judá no acampamento do Sinai antes de ser escolhido entre os doze espias.', ref: 'Êxodo 19:1-8; Números 13:6', source: 'bible' },
       { year: -1444, approx: true, place: 'sinai', subplace: 'cades', title: 'Relatório fiel em Cades', desc: 'Acalma o povo em Cades-Barneia afirmando que Israel pode conquistar a Terra Prometida.', ref: 'Números 13:30; 14:24', source: 'bible' },
       { year: -1400, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: '“Dá-me este monte” (Hebrom)', desc: 'Aos 85 anos, recebe Hebrom por herança por ter perseverado fielmente.', ref: 'Josué 14:6-14', source: 'bible' }
     ]
@@ -437,6 +444,7 @@ export const CHARACTERS = [
       { year: -869, approx: true, place: 'fenicia_damasco', subplace: 'sarepta', title: 'Viúva de Sarepta (Fenícia)', desc: 'Multiplicação da farinha e do azeite e ressurreição do filho da viúva.', ref: '1 Reis 17:8-24', source: 'bible' },
       { year: -867, approx: true, place: 'galileia', subplace: 'carmelo', title: 'Fogo no Monte Carmelo', desc: 'Desafio aos 450 profetas de Baal e fim da seca.', ref: '1 Reis 18:19-45', source: 'bible' },
       { year: -866, approx: true, place: 'sinai', subplace: 'monte_sinai', title: 'Brisa suave no Monte Horebe', desc: 'Foge de Jezabel até o Sinai e recebe a missão de ungir Eliseu.', ref: '1 Reis 19:8-18', source: 'bible' },
+      { year: -865, approx: true, place: 'galileia', subplace: 'jezreel', title: 'Chamado de Eliseu em Abel-Meolá', desc: 'Retornando do Horebe, lança seu manto profético sobre Eliseu enquanto este arava o campo.', ref: '1 Reis 19:19-21', source: 'bible' },
       { year: -852, approx: true, place: 'deserto_judeia', subplace: 'jordao', title: 'Arrebatamento junto ao Jordão', desc: 'Atravessa o Jordão com Eliseu e é levado em redemoinho de fogo.', ref: '2 Reis 2:1-12', source: 'bible' }
     ]
   },
@@ -523,6 +531,7 @@ export const CHARACTERS = [
     corpus: ['historicos'],
     bio: 'Rei reformador de Judá coroado aos 8 anos; redescobriu o Livro da Lei no Templo e renovou a aliança em Jerusalém.',
     events: [
+      { year: -640, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Coroação em Jerusalém aos 8 anos', desc: 'Assume o trono de Judá ainda criança; em seus dias iniciam-se os ministérios de Sofonias e Jeremias.', ref: '2 Reis 22:1-2; Jeremias 1:2; Sofonias 1:1', source: 'bible' },
       { year: -622, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Redescoberta do Livro da Lei e reforma', desc: 'No 18º ano de seu reinado, o sacerdote Hilquias encontra o Livro da Lei no Templo; Josias lidera uma profunda renovação espiritual em Judá.', ref: '2 Reis 22:8-13; 23:1-3; 2 Crônicas 34', source: 'bible' },
       { year: -609, approx: false, place: 'galileia', subplace: 'jezreel', title: 'Páscoa solene e batalha de Megido', desc: 'Após celebrar uma Páscoa marcante em Jerusalém, enfrenta o faraó Neco II na planície de Megido (Jezreel) e morre em combate.', ref: '2 Reis 23:21-29; 2 Crônicas 35:1-24', source: 'bible' }
     ]
@@ -720,10 +729,13 @@ export const CHARACTERS = [
     bio: 'Mãe de Jesus; presente desde a Anunciação em Nazaré até o Cenáculo em Jerusalém no Pentecostes.',
     events: [
       { year: -6, approx: true, place: 'nazare', subplace: 'nazare', title: 'Anunciação em Nazaré', desc: 'Recebe a visita do anjo Gabriel na Galileia.', ref: 'Lucas 1:26-38', source: 'bible' },
+      { year: -5, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Visita a Isabel e cântico Magnificat', desc: 'Viaja às montanhas da Judeia para visitar Isabel e entoa o hino “A minha alma engrandece ao Senhor”.', ref: 'Lucas 1:39-56', source: 'bible' },
       { year: -5, approx: true, place: 'hebrom_belem', subplace: 'belem', title: 'Nascimento de Jesus em Belém', desc: 'Dá à luz em Belém e recebe os pastores.', ref: 'Lucas 2:4-19', source: 'bible' },
       { year: -4, approx: true, place: 'egito', subplace: 'egito_refugio', title: 'Refúgio no Egito', desc: 'Foge com José e o menino Jesus até a morte de Herodes.', ref: 'Mateus 2:13-21', source: 'bible' },
       { year: -2, approx: true, place: 'nazare', subplace: 'nazare', title: 'Vida familiar em Nazaré', desc: 'Cria Jesus na Galileia.', ref: 'Lucas 2:39-40', source: 'bible' },
+      { year: 8, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Busca por Jesus aos 12 anos no Templo', desc: 'Com José, encontra Jesus entre os mestres no Templo e guarda todas essas palavras no coração.', ref: 'Lucas 2:41-51', source: 'bible' },
       { year: 28, approx: true, place: 'galileia', subplace: 'cana', title: 'Bodas de Caná e Galileia', desc: 'Presente no primeiro sinal de Jesus na Galileia.', ref: 'João 2:1-12', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'golgota', title: 'Aos pés da cruz no Gólgota', desc: 'Permanece junto à cruz com João e Maria Madalena, sendo confiada por Jesus aos cuidados do discípulo amado.', ref: 'João 19:25-27', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Aos pés da cruz e no Cenáculo', desc: 'Confiada ao apóstolo João e reunida em oração antes de Pentecostes.', ref: 'João 19:25-27; Atos 1:14', source: 'bible' },
       { year: 48, approx: true, place: 'efeso', subplace: 'efeso', title: 'Tradição de estadia em Éfeso', desc: 'Tradição antiga associa seus últimos anos à companhia do apóstolo João em Éfeso.', ref: 'Tradição histórica (Éfeso)', source: 'tradition', dashed: true }
     ]
@@ -772,7 +784,10 @@ export const CHARACTERS = [
     nameNote: 'Chamado Simão; Jesus lhe deu o nome Cefas (aramaico) / Pedro (grego), “pedra” (João 1:42; Mateus 16:18).',
     events: [
       { year: 27, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado junto ao Mar da Galileia', desc: 'Simão deixa as redes em Cafarnaum para seguir Jesus, que lhe dá o nome de Cefas (Pedro).', ref: 'Marcos 1:16-18; João 1:42', source: 'bible' },
+      { year: 29, approx: true, place: 'galileia', subplace: 'cesareia_filipe', title: 'Confissão em Cesareia de Filipe', desc: 'Declara diante dos discípulos: “Tu és o Cristo, o Filho do Deus vivo”.', ref: 'Mateus 16:13-20; Marcos 8:27-30', source: 'bible' },
+      { year: 29, approx: true, place: 'galileia', subplace: 'tabor', title: 'Testemunha da Transfiguração', desc: 'Sobe ao monte com Jesus, Tiago e João e contempla a glória de Cristo com Moisés e Elias.', ref: 'Mateus 17:1-9; 2 Pedro 1:16-18', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia no Cenáculo', desc: 'Participa da Última Ceia com Jesus e os Doze; tem os pés lavados pelo Mestre.', ref: 'Lucas 22:8-14; João 13:6-9', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'getsemani', title: 'Getsêmani e negação no pátio', desc: 'Vigia com Jesus no Getsêmani, saca a espada na prisão do Mestre e chora amargamente após negá-lo.', ref: 'Mateus 26:36-46, 69-75; João 18:10', source: 'bible' },
       { year: 30, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Restauração no Mar da Galileia', desc: 'Após a ressurreição, Jesus reencontra os discípulos na pesca e restaura Pedro três vezes: “Apascenta as minhas ovelhas”.', ref: 'João 21:1-19', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Pentecostes e liderança em Jerusalém', desc: 'Prega no Pentecostes (3.000 conversões) e lidera a comunidade inicial.', ref: 'Atos 2–5; Joel 2:28-32', source: 'bible' },
       { year: 36, approx: true, place: 'samaria_cesareia', subplace: 'samaria', title: 'Missão em Samaria', desc: 'Confirma a obra de Filipe em Samaria ao lado de João.', ref: 'Atos 8:14-17', source: 'bible' },
@@ -798,12 +813,16 @@ export const CHARACTERS = [
       { year: 46, approx: true, place: 'chipre', subplace: 'chipre', title: '1ª Viagem: Chipre', desc: 'Prega em Salamina e Pafos com Barnabé e João Marcos; ali Lucas registra “Saulo, também chamado Paulo”.', ref: 'Atos 13:4-12', source: 'bible' },
       { year: 47, approx: true, place: 'asia_menor', subplace: 'listra', title: '1ª Viagem: Galácia (Icônio e Listra)', desc: 'Funda igrejas na Ásia Menor central e sobrevive ao apedrejamento em Listra.', ref: 'Atos 14:1-20', source: 'bible', books: ['Gálatas'] },
       { year: 49, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Concílio de Jerusalém', desc: 'Com Barnabé, Pedro e Tiago, define a inclusão dos gentios sem circuncisão.', ref: 'Atos 15:1-29', source: 'bible' },
+      { year: 49, approx: false, place: 'antioquia', subplace: 'antioquia', title: 'Retorno a Antioquia, debate com Pedro e escolha de Silas', desc: 'De volta a Antioquia após o Concílio, defende a coerência do Evangelho diante de Pedro e escolhe Silas para a 2ª viagem.', ref: 'Atos 15:30-40; Gálatas 2:11-14', source: 'bible' },
+      { year: 50, approx: false, place: 'asia_menor', subplace: 'troade', title: 'Visão do homem macedônio em Trôade', desc: 'Em Trôade, Lucas se junta à equipe missionária e Paulo recebe a visão chamando-os para a Macedônia.', ref: 'Atos 16:8-11', source: 'bible' },
       { year: 50, approx: false, place: 'grecia', subplace: 'filipos', title: '2ª Viagem: Macedônia (Filipos)', desc: 'Leva o Evangelho à Europa com Silas, Timóteo e Lucas.', ref: 'Atos 16:11-40', source: 'bible' },
       { year: 51, approx: false, place: 'grecia', subplace: 'corinto', title: '18 meses em Corinto', desc: 'Trabalha com Priscila e Áquila e escreve às igrejas de Tessalônica.', ref: 'Atos 18:1-18', source: 'bible', books: ['1 Tessalonicenses', '2 Tessalonicenses'] },
       { year: 54, approx: false, place: 'efeso', subplace: 'efeso', title: '3ª Viagem: 3 anos em Éfeso', desc: 'Centro de ensino na escola de Tirano; escreve aos Coríntios.', ref: 'Atos 19:1-41', source: 'bible', books: ['1 Coríntios', '2 Coríntios'] },
       { year: 56, approx: true, place: 'grecia', subplace: 'macedonia', title: 'Relata três naufrágios anteriores', desc: 'Paulo afirma que já havia sofrido três naufrágios. As datas e os locais desses episódios não são informados; este marco aproxima o contexto da carta na Macedônia e não localiza os naufrágios.', ref: '2 Coríntios 2:13; 7:5; 11:25', source: 'bible', locationNote: 'contexto aproximado da carta; naufrágios sem local conhecido' },
       { year: 57, approx: false, place: 'grecia', subplace: 'corinto', title: 'Carta aos Romanos (Corinto)', desc: 'Passa o inverno na Grécia e redige sua grande exposição teológica a Roma.', ref: 'Atos 20:2-3; Romanos 16', source: 'bible', books: ['Romanos'] },
-      { year: 58, approx: false, place: 'samaria_cesareia', subplace: 'cesareia', title: 'Prisão em Jerusalém e Cesareia', desc: 'Preso no Templo, fica dois anos detido em Cesareia e apela a César.', ref: 'Atos 21–26', source: 'bible' },
+      { year: 57, approx: false, place: 'grecia', subplace: 'filipos', title: 'Reencontro com Lucas em Filipos rumo a Jerusalém', desc: 'Após os Pães Asmos em Filipos, zarpa com Lucas levando a coleta das igrejas gentílicas para Jerusalém.', ref: 'Atos 20:5-6', source: 'bible' },
+      { year: 58, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Recebido por Tiago e prisão em Jerusalém', desc: 'Relata a Tiago a obra entre os gentios, é preso no pátio do Templo e discursa à multidão.', ref: 'Atos 21:17-40; 22:1-22', source: 'bible' },
+      { year: 58, approx: false, place: 'samaria_cesareia', subplace: 'cesareia', title: 'Dois anos detido em Cesareia', desc: 'Hospedado antes na casa de Filipe e depois mantido sob custódia em Cesareia, testemunha diante de Félix, Festo e Agripa e apela a César.', ref: 'Atos 21:8; 23:33–26:32', source: 'bible' },
       { year: 60, approx: true, place: 'malta', subplace: 'malta', title: 'Naufrágio em Malta (Melite)', desc: 'Na viagem como prisioneiro rumo a Roma, o navio encalha e se despedaça perto da ilha; Paulo e todos a bordo chegam a salvo à praia. c. 60 d.C. é uma datação editorial aproximada.', ref: 'Atos 27:39-44; 28:1-10', source: 'bible' },
       { year: 61, approx: false, place: 'roma', subplace: 'roma', title: 'Prisão domiciliar em Roma', desc: 'Prega livremente sob guarda romana por dois anos e escreve as Cartas da Prisão.', ref: 'Atos 28:16-31', source: 'bible', books: ['Efésios', 'Filipenses', 'Colossenses', 'Filemom'] },
       { year: 67, approx: true, place: 'roma', subplace: 'roma', title: 'Última carta e martírio em Roma', desc: 'Escreve 2 Timóteo (“combati o bom combate”) antes da execução sob Nero.', ref: '2 Timóteo 4:6-8; Tradição', source: 'tradition', dashed: true, books: ['1 Timóteo', 'Tito', '2 Timóteo'] }
@@ -816,7 +835,9 @@ export const CHARACTERS = [
     bio: 'O “discípulo amado”, autor do 4º Evangelho, três epístolas e o Apocalipse em Patmos.',
     events: [
       { year: 27, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado no Mar da Galileia', desc: 'Filho de Zebedeu, deixa o barco com seu irmão Tiago para seguir Jesus.', ref: 'Marcos 1:19-20', source: 'bible' },
+      { year: 29, approx: true, place: 'galileia', subplace: 'tabor', title: 'Testemunha da Transfiguração', desc: 'Com Pedro e Tiago, contempla a glória de Jesus transfigurado no monte.', ref: 'Mateus 17:1-9; Marcos 9:2-8', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia no Cenáculo', desc: 'Prepara a Páscoa com Pedro e reclina-se junto a Jesus na Última Ceia.', ref: 'Lucas 22:8; João 13:23-25', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'getsemani', title: 'Vigília no jardim do Getsêmani', desc: 'Acompanha Jesus com Pedro e Tiago na noite de agonia antes da prisão.', ref: 'Mateus 26:36-46; Marcos 14:32-42', source: 'bible' },
       { year: 30, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Reencontro com Jesus na Galileia', desc: 'Reconhece o Senhor na margem do Mar da Galileia (“É o Senhor!”) e testemunha a restauração de Pedro e a Grande Comissão.', ref: 'João 21:1-24; Mateus 28:16-20', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Aos pés da cruz e Igreja inicial', desc: 'Acolhe Maria, corre ao túmulo vazio e cura o coxo com Pedro no Templo.', ref: 'João 19–20; Atos 3', source: 'bible' },
       { year: 36, approx: true, place: 'samaria_cesareia', subplace: 'samaria', title: 'Missão em Samaria com Pedro', desc: 'Ora para que os samaritanos recebam o Espírito Santo.', ref: 'Atos 8:14-17', source: 'bible' },
@@ -874,6 +895,7 @@ export const CHARACTERS = [
     events: [
       { year: 27, approx: true, place: 'galileia', subplace: 'betsaida', title: 'Chamado junto ao Mar da Galileia', desc: 'Discípulo de João Batista, encontra o Messias e leva seu irmão Simão Pedro a Jesus.', ref: 'João 1:40-42', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia no Cenáculo', desc: 'Presente na Última Ceia com os Doze e em oração no Cenáculo após a ascensão.', ref: 'Marcos 14:17; Atos 1:13', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Oração no Cenáculo e Pentecostes', desc: 'Persevera em oração com os onze apóstolos em Jerusalém após a Ascensão e testemunha o Pentecostes.', ref: 'Atos 1:13-14; 2:1-4', source: 'bible' },
       { year: 60, approx: true, place: 'grecia', subplace: 'corinto', title: 'Tradição missionária na Acaia (Grécia)', desc: 'Tradição cristã antiga situa sua pregação e martírio em Patras, na Grécia.', ref: 'Tradição antiga (Eusébio / Atos de André)', source: 'tradition', dashed: true }
     ]
   },
@@ -884,7 +906,11 @@ export const CHARACTERS = [
     bio: 'Irmão mais velho do apóstolo João, integrante do círculo íntimo de Jesus e primeiro apóstolo mártir.',
     events: [
       { year: 27, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado com João no Mar da Galileia', desc: 'Pescador em Cafarnaum, deixa o barco e o pai Zebedeu para seguir Jesus.', ref: 'Marcos 1:19-20', source: 'bible' },
+      { year: 29, approx: true, place: 'galileia', subplace: 'tabor', title: 'Testemunha da Transfiguração', desc: 'Faz parte do círculo íntimo com Pedro e João na Transfiguração de Jesus.', ref: 'Mateus 17:1-9; Marcos 9:2-8', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia no Cenáculo', desc: 'Participa da Última Ceia e acompanha Jesus logo depois até o Getsêmani.', ref: 'Marcos 14:17, 33', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'getsemani', title: 'Vigília no Getsêmani com Jesus', desc: 'Acompanha Jesus com Pedro e João no jardim do Getsêmani na véspera da cruz.', ref: 'Mateus 26:36-46; Marcos 14:32-42', source: 'bible' },
+      { year: 30, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Pesca no Mar da Galileia (João 21)', desc: 'Reencontra Jesus ressurreto junto ao lago com Pedro, Tomé, Natanael e João.', ref: 'João 21:1-14', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Oração no Cenáculo e Pentecostes', desc: 'Persevera unânime em oração com os apóstolos após a Ascensão e recebe o Espírito no Pentecostes.', ref: 'Atos 1:13-14; 2:1-4', source: 'bible' },
       { year: 44, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Martírio em Jerusalém', desc: 'Morto à espada por Herodes Agripa I — primeiro dos Doze a sofrer o martírio.', ref: 'Atos 12:1-2', source: 'bible' }
     ]
   },
@@ -896,6 +922,7 @@ export const CHARACTERS = [
     events: [
       { year: 27, approx: true, place: 'galileia', subplace: 'betsaida', title: 'Chamado em Betsaida', desc: 'Chamado diretamente por Jesus, convida Natanael (Bartolomeu): “Vem e vê!”.', ref: 'João 1:43-46', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia: “Mostra-nos o Pai”', desc: 'Na Última Ceia, ouve de Jesus: “Quem me vê a mim vê o Pai”.', ref: 'João 14:8-9; Atos 1:13', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Oração no Cenáculo e Pentecostes', desc: 'Persevera em oração com os onze apóstolos em Jerusalém após a Ascensão e testemunha o Pentecostes.', ref: 'Atos 1:13-14; 2:1-4', source: 'bible' },
       { year: 80, approx: true, place: 'asia_menor', subplace: 'laodiceia', title: 'Tradição na Frígia (Hierápolis)', desc: 'Tradição antiga relata seu ministério final na região de Hierápolis, próxima a Laodiceia.', ref: 'Tradição antiga (Pápias / Eusébio)', source: 'tradition', dashed: true }
     ]
   },
@@ -909,6 +936,8 @@ export const CHARACTERS = [
     events: [
       { year: 27, approx: true, place: 'galileia', subplace: 'cana', title: 'Encontro com Jesus em Caná', desc: 'Reconhece Jesus como Filho de Deus e Rei de Israel ao ser chamado debaixo da figueira.', ref: 'João 1:45-51; 21:2', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia e Cenáculo', desc: 'Reunido com Jesus e os Doze em Jerusalém antes e depois da ressurreição.', ref: 'Mateus 26:20; Atos 1:13', source: 'bible' },
+      { year: 30, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Pesca no Mar da Galileia (João 21)', desc: 'Citado como Natanael de Caná entre os sete discípulos que reencontram Jesus ressurreto no lago.', ref: 'João 21:1-14', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Oração no Cenáculo e Pentecostes', desc: 'Permanece em oração com os apóstolos em Jerusalém até o derramamento do Espírito.', ref: 'Atos 1:13-14; 2:1-4', source: 'bible' },
       { year: 60, approx: true, place: 'hara', subplace: 'edessa', title: 'Tradição missionária oriental', desc: 'Fontes antigas vinculam sua missão ao Oriente Próximo e à Armênia.', ref: 'Tradição antiga (Eusébio)', source: 'tradition', dashed: true }
     ]
   },
@@ -919,7 +948,8 @@ export const CHARACTERS = [
     bio: 'Um dos Doze apóstolos escolhido por Jesus na Galileia e presente no Cenáculo em Jerusalém.',
     events: [
       { year: 28, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado entre os Doze', desc: 'Nomeado apóstolo nas listas dos Evangelhos sinóticos ao lado de Mateus e Tadeu.', ref: 'Mateus 10:3; Marcos 3:18', source: 'bible' },
-      { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia e Cenáculo', desc: 'Celebra a Última Ceia com os Doze e persevera em oração em Jerusalém.', ref: 'Lucas 22:14; Atos 1:13', source: 'bible' }
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia e Cenáculo', desc: 'Celebra a Última Ceia com os Doze e persevera em oração em Jerusalém.', ref: 'Lucas 22:14; Atos 1:13', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Oração no Cenáculo e Pentecostes', desc: 'Persevera em oração com os onze apóstolos em Jerusalém após a Ascensão e testemunha o Pentecostes.', ref: 'Atos 1:13-14; 2:1-4', source: 'bible' }
     ]
   },
   {
@@ -932,6 +962,7 @@ export const CHARACTERS = [
     events: [
       { year: 28, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado entre os Doze', desc: 'Escolhido entre os apóstolos na Galileia para anunciar o Reino de Deus.', ref: 'Lucas 6:16; Mateus 10:3', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Pergunta na Santa Ceia', desc: '“Senhor, como é que te manifestarás a nós?” — ouve a promessa de morada do Pai e do Filho.', ref: 'João 14:22-23; Atos 1:13', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Oração no Cenáculo e Pentecostes', desc: 'Persevera em oração com os onze apóstolos em Jerusalém após a Ascensão e testemunha o Pentecostes.', ref: 'Atos 1:13-14; 2:1-4', source: 'bible' },
       { year: 62, approx: true, place: 'hara', subplace: 'edessa', title: 'Tradição missionária em Edessa', desc: 'Tradição síria antiga associa seu ministério apostólico à região de Edessa.', ref: 'Tradição antiga (Eusébio)', source: 'tradition', dashed: true }
     ]
   },
@@ -944,7 +975,8 @@ export const CHARACTERS = [
     nameNote: 'Chamado “Zelote” em Lucas 6:15 e “Cananeu” (termo aramaico equivalente) em Mateus 10:4.',
     events: [
       { year: 28, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado entre os Doze', desc: 'Deixa o fervor político nacionalista para integrar a comunidade reconciliada de Jesus.', ref: 'Lucas 6:15; Mateus 10:4', source: 'bible' },
-      { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia e Cenáculo', desc: 'Presente na Última Ceia e nas reuniões de oração após a ascensão.', ref: 'Lucas 22:14; Atos 1:13', source: 'bible' }
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia e Cenáculo', desc: 'Presente na Última Ceia e nas reuniões de oração após a ascensão.', ref: 'Lucas 22:14; Atos 1:13', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Oração no Cenáculo e Pentecostes', desc: 'Persevera em oração com os onze apóstolos em Jerusalém após a Ascensão e testemunha o Pentecostes.', ref: 'Atos 1:13-14; 2:1-4', source: 'bible' }
     ]
   },
   {
@@ -1004,6 +1036,7 @@ export const CHARACTERS = [
     nameNote: 'Chamado João, de sobrenome Marcos (Atos 12:12).',
     events: [
       { year: 44, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Casa de oração em Jerusalém', desc: 'A igreja orava na casa de sua mãe Maria quando Pedro foi liberto.', ref: 'Atos 12:12', source: 'bible' },
+      { year: 45, approx: true, place: 'antioquia', subplace: 'antioquia', title: 'Sobe a Antioquia com Barnabé e Saulo', desc: 'Deixa Jerusalém com seu primo Barnabé e Saulo para servir à igreja em Antioquia antes da 1ª viagem.', ref: 'Atos 12:25', source: 'bible' },
       { year: 46, approx: true, place: 'chipre', subplace: 'chipre', title: '1ª Viagem em Chipre', desc: 'Acompanha Paulo e Barnabé como auxiliar antes de retornar a Jerusalém.', ref: 'Atos 13:5, 13', source: 'bible' },
       { year: 50, approx: false, place: 'chipre', subplace: 'chipre', title: 'Missão em Chipre com Barnabé', desc: 'Amadurece no ministério ao lado de Barnabé.', ref: 'Atos 15:39', source: 'bible' },
       { year: 61, approx: true, place: 'roma', subplace: 'roma', title: 'Reconciliado em Roma com Paulo', desc: 'Citado por Paulo em Colossenses (“útil para o ministério”) e posteriormente por Pedro (“meu filho Marcos”).', ref: 'Colossenses 4:10; 1 Pedro 5:13', source: 'bible', books: ['Evangelho de Marcos'] }
@@ -1016,6 +1049,7 @@ export const CHARACTERS = [
     bio: 'Jovem discípulo de Listra, filho espiritual de Paulo e pastor enviado a Éfeso.',
     events: [
       { year: 49, approx: false, place: 'asia_menor', subplace: 'listra', title: 'Chamado em Listra', desc: 'De excelente testemunho, une-se à 2ª viagem missionária de Paulo.', ref: 'Atos 16:1-3', source: 'bible' },
+      { year: 50, approx: false, place: 'asia_menor', subplace: 'troade', title: 'Passagem por Trôade rumo à Europa', desc: 'Com Paulo, Silas e Lucas em Trôade, embarcam rumo à Macedônia após a visão do homem macedônio.', ref: 'Atos 16:8-11', source: 'bible' },
       { year: 50, approx: false, place: 'grecia', subplace: 'filipos', title: 'Missão na Macedônia e Corinto', desc: 'Apoia Filipos, Tessalônica e Corinto como enviado de confiança de Paulo.', ref: 'Atos 17–18; 1 Ts 3:2', source: 'bible' },
       { year: 51, approx: false, place: 'grecia', subplace: 'corinto', title: 'Reencontro com Paulo em Corinto', desc: 'Chega da Macedônia com Silas para apoiar Paulo e coassina as cartas aos Tessalonicenses.', ref: 'Atos 18:5; 1 Tessalonicenses 1:1', source: 'bible' },
       { year: 55, approx: false, place: 'efeso', subplace: 'efeso', title: 'Ministério com Paulo em Éfeso', desc: 'Serve na Ásia e viaja entre Éfeso e a Grécia.', ref: 'Atos 19:22', source: 'bible' },
@@ -1033,6 +1067,7 @@ export const CHARACTERS = [
     events: [
       { year: 49, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Enviado do Concílio de Jerusalém', desc: 'Escolhido para levar a carta do Concílio até Antioquia.', ref: 'Atos 15:22-32', source: 'bible' },
       { year: 49, approx: false, place: 'antioquia', subplace: 'antioquia', title: 'Parceria com Paulo em Antioquia', desc: 'Escolhido por Paulo para a 2ª viagem missionária.', ref: 'Atos 15:40', source: 'bible' },
+      { year: 50, approx: false, place: 'asia_menor', subplace: 'troade', title: 'Passagem por Trôade rumo à Europa', desc: 'Com Paulo e Lucas em Trôade, embarcam rumo à Macedônia após a visão do homem macedônio.', ref: 'Atos 16:8-11', source: 'bible' },
       { year: 50, approx: false, place: 'grecia', subplace: 'filipos', title: 'Louvor na prisão em Filipos', desc: 'Canta hinos à meia-noite com Paulo; terremoto e conversão do carcereiro.', ref: 'Atos 16:25-34', source: 'bible' },
       { year: 51, approx: false, place: 'grecia', subplace: 'corinto', title: 'Ensino em Corinto', desc: 'Reencontra Paulo em Corinto e assina 1 e 2 Tessalonicenses.', ref: 'Atos 18:5; 1 Ts 1:1', source: 'bible' },
       { year: 63, approx: true, place: 'roma', subplace: 'roma', title: 'Secretário de 1 Pedro', desc: 'Identificado como Silvano, portador/escrevente da 1ª carta de Pedro.', ref: '1 Pedro 5:12', source: 'tradition', dashed: true }
@@ -1072,7 +1107,9 @@ export const CHARACTERS = [
     events: [
       { year: 28, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Chamado entre os Doze', desc: 'Acompanha o ministério na Galileia e expressa coragem em ir com Jesus à Judeia.', ref: 'Mateus 10:3; João 11:16', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: 'Santa Ceia no Cenáculo', desc: 'Pergunta a Jesus pelo caminho; ouve “Eu sou o caminho, a verdade e a vida”.', ref: 'João 14:5-6; Lucas 22:14', source: 'bible' },
-      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: '“Senhor meu e Deus meu!”', desc: 'Encontra Jesus ressurreto em Jerusalém e faz uma das mais altas confissões dos Evangelhos.', ref: 'João 20:24-29', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'cenaculo', title: '“Senhor meu e Deus meu!”', desc: 'Encontra Jesus ressurreto em Jerusalém e faz uma das mais altas confissões dos Evangelhos.', ref: 'João 20:24-29', source: 'bible' },
+      { year: 30, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Pesca no Mar da Galileia (João 21)', desc: 'Presente com Pedro, Natanael, Tiago e João no reencontro com Jesus ressurreto às margens do lago.', ref: 'João 21:1-14', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Oração no Cenáculo e Pentecostes', desc: 'Reunido em oração com os onze apóstolos em Jerusalém após a Ascensão.', ref: 'Atos 1:13-14; 2:1-4', source: 'bible' },
       { year: 52, approx: true, place: 'hara', subplace: 'edessa', title: 'Tradição missionária ao Oriente', desc: 'Fontes antigas associam seu ministério posterior à rota oriental por Edessa até a Índia.', ref: 'Tradição antiga (Atos de Tomé / Eusébio)', source: 'tradition', dashed: true }
     ]
   },
@@ -1095,7 +1132,7 @@ export const CHARACTERS = [
     events: [
       { year: 28, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Diálogo noturno sobre o novo nascimento', desc: 'Ouve de Jesus as célebres palavras sobre nascer de novo e o amor de Deus (João 3:16).', ref: 'João 3:1-21', source: 'bible' },
       { year: 29, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Defesa legal no Sinédrio', desc: 'Questiona os colegas sobre julgar alguém antes de ouvi-lo.', ref: 'João 7:50-52', source: 'bible' },
-      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Sepultamento de Jesus', desc: 'Leva cerca de trinta quilos de mirra e aloés para honrar o corpo de Jesus com José de Arimateia.', ref: 'João 19:39-42', source: 'bible' }
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'golgota', title: 'Sepultamento de Jesus', desc: 'Leva cerca de trinta quilos de mirra e aloés para honrar o corpo de Jesus com José de Arimateia.', ref: 'João 19:39-42', source: 'bible' }
     ]
   },
   {
@@ -1172,7 +1209,7 @@ export const ENCOUNTERS = [
   { id: 'enc_moria', year: -1950, place: 'jerusalem', subplace: 'jerusalem', testament: 'ot', title: 'Abraão e Isaque no Monte Moriá', desc: 'Prova de fé na terra de Moriá, o mesmo monte onde mil anos depois Salomão ergueria o Templo.', ref: 'Gênesis 22:1-14', chars: ['abraao', 'isaque'] },
   { id: 'enc_rebeca_isaque', year: -1926, place: 'neguebe', subplace: 'berseba', testament: 'ot', title: 'Casamento de Isaque e Rebeca', desc: 'Vinda de Harã após o encontro no poço com Eliezer, Rebeca encontra Isaque no Neguebe.', ref: 'Gênesis 24:62-67', chars: ['isaque', 'rebeca'] },
   { id: 'enc_gosen', year: -1770, place: 'egito', subplace: 'gosen', testament: 'ot', title: 'Reencontro de Jacó e José no Egito', desc: 'Após mais de 20 anos separados, pai e filho se abraçam em Gósen, iniciando a permanência de Israel no Egito.', ref: 'Gênesis 46:28-30', chars: ['jaco', 'jose'] },
-  { id: 'enc_sinai', year: -1445, place: 'sinai', subplace: 'monte_sinai', testament: 'ot', title: 'A Aliança no Monte Sinai', desc: 'Moisés, Arão e Josué juntos na entrega da Lei e na montagem do Tabernáculo.', ref: 'Êxodo 19–24; 40', chars: ['moises', 'arao', 'josue'] },
+  { id: 'enc_sinai', year: -1445, place: 'sinai', subplace: 'monte_sinai', testament: 'ot', title: 'A Aliança no Monte Sinai', desc: 'Moisés, Arão e Josué juntos na entrega da Lei e na montagem do Tabernáculo.', ref: 'Êxodo 19–24; 40', chars: ['moises', 'arao', 'miria', 'josue', 'calebe'] },
   { id: 'enc_mar_vermelho', year: -1446, place: 'sinai', subplace: 'mar_vermelho', testament: 'ot', title: 'Travessia e cântico no Mar Vermelho', desc: 'Moisés, Arão, Miriã, Josué e Calebe celebram juntos a libertação do Egito.', ref: 'Êxodo 14–15', chars: ['moises', 'arao', 'miria', 'josue', 'calebe'] },
   { id: 'enc_jerico_1405', year: -1405, place: 'deserto_judeia', subplace: 'jerico', testament: 'ot', title: 'Josué e Raabe na tomada de Jericó', desc: 'Pela fé e pelo cordão escarlate na janela, Raabe e sua família são preservadas quando os muros de Jericó caem.', ref: 'Josué 2; 6:22-25', chars: ['josue', 'raabe'] },
   { id: 'enc_ana_samuel', year: -1095, place: 'benjamim_efraim', subplace: 'silo', testament: 'ot', title: 'Ana dedica Samuel em Siló', desc: 'Cumprindo seu voto, Ana apresenta o menino Samuel ao serviço do santuário em Siló e entoa seu cântico.', ref: '1 Samuel 1:24-28; 2:1-10', chars: ['ana', 'samuel'] },
@@ -1187,17 +1224,21 @@ export const ENCOUNTERS = [
   { id: 'enc_jerusalem_30', year: 30, place: 'jerusalem', subplace: 'jerusalem', testament: 'nt', title: 'Páscoa, Cruz e Pentecostes em Jerusalém', desc: 'Maior convergência do Novo Testamento: Jesus, Maria, Maria Madalena, Pedro, João e Tiago.', ref: 'João 19–20; Atos 1–2', chars: ['jesus', 'maria', 'maria_madalena', 'pedro', 'joao_apostolo', 'tiago'] },
   { id: 'enc_santa_ceia_30', year: 30, place: 'jerusalem', subplace: 'cenaculo', testament: 'nt', title: 'Santa Ceia (Última Ceia no Cenáculo)', desc: 'Na véspera da cruz, Jesus reúne os 12 Apóstolos no Cenáculo em Jerusalém e institui a Ceia da Nova Aliança.', ref: 'Mateus 26:17-30; Lucas 22:14-20; João 13–17', chars: ['jesus', 'pedro', 'andre', 'tiago_zebedeu', 'joao_apostolo', 'filipe_apostolo', 'bartolomeu', 'mateus', 'tome', 'tiago_alfeu', 'tadeu', 'simao_zelote', 'judas_iscariotes'] },
   { id: 'enc_estevao_saulo', year: 33, place: 'jerusalem', subplace: 'jerusalem', testament: 'nt', title: 'Martírio de Estêvão diante de Saulo', desc: 'O testemunho do primeiro mártir marca o jovem fariseu Saulo de Tarso.', ref: 'Atos 7:54-60', chars: ['estevao', 'paulo'] },
-  { id: 'enc_concilio_49', year: 49, place: 'jerusalem', subplace: 'jerusalem', testament: 'nt', title: 'Concílio de Jerusalém (~49 d.C.)', desc: 'Pedro, Paulo, Barnabé, Tiago, João e Silas decidem a abertura da Igreja aos gentios.', ref: 'Atos 15:1-29; Gálatas 2:1-10', chars: ['pedro', 'paulo', 'barnabe', 'tiago', 'joao_apostolo', 'silas'] },
+  { id: 'enc_concilio_49', year: 49, place: 'jerusalem', subplace: 'jerusalem', testament: 'nt', title: 'Concílio de Jerusalém (~49 d.C.)', desc: 'Pedro, Paulo, Barnabé, Tiago, João e Silas decidem a abertura da Igreja aos gentios.', ref: 'Atos 15:1-29; Gálatas 2:1-10', chars: ['pedro', 'paulo', 'barnabe', 'tiago', 'joao_apostolo', 'silas', 'tito'] },
   { id: 'enc_filipos_50', year: 50, place: 'grecia', subplace: 'filipos', testament: 'nt', title: 'Evangelho chega à Europa (Filipos)', desc: 'Paulo, Silas, Timóteo e Lucas fundam a primeira comunidade cristã em solo europeu.', ref: 'Atos 16:11-40', chars: ['paulo', 'silas', 'timoteo', 'lucas'] },
   { id: 'enc_corinto_51', year: 51, place: 'grecia', subplace: 'corinto', testament: 'nt', title: 'Base missionária em Corinto', desc: 'Paulo trabalha com Priscila & Áquila e reencontra Silas e Timóteo.', ref: 'Atos 18:1-18', chars: ['paulo', 'priscila_aquila', 'silas', 'timoteo'] },
-  { id: 'enc_roma_61', year: 61, place: 'roma', subplace: 'roma', testament: 'nt', title: 'Rede apostólica em Roma', desc: 'Paulo em prisão domiciliar ao lado de Lucas, Timóteo e João Marcos (Pedro e Silas chegam nos anos seguintes, ~63–64 d.C.).', ref: 'Atos 28; Colossenses 4:10-14', chars: ['paulo', 'lucas', 'timoteo', 'joao_marcos'] },
+  { id: 'enc_roma_61', year: 61, place: 'roma', subplace: 'roma', testament: 'nt', title: 'Rede apostólica em Roma', desc: 'Paulo em prisão domiciliar ao lado de Lucas, Timóteo e João Marcos (Pedro e Silas chegam nos anos seguintes, ~63–64 d.C.).', ref: 'Atos 28; Colossenses 4:10-14', chars: ['paulo', 'lucas', 'timoteo', 'joao_marcos', 'onesimo_filemom'] },
   { id: 'enc_betania_30', year: 30, place: 'jerusalem', subplace: 'betania', testament: 'nt', title: 'Jesus na casa de Marta, Maria e Lázaro', desc: 'Milagre da ressurreição de Lázaro e unção em Betânia poucos dias antes da Páscoa (com protesto de Judas Iscariotes).', ref: 'João 11–12', chars: ['jesus', 'marta_maria_lazaro', 'judas_iscariotes'] },
   { id: 'enc_cesareia_40', year: 40, place: 'samaria_cesareia', subplace: 'cesareia', testament: 'nt', title: 'Pedro na casa de Cornélio', desc: 'Encontro histórico em Cesareia que oficializa a abertura do Evangelho aos gentios.', ref: 'Atos 10:1-48', chars: ['pedro', 'cornelio'] },
   { id: 'enc_filipos_lidia', year: 50, place: 'grecia', subplace: 'filipos', testament: 'nt', title: 'Paulo e Lídia em Filipos', desc: 'Primeira comunidade cristã europeia acolhida na casa de Lídia.', ref: 'Atos 16:14-15, 40', chars: ['paulo', 'silas', 'timoteo', 'lucas', 'lidia'] },
   { id: 'enc_efeso_apolo', year: 53, place: 'efeso', subplace: 'efeso', testament: 'nt', title: 'Priscila, Áquila e Apolo em Éfeso', desc: 'O casal de fabricantes de tendas instrui Apolo com maior exatidão no caminho de Deus.', ref: 'Atos 18:24-26', chars: ['priscila_aquila', 'apolo'] },
   { id: 'enc_nicodemos_jesus', year: 28, place: 'jerusalem', subplace: 'jerusalem', testament: 'nt', title: 'Jesus e Nicodemos (João 3:16)', desc: 'Em diálogo noturno em Jerusalém, Jesus explica o novo nascimento e revela o amor salvador de Deus.', ref: 'João 3:1-21', chars: ['jesus', 'nicodemos'] },
   { id: 'enc_jerico_zaqueu', year: 30, place: 'deserto_judeia', subplace: 'jerico', testament: 'nt', title: 'Jesus e Zaqueu em Jericó', desc: 'Ao passar por Jericó rumo a Jerusalém, Jesus chama Zaqueu do sicômoro e transforma sua casa.', ref: 'Lucas 19:1-10', chars: ['jesus', 'zaqueu'] },
-  { id: 'enc_galileia_comissao', year: 30, place: 'galileia', subplace: 'cafarnaum', testament: 'nt', title: 'Restauração de Pedro e Grande Comissão na Galileia', desc: 'Jesus ressurreto reencontra os discípulos na Galileia, restaura Pedro e comissiona a Igreja às nações.', ref: 'Mateus 28:16-20; João 21:1-19', chars: ['jesus', 'pedro', 'joao_apostolo'] }
+  { id: 'enc_galileia_comissao', year: 30, place: 'galileia', subplace: 'cafarnaum', testament: 'nt', title: 'Restauração de Pedro e Grande Comissão na Galileia', desc: 'Jesus ressurreto reencontra os discípulos na Galileia, restaura Pedro e comissiona a Igreja às nações.', ref: 'Mateus 28:16-20; João 21:1-19', chars: ['jesus', 'pedro', 'joao_apostolo', 'tiago_zebedeu', 'tome', 'bartolomeu'] },
+  { id: 'enc_visita_maria_isabel', year: -5, place: 'hebrom_belem', subplace: 'hebrom', testament: 'nt', title: 'Visita de Maria a Isabel (Magnificat)', desc: 'Nas montanhas de Judá, Isabel saúda Maria e ambas celebram a chegada do Messias; Zacarias entoa seu cântico profético.', ref: 'Lucas 1:39-79', chars: ['maria', 'zacarias_isabel'] },
+  { id: 'enc_transfiguracao_29', year: 29, place: 'galileia', subplace: 'tabor', testament: 'nt', title: 'Transfiguração de Jesus no Monte', desc: 'Jesus revela sua glória diante de Pedro, Tiago e João, conversando com Moisés e Elias.', ref: 'Mateus 17:1-9; Marcos 9:2-8', chars: ['jesus', 'pedro', 'tiago_zebedeu', 'joao_apostolo'] },
+  { id: 'enc_antioquia_50', year: 50, place: 'antioquia', subplace: 'antioquia', testament: 'nt', title: 'Encontro em Antioquia e início da 2ª viagem', desc: 'Pedro, Paulo e Silas estão em Antioquia logo após o Concílio de Jerusalém; ali ocorre o diálogo registrado em Gálatas 2 e a partida da 2ª viagem.', ref: 'Atos 15:35-40; Gálatas 2:11-14', chars: ['pedro', 'paulo', 'silas'] },
+  { id: 'enc_troade_50', year: 50, place: 'asia_menor', subplace: 'troade', testament: 'nt', title: 'Visão da Macedônia em Trôade', desc: 'Paulo, Silas, Timóteo e Lucas se reúnem em Trôade e partem levando o Evangelho para a Europa.', ref: 'Atos 16:8-11', chars: ['paulo', 'silas', 'timoteo', 'lucas'] }
 ];
 
 // 17 Roteiros Guiados (sazonais, temáticos e narrativos)

@@ -16,7 +16,7 @@ Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem depend�
 ├── data/
 │   ├── geography.js      # 24 polos canônicos, sublocais reais, impérios, marcos mundiais e presets
 │   ├── world-map.js      # Costas, lagos, rios, relevo e estradas antigas (Natural Earth 1:10m)
-│   ├── characters.js     # 82 personagens (46 AT + 36 NT), 29 encontros, 18 roteiros e curiosidades
+│   ├── characters.js     # 82 personagens (46 AT + 36 NT), 33 encontros, 18 roteiros e curiosidades
 │   ├── book-guides.js    # Resumos autorais, blocos literários, rotas de epístolas e links BibleProject PT-BR (66/66 livros)
 │   ├── territories.js    # 3 camadas territoriais opcionais (Províncias NT, Reino Dividido e 12 Tribos)
 │   ├── feasts.js         # Guia das 7 Festas Bíblicas de Levítico 23 conectadas ao NT e ao mapa

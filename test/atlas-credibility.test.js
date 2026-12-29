@@ -159,3 +159,52 @@ test('character events are chronologically sorted and short labels and initials 
   assert.equal(new Set(CHARACTERS.map(c => c.initials)).size, CHARACTERS.length);
   assert.equal(new Set(CHARACTERS.map(c => c.short)).size, CHARACTERS.length);
 });
+
+test('shared biblical trails stay symmetric across companions and subplaces', () => {
+  const hasStop = (charId, year, subplace) =>
+    Boolean(CHAR_MAP[charId]?.events.some(ev => ev.year === year && ev.subplace === subplace));
+
+  // Sagrada Família
+  assert.ok(hasStop('maria', -5, 'hebrom'), 'maria must visit Isabel in hebrom (-5)');
+  assert.ok(hasStop('maria', 8, 'jerusalem'), 'maria must be in Temple at age 12 (8)');
+  assert.ok(hasStop('maria', 30, 'golgota'), 'maria must be at golgota (30)');
+
+  // Transfiguração (29, tabor) & Getsêmani (30, getsemani)
+  for (const id of ['jesus', 'pedro', 'tiago_zebedeu', 'joao_apostolo']) {
+    assert.ok(hasStop(id, 29, 'tabor'), `${id} must be at tabor (29)`);
+    assert.ok(hasStop(id, 30, 'getsemani'), `${id} must be at getsemani (30)`);
+  }
+  assert.ok(hasStop('judas_iscariotes', 30, 'getsemani'), 'judas_iscariotes must be at getsemani (30)');
+
+  // Todos os 11 apóstolos fiéis em Atos 1-2 (jerusalem, 30)
+  for (const id of TWELVE_APOSTLES.filter(x => x !== 'judas_iscariotes')) {
+    assert.ok(hasStop(id, 30, 'jerusalem'), `${id} must have Pentecostes/Cenáculo in jerusalem (30)`);
+  }
+
+  // Sublocais alinhados
+  assert.ok(hasStop('nicodemos', 30, 'golgota'), 'nicodemos aligned to golgota');
+  assert.ok(hasStop('tome', 30, 'cenaculo'), 'tome aligned to cenaculo');
+  assert.ok(hasStop('moises', -1406, 'moabe'), 'moises aligned to moabe with josue');
+
+  // Êxodo no Sinai (-1445)
+  for (const id of ['moises', 'arao', 'miria', 'josue', 'calebe']) {
+    assert.ok(hasStop(id, -1445, 'monte_sinai'), `${id} must be at monte_sinai (-1445)`);
+  }
+
+  // Equipe de Paulo
+  assert.ok(hasStop('paulo', 49, 'antioquia'), 'paulo in antioquia (49)');
+  assert.ok(hasStop('paulo', 57, 'filipos'), 'paulo in filipos (57)');
+  assert.ok(hasStop('paulo', 58, 'jerusalem'), 'paulo in jerusalem (58)');
+  for (const id of ['paulo', 'silas', 'timoteo', 'lucas']) {
+    assert.ok(hasStop(id, 50, 'troade'), `${id} must be in troade (50)`);
+  }
+
+  // Elias & Eliseu + Patriarcas
+  for (const id of ['elias', 'eliseu']) {
+    assert.ok(hasStop(id, -865, 'jezreel'), `${id} at jezreel (-865)`);
+    assert.ok(hasStop(id, -852, 'jordao'), `${id} at jordao (-852)`);
+  }
+  assert.ok(hasStop('lo', -2000, 'ur') && hasStop('lo', -1990, 'hara') && hasStop('lo', -1982, 'menfis'), 'lo complete journey');
+  assert.ok(hasStop('sara', -1985, 'siquem'), 'sara in siquem (-1985)');
+  assert.ok(hasStop('rebeca', -1830, 'hebrom'), 'rebeca buried in hebrom (-1830)');
+});
