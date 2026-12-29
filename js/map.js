@@ -626,6 +626,14 @@ export class AtlasMapView {
       .filter(item => item.sp)
       .sort((a, b) => (a.sp.priority || 3) - (b.sp.priority || 3));
 
+    // Pré-reservar pontos das cidades (evita rótulo de Corinto cobrir bolinha de Atenas, etc.)
+    for (const { key, sp } of subplaceEntries) {
+      const [dx, dy] = this.lonLatToScreen(sp.lng, sp.lat);
+      if (dx < -40 || dx > width + 40 || dy < -40 || dy > height + 40) continue;
+      const r = CAPITAL_SUBPLACES.has(key) ? 5.5 : 3.5;
+      placedBoxes.push({ x1: dx - r, y1: dy - r, x2: dx + r, y2: dy + r });
+    }
+
     for (const { key, sp } of subplaceEntries) {
       const [sx, sy] = this.lonLatToScreen(sp.lng, sp.lat);
       if (sx < -40 || sx > width + 40 || sy < -40 || sy > height + 40) continue;
