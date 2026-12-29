@@ -627,7 +627,7 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
       <p class="detail-desc">${escapeHtml(ev.desc)}</p>
       ${booksHtml}
       <div class="meta-grid">
-        <div class="meta-row"><span>Local exato</span><strong>${escapeHtml(sp ? sp.name : place.name)}</strong></div>
+        <div class="meta-row"><span>${ev.locationNote ? 'Contexto geográfico' : 'Local exato'}</span><strong>${escapeHtml(sp ? sp.name : place.name)}${ev.locationNote ? ` — ${escapeHtml(ev.locationNote)}` : ''}</strong></div>
         <div class="meta-row"><span>Referência</span><strong>${escapeHtml(ev.ref)}</strong></div>
         <div class="meta-row"><span>Império vigente</span><strong>${escapeHtml(getEmpireForYear(ev.year))}</strong></div>
         ${distHtml}

@@ -1,4 +1,4 @@
-// data/geography.js — Geografia bíblica, 23 polos canônicos, sublocais reais, rios, impérios e presets
+// data/geography.js — Geografia bíblica, 24 polos canônicos, sublocais reais, rios, impérios e presets
 
 /**
  * @typedef {Object} AtlasPlace
@@ -30,7 +30,7 @@ export const REGIONS = [
   { id: 'europe', name: 'Grécia & Roma' }
 ];
 
-// 23 polos geográficos canônicos (ordenados Sul/Oeste -> Norte/Leste)
+// 24 polos geográficos canônicos (ordenados Sul/Oeste -> Norte/Leste)
 /** @type {AtlasPlace[]} */
 export const PLACES = [
   { id: 'egito', name: 'Egito', region: 'africa', testaments: ['ot', 'nt'], lat: 30.10, lng: 31.30, label: 'Egito (Gósen / Mênfis)' },
@@ -55,6 +55,7 @@ export const PLACES = [
   { id: 'efeso', name: 'Éfeso', region: 'asia_minor', testaments: ['nt'], lat: 37.94, lng: 27.34, label: 'Éfeso (Ásia)' },
   { id: 'patmos', name: 'Ilha de Patmos', region: 'asia_minor', testaments: ['nt'], lat: 37.31, lng: 26.55, label: 'Patmos (Mar Egeu)' },
   { id: 'grecia', name: 'Grécia', region: 'europe', testaments: ['nt'], lat: 37.94, lng: 22.93, label: 'Filipos, Atenas e Corinto' },
+  { id: 'malta', name: 'Malta', region: 'europe', testaments: ['nt'], lat: 35.94, lng: 14.38, label: 'Ilha de Malta (Melite)' },
   { id: 'roma', name: 'Roma', region: 'europe', testaments: ['nt'], lat: 41.90, lng: 12.49, label: 'Roma (Império Romano)' }
 ];
 
@@ -152,6 +153,8 @@ export const SUBPLACES = {
   tessalonica: { name: 'Tessalônica', place: 'grecia', lat: 40.64, lng: 22.94, priority: 2 },
   atenas: { name: 'Atenas', place: 'grecia', lat: 37.98, lng: 23.73, priority: 2 },
   corinto: { name: 'Corinto', place: 'grecia', lat: 37.91, lng: 22.88, priority: 1 },
+  macedonia: { name: 'Macedônia (região; posição aproximada)', place: 'grecia', lat: 40.55, lng: 23.35, priority: 2 },
+  malta: { name: 'Ilha de Malta (Melite)', place: 'malta', lat: 35.94, lng: 14.38, priority: 1 },
   roma: { name: 'Roma', place: 'roma', lat: 41.90, lng: 12.49, priority: 1 }
 };
 

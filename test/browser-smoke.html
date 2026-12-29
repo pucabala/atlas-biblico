@@ -273,6 +273,33 @@
         'Marcador do personagem selecionado acompanha o scrubber até Roma'
       );
 
+      // Naufrágios de Paulo: relatos anteriores sem locais conhecidos e o naufrágio documentado em Malta
+      regSlider.value = '56';
+      regSlider.dispatchEvent(new regWin.Event('input', { bubbles: true }));
+      const priorWreckNode = Array.from(regDoc.querySelectorAll('#timeline-svg .tl-node'))
+        .find(node => node.querySelector('title')?.textContent.includes('Relata três naufrágios anteriores'));
+      check(Boolean(priorWreckNode), 'Linha do tempo inclui o relato dos três naufrágios anteriores');
+      priorWreckNode?.dispatchEvent(new regWin.MouseEvent('click', { bubbles: true }));
+      check(
+        regDoc.querySelector('#panel-body').textContent.includes('naufrágios sem local conhecido') &&
+        regDoc.querySelector('#panel-body').textContent.includes('Contexto geográfico'),
+        'Detalhes deixam claro que os três naufrágios não têm local conhecido'
+      );
+
+      regSlider.value = '60';
+      regSlider.dispatchEvent(new regWin.Event('input', { bubbles: true }));
+      const maltaWreckNode = Array.from(regDoc.querySelectorAll('#timeline-svg .tl-node'))
+        .find(node => node.querySelector('title')?.textContent.includes('Naufrágio em Malta'));
+      check(Boolean(maltaWreckNode), 'Linha do tempo inclui o naufrágio de Paulo em Malta');
+      maltaWreckNode?.dispatchEvent(new regWin.MouseEvent('click', { bubbles: true }));
+      const maltaMarkerTitle = Array.from(regDoc.querySelectorAll('#map-svg .map-marker title'))
+        .find(title => title.textContent.includes('Paulo (Saulo)'));
+      check(
+        regDoc.querySelector('#panel-body').textContent.includes('Ilha de Malta') &&
+        Boolean(maltaMarkerTitle && maltaMarkerTitle.textContent.includes('Malta')),
+        'Selecionar o naufrágio exibe os detalhes e posiciona Paulo em Malta'
+      );
+
       // 4) Roteiro restaura filtros de papel e viewMode ao sair
       regDoc.querySelector('#view-seg [data-val="timeline"]').click();
       regDoc.querySelector('#btn-filters').click();

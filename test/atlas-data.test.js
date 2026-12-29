@@ -37,8 +37,26 @@ test('catalog sizes match the published atlas scope', () => {
   assert.equal(CHARACTERS.length, 65);
   assert.equal(CHARACTERS.filter(({ testament }) => testament === 'ot').length, 33);
   assert.equal(CHARACTERS.filter(({ testament }) => testament === 'nt').length, 32);
-  assert.equal(PLACES.length, 23);
+  assert.equal(PLACES.length, 24);
   assert.equal(TOURS.length, 10);
+});
+
+test('Paul shipwreck events distinguish the three unlocated accounts from Malta', () => {
+  const paul = CHAR_MAP.paulo;
+  const priorWrecks = paul.events.find(event => event.title === 'Relata três naufrágios anteriores');
+  const maltaWreck = paul.events.find(event => event.title === 'Naufrágio em Malta (Melite)');
+
+  assert.ok(priorWrecks);
+  assert.equal(priorWrecks.ref, '2 Coríntios 2:13; 7:5; 11:25');
+  assert.equal(priorWrecks.locationNote, 'contexto aproximado da carta; naufrágios sem local conhecido');
+  assert.equal(priorWrecks.subplace, 'macedonia');
+  assert.ok(priorWrecks.approx);
+
+  assert.ok(maltaWreck);
+  assert.equal(maltaWreck.ref, 'Atos 27:39-44; 28:1-10');
+  assert.equal(maltaWreck.subplace, 'malta');
+  assert.equal(maltaWreck.year, 60);
+  assert.ok(maltaWreck.approx);
 });
 
 test('characters have unique initials', () => {
