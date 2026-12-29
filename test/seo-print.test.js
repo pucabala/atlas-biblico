@@ -24,7 +24,8 @@ const EXPECTED_SLUGS = {
   tour_resurrection_40days: '40-dias-jesus-ressurreto',
   tour_jesus_encounters: 'encontros-com-jesus',
   tour_covenant_thread: 'fio-da-alianca',
-  tour_nt_epistles: 'cartas-do-novo-testamento'
+  tour_nt_epistles: 'cartas-do-novo-testamento',
+  tour_messianic_prophecies: 'profecias-messianicas'
 };
 
 const EXPECTED_PLACE_SLUGS = {
@@ -80,7 +81,7 @@ test('robots.txt and sitemap.xml expose canonical production URLs', async () => 
     const slug = slugifyPt(b.name);
     assert.ok(sitemap.includes(`/livros/${slug}/</loc>`), `sitemap missing book ${slug}`);
   }
-  assert.equal((sitemap.match(/<url>/g) || []).length, 190, 'sitemap should list 190 canonical URLs');
+  assert.equal((sitemap.match(/<url>/g) || []).length, 195, 'sitemap should list 195 canonical URLs');
 });
 
 test('all 66 static SEO book pages and hub exist with Book JSON-LD, BibleProject links and map backlink', async () => {
@@ -106,7 +107,7 @@ test('all 66 static SEO book pages and hub exist with Book JSON-LD, BibleProject
   }
 });
 
-test('all 78 static SEO character pages and hub exist with Person JSON-LD and backlinks', async () => {
+test('all 82 static SEO character pages and hub exist with Person JSON-LD and backlinks', async () => {
   const hub = await readFile(new URL('../personagens/index.html', import.meta.url), 'utf8');
   assert.match(hub, /rel="canonical" href="https:\/\/pucabala\.github\.io\/atlas-biblico\/personagens\/"/);
   assert.match(hub, /application\/ld\+json/);
@@ -151,7 +152,7 @@ test('all 24 static SEO place pages and hub exist with GeoCoordinates and backli
   }
 });
 
-test('all 17 static SEO tour pages and hub exist with OG, canonical and JSON-LD', async () => {
+test('all 18 static SEO tour pages and hub exist with OG, canonical and JSON-LD', async () => {
   const hub = await readFile(new URL('../roteiros/index.html', import.meta.url), 'utf8');
   assert.match(hub, /rel="canonical" href="https:\/\/pucabala\.github\.io\/atlas-biblico\/roteiros\/"/);
   assert.match(hub, /application\/ld\+json/);

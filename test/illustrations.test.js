@@ -23,8 +23,8 @@ test('every illustration points to a real compact WebP asset with complete metad
   }
 });
 
-test('all 17 guided tours resolve to a valid Gustave Doré engraving', () => {
-  assert.equal(TOURS.length, 17);
+test('all 18 guided tours resolve to a valid Gustave Doré engraving', () => {
+  assert.equal(TOURS.length, 18);
   for (const tour of TOURS) {
     const ill = getIllustrationForTour(tour.id);
     assert.ok(ill && ill.artist === 'Gustave Doré', `missing illustration for tour ${tour.id}`);
@@ -86,6 +86,11 @@ test('iconic events resolve to their dedicated engraving', () => {
   assert.equal(getIllustrationForEvent({ charId: 'ana', title: 'Dedicação de Samuel e cântico em Siló' })?.id, 'ark_covenant');
   assert.equal(getIllustrationForEvent({ charId: 'miqueias', title: 'Profeta de Moresete e a promessa de Belém' })?.id, 'prophets_repentance');
   assert.equal(getIllustrationForEvent({ charId: 'ageu_zacarias', title: 'Reconstrução do Segundo Templo (Ageu e Zacarias)' })?.id, 'zechariah_vision');
+  assert.equal(getIllustrationForEvent({ charId: 'davi', title: 'Davi e Golias no Vale de Elá' })?.id, 'david_goliath');
+  assert.equal(getIllustrationForEvent({ charId: 'salomao', title: 'Visita da Rainha de Sabá' })?.id, 'solomon_temple');
+  assert.equal(getIllustrationForEvent({ charId: 'josias', title: 'Redescoberta do Livro da Lei e reforma' })?.id, 'ezra_law');
+  assert.equal(getIllustrationForEvent({ charId: 'tito', title: 'Liderança pastoral na Ilha de Creta' })?.id, 'paul_preaching');
+  assert.equal(getIllustrationForEvent({ charId: 'onesimo_filemom', title: 'Conversão de Onésimo com Paulo em Roma' })?.id, 'paul_in_prison');
   assert.equal(getIllustrationForEvent({ charId: 'jose_nazare', title: 'Fuga para o Egito' })?.id, 'flight_egypt');
   assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_via_sacra'), 1)?.id, 'ecce_homo');
   assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_galilee_miracles'), 3)?.id, 'calming_tempest');
@@ -96,7 +101,7 @@ test('iconic events resolve to their dedicated engraving', () => {
   assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_acts_church'), 7)?.id, 'paul_shipwreck');
 });
 
-test('all 78 characters have a Gustave Doré illustration across their events', () => {
+test('all 82 characters have a Gustave Doré illustration across their events', () => {
   for (const ch of CHARACTERS) {
     const covered = ch.events.some(ev => getIllustrationForEvent({ charId: ch.id, title: ev.title }));
     assert.ok(covered, `character ${ch.id} has no Doré illustration`);

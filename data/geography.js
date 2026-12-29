@@ -242,14 +242,14 @@ export const PRESETS = {
     { id: 'judges_heroes', label: 'Juízes de Israel', chars: ['debora', 'gideao', 'sansao', 'rute', 'ana', 'samuel'], era: [-1250, -1040], camera: 'holy_land' },
     { id: 'throne_israel', label: 'Trono de Israel', chars: ['rute', 'ana', 'samuel', 'saul', 'davi', 'salomao'], era: [-1120, -925], camera: 'holy_land' },
     { id: 'elijah_elisha', label: 'Elias & Eliseu', chars: ['elias', 'eliseu', 'jonas', 'amos', 'oseias', 'miqueias', 'isaias', 'ezequias'], era: [-880, -680], camera: 'fertile' },
-    { id: 'exile_return', label: 'Exílio e Retorno', chars: ['naum_sofonias', 'jeremias', 'habacuque', 'ezequiel', 'daniel', 'sadraque_mesaque_abedenego', 'joel_obadias', 'ester', 'ageu_zacarias', 'esdras', 'neemias', 'malaquias'], era: [-640, -415], camera: 'fertile' }
+    { id: 'exile_return', label: 'Exílio e Retorno', chars: ['josias', 'naum_sofonias', 'jeremias', 'habacuque', 'ezequiel', 'daniel', 'sadraque_mesaque_abedenego', 'joel_obadias', 'ester', 'ageu_zacarias', 'esdras', 'neemias', 'malaquias'], era: [-640, -415], camera: 'fertile' }
   ],
   nt: [
     { id: 'nt_core', label: '8 Principais do NT', chars: ['jesus', 'maria', 'joao_batista', 'pedro', 'paulo', 'joao_apostolo', 'barnabe', 'lucas'], camera: 'mediterranean' },
     { id: 'twelve_apostles', label: 'Os 12 Apóstolos (Santa Ceia)', chars: ['jesus', 'pedro', 'andre', 'tiago_zebedeu', 'joao_apostolo', 'filipe_apostolo', 'bartolomeu', 'mateus', 'tome', 'tiago_alfeu', 'tadeu', 'simao_zelote', 'judas_iscariotes'], era: [26, 31], camera: 'jerusalem_passion' },
-    { id: 'gospels', label: 'Evangelhos', chars: ['jesus', 'maria', 'jose_nazare', 'joao_batista', 'pedro', 'joao_apostolo', 'mateus', 'tome', 'maria_madalena', 'marta_maria_lazaro', 'nicodemos', 'zaqueu'], era: [-6, 31], camera: 'holy_land' },
+    { id: 'gospels', label: 'Evangelhos', chars: ['jesus', 'maria', 'jose_nazare', 'zacarias_isabel', 'joao_batista', 'pedro', 'joao_apostolo', 'mateus', 'tome', 'maria_madalena', 'marta_maria_lazaro', 'nicodemos', 'zaqueu'], era: [-6, 31], camera: 'holy_land' },
     { id: 'peter_paul', label: 'Pedro × Paulo', chars: ['pedro', 'paulo', 'barnabe', 'tiago', 'cornelio'], era: [33, 68], camera: 'mediterranean' },
-    { id: 'paul_missions', label: 'Viagens de Paulo', chars: ['paulo', 'barnabe', 'lucas', 'silas', 'timoteo', 'priscila_aquila', 'joao_marcos', 'lidia', 'apolo'], era: [45, 68], camera: 'mediterranean' },
+    { id: 'paul_missions', label: 'Viagens de Paulo', chars: ['paulo', 'barnabe', 'lucas', 'silas', 'timoteo', 'tito', 'onesimo_filemom', 'priscila_aquila', 'joao_marcos', 'lidia', 'apolo'], era: [45, 68], camera: 'mediterranean' },
     { id: 'seven_churches_preset', label: '7 Igrejas & Ásia', chars: ['joao_apostolo', 'paulo', 'timoteo', 'lidia', 'apolo'], era: [48, 98], camera: 'seven_churches' },
     { id: 'jerusalem_church', label: 'Igreja em Jerusalém', chars: ['pedro', 'joao_apostolo', 'tiago', 'estevao', 'filipe', 'barnabe', 'cornelio'], era: [30, 58], camera: 'holy_land' }
   ],

@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-29 — Bloco 13: Profundidade Bíblica (82 personagens · 18 roteiros · 195 URLs)
+
+- **Lacunas icônicas fechadas (`data/characters.js`)**: adicionados *Encontro com Melquisedeque em Salém* (**Abraão**, `Gn 14:18-20`), *Davi e Golias no Vale de Elá* e *Profeta Natã e Salmo 51* (**Davi**), *Visita da Rainha de Sabá* (**Salomão**, `1 Rs 10`), *Mulher Siro-Fenícia em Tiro e Sidom* e *Curas nos Tanques de Betesda e Siloé* (**Jesus**) e *Aos pés da cruz no Gólgota* (**Maria Madalena**).
+- **4 novos personagens cirúrgicos (`78 → 82` · `46 AT + 36 NT`)**: **Josias** (`2 Rs 22–23`), **Zacarias & Isabel** (`Lc 1`), **Tito** (ligando *Creta* e a epístola de *Tito*) e **Onésimo & Filemom** (ligando *Colossos*, *Roma* e *Filemom*).
+- **18º roteiro guiado**: **Profecias Messiânicas no Mapa: Do AT a Jesus** (`/roteiros/profecias-messianicas/`, 7 etapas: Moriá, Miqueias 5:2, Zacarias 9:9, Belém, Oséias 11:1, Isaías 9:1-2 e Isaías 53/Ressurreição).
+- **SEO & PWA**: `sitemap.xml` expandido para **195 URLs canônicas**; `og-cover.png` atualizada; `sw.js` em `2026-12-29-19`.
+
 ## 2026-12-29 — Camadas Territoriais Bíblicas no Mapa (`#terr=`) & Nota Cronológica
 
 - **3 camadas territoriais opcionais (`data/territories.js`)**: **Províncias do NT** (*Galileia, Samaria, Judeia, Idumeia, Pereia, Decápolis, Itureia e Fenícia*), **Reino Dividido (`930–722 a.C.`)** (*Israel × Judá*, *Filístia, Arã, Amom, Moabe e Edom*) e **As 12 Tribos de Israel (`Josué 13–19`)** com polígonos translúcidos recortados pela costa real (`#map-land-clip`), fronteiras tracejadas e rótulos sem distorção.

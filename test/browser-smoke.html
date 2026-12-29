@@ -116,7 +116,7 @@
       doc.querySelector('#btn-close-card').click();
       doc.querySelector('#btn-share').click();
       const sharedScene = new URLSearchParams(app.location.hash.slice(1));
-      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 78, 'Botão de compartilhar inclui a seleção atual');
+      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 82, 'Botão de compartilhar inclui a seleção atual');
       check(sharedScene.has('scale') && sharedScene.has('min') && sharedScene.has('max'), 'Link compartilhado inclui escala e período');
 
       doc.querySelector('#tab-details').focus();
@@ -333,7 +333,7 @@
       regDoc.querySelector('#btn-close-audit').click();
       regDoc.querySelector('#btn-close-drawer').click();
       regDoc.querySelector('#btn-tours').click();
-      check(regDoc.querySelectorAll('#tours-list .tour-choice').length === 17, 'Modal exibe 17 roteiros guiados');
+      check(regDoc.querySelectorAll('#tours-list .tour-choice').length === 18, 'Modal exibe 18 roteiros guiados');
       regDoc.querySelector('[data-tour-id="tour_seven_churches"]').click();
       regDoc.querySelector('#tour-next').click();
       regDoc.querySelector('#tour-next').click();
@@ -577,7 +577,7 @@
       sdDoc.querySelector('#btn-tours').click();
       await waitMs(350);
       const tourThumbs = Array.from(sdDoc.querySelectorAll('#tours-list .tour-thumb'));
-      check(tourThumbs.length === 17 && tourThumbs.every(img => img.complete && img.naturalWidth > 0), 'Capas de gravura Doré carregaram nos 17 roteiros');
+      check(tourThumbs.length === 18 && tourThumbs.every(img => img.complete && img.naturalWidth > 0), 'Capas de gravura Doré carregaram nos 18 roteiros');
       sdDoc.querySelector('#btn-close-tours').click();
 
       sdDoc.querySelector('#btn-filters').click();
@@ -1219,6 +1219,32 @@
         ntPolys === 8 && ntTag.includes('Províncias NT') &&
         trPolys === 13,
         'Camadas Territoriais Bíblicas (Reino Dividido, Províncias NT, 12 Tribos) renderizam polígonos, rótulos e tags'
+      );
+
+      // 35) 18º Roteiro (Profecias Messiânicas no Mapa) + novos marcos (Davi e Golias, Rainha de Sabá)
+      const messFrame = document.createElement('iframe');
+      messFrame.style.width = '1280px';
+      messFrame.style.height = '800px';
+      messFrame.src = '../index.html#tour=tour_messianic_prophecies&tourStep=1';
+      document.body.appendChild(messFrame);
+      await loadFrame(messFrame);
+      await waitMs(250);
+      const messDoc = messFrame.contentDocument;
+      const messBadge = messDoc.querySelector('#tour-step-badge')?.textContent || '';
+      const messTitle = messDoc.querySelector('#panel-body')?.textContent || '';
+      messDoc.querySelector('#tour-close')?.click();
+      messDoc.querySelector('#btn-filters').click();
+      const messOmni = messDoc.querySelector('#omnibox-input');
+      messOmni.value = 'Davi e Golias';
+      messOmni.dispatchEvent(new messFrame.contentWindow.Event('input', { bubbles: true }));
+      const hasDavidGolias = Array.from(messDoc.querySelectorAll('[data-omni-ev]')).some(b => b.textContent.includes('Davi'));
+      messOmni.value = 'Rainha de Sabá';
+      messOmni.dispatchEvent(new messFrame.contentWindow.Event('input', { bubbles: true }));
+      const hasSaba = Array.from(messDoc.querySelectorAll('[data-omni-ev]')).some(b => b.textContent.includes('Sabá'));
+
+      check(
+        messBadge === '2 / 7' && messTitle.includes('Miqueias 5:2') && hasDavidGolias && hasSaba,
+        'Roteiro Profecias Messiânicas (7 etapas) e marcos Davi e Golias / Rainha de Sabá funcionam'
       );
 
       output.dataset.status = 'passed';

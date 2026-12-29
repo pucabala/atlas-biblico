@@ -134,7 +134,8 @@ export const TOUR_ILLUSTRATIONS = {
   tour_ot_miracles:        'fiery_furnace',
   tour_acts_church:        'pentecost_spirit',
   tour_covenant_thread:    'abraham_canaan',
-  tour_nt_epistles:        'paul_in_prison'
+  tour_nt_epistles:        'paul_in_prison',
+  tour_messianic_prophecies: 'nativity_bethlehem'
 };
 
 // Gravuras para marcos do Contexto Histórico Mundial
@@ -151,6 +152,7 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'abraao', match: 'Ur dos Caldeus', id: 'abraham_canaan' },
   { charId: 'abraao', match: 'Harã', id: 'abraham_canaan' },
   { charId: 'abraao', match: 'Manre', id: 'abraham_angels' },
+  { charId: 'abraao', match: 'Melquisedeque', id: 'abraham_angels' },
   { charId: 'sara', match: 'Manre', id: 'abraham_angels' },
   { charId: 'hagar_ismael', match: 'Ismael', id: 'hagar_ishmael' },
   { charId: 'hagar_ismael', match: 'Berseba', id: 'hagar_ishmael' },
@@ -187,12 +189,14 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'rute', match: 'Belém', id: 'ruth_boaz' },
   { charId: 'ana', match: 'Siló', id: 'ark_covenant' },
   { charId: 'davi', match: 'Elá', id: 'david_goliath' },
+  { charId: 'davi', match: 'Natã', id: 'david_spares_saul' },
   { charId: 'saul', match: 'Elá', id: 'david_goliath' },
   { charId: 'saul', match: 'Gilboa', id: 'death_of_saul' },
   { charId: 'davi', match: 'En-Gedi', id: 'david_spares_saul' },
   { charId: 'saul', match: 'En-Gedi', id: 'david_spares_saul' },
   { charId: 'salomao', match: 'Julgamento', id: 'judgment_solomon' },
   { charId: 'salomao', match: 'Templo', id: 'solomon_temple' },
+  { charId: 'salomao', match: 'Rainha de Sabá', id: 'solomon_temple' },
   { charId: 'elias', match: 'Sarepta', id: 'elijah_widow' },
   { charId: 'elias', match: 'Carmelo', id: 'elijah_carmel' },
   { charId: 'elias', match: 'Arrebatamento', id: 'elijah_chariot' },
@@ -215,6 +219,13 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'daniel', match: 'Escrita na parede', id: 'daniel_writing_wall' },
   { charId: 'daniel', match: 'cova dos leões', id: 'daniel_lions' },
   { charId: 'ester', match: 'Purim', id: 'esther_king' },
+  { charId: 'josias', match: 'Livro da Lei', id: 'ezra_law' },
+  { charId: 'zacarias_isabel', match: 'Gabriel', id: 'annunciation' },
+  { charId: 'jesus', match: 'Siro-Fenícia', id: 'jesus_healing_sick' },
+  { charId: 'jesus', match: 'Betesda', id: 'jesus_healing_sick' },
+  { charId: 'maria_madalena', match: 'Aos pés da cruz', id: 'crucifixion' },
+  { charId: 'tito', match: 'Creta', id: 'paul_preaching' },
+  { charId: 'onesimo_filemom', match: 'Roma', id: 'paul_in_prison' },
   { charId: 'esdras', match: 'Leitura pública', id: 'ezra_law' },
   { charId: 'neemias', match: 'Muros reconstruídos', id: 'nehemiah_walls' },
   { charId: 'maria', match: 'Anunciação', id: 'annunciation' },
@@ -333,6 +344,10 @@ export const CHAR_ILLUSTRATIONS = {
   isaias: 'isaiah_vision',
   ezequias: 'sennacherib_destroyed',
   naum_sofonias: 'jonah_nineveh',
+  josias: 'ezra_law',
+  zacarias_isabel: 'annunciation',
+  tito: 'paul_preaching',
+  onesimo_filemom: 'paul_in_prison',
   habacuque: 'zechariah_vision',
   jeremias: 'jeremiah_prophet',
   ezequiel: 'ezekiel_dry_bones',
@@ -469,5 +484,12 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('damasco')) return ILLUSTRATIONS.paul_conversion;
   if (stepTitle.includes('prisão e testemunho em roma') || stepTitle.includes('testemunho em roma')) return ILLUSTRATIONS.paul_in_prison;
   if (stepTitle.includes('retorno a nazaré')) return ILLUSTRATIONS.jesus_temple_12;
+  if (stepTitle.includes('monte moriá')) return ILLUSTRATIONS.isaac_moriah;
+  if (stepTitle.includes('miqueias 5:2')) return ILLUSTRATIONS.prophets_repentance;
+  if (stepTitle.includes('zacarias 9:9')) return ILLUSTRATIONS.zechariah_vision;
+  if (stepTitle.includes('cumprimento em belém')) return ILLUSTRATIONS.nativity_bethlehem;
+  if (stepTitle.includes('oséias 11:1')) return ILLUSTRATIONS.flight_egypt;
+  if (stepTitle.includes('isaías 9:1-2')) return ILLUSTRATIONS.galilee_sea;
+  if (stepTitle.includes('isaías 53')) return ILLUSTRATIONS.resurrection_tomb;
   return getIllustrationForTour(tour.id);
 }

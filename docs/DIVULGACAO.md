@@ -11,7 +11,7 @@ Link principal: `https://pucabala.github.io/atlas-biblico/`
 ### A) Professores de EBD & Ministério de Ensino
 > Gente, encontrei um recurso gratuito que ajuda **demais** a preparar aula de EBD: o **Atlas Bíblico Interativo**.
 >
-> Ele mostra 78 personagens, todos os 66 livros da Bíblia (`39/39` AT + `27/27` NT com guias e vídeos do BibleProject PT-BR), 17 roteiros guiados e 99 gravuras clássicas de Gustave Doré sincronizados no mapa real — com botão **Imprimir Folha EBD (A4)** e **Modo Projeção** para telão/TV.
+> Ele mostra 82 personagens, todos os 66 livros da Bíblia (`39/39` AT + `27/27` NT com guias e vídeos do BibleProject PT-BR), 18 roteiros guiados e 99 gravuras clássicas de Gustave Doré sincronizados no mapa real — com botão **Imprimir Folha EBD (A4)** e **Modo Projeção** para telão/TV.
 >
 > Funciona direto no celular (e até offline):
 > https://pucabala.github.io/atlas-biblico/
@@ -43,7 +43,7 @@ Link principal: `https://pucabala.github.io/atlas-biblico/`
 > ✅ Mapa histórico com distâncias comparadas ao Brasil (ex.: Nazaré → Belém a pé)
 > ✅ **Modo Projeção** limpo para datashow/TV
 > ✅ Comparador **"Quem Viveu Junto?"** (ex.: Jeremias × Daniel, Pedro × Paulo)
-> ✅ 17 roteiros prontos (O Fio da Aliança, As Cartas do NT, Os 40 Dias de Jesus Ressurreto, Encontros com Jesus, Semana da Paixão, 7 Igrejas do Apocalipse, Mulheres da Bíblia)
+> ✅ 18 roteiros prontos (Profecias Messiânicas, O Fio da Aliança, As Cartas do NT, Os 40 Dias de Jesus Ressurreto, Encontros com Jesus, Semana da Paixão, 7 Igrejas do Apocalipse, Mulheres da Bíblia)
 >
 > https://pucabala.github.io/atlas-biblico/
 
@@ -98,7 +98,7 @@ Use a gravação de tela do celular + o botão **Criar imagem (9:16)** do própr
 1. **GitHub Pages → Source**: em *Settings → Pages → Build and deployment → Source*, troque de *Deploy from a branch* para **GitHub Actions** (impede publicação paralela se a CI falhar).
 2. **Google Search Console**:
    - Adicione a propriedade `https://pucabala.github.io/atlas-biblico/`.
-   - Envie o sitemap: `https://pucabala.github.io/atlas-biblico/sitemap.xml` (**190 URLs** canônicas).
+   - Envie o sitemap: `https://pucabala.github.io/atlas-biblico/sitemap.xml` (**195 URLs** canônicas).
 3. **Preview Social (WhatsApp / Facebook / Telegram)**:
    - Cole o link principal e valide se `og-cover.png` (`1200×630`, `125,6 KB`) aparece nítida.
    - Cole um link de sala (`https://pucabala.github.io/atlas-biblico/#quiz=paulo-2026-12-29`) e confirme que abre direto no Desafio Temático de Paulo.

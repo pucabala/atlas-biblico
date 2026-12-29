@@ -1,4 +1,4 @@
-// data/characters.js — 73 personagens bíblicos (40 AT + 33 NT), encontros, roteiros e curiosidades
+// data/characters.js — 82 personagens bíblicos (46 AT + 36 NT), encontros, roteiros e curiosidades
 
 /**
  * @typedef {Object} CharacterEvent
@@ -96,10 +96,10 @@ export const ROLE_ICONS = {
   cross: 'M10 3h4v6h6v4h-6v8h-4v-8H4V9h6V3z'
 };
 
-// 78 Personagens completos: 45 do Antigo Testamento + 33 do Novo Testamento
+// 82 Personagens completos: 46 do Antigo Testamento + 36 do Novo Testamento
 /** @type {AtlasCharacter[]} */
 export const CHARACTERS = [
-  // ===================== ANTIGO TESTAMENTO (45) =====================
+  // ===================== ANTIGO TESTAMENTO (46) =====================
   {
     id: 'noe', name: 'Noé', short: 'Noé', initials: 'NO', testament: 'ot',
     role: 'patriarca', icon: 'tent', color: '#475569', anchor: false,
@@ -132,6 +132,7 @@ export const CHARACTERS = [
       { year: -1990, approx: true, place: 'hara', subplace: 'hara', title: 'Estadia e chamado em Harã', desc: 'Aos 75 anos, recebe a promessa da aliança e parte para Canaã.', ref: 'Gênesis 12:1-5', source: 'bible' },
       { year: -1985, approx: true, place: 'samaria_cesareia', subplace: 'siquem', title: 'Altar em Siquém e Betel', desc: 'Primeira parada na Terra Prometida e erguimento de altares.', ref: 'Gênesis 12:6-8', source: 'bible' },
       { year: -1982, approx: true, place: 'egito', subplace: 'menfis', title: 'Descida ao Egito pela fome', desc: 'Busca refúgio no Egito durante severa seca em Canaã.', ref: 'Gênesis 12:10-20', source: 'bible' },
+      { year: -1978, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Encontro com Melquisedeque em Salém', desc: 'Após resgatar Ló, Abrão é abençoado por Melquisedeque, rei de Salém e sacerdote do Deus Altíssimo — figura apontada em Hebreus 7.', ref: 'Gênesis 14:18-20; Hebreus 7:1-3', source: 'bible' },
       { year: -1975, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Carvalhos de Manre (Hebrom)', desc: 'Estabelece tendas em Hebrom, recebe a aliança, o novo nome de Abraão (antes Abrão) e os três visitantes.', ref: 'Gênesis 13:18; 17:5; 18:1', source: 'bible' },
       { year: -1966, approx: true, place: 'neguebe', subplace: 'berseba', title: 'Aliança em Berseba', desc: 'Poço do juramento e nascimento de Isaque na região do Neguebe.', ref: 'Gênesis 21:22-33', source: 'bible' },
       { year: -1950, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Sacrifício no Monte Moriá', desc: 'Prova de fé com Isaque na região montanhosa de Moriá (futura Jerusalém).', ref: 'Gênesis 22:1-14', source: 'bible' },
@@ -400,11 +401,13 @@ export const CHARACTERS = [
     bio: 'Pastor de Belém, salmista e maior rei de Israel; conquistou Jerusalém como capital.',
     events: [
       { year: -1025, approx: true, place: 'hebrom_belem', subplace: 'belem', title: 'Ungido por Samuel em Belém', desc: 'O caçula de Jessé é ungido rei ainda adolescente.', ref: '1 Samuel 16:11-13', source: 'bible' },
+      { year: -1024, approx: true, place: 'hebrom_belem', subplace: 'belem', title: 'Davi e Golias no Vale de Elá', desc: 'Enfrenta o gigante filisteu Golias com uma funda e cinco pedras lisas em nome do Senhor dos Exércitos.', ref: '1 Samuel 17:45-50', source: 'bible' },
       { year: -1020, approx: true, place: 'benjamim_efraim', subplace: 'gibea', title: 'Na corte de Saul em Gibea', desc: 'Toca harpa, vence batalhas e firma amizade com Jônatas.', ref: '1 Samuel 18:1-5', source: 'bible' },
       { year: -1016, approx: true, place: 'deserto_judeia', subplace: 'adulao', title: 'Fugitivo em Adulão e En-Gedi', desc: 'Refugia-se nas cavernas da Judeia e poupa a vida de Saul.', ref: '1 Samuel 22–24', source: 'bible', books: ['Salmos (caverna)'] },
       { year: -1012, approx: true, place: 'neguebe', subplace: 'ziclague', title: 'Exílio em Ziclague (Filístia)', desc: 'Abriga seus 600 homens na fronteira sul até a morte de Saul.', ref: '1 Samuel 27:5-7', source: 'bible' },
       { year: -1010, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Rei de Judá em Hebrom', desc: 'Reina 7 anos e meio em Hebrom antes de unificar todas as tribos.', ref: '2 Samuel 2:1-4', source: 'bible' },
       { year: -1003, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Conquista de Jerusalém (Sião)', desc: 'Toma a fortaleza de Jebus, traz a Arca e recebe a Aliança Davídica.', ref: '2 Samuel 5–7; 1 Crônicas 15–17', source: 'bible', books: ['Salmos de Sião'] },
+      { year: -995, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Profeta Natã, arrependimento e Salmo 51', desc: 'Confrontado pelo profeta Natã após pecar contra Urias e Bate-Seba, Davi se arrepende e compõe o Salmo 51 (“Cria em mim, ó Deus, um coração puro”).', ref: '2 Samuel 12:1-13; Salmos 51:1-12', source: 'bible' },
       { year: -970, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Sucessão a Salomão', desc: 'Consagra Salomão rei e prepara os planos do Templo em Jerusalém.', ref: '1 Reis 1–2; 1 Crônicas 28–29', source: 'bible' }
     ]
   },
@@ -420,6 +423,7 @@ export const CHARACTERS = [
       { year: -968, approx: true, place: 'benjamim_efraim', subplace: 'betel', title: 'Sonho em Gibeom', desc: 'Pede a Deus um coração sábio para governar o povo.', ref: '1 Reis 3:4-14', source: 'bible' },
       { year: -967, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'O Julgamento de Salomão', desc: 'Com sabedoria dada por Deus, discerne a verdadeira mãe diante de todo Israel.', ref: '1 Reis 3:16-28', source: 'bible' },
       { year: -966, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Construção e dedicação do Templo', desc: 'Ergue o Templo no Monte Moriá e o dedica em solene oração.', ref: '1 Reis 6–8', source: 'bible', books: ['Provérbios', 'Eclesiastes', 'Cânticos'] },
+      { year: -955, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Visita da Rainha de Sabá', desc: 'A rainha de Sabá viaja de terras distantes a Jerusalém para provar a sabedoria de Salomão — episódio citado por Jesus em Mateus 12:42.', ref: '1 Reis 10:1-13; Mateus 12:42', source: 'bible' },
       { year: -930, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Fim do Reino Unido', desc: 'Após 40 anos de reinado, sua morte antecede a divisão em Israel e Judá.', ref: '1 Reis 11:41-43', source: 'bible' }
     ]
   },
@@ -511,6 +515,16 @@ export const CHARACTERS = [
       { year: -715, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Reforma e reabertura do Templo', desc: 'Purifica o santuário em Jerusalém e restaura a celebração nacional da Páscoa.', ref: '2 Crônicas 29–31', source: 'bible' },
       { year: -701, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Túnel de Siloé e cerco de Senaqueribe', desc: 'Assegura a água de Jerusalém e busca oração junto a Isaías até o livramento da Assíria.', ref: '2 Reis 18–19; Isaías 36–37', source: 'bible' },
       { year: -687, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Cura e últimos anos em Judá', desc: 'Após doença grave, recebe quinze anos extras de vida e encerra seu reinado em Jerusalém.', ref: '2 Reis 20:1-21', source: 'bible' }
+    ]
+  },
+  {
+    id: 'josias', name: 'Josias', short: 'Josias', initials: 'JY', testament: 'ot',
+    role: 'juiz_rei', icon: 'crown', color: '#9a3412', anchor: false,
+    corpus: ['historicos'],
+    bio: 'Rei reformador de Judá coroado aos 8 anos; redescobriu o Livro da Lei no Templo e renovou a aliança em Jerusalém.',
+    events: [
+      { year: -622, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Redescoberta do Livro da Lei e reforma', desc: 'No 18º ano de seu reinado, o sacerdote Hilquias encontra o Livro da Lei no Templo; Josias lidera uma profunda renovação espiritual em Judá.', ref: '2 Reis 22:8-13; 23:1-3; 2 Crônicas 34', source: 'bible' },
+      { year: -609, approx: false, place: 'galileia', subplace: 'jezreel', title: 'Páscoa solene e batalha de Megido', desc: 'Após celebrar uma Páscoa marcante em Jerusalém, enfrenta o faraó Neco II na planície de Megido (Jezreel) e morre em combate.', ref: '2 Reis 23:21-29; 2 Crônicas 35:1-24', source: 'bible' }
     ]
   },
   {
@@ -651,7 +665,7 @@ export const CHARACTERS = [
     ]
   },
 
-  // ===================== NOVO TESTAMENTO (33) =====================
+  // ===================== NOVO TESTAMENTO (36) =====================
   {
     id: 'jesus', name: 'Jesus', short: 'Jesus', initials: 'JE', testament: 'nt',
     role: 'evangelho', icon: 'star', color: '#d97706', anchor: true,
@@ -677,7 +691,9 @@ export const CHARACTERS = [
       { year: 29, approx: true, place: 'galileia', subplace: 'betsaida', title: 'Multiplicação dos pães em Betsaida', desc: 'Alimenta mais de cinco mil pessoas com cinco pães e dois peixes nas cercanias de Betsaida.', ref: 'Lucas 9:10-17; João 6:1-14', source: 'bible' },
       { year: 29, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Jesus anda sobre as águas', desc: 'Caminha sobre o Mar da Galileia durante a tempestade noturna e estende a mão a Pedro.', ref: 'Mateus 14:22-33; Marcos 6:45-52', source: 'bible' },
       { year: 29, approx: true, place: 'galileia', subplace: 'cesareia_filipe', title: 'Confissão de Pedro em Cesareia de Filipe', desc: 'Ao pé do Hermom, Pedro declara: “Tu és o Cristo, o Filho do Deus vivo”, e Jesus anuncia a edificação da sua Igreja.', ref: 'Mateus 16:13-20; Marcos 8:27-30', source: 'bible' },
+      { year: 29, approx: true, place: 'fenicia_damasco', subplace: 'sarepta', title: 'A Mulher Siro-Fenícia em Tiro e Sidom', desc: 'Além das fronteiras de Israel, na região fenícia, Jesus elogia a fé perseverante de uma mãe estrangeira e cura sua filha.', ref: 'Marcos 7:24-30; Mateus 15:21-28', source: 'bible' },
       { year: 29, approx: true, place: 'galileia', subplace: 'tabor', title: 'A Transfiguração', desc: 'Revela sua glória diante de Pedro, Tiago e João, conversando com Moisés e Elias.', ref: 'Mateus 17:1-9; Marcos 9:2-8', source: 'bible' },
+      { year: 29, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Curas nos Tanques de Betesda e Siloé', desc: 'Em Jerusalém, restaura o paralítico de trinta e oito anos junto a Betesda e dá visão ao cego de nascença no Tanque de Siloé.', ref: 'João 5:1-15; 9:1-12', source: 'bible' },
       { year: 29, approx: true, place: 'deserto_judeia', subplace: 'estrada_jerico', title: 'Parábola do Bom Samaritano', desc: 'Na íngreme estrada desértica que desce cerca de mil metros de Jerusalém a Jericó, Jesus responde “quem é o meu próximo?” com a parábola da misericórdia sem fronteiras.', ref: 'Lucas 10:25-37', source: 'bible' },
       { year: 29, approx: true, place: 'deserto_judeia', subplace: 'jordao', title: 'Parábolas da Graça (O Filho Pródigo)', desc: 'No caminho além do Jordão rumo a Jerusalém, revela a misericórdia do Pai nas parábolas da Ovelha Perdida e do Filho Pródigo.', ref: 'Lucas 15:1-32', source: 'bible' },
       { year: 30, approx: true, place: 'deserto_judeia', subplace: 'jerico', title: 'Zaqueu e o Cego Bartimeu em Jericó', desc: 'Na subida final a Jerusalém, restaura a visão de Bartimeu e traz salvação à casa do publicano Zaqueu.', ref: 'Lucas 18:35–19:10; Marcos 10:46-52', source: 'bible' },
@@ -723,6 +739,16 @@ export const CHARACTERS = [
       { year: -4, approx: true, place: 'egito', subplace: 'egito_refugio', title: 'Fuga para o Egito', desc: 'Avisado em sonho, conduz Maria e o menino Jesus ao Egito para escapar de Herodes.', ref: 'Mateus 2:13-15', source: 'bible' },
       { year: -2, approx: true, place: 'nazare', subplace: 'nazare', title: 'Retorno e oficina em Nazaré', desc: 'Retorna à Galileia e cria Jesus no ofício da carpintaria.', ref: 'Mateus 2:19-23', source: 'bible' },
       { year: 8, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Busca por Jesus aos 12 anos no Templo', desc: 'Sobe à Páscoa com Maria e encontra Jesus conversando entre os mestres no Templo.', ref: 'Lucas 2:41-50', source: 'bible' }
+    ]
+  },
+  {
+    id: 'zacarias_isabel', name: 'Zacarias & Isabel', short: 'Zac. & Isabel', initials: 'ZI', testament: 'nt',
+    role: 'evangelho', icon: 'star', color: '#7c2d12', anchor: false,
+    corpus: ['evangelhos'],
+    bio: 'Sacerdote e sua esposa justa nas montanhas da Judeia; pais de João Batista e ponte viva entre as promessas do AT e os Evangelhos.',
+    events: [
+      { year: -6, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Anúncio do anjo Gabriel no Templo', desc: 'Enquanto oferece incenso no santuário, Zacarias recebe a promessa do nascimento de João Batista.', ref: 'Lucas 1:5-25', source: 'bible' },
+      { year: -5, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Visita de Maria e cântico de Zacarias', desc: 'Isabel acolhe Maria nas montanhas de Judá e Zacarias entoa o cântico profético da visitação divina.', ref: 'Lucas 1:39-79', source: 'bible' }
     ]
   },
   {
@@ -836,6 +862,7 @@ export const CHARACTERS = [
     bio: 'Discípula fiel da Galileia; primeira testemunha ocular da ressurreição de Jesus.',
     events: [
       { year: 28, approx: true, place: 'galileia', subplace: 'magdala', title: 'Curada e discípula na Galileia', desc: 'Liberta por Jesus, apoia o ministério com seus bens na Galileia.', ref: 'Lucas 8:2-3', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'golgota', title: 'Aos pés da cruz no Gólgota', desc: 'Permanece fielmente junto à cruz de Jesus ao lado de Maria, mãe de Jesus, e observa onde o corpo é sepultado.', ref: 'João 19:25; Marcos 15:40, 47', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Primeira testemunha da Ressurreição', desc: 'Permanece junto à cruz e anuncia aos apóstolos: “Vi o Senhor!”', ref: 'João 20:1-18', source: 'bible' }
     ]
   },
@@ -1012,6 +1039,17 @@ export const CHARACTERS = [
     ]
   },
   {
+    id: 'tito', name: 'Tito', short: 'Tito', initials: 'TT', testament: 'nt',
+    role: 'missao', icon: 'scroll', color: '#0f766e', anchor: false,
+    corpus: ['epistolas'],
+    bio: 'Cooperador gentio de confiança de Paulo; atuou em Jerusalém, pacificou Corinto e organizou as igrejas na Ilha de Creta.',
+    events: [
+      { year: 49, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Com Paulo no Concílio de Jerusalém', desc: 'Acompanha Paulo e Barnabé a Jerusalém como exemplo vivo da inclusão dos gentios pela graça.', ref: 'Gálatas 2:1-3', source: 'bible' },
+      { year: 56, approx: true, place: 'grecia', subplace: 'corinto', title: 'Reconciliação e coleta em Corinto', desc: 'Leva consolo pastoral entre Paulo e a igreja de Corinto e coordena a coleta fraterna para Jerusalém.', ref: '2 Coríntios 7:6-15; 8:16-23', source: 'bible' },
+      { year: 64, approx: true, place: 'grecia', subplace: 'creta', title: 'Liderança pastoral na Ilha de Creta', desc: 'Permanece em Creta para pôr em ordem a igreja nas cidades da ilha e recebe a epístola de Paulo.', ref: 'Tito 1:5; 3:12', source: 'bible', books: ['Tito'] }
+    ]
+  },
+  {
     id: 'mateus', name: 'Mateus (Levi)', short: 'Mateus', initials: 'MT', testament: 'nt',
     role: 'apostolo', icon: 'scroll', color: '#155e75', anchor: false,
     corpus: ['evangelhos'],
@@ -1111,6 +1149,17 @@ export const CHARACTERS = [
       { year: 51, approx: false, place: 'grecia', subplace: 'corinto', title: 'Oficina de tendas com Paulo', desc: 'Hospedam Paulo em Corinto e trabalham juntos no ministério.', ref: 'Atos 18:2-3, 18', source: 'bible' },
       { year: 53, approx: false, place: 'efeso', subplace: 'efeso', title: 'Igreja na casa em Éfeso e Apolo', desc: 'Instruem o eloquente Apolo com maior exatidão no caminho de Deus.', ref: 'Atos 18:24-26; 1 Co 16:19', source: 'bible' },
       { year: 57, approx: false, place: 'roma', subplace: 'roma', title: 'Retorno e igreja doméstica em Roma', desc: 'Saudados com carinho por Paulo na carta aos Romanos.', ref: 'Romanos 16:3-5', source: 'bible' }
+    ]
+  },
+  {
+    id: 'onesimo_filemom', name: 'Onésimo & Filemom', short: 'Onés. & Filem.', initials: 'OF', testament: 'nt',
+    role: 'missao', icon: 'scroll', color: '#6d28d9', anchor: false,
+    corpus: ['epistolas'],
+    bio: 'Filemom hospedava a igreja em Colossos; seu servo fugitivo Onésimo converteu-se com Paulo em Roma e retornou como irmão em Cristo.',
+    events: [
+      { year: 55, approx: true, place: 'asia_menor', subplace: 'colossos', title: 'Igreja na casa de Filemom em Colossos', desc: 'Líder generoso da igreja no Vale do Lico, conhecido pelo amor aos santos.', ref: 'Filemom 1:1-2; Colossenses 4:9', source: 'bible' },
+      { year: 61, approx: true, place: 'roma', subplace: 'roma', title: 'Conversão de Onésimo com Paulo em Roma', desc: 'Ao encontrar Paulo preso em Roma, Onésimo crê no Evangelho e torna-se “filho gerado nas prisões”.', ref: 'Filemom 1:10-16', source: 'bible' },
+      { year: 62, approx: true, place: 'asia_menor', subplace: 'colossos', title: 'Retorno e reconciliação em Colossos', desc: 'Onésimo volta levando a carta de Paulo a Filemom para ser recebido “não mais como servo, mas como irmão amado”.', ref: 'Filemom 1:15-21; Colossenses 4:9', source: 'bible', books: ['Filemom'] }
     ]
   }
 ];
@@ -1441,6 +1490,23 @@ export const TOURS = [
       { year: 67, place: 'grecia', subplace: 'creta', camera: 'mediterranean', char: 'paulo', title: '7. Creta e Éfeso (Tito e 1–2 Timóteo)', text: 'As cartas pastorais fortalecem líderes locais em Creta (Tito) e Éfeso (Timóteo) às vésperas do martírio de Paulo em Roma.' },
       { year: 95, place: 'patmos', subplace: 'patmos', camera: 'seven_churches', char: 'joao_apostolo', title: '8. Patmos → 7 Igrejas (Apocalipse)', text: 'Após as cartas de João (1–3 João) na Ásia, o Apocalipse parte de Patmos como encorajamento final às sete igrejas.' }
     ]
+  },
+  {
+    id: 'tour_messianic_prophecies',
+    tag: 'Promessa & Cumprimento',
+    title: 'Profecias Messiânicas no Mapa: Do AT a Jesus',
+    subtitle: '7 passos · Onde promessas antigas encontraram cumprimento nos Evangelhos',
+    testament: 'all',
+    chars: ['abraao', 'miqueias', 'ageu_zacarias', 'jesus'],
+    steps: [
+      { char: 'abraao', year: -1950, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', eventTitle: 'Sacrifício no Monte Moriá', title: '1. Monte Moriá: “Deus proverá o cordeiro”', text: 'No monte onde Abraão confiou em Deus para poupar Isaque (Gênesis 22:8), o Novo Testamento aponta o sacrifício perfeito de Cristo.' },
+      { char: 'miqueias', year: -735, place: 'hebrom_belem', subplace: 'hebrom', camera: 'holy_land', eventTitle: 'Profeta de Moresete e a promessa de Belém', title: '2. Miqueias 5:2: a promessa sobre Belém', text: 'Cerca de sete séculos antes do Natal, Miqueias anuncia que o governante de Israel sairia da pequena Belém Efrata.' },
+      { char: 'ageu_zacarias', year: -518, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', eventTitle: 'Visões de Zacarias e a promessa do Rei humilde', title: '3. Zacarias 9:9: o Rei humilde em Jerusalém', text: 'No pós-exílio, Zacarias proclama o Rei justo e salvador que entraria em Jerusalém montado num jumentinho.' },
+      { char: 'jesus', year: -5, place: 'hebrom_belem', subplace: 'belem', camera: 'holy_land', eventTitle: 'Nascimento em Belém', title: '4. Cumprimento em Belém (Mateus 2:1-6)', text: 'Jesus nasce na cidade de Davi durante o censo de Augusto, cumprindo literalmente a profecia de Miqueias 5:2.' },
+      { char: 'jesus', year: -4, place: 'egito', subplace: 'egito_refugio', camera: 'fertile', eventTitle: 'Fuga para o Egito', title: '5. Oséias 11:1: “Do Egito chamei o meu filho”', text: 'A proteção da Sagrada Família no Egito recapitula o Êxodo e cumpre a palavra profética de Oséias (Mateus 2:15).' },
+      { char: 'jesus', year: 28, place: 'galileia', subplace: 'cafarnaum', camera: 'galilee', eventTitle: 'Ministério na Galileia', title: '6. Isaías 9:1-2: Luz na Galileia dos gentios', text: 'Ao fixar seu ministério em Cafarnaum, Jesus leva luz às terras de Zebulom e Naftali anunciadas por Isaías (Mateus 4:13-16).' },
+      { char: 'jesus', year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'jerusalem_passion', eventTitle: 'Ressurreição e Túmulo Vazio', title: '7. Isaías 53 e Salmo 22: Cruz e Ressurreição', text: 'O Servo Sofredor de Isaías 53 e o Salmo 22 culminam na vitória do túmulo vazio em Jerusalém.' }
+    ]
   }
 ];
 
@@ -1680,5 +1746,15 @@ export const DID_YOU_KNOW = [
     selectChar: 'jesus',
     selectYear: 29,
     selectTitle: 'Parábola do Bom Samaritano'
+  },
+  {
+    id: 'dyk_josias_lei',
+    text: 'Coroado aos 8 anos, o rei Josias mandou restaurar o Templo e ali redescobriu o Livro da Lei — dando início a um dos maiores avivamentos de Judá (2 Reis 22).',
+    testament: 'ot',
+    chars: ['josias', 'jeremias'],
+    year: -622,
+    camera: 'holy_land',
+    selectChar: 'josias',
+    selectYear: -622
   }
 ];

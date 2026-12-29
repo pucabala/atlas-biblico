@@ -1,6 +1,6 @@
 # Atlas Cronológico & Geográfico da Bíblia
 
-Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem dependências em produção) com **78 personagens** do Antigo (`45`) e Novo Testamento (`33`), incluindo os 12 Apóstolos, linha do tempo espaço-temporal, camada opcional de **Contexto Histórico Mundial**, **17 roteiros guiados**, **todos os 66 livros da Bíblia (`39/39` AT + `27/27` NT com YouVersion + BibleProject PT-BR)**, cartografia vetorial **Natural Earth 1:10m** e **99 gravuras clássicas de Gustave Doré (1866 · Domínio Público)**.
+Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem dependências em produção) com **82 personagens** do Antigo (`46`) e Novo Testamento (`36`), incluindo os 12 Apóstolos, linha do tempo espaço-temporal, camada opcional de **Contexto Histórico Mundial**, **18 roteiros guiados**, **todos os 66 livros da Bíblia (`39/39` AT + `27/27` NT com YouVersion + BibleProject PT-BR)**, cartografia vetorial **Natural Earth 1:10m** e **99 gravuras clássicas de Gustave Doré (1866 · Domínio Público)**.
 
 ## Estrutura modular
 
@@ -11,12 +11,12 @@ Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem depend�
 ├── package.json          # Scripts de validação e testes (sem dependências npm)
 ├── .nojekyll             # Desativa processamento Jekyll no GitHub Pages
 ├── assets/
-│   ├── illustrations/    # 99 gravuras WebP de Gustave Doré (carregamento sob demanda, 78/78 personagens)
+│   ├── illustrations/    # 99 gravuras WebP de Gustave Doré (carregamento sob demanda, 82/82 personagens)
 │   └── screenshots/      # Capturas desktop/mobile para instalação PWA rica
 ├── data/
 │   ├── geography.js      # 24 polos canônicos, sublocais reais, impérios, marcos mundiais e presets
 │   ├── world-map.js      # Costas, lagos, rios, relevo e estradas antigas (Natural Earth 1:10m)
-│   ├── characters.js     # 78 personagens (45 AT + 33 NT), 29 encontros, 17 roteiros e curiosidades
+│   ├── characters.js     # 82 personagens (46 AT + 36 NT), 29 encontros, 18 roteiros e curiosidades
 │   ├── book-guides.js    # Resumos autorais, blocos literários, rotas de epístolas e links BibleProject PT-BR (66/66 livros)
 │   ├── territories.js    # 3 camadas territoriais opcionais (Províncias NT, Reino Dividido e 12 Tribos)
 │   └── illustrations.js  # Catálogo e associação das 99 gravuras a eventos, roteiros e contexto mundial
@@ -44,10 +44,10 @@ Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem depend�
 ├── scripts/              # Executor dos smoke tests no Chrome headless
 ├── sw.js                 # Cache versionado (app shell + Google Fonts offline)
 ├── robots.txt            # Diretivas para indexadores de busca
-├── sitemap.xml           # Mapa XML com home, /roteiros/ (17), /lugares/ (24), /personagens/ (78), /livros/ (66) e 4 hubs — 190 URLs
-├── roteiros/             # Hub + 17 páginas HTML indexáveis e imprimíveis para EBD
+├── sitemap.xml           # Mapa XML com home, /roteiros/ (18), /lugares/ (24), /personagens/ (82), /livros/ (66) e 4 hubs — 195 URLs
+├── roteiros/             # Hub + 18 páginas HTML indexáveis e imprimíveis para EBD
 ├── lugares/              # Hub + 24 páginas HTML de polos geográficos bíblicos
-├── personagens/          # Hub + 78 páginas HTML de personagens bíblicos (Person JSON-LD)
+├── personagens/          # Hub + 82 páginas HTML de personagens bíblicos (Person JSON-LD)
 ├── livros/               # Hub + 66 páginas HTML por livro (39/39 AT + 27/27 NT · YouVersion + BibleProject PT-BR)
 ├── docs/                 # Kit de divulgação pronto para WhatsApp, EBD, células e Reels
 ├── manifest.webmanifest  # Metadados e screenshots de instalação PWA
