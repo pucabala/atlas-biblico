@@ -24,7 +24,7 @@ import {
   renderShareCardCanvas, downloadCanvasPng, shareCanvasPng,
   canNativeShareFiles, buildWhatsAppShareUrl
 } from './share-card.js';
-import { createQuizStore } from './daily-quiz.js';
+import { createQuizStore, parseQuizRoomFromHash } from './daily-quiz.js';
 import { createProgressStore } from './progress.js';
 import { createCompareController } from './compare-ui.js';
 import { createQuizController } from './quiz-ui.js';
@@ -1582,11 +1582,15 @@ function updateUrlHash() {
 
 function restoreFromUrlHash() {
   const rawParams = new URLSearchParams(String(window.location.hash || '').replace(/^#/, ''));
+  const quizRoom = parseQuizRoomFromHash(window.location.hash);
+  const sceneKeys = ['t', 'v', 'scale', 's', 'y', 'min', 'max', 'era', 'c', 'trad', 'route', 'marker', 'camera', 'cam', 'e', 'p', 'place', 'book', 'role', 'corpus', 'region', 'conn', 'focus', 'world', 'tour', 'tourStep'];
+  const hasSceneParams = sceneKeys.some(k => rawParams.has(k));
+  if (quizRoom && !hasSceneParams) return { restored: false, initialFocus: null, quizRoom };
   const hasExplicitCamera = rawParams.has('camera');
   const hasExplicitChars = rawParams.has('c');
   const hasExplicitYear = rawParams.has('y');
   const scene = deserializeSceneHash(window.location.hash);
-  if (!scene) return { restored: false, initialFocus: null };
+  if (!scene) return { restored: false, initialFocus: null, quizRoom };
 
   const tour = scene.tour;
   delete scene.tour;
@@ -2399,7 +2403,7 @@ function init() {
     syncCameraButtons();
 
     // Restaurar cena da URL se existir; caso contrário inicia em Bíblia Completa (Âncoras)
-    const { restored, initialFocus } = restoreFromUrlHash();
+    const { restored, initialFocus, quizRoom } = restoreFromUrlHash();
     if (!restored && window.innerWidth <= 900) {
       setSheetMode('collapsed');
     }
@@ -2418,6 +2422,9 @@ function init() {
       mapView.setCamera(state.activeCamera, false);
     }
     renderAll();
+    if (quizRoom) {
+      quizCtrl.openThemeRoom(quizRoom.themeId, quizRoom.dateKey);
+    }
     requestAnimationFrame(() => {
       mapView?.syncViewport(state.activeCamera);
       renderAll();

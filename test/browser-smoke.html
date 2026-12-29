@@ -977,8 +977,45 @@
         footerHrefs.includes('./roteiros/') &&
         footerHrefs.includes('./lugares/') &&
         footerHrefs.includes('./personagens/') &&
+        footerHrefs.includes('./livros/') &&
         Boolean(fichaLink && /Ficha de /.test(fichaLink.textContent || '')),
-        'Micro-rodapé EBD visível com os 3 hubs e link contextual Ficha do personagem ativo'
+        'Micro-rodapé EBD visível com os 4 hubs e link contextual Ficha do personagem ativo'
+      );
+
+      // 26) Página estática SEO de livro bíblico (/livros/atos/)
+      const atosSeoFrame = document.createElement('iframe');
+      atosSeoFrame.style.width = '1280px';
+      atosSeoFrame.style.height = '800px';
+      atosSeoFrame.src = '../livros/atos/index.html';
+      document.body.appendChild(atosSeoFrame);
+      await loadFrame(atosSeoFrame);
+      await waitMs(250);
+      const atosDoc = atosSeoFrame.contentDocument;
+      const atosImg = atosDoc.querySelector('.hero-plate img');
+      check(
+        atosDoc.querySelector('h1')?.textContent.includes('Atos') &&
+        Boolean(atosImg && atosImg.complete && atosImg.naturalWidth > 0) &&
+        atosDoc.querySelectorAll('.step-card').length >= 20 &&
+        Boolean(atosDoc.querySelector('a[href*="bible.com/pt/"]')) &&
+        Boolean(atosDoc.querySelector('a[href*="book=ACT"]')),
+        'Página estática SEO de Atos carrega gravura Doré, >= 20 marcos, YouVersion e link #book=ACT'
+      );
+
+      // 27) Deep-link de Desafio Temático compartilhável (#quiz=paulo-2026-12-29)
+      const quizRoomFrame = document.createElement('iframe');
+      quizRoomFrame.style.width = '1280px';
+      quizRoomFrame.style.height = '800px';
+      quizRoomFrame.src = '../index.html#quiz=paulo-2026-12-29';
+      document.body.appendChild(quizRoomFrame);
+      await loadFrame(quizRoomFrame);
+      await waitMs(300);
+      const qrDoc = quizRoomFrame.contentDocument;
+      check(
+        !qrDoc.querySelector('#quiz-modal').hidden &&
+        (qrDoc.querySelector('#quiz-modal-title')?.textContent || '').includes('Paulo') &&
+        qrDoc.querySelectorAll('#quiz-body [data-quiz-pin]').length === 4 &&
+        Boolean(qrDoc.querySelector('#btn-quiz-room-link')),
+        'Deep-link #quiz=paulo-2026-12-29 abre automaticamente o Desafio Temático de Paulo com mini-mapa A–D e link da sala'
       );
 
       output.dataset.status = 'passed';

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { CHARACTERS, TOURS } from '../data/characters.js';
 import { PLACES } from '../data/geography.js';
+import { buildBibleBookIndex, getEventBookUsfms } from '../js/bible-links.js';
 import { buildTourHandoutHtml, buildEventHandoutHtml } from '../js/print-ebd.js';
 
 const EXPECTED_SLUGS = {
@@ -57,6 +58,7 @@ test('robots.txt and sitemap.xml expose canonical production URLs', async () => 
   assert.match(sitemap, /<loc>https:\/\/pucabala\.github\.io\/atlas-biblico\/roteiros\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/pucabala\.github\.io\/atlas-biblico\/lugares\/<\/loc>/);
   assert.match(sitemap, /<loc>https:\/\/pucabala\.github\.io\/atlas-biblico\/personagens\/<\/loc>/);
+  assert.match(sitemap, /<loc>https:\/\/pucabala\.github\.io\/atlas-biblico\/livros\/<\/loc>/);
   for (const slug of Object.values(EXPECTED_SLUGS)) {
     assert.ok(sitemap.includes(`/roteiros/${slug}/</loc>`), `sitemap missing ${slug}`);
   }
@@ -67,7 +69,32 @@ test('robots.txt and sitemap.xml expose canonical production URLs', async () => 
     const slug = ch.id.replace(/_/g, '-');
     assert.ok(sitemap.includes(`/personagens/${slug}/</loc>`), `sitemap missing character ${slug}`);
   }
-  assert.equal((sitemap.match(/<url>/g) || []).length, 114, 'sitemap should list 114 canonical URLs');
+  const books = buildBibleBookIndex(CHARACTERS.flatMap(ch => ch.events.map(ev => ({ ...ev, charId: ch.id, bookUsfms: getEventBookUsfms(ev) }))));
+  const slugifyPt = (raw) => String(raw || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  for (const b of books) {
+    const slug = slugifyPt(b.name);
+    assert.ok(sitemap.includes(`/livros/${slug}/</loc>`), `sitemap missing book ${slug}`);
+  }
+  assert.equal((sitemap.match(/<url>/g) || []).length, 169, 'sitemap should list 169 canonical URLs');
+});
+
+test('all 54 static SEO book pages and hub exist with Book JSON-LD and map backlink', async () => {
+  const hub = await readFile(new URL('../livros/index.html', import.meta.url), 'utf8');
+  assert.match(hub, /rel="canonical" href="https:\/\/pucabala\.github\.io\/atlas-biblico\/livros\/"/);
+  assert.match(hub, /application\/ld\+json/);
+
+  const books = buildBibleBookIndex(CHARACTERS.flatMap(ch => ch.events.map(ev => ({ ...ev, charId: ch.id, bookUsfms: getEventBookUsfms(ev) }))));
+  assert.equal(books.length, 54, 'expected 54 Bible books with Atlas events');
+  const slugifyPt = (raw) => String(raw || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  for (const b of books) {
+    const slug = slugifyPt(b.name);
+    const page = await readFile(new URL(`../livros/${slug}/index.html`, import.meta.url), 'utf8');
+    assert.match(page, new RegExp(`rel="canonical" href="https://pucabala\\.github\\.io/atlas-biblico/livros/${slug}/"`));
+    assert.match(page, /property="og:image" content="https:\/\/pucabala\.github\.io\/atlas-biblico\//);
+    assert.match(page, /"@type"\s*:\s*"Book"/);
+    assert.ok(page.includes(`book=${b.usfm}`), `${slug} must link back with book=${b.usfm}`);
+    assert.ok(hub.includes(`./${slug}/`), `books hub must link to ${slug}`);
+  }
 });
 
 test('all 73 static SEO character pages and hub exist with Person JSON-LD and backlinks', async () => {
@@ -120,13 +147,14 @@ test('all 13 static SEO tour pages and hub exist with OG, canonical and JSON-LD'
   }
 });
 
-test('index exposes visible footer links to the 3 static SEO hubs', async () => {
+test('index exposes visible footer links to the 4 static SEO hubs', async () => {
   const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   const match = html.match(/<nav class="panel-seo-footer"[\s\S]*?<\/nav>/);
   assert.ok(match, 'index.html must include visible .panel-seo-footer nav');
   assert.ok(match[0].includes('href="./roteiros/"'), 'footer must link to ./roteiros/');
   assert.ok(match[0].includes('href="./lugares/"'), 'footer must link to ./lugares/');
   assert.ok(match[0].includes('href="./personagens/"'), 'footer must link to ./personagens/');
+  assert.ok(match[0].includes('href="./livros/"'), 'footer must link to ./livros/');
 });
 
 test('print-ebd builders render escaped editorial HTML with Doré credit and QR SVG', () => {

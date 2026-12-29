@@ -3,9 +3,11 @@
 import { WORLD_LAND, WORLD_LAKES } from '../data/world-map.js';
 import { lonLatToWorld } from './map.js';
 import {
+  QUIZ_THEMES,
+  buildQuizRoomParam,
   getLocalDateKey,
   getChallengeNumber,
-  generateDailyQuiz,
+  generateThemedQuiz,
   formatQuizShareText
 } from './daily-quiz.js';
 
@@ -81,27 +83,98 @@ export function createQuizController({
   showToast
 }) {
   let quizSession = null;
+  let activeThemeId = 'daily';
+  let activeDateKey = getLocalDateKey();
+
+  function getThemeMeta(themeId) {
+    return QUIZ_THEMES.find(t => t.id === themeId) || QUIZ_THEMES[0];
+  }
+
+  function getRoomUrl(themeId, dateKey) {
+    const baseUrl = window.location.href.split('#')[0];
+    const token = buildQuizRoomParam(themeId, dateKey);
+    return token ? `${baseUrl}#quiz=${token}` : baseUrl;
+  }
+
+  function renderThemeBar(selectedId) {
+    return `
+      <div class="quiz-theme-bar" role="group" aria-label="Temas do desafio">
+        ${QUIZ_THEMES.map(t => `
+          <button type="button" class="quiz-theme-chip ${t.id === selectedId ? 'is-active' : ''}" data-quiz-theme="${escapeHtml(t.id)}" aria-pressed="${t.id === selectedId ? 'true' : 'false'}" title="${escapeHtml(t.label)}">${escapeHtml(t.short)}</button>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  function wireThemeBar(container) {
+    container.querySelectorAll('[data-quiz-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextTheme = btn.dataset.quizTheme || 'daily';
+        if (nextTheme === 'daily') open(false);
+        else openThemeRoom(nextTheme, activeDateKey);
+      });
+    });
+  }
+
+  async function copyRoomLink(themeId, dateKey) {
+    const url = getRoomUrl(themeId, dateKey);
+    const meta = getThemeMeta(themeId);
+    const msg = themeId === 'daily'
+      ? `Link do Atlas Bíblico copiado!`
+      : `Link da sala «${meta.label}» copiado para o grupo!`;
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(msg);
+    } catch (_) {
+      showToast(url);
+    }
+  }
 
   function open(forcePractice = false) {
-    const dateKey = getLocalDateKey();
-    const saved = !forcePractice ? quizStore.getEntry(dateKey) : null;
+    activeThemeId = 'daily';
+    activeDateKey = getLocalDateKey();
+    const saved = !forcePractice ? quizStore.getEntry(activeDateKey) : null;
     if (saved) {
-      renderSummary(saved, dateKey, false);
+      renderSummary(saved, activeDateKey, false, 'daily');
       showOverlay('quiz-modal', '#btn-quiz-share', $('btn-quiz'));
       return;
     }
     const salt = forcePractice ? `practice-${Date.now()}-${Math.random()}` : '';
     quizSession = {
-      dateKey,
+      themeId: 'daily',
+      dateKey: activeDateKey,
       practice: forcePractice,
-      questions: generateDailyQuiz(dateKey, salt),
+      questions: generateThemedQuiz('daily', activeDateKey, salt),
       idx: 0,
       results: [],
       answered: false,
       startedAt: Date.now()
     };
     renderQuestion();
-    showOverlay('quiz-modal', '#quiz-body button', $('btn-quiz'));
+    showOverlay('quiz-modal', '#quiz-body button.quiz-opt, #quiz-body button', $('btn-quiz'));
+  }
+
+  function openThemeRoom(themeId, dateKey = getLocalDateKey(), forcePractice = false) {
+    const meta = getThemeMeta(themeId);
+    if (meta.id === 'daily') {
+      open(forcePractice);
+      return;
+    }
+    activeThemeId = meta.id;
+    activeDateKey = dateKey;
+    const salt = forcePractice ? `practice-${Date.now()}-${Math.random()}` : '';
+    quizSession = {
+      themeId: meta.id,
+      dateKey,
+      practice: forcePractice,
+      questions: generateThemedQuiz(meta.id, dateKey, salt),
+      idx: 0,
+      results: [],
+      answered: false,
+      startedAt: Date.now()
+    };
+    renderQuestion();
+    showOverlay('quiz-modal', '#quiz-body button.quiz-opt, #quiz-body button', $('btn-quiz'));
   }
 
   function renderQuestion() {
@@ -110,10 +183,18 @@ export function createQuizController({
     const q = quizSession.questions[quizSession.idx];
     const titleEl = $('quiz-modal-title');
     const num = getChallengeNumber(quizSession.dateKey);
+    const meta = getThemeMeta(quizSession.themeId);
+    const isThemed = meta.id !== 'daily';
     if (titleEl) {
-      titleEl.textContent = quizSession.practice
-        ? 'Desafio Bíblico (Modo Treino)'
-        : `Desafio Diário #${num}`;
+      if (isThemed) {
+        titleEl.textContent = quizSession.practice
+          ? `${meta.label} (Treino)`
+          : `Desafio: ${meta.label}`;
+      } else {
+        titleEl.textContent = quizSession.practice
+          ? 'Desafio Bíblico (Modo Treino)'
+          : `Desafio Diário #${num}`;
+      }
     }
     const dots = quizSession.questions.map((_, i) => {
       if (i < quizSession.results.length) return quizSession.results[i] ? '🟩' : '🟥';
@@ -123,6 +204,13 @@ export function createQuizController({
     const letters = ['A', 'B', 'C', 'D'];
 
     body.innerHTML = `
+      ${renderThemeBar(meta.id)}
+      ${isThemed && !quizSession.practice ? `
+        <div class="quiz-room-bar">
+          <span>Rodada de ${escapeHtml(quizSession.dateKey)} — mesmas 5 perguntas</span>
+          <button type="button" class="link-btn" id="btn-quiz-room-link">Copiar link da sala</button>
+        </div>
+      ` : ''}
       <div class="quiz-progress">
         <span class="tour-tag">${escapeHtml(q.type)}</span>
         <span class="quiz-dots" aria-label="Progresso">${dots}</span>
@@ -138,6 +226,8 @@ export function createQuizController({
       <div class="quiz-feedback" id="quiz-feedback" hidden></div>
     `;
 
+    wireThemeBar(body);
+    $('btn-quiz-room-link')?.addEventListener('click', () => copyRoomLink(meta.id, quizSession.dateKey));
     body.querySelectorAll('[data-quiz-opt]').forEach(btn => {
       btn.addEventListener('click', () => handleAnswer(Number(btn.dataset.quizOpt)));
     });
@@ -210,11 +300,11 @@ export function createQuizController({
         const score = quizSession.results.filter(Boolean).length;
         const total = quizSession.results.length;
         const summaryEntry = { score, total, results: quizSession.results, elapsedSec };
-        if (!quizSession.practice) {
+        if (!quizSession.practice && quizSession.themeId === 'daily') {
           quizStore.saveEntry(quizSession.dateKey, summaryEntry);
         }
         notifyNewBadges(progressStore.recordQuizResult(score, total));
-        renderSummary(summaryEntry, quizSession.dateKey, quizSession.practice);
+        renderSummary(summaryEntry, quizSession.dateKey, quizSession.practice, quizSession.themeId);
         quizSession = null;
       } else {
         quizSession.idx += 1;
@@ -224,40 +314,55 @@ export function createQuizController({
     });
   }
 
-  function renderSummary(entry, dateKey, isPractice) {
+  function renderSummary(entry, dateKey, isPractice, themeId = 'daily') {
     const num = getChallengeNumber(dateKey);
+    const meta = getThemeMeta(themeId);
+    const isThemed = meta.id !== 'daily';
     const streak = quizStore.getStreak(dateKey);
     const emojis = entry.results.map(ok => (ok ? '🟩' : '🟥')).join('');
     const titleEl = $('quiz-modal-title');
     if (titleEl) {
-      titleEl.textContent = isPractice ? 'Resultado (Modo Treino)' : `Desafio Diário #${num}`;
+      if (isThemed) {
+        titleEl.textContent = isPractice ? `${meta.label} (Treino)` : `Resultado: ${meta.label}`;
+      } else {
+        titleEl.textContent = isPractice ? 'Resultado (Modo Treino)' : `Desafio Diário #${num}`;
+      }
     }
+    const roomUrl = isThemed && !isPractice ? getRoomUrl(meta.id, dateKey) : '';
     const shareText = formatQuizShareText({
       number: num,
       results: entry.results,
       elapsedSec: entry.elapsedSec,
       streak: Math.max(1, streak),
-      siteUrl: window.location.href
+      siteUrl: window.location.href,
+      themeId: meta.id,
+      themeLabel: meta.label,
+      roomUrl
     });
 
     const body = $('quiz-body');
     body.innerHTML = `
+      ${renderThemeBar(meta.id)}
       <div class="quiz-summary">
         <div class="quiz-score">${entry.score} / ${entry.total}</div>
         <div class="quiz-emojis" aria-label="Resultado">${emojis}</div>
-        <p class="quiz-meta">${iconSvg('clock', 13)} ${entry.elapsedSec}s${isPractice ? ' · Modo Treino' : ` · ${iconSvg('flame', 13)} Sequência: ${streak} ${streak === 1 ? 'dia' : 'dias'}`}</p>
+        <p class="quiz-meta">${iconSvg('clock', 13)} ${entry.elapsedSec}s${isThemed ? ` · ${escapeHtml(meta.label)}` : (isPractice ? ' · Modo Treino' : ` · ${iconSvg('flame', 13)} Sequência: ${streak} ${streak === 1 ? 'dia' : 'dias'}`)}</p>
         <div class="quiz-summary-actions">
           <button type="button" class="btn btn-accent" id="btn-quiz-share">Compartilhar no WhatsApp</button>
-          <button type="button" class="btn" id="btn-quiz-practice">Jogar novamente (treino)</button>
+          ${isThemed && !isPractice ? '<button type="button" class="btn" id="btn-quiz-room-link">Copiar link da sala</button>' : ''}
+          <button type="button" class="btn" id="btn-quiz-practice">${isThemed ? 'Nova rodada (treino)' : 'Jogar novamente (treino)'}</button>
         </div>
       </div>
     `;
 
+    wireThemeBar(body);
+    $('btn-quiz-room-link')?.addEventListener('click', () => copyRoomLink(meta.id, dateKey));
     $('btn-quiz-share')?.addEventListener('click', async () => {
       const isCoarsePointer = window.matchMedia?.('(pointer: coarse)').matches;
+      const shareTitle = isThemed ? `Atlas Bíblico — ${meta.label}` : `Atlas Bíblico — Desafio #${num}`;
       if (navigator.share && !navigator.webdriver && isCoarsePointer) {
         try {
-          await navigator.share({ title: `Atlas Bíblico — Desafio #${num}`, text: shareText });
+          await navigator.share({ title: shareTitle, text: shareText });
           return;
         } catch (err) {
           if (err?.name === 'AbortError') return;
@@ -270,8 +375,11 @@ export function createQuizController({
         showToast('Copie seu resultado acima para compartilhar.');
       }
     });
-    $('btn-quiz-practice')?.addEventListener('click', () => open(true));
+    $('btn-quiz-practice')?.addEventListener('click', () => {
+      if (isThemed) openThemeRoom(meta.id, dateKey, true);
+      else open(true);
+    });
   }
 
-  return { open };
+  return { open, openThemeRoom };
 }

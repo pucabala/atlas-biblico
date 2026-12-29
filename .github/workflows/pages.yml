@@ -45,7 +45,7 @@ jobs:
       - name: Prepare static site bundle
         run: |
           mkdir -p dist
-          cp -R index.html styles.css manifest.webmanifest icon.svg icon-192.png icon-512.png apple-touch-icon.png og-cover.png robots.txt sitemap.xml sw.js .nojekyll assets data js roteiros lugares personagens dist/
+          cp -R index.html styles.css manifest.webmanifest icon.svg icon-192.png icon-512.png apple-touch-icon.png og-cover.png robots.txt sitemap.xml sw.js .nojekyll assets data js roteiros lugares personagens livros dist/
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:

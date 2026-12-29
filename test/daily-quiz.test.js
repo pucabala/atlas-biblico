@@ -1,10 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  QUIZ_THEMES,
+  buildQuizRoomParam,
   createQuizStore,
   formatQuizShareText,
   generateDailyQuiz,
-  getChallengeNumber
+  generateThemedQuiz,
+  getChallengeNumber,
+  parseQuizRoomFromHash,
+  parseQuizRoomParam
 } from '../js/daily-quiz.js';
 
 function memoryStorage() {
@@ -77,4 +82,54 @@ test('createQuizStore persists entries and computes consecutive day streak', () 
   assert.equal(store.getStreak('2026-12-28'), 3);
   assert.equal(store.getStats().played, 3);
   assert.equal(store.getStats().perfect, 1);
+});
+
+test('themed quizzes generate 5 valid deterministic questions for every theme', () => {
+  const themedIds = QUIZ_THEMES.filter(t => t.id !== 'daily').map(t => t.id);
+  assert.equal(themedIds.length, 6);
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  for (const themeId of themedIds) {
+    for (const d of ['2026-04-05', '2026-08-15', '2026-12-29']) {
+      const q1 = generateThemedQuiz(themeId, d);
+      const q2 = generateThemedQuiz(themeId, d);
+      assert.equal(q1.length, 5, `${themeId} ${d} must have 5 questions`);
+      assert.deepEqual(q1, q2, `${themeId} ${d} must be deterministic`);
+      for (const q of q1) {
+        assert.ok(q.prompt.length > 8);
+        assert.equal(new Set(q.options).size, q.options.length, `duplicate options in ${themeId} ${d} ${q.type}`);
+        assert.ok(q.answerIdx >= 0 && q.answerIdx < q.options.length);
+        if (q.type === 'Geografia') {
+          assert.ok(!norm(q.prompt).includes(norm(q.options[q.answerIdx])), `geo leak in ${themeId} ${d}: ${q.prompt}`);
+          assert.equal(q.mapChoices?.length, 4);
+          assert.deepEqual(q.mapChoices.map(c => c.letter), ['A', 'B', 'C', 'D']);
+        }
+      }
+    }
+  }
+});
+
+test('quiz room param parser and themed share text handle valid and invalid rooms', () => {
+  assert.equal(buildQuizRoomParam('paulo', '2026-12-29'), 'paulo-2026-12-29');
+  assert.equal(buildQuizRoomParam('daily', '2026-12-29'), '');
+  assert.equal(buildQuizRoomParam('inexistente', '2026-12-29'), '');
+  assert.equal(buildQuizRoomParam('paulo', '2026-02-30'), '');
+
+  const parsed = parseQuizRoomFromHash('#quiz=paulo-2026-12-29');
+  assert.equal(parsed?.themeId, 'paulo');
+  assert.equal(parsed?.dateKey, '2026-12-29');
+  assert.equal(parseQuizRoomParam('daily-2026-12-29'), null);
+  assert.equal(parseQuizRoomParam('bad-2026-12-29'), null);
+
+  const share = formatQuizShareText({
+    number: 1,
+    results: [true, true, true, false, true],
+    elapsedSec: 38,
+    themeId: 'paulo',
+    themeLabel: 'Viagens de Paulo & Atos',
+    roomUrl: 'https://pucabala.github.io/atlas-biblico/#quiz=paulo-2026-12-29'
+  });
+  assert.match(share, /Viagens de Paulo & Atos/);
+  assert.match(share, /4\/5/);
+  assert.match(share, /#quiz=paulo-2026-12-29/);
 });

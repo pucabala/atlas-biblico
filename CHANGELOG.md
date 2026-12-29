@@ -2,6 +2,14 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-29 — Bloco 9: SEO `/livros/` (169 URLs), Desafios Temáticos, Performance 4G & Kit de Divulgação
+
+- **Performance 4G**: `og-cover.png` recomprimida (`465,6 KB → 125,6 KB`, `-73%`, mantendo `1200×630` PNG) e carregamento não-bloqueante do CSS do Google Fonts em `index.html`.
+- **Desafios Temáticos Compartilháveis (`#quiz=<tema>-<YYYY-MM-DD>`)**: adicionados 6 temas (*Viagens de Paulo & Atos*, *Êxodo & Deserto*, *Vida & Milagres de Jesus*, *Mulheres da Bíblia*, *Antigo Testamento*, *Novo Testamento*) em `js/daily-quiz.js` e `js/quiz-ui.js`, com botão **Copiar link da sala** para grupos de WhatsApp, células e EBD.
+- **SEO por Livro da Bíblia (`/livros/`)**: gerados hub `livros/index.html` e **54 páginas estáticas** (`31 AT + 23 NT`) com Schema.org (`Book`, `Article`, `BreadcrumbList`), gravura Doré, passagens na YouVersion, roteiros relacionados e cross-linking completo; `sitemap.xml` expandido para **169 URLs canônicas** e micro-rodapé EBD atualizado com os 4 hubs.
+- **Kit de Divulgação**: adicionado `docs/DIVULGACAO.md` com mensagens para WhatsApp, 5 roteiros de Reels/Status (30s), calendário sazonal no Brasil e checklist pós-deploy.
+- `sw.js` atualizado para `2026-12-29-11`; `ci.yml` e `pages.yml` incluem `livros/`.
+
 ## 2026-12-29 — Bloco 8: SEO de Personagens (73 páginas · 114 URLs) & Polimento CI/CD
 
 - **SEO biográfico (`/personagens/`)**: gerados hub `personagens/index.html` e **73 páginas estáticas** em `personagens/<slug>/index.html` com Schema.org (`Person`, `Article`, `BreadcrumbList`), links diretos para leitura na YouVersion, contemporâneos e encontros clicáveis, lugares e roteiros relacionados.

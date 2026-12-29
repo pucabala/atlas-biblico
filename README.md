@@ -22,7 +22,7 @@ Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem depend�
 │   ├── timeline.js       # Linha do tempo em SVG, escalas, faixa de impérios e hit-area 44px
 │   ├── map.js            # Mapa vetorial em pixels reais (#map-geo / #map-overlay), curvas Bézier e ResizeObserver
 │   ├── share-card.js     # Card PNG client-side (1:1 e 9:16), 1-toque Web Share / WhatsApp e cards de Comparador, Roteiros e Curiosidades
-│   ├── daily-quiz.js     # Desafio Diário Bíblico determinístico com mini-mapa interativo
+│   ├── daily-quiz.js     # Desafio Diário + 6 modos temáticos compartilháveis (#quiz=tema-data)
 │   ├── compare.js        # Comparador "Quem Viveu Junto?" (sincronismo e distância)
 │   ├── compare-ui.js     # Controlador de UI do comparador extraído de app.js
 │   ├── print-ebd.js      # Gerador de folha editorial imprimível (A4/PDF) para EBD e células
@@ -42,10 +42,12 @@ Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem depend�
 ├── scripts/              # Executor dos smoke tests no Chrome headless
 ├── sw.js                 # Cache versionado (app shell + Google Fonts offline)
 ├── robots.txt            # Diretivas para indexadores de busca
-├── sitemap.xml           # Mapa XML com home, /roteiros/ (13), /lugares/ (24), /personagens/ (73) e 3 hubs — 114 URLs
+├── sitemap.xml           # Mapa XML com home, /roteiros/ (13), /lugares/ (24), /personagens/ (73), /livros/ (54) e 4 hubs — 169 URLs
 ├── roteiros/             # Hub + 13 páginas HTML indexáveis e imprimíveis para EBD
 ├── lugares/              # Hub + 24 páginas HTML de polos geográficos bíblicos
 ├── personagens/          # Hub + 73 páginas HTML de personagens bíblicos (Person JSON-LD)
+├── livros/               # Hub + 54 páginas HTML por livro da Bíblia (Book JSON-LD)
+├── docs/                 # Kit de divulgação pronto para WhatsApp, EBD, células e Reels
 ├── manifest.webmanifest  # Metadados e screenshots de instalação PWA
 ├── og-cover.png          # Capa editorial 1200×630 para WhatsApp/Open Graph
 ├── CHANGELOG.md          # Histórico das mudanças publicadas

@@ -42,7 +42,8 @@
   <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" /></noscript>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -254,6 +255,8 @@
           <a href="./lugares/">Lugares</a>
           <span aria-hidden="true">·</span>
           <a href="./personagens/">Personagens</a>
+          <span aria-hidden="true">·</span>
+          <a href="./livros/">Livros</a>
         </nav>
       </aside>
     </main>
@@ -409,7 +412,7 @@
         <strong id="tours-modal-title">Roteiros Guiados (13 narrativas)</strong>
         <button type="button" class="btn btn-xs btn-ghost" id="btn-close-tours" aria-label="Fechar roteiros">×</button>
       </div>
-      <p class="modal-intro">Escolha uma narrativa curta. O gráfico e o mapa acompanham cada etapa automaticamente e restauram seus filtros ao sair. <a class="link-btn" href="./roteiros/" target="_blank" rel="noopener">Guias imprimíveis (EBD) ↗</a> · <a class="link-btn" href="./lugares/" target="_blank" rel="noopener">24 lugares bíblicos ↗</a> · <a class="link-btn" href="./personagens/" target="_blank" rel="noopener">73 personagens ↗</a></p>
+      <p class="modal-intro">Escolha uma narrativa curta. O gráfico e o mapa acompanham cada etapa automaticamente e restauram seus filtros ao sair. <a class="link-btn" href="./roteiros/" target="_blank" rel="noopener">Guias imprimíveis (EBD) ↗</a> · <a class="link-btn" href="./lugares/" target="_blank" rel="noopener">24 lugares bíblicos ↗</a> · <a class="link-btn" href="./personagens/" target="_blank" rel="noopener">73 personagens ↗</a> · <a class="link-btn" href="./livros/" target="_blank" rel="noopener">54 livros bíblicos ↗</a></p>
       <div class="tours-list" id="tours-list"></div>
     </div>
   </div>
