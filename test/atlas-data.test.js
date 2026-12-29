@@ -24,6 +24,10 @@ import {
   matchesCharacterFilter,
   searchCharacters
 } from '../js/atlas-selectors.js';
+import {
+  TERRITORY_LAYERS,
+  TERRITORY_LAYER_IDS
+} from '../data/territories.js';
 
 function assertUniqueIds(items, label) {
   const ids = items.map(({ id }) => id);
@@ -256,4 +260,25 @@ test('character aliases and prioritized search cover biblical name changes', () 
   assert.equal(searchCharacters(CHARACTERS, 'Israel', 5)[0]?.id, 'jaco');
   assert.equal(searchCharacters(CHARACTERS, 'Abrão', 5)[0]?.id, 'abraao');
   assert.equal(searchCharacters(CHARACTERS, 'Sarai', 5)[0]?.id, 'sara');
+});
+
+test('territory layers have valid polygons, labels, and metadata', () => {
+  assert.deepEqual(TERRITORY_LAYER_IDS, ['none', 'nt_provinces', 'divided_kingdom', 'twelve_tribes']);
+  for (const id of ['nt_provinces', 'divided_kingdom', 'twelve_tribes']) {
+    const layer = TERRITORY_LAYERS[id];
+    assert.ok(layer && layer.label && layer.shortLabel && layer.period && layer.note, `${id} metadata complete`);
+    assert.ok(layer.regions.length >= 8, `${id} should have >= 8 regions`);
+    assertUniqueIds(layer.regions, `${id} regions`);
+    for (const reg of layer.regions) {
+      assert.ok(reg.name && reg.short && reg.desc && reg.color && reg.stroke, `${id}/${reg.id} fields complete`);
+      assert.ok(Array.isArray(reg.coords) && reg.coords.length >= 8 && reg.coords.length % 2 === 0, `${id}/${reg.id} valid coords`);
+      for (let i = 0; i < reg.coords.length; i += 2) {
+        const lng = reg.coords[i], lat = reg.coords[i + 1];
+        assert.ok(Number.isFinite(lng) && lng >= 33 && lng <= 38, `${id}/${reg.id} lng in range: ${lng}`);
+        assert.ok(Number.isFinite(lat) && lat >= 29 && lat <= 35, `${id}/${reg.id} lat in range: ${lat}`);
+      }
+      assert.ok(Array.isArray(reg.labelPos) && reg.labelPos.length === 2, `${id}/${reg.id} labelPos`);
+      assert.ok(Number.isFinite(reg.labelPos[0]) && Number.isFinite(reg.labelPos[1]), `${id}/${reg.id} finite labelPos`);
+    }
+  }
 });

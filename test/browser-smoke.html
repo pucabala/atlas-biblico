@@ -1188,6 +1188,39 @@
         'Busca por Sarai, Levi e Abrão prioriza aliases e exibe nota "Nomes na Bíblia"'
       );
 
+      // 34) Camadas Territoriais Bíblicas (Províncias NT, Reino Dividido, 12 Tribos) + deep-link #terr=
+      const terrFrame = document.createElement('iframe');
+      terrFrame.style.width = '1280px';
+      terrFrame.style.height = '800px';
+      terrFrame.src = '../index.html#t=ot&v=map&camera=holy_land&terr=divided_kingdom';
+      document.body.appendChild(terrFrame);
+      await loadFrame(terrFrame);
+      await waitMs(300);
+      const terrDoc = terrFrame.contentDocument;
+      const dkSel = terrDoc.querySelector('#territory-layer-select')?.value;
+      const dkPolys = terrDoc.querySelectorAll('#map-territories .territory-poly').length;
+      const dkLabels = terrDoc.querySelectorAll('.map-territory-labels .territory-label').length;
+      const dkTag = terrDoc.querySelector('#active-tags')?.textContent || '';
+
+      const terrSel = terrDoc.querySelector('#territory-layer-select');
+      terrSel.value = 'nt_provinces';
+      terrSel.dispatchEvent(new terrFrame.contentWindow.Event('change', { bubbles: true }));
+      await waitMs(120);
+      const ntPolys = terrDoc.querySelectorAll('#map-territories .territory-poly').length;
+      const ntTag = terrDoc.querySelector('#active-tags')?.textContent || '';
+
+      terrSel.value = 'twelve_tribes';
+      terrSel.dispatchEvent(new terrFrame.contentWindow.Event('change', { bubbles: true }));
+      await waitMs(120);
+      const trPolys = terrDoc.querySelectorAll('#map-territories .territory-poly').length;
+
+      check(
+        dkSel === 'divided_kingdom' && dkPolys === 8 && dkLabels >= 6 && dkTag.includes('Reino Dividido') &&
+        ntPolys === 8 && ntTag.includes('Províncias NT') &&
+        trPolys === 13,
+        'Camadas Territoriais Bíblicas (Reino Dividido, Províncias NT, 12 Tribos) renderizam polígonos, rótulos e tags'
+      );
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }

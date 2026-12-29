@@ -18,6 +18,7 @@ Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem depend�
 │   ├── world-map.js      # Costas, lagos, rios, relevo e estradas antigas (Natural Earth 1:10m)
 │   ├── characters.js     # 78 personagens (45 AT + 33 NT), 29 encontros, 17 roteiros e curiosidades
 │   ├── book-guides.js    # Resumos autorais, blocos literários, rotas de epístolas e links BibleProject PT-BR (66/66 livros)
+│   ├── territories.js    # 3 camadas territoriais opcionais (Províncias NT, Reino Dividido e 12 Tribos)
 │   └── illustrations.js  # Catálogo e associação das 99 gravuras a eventos, roteiros e contexto mundial
 ├── js/
 │   ├── timeline.js       # Linha do tempo em SVG, escalas, faixa de impérios e hit-area 44px

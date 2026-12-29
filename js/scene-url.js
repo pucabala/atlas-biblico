@@ -13,6 +13,7 @@ import {
   REGIONS
 } from '../data/geography.js';
 import { BOOK_DISPLAY } from './bible-links.js';
+import { TERRITORY_LAYER_IDS } from '../data/territories.js';
 
 const TESTAMENTS = ['ot', 'nt', 'all'];
 const VIEW_MODES = ['timeline', 'split', 'map'];
@@ -66,6 +67,7 @@ export function serializeSceneHash(state) {
   if (state.connectionCharId) params.set('conn', state.connectionCharId);
   if (state.spotlightCharId) params.set('focus', state.spotlightCharId);
   if (state.showWorldContext) params.set('world', '1');
+  if (state.territoryLayer && state.territoryLayer !== 'none') params.set('terr', state.territoryLayer);
   if (state.activeTour) {
     params.set('tour', state.activeTour.tour.id);
     params.set('tourStep', String(state.activeTour.stepIdx));
@@ -125,6 +127,7 @@ export function deserializeSceneHash(hash) {
     selectedChars,
     includeTradition: params.get('trad') !== '0',
     showWorldContext: params.get('world') === '1',
+    territoryLayer: enumValue(params.get('terr'), TERRITORY_LAYER_IDS, 'none'),
     roleFilter: availableRoles.some(item => item.id === roleFilter) ? roleFilter : '',
     corpusFilter: availableCorpus.some(item => item.id === corpusFilter) ? corpusFilter : '',
     regionFilter: REGIONS.some(item => item.id === params.get('region')) ? params.get('region') : '',

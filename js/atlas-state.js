@@ -12,6 +12,7 @@ import { PRESETS } from '../data/geography.js';
  * @property {boolean} includeTradition
  * @property {boolean} showWorldContext
  * @property {?string} selectedWorldEventId
+ * @property {'none'|'nt_provinces'|'divided_kingdom'|'twelve_tribes'} territoryLayer
  * @property {string} roleFilter
  * @property {string} corpusFilter
  * @property {string} regionFilter
@@ -47,6 +48,7 @@ export function createAtlasState() {
     includeTradition: true,
     showWorldContext: false,
     selectedWorldEventId: null,
+    territoryLayer: 'none',
     roleFilter: '',
     corpusFilter: '',
     regionFilter: '',

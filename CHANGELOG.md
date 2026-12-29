@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-29 — Camadas Territoriais Bíblicas no Mapa (`#terr=`) & Nota Cronológica
+
+- **3 camadas territoriais opcionais (`data/territories.js`)**: **Províncias do NT** (*Galileia, Samaria, Judeia, Idumeia, Pereia, Decápolis, Itureia e Fenícia*), **Reino Dividido (`930–722 a.C.`)** (*Israel × Judá*, *Filístia, Arã, Amom, Moabe e Edom*) e **As 12 Tribos de Israel (`Josué 13–19`)** com polígonos translúcidos recortados pela costa real (`#map-land-clip`), fronteiras tracejadas e rótulos sem distorção.
+- **UX & Deep-link**: seletor compacto `Territórios` no mapa (com enquadramento suave em *Terra Santa*), tag removível em `#active-tags`, nota bíblica no painel de detalhes e parâmetro `#terr=` em `js/scene-url.js`.
+- **Transparência cronológica**: nota explícita na gaveta de filtros sobre a adoção da cronologia evangélica clássica (*Êxodo c. 1446 a.C.*, *Cruz c. 30 d.C.*) reconhecendo respeitosamente datações alternativas tradicionais (*c. 1260 a.C.* e *33 d.C.*); `sw.js` em `2026-12-29-18` (precacheando `./data/territories.js`).
+
 ## 2026-12-29 — Nomes Alternativos & Trocas de Nome na Bíblia (`aliases` + `alternateName`)
 
 - **Catálogo estruturado (`data/characters.js`)**: adicionados `aliases` e `nameNote` com referência bíblica em **20 personagens** com troca de nome ou nome duplo (*Abrão/Abraão*, *Sarai/Sara*, *Jacó/Israel*, *Oseias/Josué*, *Jerubaal/Gideão*, *Zafenate-Paneia/José*, *Jedidias/Salomão*, *Beltessazar/Daniel*, *Hananias, Misael e Azarias*, *Hadassa/Ester*, *Simão/Cefas/Pedro*, *Saulo/Paulo*, *Levi/Mateus*, *José/Barnabé*, *João Marcos*, *Natanael/Bartolomeu*, *Judas Tadeu/Lebeu*, *Dídimo/Tomé*, *Silvano/Silas*, *Simão Cananeu/Zelote*).

@@ -3,6 +3,7 @@
 import {
   PLACE_MAP, SUBPLACES, SEA_LABELS, CAMERAS, WORLD_EVENTS
 } from '../data/geography.js';
+import { getTerritoryLayer } from '../data/territories.js';
 import {
   WORLD_LAND, WORLD_LAKES, WORLD_RIVERS,
   TERRAIN_FERTILE, TERRAIN_DESERT, TERRAIN_MOUNTAINS, MOUNTAIN_RIDGES,
@@ -112,6 +113,9 @@ export class AtlasMapView {
     this.lastRenderArgs = null;
     this.geoBuilt = false;
     this.gGeo = null;
+    this.gTerritories = null;
+    this._flatRingToD = null;
+    this._lastTerritoryLayerId = 'none';
     this.gOverlay = null;
     this.expandedClusterKey = null;
     this.hasUserInteracted = false;
@@ -247,6 +251,10 @@ export class AtlasMapView {
       stroke: 'var(--map-land-stroke)', 'stroke-width': 1.0, 'stroke-linejoin': 'round',
       'vector-effect': 'non-scaling-stroke'
     }, gLand);
+
+    // Camada opcional de territórios bíblicos (recortada pela costa real, abaixo de estradas/rios/lagos)
+    this._flatRingToD = flatRingToD;
+    this.gTerritories = el('g', { id: 'map-territories', 'clip-path': 'url(#map-land-clip)' }, g);
 
     // Estradas antigas (exibidas progressivamente conforme zoom regional)
     this.gRoads = el('g', { class: 'map-ancient-roads', 'clip-path': 'url(#map-land-clip)' }, g);
@@ -642,12 +650,35 @@ export class AtlasMapView {
       visibleChars, visibleEvents, currentYear,
       routeMode, markerStyle, placeFilter,
       selectedEventKey, spotlightCharId, pulseKey,
-      activeTour, showWorldContext, selectedWorldEventId
+      activeTour, showWorldContext, selectedWorldEventId,
+      territoryLayer = 'none'
     } = args;
 
     const { width, height } = this._viewport();
     const g = this.gOverlay;
     g.innerHTML = '';
+
+    // Sincronizar polígonos da camada territorial apenas quando ela mudar
+    if (this.gTerritories && territoryLayer !== this._lastTerritoryLayerId) {
+      this._lastTerritoryLayerId = territoryLayer;
+      this.gTerritories.innerHTML = '';
+      const layer = getTerritoryLayer(territoryLayer);
+      if (layer && this._flatRingToD) {
+        for (const reg of layer.regions) {
+          const poly = el('path', {
+            d: this._flatRingToD(reg.coords),
+            class: 'territory-poly',
+            fill: reg.color,
+            stroke: reg.stroke,
+            'stroke-width': 1.35,
+            'stroke-dasharray': '4.5 2.5',
+            'stroke-linejoin': 'round',
+            'vector-effect': 'non-scaling-stroke'
+          }, this.gTerritories);
+          el('title', {}, poly).textContent = `${reg.name} — ${reg.desc}`;
+        }
+      }
+    }
 
     // Atualizar visibilidade das estradas antigas conforme o zoom atual
     if (this.gRoads) {
@@ -666,9 +697,11 @@ export class AtlasMapView {
       t.textContent = s.name;
     }
 
+    const activeTerritory = getTerritoryLayer(territoryLayer);
     const gRegions = el('g', { class: 'map-region-labels', 'pointer-events': 'none' }, g);
     for (const r of HISTORICAL_REGIONS) {
       if (this.k < r.minZoom || this.k > r.maxZoom) continue;
+      if (activeTerritory && r.lng >= 34.0 && r.lng <= 36.8 && r.lat >= 30.2 && r.lat <= 34.0) continue;
       const [rx, ry] = this.lonLatToScreen(r.lng, r.lat);
       if (rx < -40 || rx > width + 40 || ry < 24 || ry > height - 24) continue;
       const t = el('text', {
@@ -676,6 +709,21 @@ export class AtlasMapView {
         class: `region-label ${r.tier === 'macro' ? 'is-macro' : ''}`
       }, gRegions);
       t.textContent = r.name;
+    }
+
+    if (activeTerritory) {
+      const gTerrLabels = el('g', { class: 'map-territory-labels', 'pointer-events': 'none' }, g);
+      for (const reg of activeTerritory.regions) {
+        if (this.k < Math.min(reg.minZoom || 1.3, 1.3)) continue;
+        const [lx, ly] = this.lonLatToScreen(reg.labelPos[0], reg.labelPos[1]);
+        if (lx < -40 || lx > width + 40 || ly < 20 || ly > height - 20) continue;
+        const label = el('text', {
+          x: lx, y: ly, 'text-anchor': 'middle',
+          class: 'territory-label',
+          fill: reg.stroke
+        }, gTerrLabels);
+        label.textContent = reg.short || reg.name.toUpperCase();
+      }
     }
 
     // Agrupar eventos visíveis por personagem

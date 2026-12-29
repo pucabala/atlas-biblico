@@ -14,6 +14,7 @@ test('scene hash round-trips filters, view settings, selected event, and tour st
     selectedChars: new Set(['jaco', 'abraao']),
     includeTradition: false,
     showWorldContext: true,
+    territoryLayer: 'divided_kingdom',
     roleFilter: 'patriarca',
     corpusFilter: 'pentateuco',
     regionFilter: 'judea',
@@ -51,11 +52,12 @@ test('legacy links remain valid and use the expected defaults', () => {
   assert.equal(restored.selectedEventKey, 'abraao::2');
   assert.equal(restored.scaleMode, 'events');
   assert.equal(restored.includeTradition, true);
+  assert.equal(restored.territoryLayer, 'none');
 });
 
 test('invalid parameters are ignored and numeric ranges are constrained', () => {
   const restored = deserializeSceneHash(
-    '#t=bad&v=bad&scale=bad&y=999999&min=-9000&max=9000&c=abraao%2Cunknown&role=invalid&book=INVALID&conn=not-a-character&route=bad&marker=bad&camera=bad&focus=unknown&step=bad&tab=bad&sheet=bad'
+    '#t=bad&v=bad&scale=bad&y=999999&min=-9000&max=9000&c=abraao%2Cunknown&role=invalid&book=INVALID&conn=not-a-character&route=bad&marker=bad&camera=bad&focus=unknown&step=bad&tab=bad&sheet=bad&terr=bad'
   );
 
   assert.equal(restored.testament, 'all');
@@ -69,6 +71,7 @@ test('invalid parameters are ignored and numeric ranges are constrained', () => 
   assert.equal(restored.domainMin, -2600);
   assert.equal(restored.domainMax, 98);
   assert.equal(restored.showWorldContext, false);
+  assert.equal(restored.territoryLayer, 'none');
   assert.equal(restored.tour, null);
 });
 

@@ -202,6 +202,12 @@
             <button type="button" class="glass-btn" id="map-zoom-in" title="Aproximar mapa" aria-label="Aproximar mapa">+</button>
             <button type="button" class="glass-btn" id="map-zoom-out" title="Afastar mapa" aria-label="Afastar mapa">−</button>
             <button type="button" class="glass-btn" id="map-recenter" title="Centralizar enquadramento" aria-label="Centralizar enquadramento do mapa">Centralizar</button>
+            <select id="territory-layer-select" class="glass-select" aria-label="Camada territorial bíblica" title="Exibir territórios bíblicos no mapa">
+              <option value="none">Territórios: Off</option>
+              <option value="nt_provinces">Províncias do NT</option>
+              <option value="divided_kingdom">Reino Dividido</option>
+              <option value="twelve_tribes">12 Tribos de Israel</option>
+            </select>
           </div>
 
           <svg id="map-svg" role="group" aria-label="Mapa bíblico interativo. Use Tab para percorrer locais e personagens e Enter para selecionar."></svg>
@@ -320,8 +326,8 @@
             <span>Exibir marcos de Contexto Histórico Mundial</span>
           </label>
           <div class="methodology-note">
-            <strong>Qualidade histórica</strong>
-            <p>Os marcos distinguem confirmação textual, tradição extra-bíblica e reconstrução aproximada.</p>
+            <strong>Qualidade histórica &amp; cronologia</strong>
+            <p>Os marcos distinguem confirmação textual, tradição extra-bíblica e reconstrução aproximada. A linha adota a cronologia evangélica clássica (Êxodo c. 1446 a.C. via 1 Reis 6:1; Cruz c. 30 d.C.), reconhecendo respeitosamente datações alternativas tradicionais (c. 1260 a.C. e 33 d.C.).</p>
           </div>
           <label class="field-label" for="bible-version-select">Tradução para leitura (YouVersion)</label>
           <select id="bible-version-select" class="select"></select>

@@ -7,6 +7,7 @@ import {
   CHARACTERS, CHAR_MAP, ROLES, CORPUS_LIST, ENCOUNTERS, TOURS, DID_YOU_KNOW
 } from '../data/characters.js';
 import { getBookGuide, getBookSlug } from '../data/book-guides.js';
+import { getTerritoryLayer } from '../data/territories.js';
 import { TimelineView, formatYear } from './timeline.js';
 import { AtlasMapView, haversineKm } from './map.js';
 import { deserializeSceneHash, serializeSceneHash } from './scene-url.js';
@@ -410,7 +411,8 @@ function renderAll() {
     spotlightCharId: state.spotlightCharId,
     pulseKey: state.pulseKey,
     showWorldContext: state.showWorldContext,
-    selectedWorldEventId: state.selectedWorldEventId
+    selectedWorldEventId: state.selectedWorldEventId,
+    territoryLayer: state.territoryLayer
   });
 
   // Render Mapa Vetorial
@@ -426,7 +428,8 @@ function renderAll() {
     pulseKey: state.pulseKey,
     activeTour: state.activeTour,
     showWorldContext: state.showWorldContext,
-    selectedWorldEventId: state.selectedWorldEventId
+    selectedWorldEventId: state.selectedWorldEventId,
+    territoryLayer: state.territoryLayer
   });
 
   renderScrubberReadout();
@@ -470,6 +473,19 @@ function renderActiveTags() {
   const tags = [];
   if (!state.includeTradition) tags.push({ label: 'Apenas Escrituras', clear: () => { state.includeTradition = true; $('tradition-toggle').checked = true; } });
   if (state.showWorldContext) tags.push({ label: 'Contexto Mundial', clear: () => { state.showWorldContext = false; state.selectedWorldEventId = null; $('world-context-toggle').checked = false; } });
+  if (state.territoryLayer && state.territoryLayer !== 'none') {
+    const tl = getTerritoryLayer(state.territoryLayer);
+    if (tl) {
+      tags.push({
+        label: `Territórios: ${tl.shortLabel}`,
+        clear: () => {
+          state.territoryLayer = 'none';
+          const sel = $('territory-layer-select');
+          if (sel) sel.value = 'none';
+        }
+      });
+    }
+  }
   if (state.roleFilter) {
     const r = [...ROLES.ot, ...ROLES.nt].find(x => x.id === state.roleFilter);
     tags.push({ label: `Grupo: ${r ? r.label : state.roleFilter}`, clear: () => { state.roleFilter = ''; } });
@@ -659,12 +675,17 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
           <a class="btn btn-xs" href="./livros/${escapeHtml(getBookSlug(bookInfo.name))}/" target="_blank" rel="noopener">Guia EBD ↗</a>
         `
         : '';
+      const activeTerr = getTerritoryLayer(state.territoryLayer);
+      const terrNoteHtml = activeTerr
+        ? `<p class="book-guide-summary"><strong>${escapeHtml(activeTerr.label)} (${escapeHtml(activeTerr.period)}):</strong> ${escapeHtml(activeTerr.note)}</p>`
+        : '';
       body.innerHTML = `
         <div class="scene-intro-card${bookInfo ? ' book-guide-card' : ''}">
           <div class="scene-intro-eyebrow">${escapeHtml(testamentLabel)}</div>
           <h3 class="scene-intro-title">${escapeHtml(sceneTitle)}</h3>
           <p class="scene-intro-meta">${escapeHtml(formatYear(state.currentYear))} · ${escapeHtml(getEmpireForYear(state.currentYear))} · ${visibleChars.length} personagens · ${visibleEvents.length} marcos</p>
           ${bookMetaHtml}
+          ${terrNoteHtml}
           <div class="scene-intro-actions">
             ${bookActionsHtml}
             <button type="button" class="btn btn-xs" id="btn-open-card">${iconSvg('image', 13)}<span>Criar imagem</span></button>
@@ -1068,6 +1089,9 @@ function clearAllFilters() {
   state.selectedWorldEventId = null;
   const worldToggle = $('world-context-toggle');
   if (worldToggle) worldToggle.checked = false;
+  state.territoryLayer = 'none';
+  const terrSelect = $('territory-layer-select');
+  if (terrSelect) terrSelect.value = 'none';
   const charFilterInput = $('char-filter-input');
   if (charFilterInput) charFilterInput.value = '';
   state.roleFilter = '';
@@ -1615,7 +1639,7 @@ function updateUrlHash() {
 function restoreFromUrlHash() {
   const rawParams = new URLSearchParams(String(window.location.hash || '').replace(/^#/, ''));
   const quizRoom = parseQuizRoomFromHash(window.location.hash);
-  const sceneKeys = ['t', 'v', 'scale', 's', 'y', 'min', 'max', 'era', 'c', 'trad', 'route', 'marker', 'camera', 'cam', 'e', 'p', 'place', 'book', 'role', 'corpus', 'region', 'conn', 'focus', 'world', 'tour', 'tourStep'];
+  const sceneKeys = ['t', 'v', 'scale', 's', 'y', 'min', 'max', 'era', 'c', 'trad', 'route', 'marker', 'camera', 'cam', 'e', 'p', 'place', 'book', 'role', 'corpus', 'region', 'conn', 'focus', 'world', 'terr', 'tour', 'tourStep'];
   const hasSceneParams = sceneKeys.some(k => rawParams.has(k));
   if (quizRoom && !hasSceneParams) return { restored: false, initialFocus: null, quizRoom };
   const hasExplicitCamera = rawParams.has('camera');
@@ -1665,6 +1689,7 @@ function restoreFromUrlHash() {
   $('workspace').dataset.view = state.viewMode;
   $('tradition-toggle').checked = state.includeTradition;
   if ($('world-context-toggle')) $('world-context-toggle').checked = Boolean(state.showWorldContext);
+  if ($('territory-layer-select')) $('territory-layer-select').value = state.territoryLayer || 'none';
   syncSegmented('testament-seg', state.testament);
   syncSegmented('view-seg', state.viewMode);
   syncSegmented('scale-seg', state.scaleMode);
@@ -2102,6 +2127,16 @@ function bindEvents() {
   $('world-context-toggle')?.addEventListener('change', (e) => {
     state.showWorldContext = e.target.checked;
     if (!state.showWorldContext) state.selectedWorldEventId = null;
+    renderAll();
+    updateUrlHash();
+  });
+  $('territory-layer-select')?.addEventListener('change', (e) => {
+    state.territoryLayer = e.target.value || 'none';
+    if (state.territoryLayer !== 'none' && ['panoramic', 'mediterranean', 'fertile'].includes(state.activeCamera)) {
+      state.activeCamera = 'holy_land';
+      mapView.setCamera('holy_land', true);
+      syncCameraButtons();
+    }
     renderAll();
     updateUrlHash();
   });

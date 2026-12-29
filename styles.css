@@ -107,6 +107,13 @@
   border-color: rgba(177, 161, 140, 0.30);
   color: var(--ink);
 }
+:root[data-theme="dark"] .glass-select {
+  background: rgba(30, 25, 21, 0.90);
+  border-color: rgba(177, 161, 140, 0.30);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .territory-poly { fill-opacity: 0.22; stroke-opacity: 0.62; }
+:root[data-theme="dark"] .territory-label { fill: #f1e3c6; stroke: #1a1612; }
 :root[data-theme="dark"] .glass-btn:hover { background: #2f2720; }
 :root[data-theme="dark"] .glass-btn.is-active { background: var(--accent); color: #191208; border-color: var(--accent); }
 :root[data-theme="dark"] .glass-btn.is-spotlight { background: #332513; color: #e9b057; border-color: #d48824; }
@@ -715,6 +722,39 @@ html, body {
 .glass-btn:hover { background: #fffdf8; }
 .glass-btn.is-active { background: var(--accent); color: #fff8eb; border-color: var(--accent); }
 .glass-btn.is-spotlight { background: #fef3c7; color: #9a3412; border-color: #d97706; }
+.glass-select {
+  border: 1px solid rgba(118, 102, 82, 0.32);
+  background: rgba(251, 247, 239, 0.90);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(37, 31, 24, 0.08);
+  max-width: 158px;
+}
+.glass-select:hover { background: #fffdf8; }
+.territory-poly {
+  fill-opacity: 0.24;
+  stroke-opacity: 0.58;
+  transition: fill-opacity 160ms ease;
+}
+.territory-label {
+  font-family: var(--font-sans);
+  font-size: 8.8px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  paint-order: stroke;
+  stroke: var(--city-halo);
+  stroke-width: 2.8px;
+  stroke-linejoin: round;
+  opacity: 0.84;
+  pointer-events: none;
+}
 
 .glass-seg {
   display: inline-flex;
@@ -2114,6 +2154,7 @@ body.is-projection .projection-qr { display: flex; }
   .stage-float.top-right.map-modes .glass-seg { flex-shrink: 0; }
   .stage-float.bottom-left { bottom: 6px; left: 6px; }
   .stage-float.bottom-left .glass-btn { min-height: 30px; min-width: 30px; padding: 4px 8px; }
+  .stage-float.bottom-left .glass-select { min-height: 30px; font-size: 10.5px; max-width: 132px; }
 
   .detail-panel {
     position: fixed;
