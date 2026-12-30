@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-30 — Onda 1A: Novo `og-cover.png` Estúdio Editorial + 3 Capas de Roteiros do NT
+
+- **`og-cover.png` (`1200×630`)** redesenhado no tema **Estúdio Editorial** (`#0F5C6E` / `#F7F8FA` / `#14243B` / `#D97706`) com o mapa ao vivo e destaque colorido de `sermon_mount.webp` (*Arte Original*).
+- **3 novas capas autorais (`720×450` WebP, `Atlas Bíblico · Arte Original`)**: `annunciation.webp` (`56,5 KB`), `nativity_bethlehem.webp` (`72,5 KB`) e `jesus_walking_sea.webp` (`64,3 KB`), elevando o total para **`7` Arte Original + `174` Domínio Público** (`181` pranchas).
+- **SEO & PWA**: `200` páginas regeneradas; `sw.js` em `2026-12-30-29`. (*Observação:* `samaritan_woman` esbarrou em `HTTP 503` temporário no modelo de imagem; as demais capas da Onda 1 seguem no próximo lote.)
+
 ## 2026-12-30 — Tema **Estúdio Editorial** & Suporte a Arte Original (`style: 'original'`)
 
 - **Nova identidade visual em todo o app (`styles.css`, `js/map.js`, `js/timeline.js`, `icon.svg`, `index.html`, `manifest.webmanifest`)**:
