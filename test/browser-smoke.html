@@ -1402,7 +1402,7 @@
         'Todos os filtros (Eras AT + Profetas em Completa, Grupo, Região, Conexão Febe e Livro Ester) exibem eventos e pinos no mapa'
       );
 
-      // 40) Cobertura visual 100% + créditos dinâmicos não-Doré (7 Igrejas Allom/Walsh, Pirâmides Roberts e SEO Antioquia)
+      // 40) Cobertura visual 100% + créditos dinâmicos (pilotos Arte Original + SEO Antioquia Bartlett)
       const smyrnaFrame = document.createElement('iframe');
       smyrnaFrame.style.width = '1280px';
       smyrnaFrame.style.height = '800px';
@@ -1412,11 +1412,11 @@
       const smyrnaDoc = smyrnaFrame.contentDocument;
       const smyrnaImg = await waitImgLoaded(smyrnaDoc, '#panel-body .detail-plate img', 'church_smyrna.webp');
       const smyrnaCap = smyrnaDoc.querySelector('#panel-body .detail-plate-cap')?.textContent || '';
-      const smyrnaCreditOk = smyrnaCap.includes('Thomas Allom') && !smyrnaCap.includes('Gustave Doré');
+      const smyrnaCreditOk = smyrnaCap.includes('Atlas Bíblico · Arte Original') && smyrnaImg.classList.contains('is-original-art');
       smyrnaDoc.querySelector('#panel-body .detail-plate')?.click();
       await waitMs(30);
       const smyrnaLbCredit = smyrnaDoc.querySelector('#illustration-modal-credit')?.textContent || '';
-      const smyrnaLbOk = !smyrnaDoc.querySelector('#illustration-modal').hidden && smyrnaLbCredit.includes('Thomas Allom');
+      const smyrnaLbOk = !smyrnaDoc.querySelector('#illustration-modal').hidden && smyrnaLbCredit.includes('Atlas Bíblico · Arte Original');
       smyrnaDoc.querySelector('#btn-close-illustration')?.click();
       smyrnaDoc.querySelector('#tour-exit')?.click();
       await waitMs(40);
@@ -1431,7 +1431,7 @@
       }
       const pyrImg = await waitImgLoaded(smyrnaDoc, '#panel-body .detail-plate img', 'world_pyramids.webp');
       const pyrCap = smyrnaDoc.querySelector('#panel-body .detail-plate-cap')?.textContent || '';
-      const pyrOk = Boolean(pyrPin && pyrImg && pyrImg.complete && pyrImg.naturalWidth > 0 && pyrCap.includes('David Roberts'));
+      const pyrOk = Boolean(pyrPin && pyrImg && pyrImg.complete && pyrImg.naturalWidth > 0 && pyrCap.includes('Atlas Bíblico · Arte Original') && pyrImg.classList.contains('is-original-art'));
       smyrnaFrame.remove();
 
       const antSeoFrame = document.createElement('iframe');
@@ -1447,7 +1447,7 @@
 
       check(
         Boolean(smyrnaImg && smyrnaImg.complete && smyrnaImg.naturalWidth > 0) && smyrnaCreditOk && smyrnaLbOk && antOk && pyrOk,
-        'Cobertura visual 100%: Esmirna (Allom/Walsh), Pirâmides (Roberts) e SEO Antioquia (Bartlett) exibem créditos dinâmicos'
+        'Cobertura visual 100%: pilotos Arte Original (Esmirna, Pirâmides) e SEO Antioquia (Bartlett) exibem créditos dinâmicos'
       );
 
       output.dataset.status = 'passed';

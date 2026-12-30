@@ -8,7 +8,8 @@ Todas as mudanças relevantes deste projeto seguem este arquivo.
   - **Tema claro (*Estúdio Editorial*)**: off-white `#F7F8FA`, superfícies `#FFFFFF`, azul-petróleo `#0F5C6E`, âmbar `#D97706` e mapa cartográfico suave (`#DFEEF3` / `#F5F2EA` / `#CBDCC7`).
   - **Tema escuro (*Azul-Ardósia*)**: fundo `#0C1320`, superfícies `#131D2E`, turquesa `#22A6B8` e âmbar `#F59E0B`.
 - **Cards PNG (`js/share-card.js`)**: `CARD_THEMES.light` e `CARD_THEMES.dark` atualizados com a nova paleta + suporte a `illustrationStyle: 'original'` (renderização colorida plena sem filtro sépia).
-- **Infraestrutura híbrida (`data/illustrations.js`, `js/app.js`, `js/quiz-ui.js`, `js/print-ebd.js`, `roteiros/roteiros.css`)**: adicionada fábrica `ORIGINAL()`, classe `.is-original-art` (cores plenas para futuras artes autorais enquanto as 181 gravuras atuais permanecem em sépia) e crédito dinâmico `Atlas Bíblico · Arte Original`.
+- **Infraestrutura híbrida (`data/illustrations.js`, `js/app.js`, `js/quiz-ui.js`, `js/print-ebd.js`, `roteiros/roteiros.css`)**: adicionada fábrica `ORIGINAL()`, classe `.is-original-art` (cores plenas para artes autorais enquanto as demais gravuras permanecem em sépia) e crédito dinâmico `Atlas Bíblico · Arte Original`.
+- **Onda 0 — 4 artes-piloto autorais integradas (`720×450` WebP, `< 70 KB` cada)**: `sermon_mount.webp` (`62,7 KB`), `abraham_canaan.webp` (`57,3 KB`), `church_smyrna.webp` (`67,2 KB`) e `world_pyramids.webp` (`48,1 KB`) — mantendo as `181` pranchas totais (`4` Arte Original + `177` Domínio Público).
 - **SEO & PWA**: `200` páginas estáticas regeneradas no tema Estúdio Editorial; `sw.js` em `2026-12-30-28`.
 
 ## 2026-12-30 — Adequação Evangélica: 13 Gravuras Bíblicas/Topográficas + Caminho da Cruz 100% Bíblico
