@@ -590,8 +590,9 @@
       const plateImg = sdDoc.querySelector('#panel-body .detail-plate img');
       check(
         Boolean(plateImg && plateImg.complete && plateImg.naturalWidth > 0) &&
-        sdDoc.querySelector('#panel-body .detail-plate-cap').textContent.includes('Gustave Doré'),
-        'Prancha editorial de Gustave Doré carregou no painel da Santa Ceia'
+        plateImg.classList.contains('is-original-art') &&
+        sdDoc.querySelector('#panel-body .detail-plate-cap').textContent.includes('Atlas Bíblico · Arte Original'),
+        'Prancha editorial autoral (Arte Original) carregou no painel da Santa Ceia'
       );
       sdDoc.querySelector('#panel-body .detail-plate').click();
       check(!sdDoc.querySelector('#illustration-modal').hidden && sdDoc.querySelector('#illustration-modal-img').getAttribute('src')?.endsWith('.webp'), 'Lightbox abriu a gravura ampliada');

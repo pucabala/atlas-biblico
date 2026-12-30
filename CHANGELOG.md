@@ -2,6 +2,11 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-30 — Onda 1A (parte 2): 3 Novas Capas Autorais dos Evangelhos (`10` Arte Original)
+
+- **3 novas capas autorais (`720×450` WebP, `Atlas Bíblico · Arte Original`)**: `samaritan_woman.webp` (`71,8 KB`), `last_supper.webp` (`63,9 KB`, 12 discípulos + Jesus ao centro) e `via_sacra_cross.webp` (`77,9 KB`, Simão de Cirene ajudando a carregar a cruz, sem iconografia não bíblica).
+- **Progresso visual**: **`10` Arte Original + `171` Domínio Público** (`181` pranchas totais); check #17 de `test/browser-smoke.html` atualizado para validar `last_supper` em cores plenas; `200` páginas SEO regeneradas; `sw.js` em `2026-12-30-30`. (*Observação:* `resurrection_tomb` atingiu a cota `HTTP 429` do modelo de imagem — reset em ~4h13m — e fica para retomar junto com `pentecost_spirit` e `patmos_vision`.)
+
 ## 2026-12-30 — Onda 1A: Novo `og-cover.png` Estúdio Editorial + 3 Capas de Roteiros do NT
 
 - **`og-cover.png` (`1200×630`)** redesenhado no tema **Estúdio Editorial** (`#0F5C6E` / `#F7F8FA` / `#14243B` / `#D97706`) com o mapa ao vivo e destaque colorido de `sermon_mount.webp` (*Arte Original*).
