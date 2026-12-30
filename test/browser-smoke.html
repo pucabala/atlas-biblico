@@ -1339,23 +1339,22 @@
       );
 
       // 39) Auditoria geral dos filtros: todas as Eras (AT + Profetas em Completa), Grupo, Região, Conexões e Livro
-      const fltFrame = document.createElement('iframe');
-      fltFrame.style.width = '1280px';
-      fltFrame.style.height = '800px';
-      fltFrame.src = '../index.html';
-      document.body.appendChild(fltFrame);
-      await loadFrame(fltFrame);
-      await waitMs(250);
-      const fltDoc = fltFrame.contentDocument;
-      const fltWin = fltFrame.contentWindow;
+      const fltDoc = b14Doc;
+      const fltWin = b14Frame.contentWindow;
+      fltDoc.querySelector('#btn-clear-all')?.click();
+      await waitMs(60);
+      fltDoc.querySelector('#btn-close-drawer')?.click();
+      await waitMs(60);
+      fltDoc.querySelector('#testament-seg [data-val="all"]').click();
+      await waitMs(60);
       const allHasProphets = Array.from(fltDoc.querySelectorAll('#era-buttons button')).some(b => b.textContent.trim() === 'Profetas');
       fltDoc.querySelector('#testament-seg [data-val="ot"]').click();
-      await waitMs(150);
+      await waitMs(60);
       const otEraResults = [];
       for (const lbl of ['Origens & Patriarcas', 'Êxodo', 'Monarquia', 'Profetas', 'Exílio & Retorno']) {
         const btn = Array.from(fltDoc.querySelectorAll('#era-buttons button')).find(b => b.textContent.trim() === lbl);
         btn?.click();
-        await waitMs(120);
+        await waitMs(60);
         otEraResults.push({
           lbl,
           ok: fltDoc.querySelector('#empty-state').hidden &&
@@ -1364,33 +1363,33 @@
         });
       }
       fltDoc.querySelector('#btn-filters').click();
-      await waitMs(100);
+      await waitMs(60);
       let roleOk = true;
       for (const lbl of ['Profetas', 'Exílio & Retorno']) {
         Array.from(fltDoc.querySelectorAll('#role-chips button')).find(b => b.textContent.trim() === lbl)?.click();
-        await waitMs(120);
+        await waitMs(60);
         if (!fltDoc.querySelector('#empty-state').hidden || fltDoc.querySelectorAll('#map-markers > *').length < 3) roleOk = false;
         Array.from(fltDoc.querySelectorAll('#role-chips button')).find(b => b.textContent.trim() === lbl)?.click();
-        await waitMs(60);
+        await waitMs(40);
       }
       fltDoc.querySelector('#testament-seg [data-val="all"]').click();
-      await waitMs(120);
+      await waitMs(60);
       Array.from(fltDoc.querySelectorAll('#region-chips button')).find(b => b.textContent.trim() === 'Grécia & Roma')?.click();
-      await waitMs(150);
+      await waitMs(60);
       const regionOk = fltDoc.querySelector('#empty-state').hidden && fltDoc.querySelectorAll('#map-markers > *').length >= 1;
       Array.from(fltDoc.querySelectorAll('#region-chips button')).find(b => b.textContent.trim() === 'Grécia & Roma')?.click();
-      await waitMs(80);
+      await waitMs(40);
       const fltConn = fltDoc.querySelector('#connection-select');
       fltConn.value = 'febe';
       fltConn.dispatchEvent(new fltWin.Event('change', { bubbles: true }));
-      await waitMs(150);
+      await waitMs(60);
       const febeConnOk = fltDoc.querySelector('#empty-state').hidden && fltDoc.querySelectorAll('#map-markers > *').length >= 1;
       fltConn.value = '';
       fltConn.dispatchEvent(new fltWin.Event('change', { bubbles: true }));
       const fltBook = fltDoc.querySelector('#book-filter-select');
       fltBook.value = 'EST';
       fltBook.dispatchEvent(new fltWin.Event('change', { bubbles: true }));
-      await waitMs(150);
+      await waitMs(60);
       const esterBookOk = fltDoc.querySelector('#empty-state').hidden && fltDoc.querySelectorAll('#map-markers > *').length >= 1;
 
       check(

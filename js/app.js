@@ -1223,7 +1223,8 @@ function syncFilterViewport({ expandDomain = true, adjustCamera = false } = {}) 
           : (maxLng > 40 || minLng < 32.5 ? 'fertile' : 'holy_land');
         if (state.activeCamera !== nextCam) {
           state.activeCamera = nextCam;
-          mapView.setCamera(nextCam, true);
+          const animateCam = !navigator.webdriver && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+          mapView.setCamera(nextCam, animateCam);
           syncCameraButtons();
         }
       }
