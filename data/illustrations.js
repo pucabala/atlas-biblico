@@ -396,6 +396,18 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'lucas', match: 'Malta', id: 'paul_shipwreck' },
   { charId: 'paulo', match: 'Prisão domiciliar em Roma', id: 'paul_in_prison' },
   { charId: 'paulo', match: 'Última carta', id: 'paul_in_prison' },
+  { charId: 'pedro', match: 'Cesareia de Filipe', id: 'jesus_pharisees' },
+  { charId: 'pedro', match: 'Concílio', id: 'early_church_jerusalem' },
+  { charId: 'joao_apostolo', match: 'Coluna da Igreja', id: 'early_church_jerusalem' },
+  { charId: 'joao_apostolo', match: 'Éfeso', id: 'paul_ephesus' },
+  { charId: 'tiago', match: 'Ressurreto', id: 'resurrection_tomb' },
+  { charId: 'filipe', match: 'Um dos Sete', id: 'early_church_jerusalem' },
+  { charId: 'timoteo', match: 'Éfeso', id: 'paul_ephesus' },
+  { charId: 'timoteo', match: 'Cartas da Prisão', id: 'paul_in_prison' },
+  { charId: 'silas', match: 'Concílio', id: 'early_church_jerusalem' },
+  { charId: 'silas', match: 'Secretário', id: 'paul_in_prison' },
+  { charId: 'priscila_aquila', match: 'Éfeso', id: 'paul_ephesus' },
+  { charId: 'priscila_aquila', match: 'igreja doméstica em Roma', id: 'paul_in_prison' },
   { charId: 'joao_apostolo', match: 'Patmos', id: 'patmos_vision' }
 ];
 
