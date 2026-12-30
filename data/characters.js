@@ -764,7 +764,7 @@ export const CHARACTERS = [
       { year: 8, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Busca por Jesus aos 12 anos no Templo', desc: 'Com José, encontra Jesus entre os mestres no Templo e guarda todas essas palavras no coração.', ref: 'Lucas 2:41-51', source: 'bible' },
       { year: 28, approx: true, place: 'galileia', subplace: 'cana', title: 'Bodas de Caná e Galileia', desc: 'Presente no primeiro sinal de Jesus na Galileia.', ref: 'João 2:1-12', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'golgota', title: 'Aos pés da cruz no Gólgota', desc: 'Permanece junto à cruz com João e Maria Madalena, sendo confiada por Jesus aos cuidados do discípulo amado.', ref: 'João 19:25-27', source: 'bible' },
-      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Aos pés da cruz e no Cenáculo', desc: 'Confiada ao apóstolo João e reunida em oração antes de Pentecostes.', ref: 'João 19:25-27; Atos 1:14', source: 'bible' },
+      { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Oração no Cenáculo e Pentecostes', desc: 'Permanece em oração unânime com os apóstolos no Cenáculo em Jerusalém após a Ascensão.', ref: 'Atos 1:14; 2:1-4', source: 'bible' },
       { year: 48, approx: true, place: 'efeso', subplace: 'efeso', title: 'Tradição de estadia em Éfeso', desc: 'Tradição antiga associa seus últimos anos à companhia do apóstolo João em Éfeso.', ref: 'Tradição histórica (Éfeso)', source: 'tradition', dashed: true }
     ]
   },

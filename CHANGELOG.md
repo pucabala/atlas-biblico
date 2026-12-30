@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-30 — Rigor Geográfico nas Gravuras (Opção A) & Otimização `< 200 KB`
+
+- **Fim das inconsistências local da gravura × local do fato (`data/illustrations.js`)**: `getIllustrationForEvent()` agora retorna apenas gravuras daquela cena/local exato (sem fallback geográfico enganoso de `CHAR_ILLUSTRATIONS`, exposto via `getIllustrationForCharacter()` para capas de `/personagens/`), e `getIllustrationForTourStep()` não reaproveita mais capas de outras cidades.
+- **12 conflitos diretos corrigidos**: `maria` (`30: jerusalem` renomeado para *Oração no Cenáculo e Pentecostes* → `pentecost_spirit`), `zacarias_isabel`, `eliseu`, `naama`, `jesus` (*Anos silenciosos* → `jesus_children`), `jaco` (`Escada de Jacó`), `sansao` (*Dalila*), `isaque`/`rebeca` (*Casamento em Berseba*), `hagar_ismael` (*Hebrom*), e etapas de `tour_women`, `tour_paul`, `tour_prophets`, `tour_exodus`, `tour_nt_epistles`, `tour_christmas`, `tour_ot_miracles`, `tour_passion_week`, `tour_patriarchs` e `tour_seven_churches`.
+- **Otimização CI (`< 200 KB`)**: 6 gravuras WebP do Bloco 14 re-encodadas para `≤ 184 KB` (todos os `110` arquivos abaixo do teto de `200 KB` de `test/illustrations.test.js`); `sw.js` em `2026-12-29-24`.
+- **Blindagem automatizada**: teste de coerência geográfica entre `subplace` e legenda da gravura em `test/atlas-credibility.test.js` e atualização de `test/illustrations.test.js` (`20` roteiros, `85` personagens).
+
 ## 2026-12-30 — Bloco 14: Precisão Visual Doré (`110` gravuras), Lacunas Bíblicas, 2 Roteiros do AT e 3 Novos Personagens (`85` · `200` URLs)
 
 - **+11 pranchas autênticas de Gustave Doré (1866 · `99 → 110`)**: `noah_deluge`, `jacob_esau`, `moses_rock_horeb`, `samson_death`, `samuel_saul`, `david_jonathan`, `elijah_angel`, `esther_haman`, `peter_john_gate`, `paul_ephesus` e `new_jerusalem` (otimizadas em WebP P&B lazy, `0 KB` na abertura).

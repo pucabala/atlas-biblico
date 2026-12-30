@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CHARACTERS, CHAR_MAP, ENCOUNTERS, TOURS } from '../data/characters.js';
 import { CAMERAS, SUBPLACES } from '../data/geography.js';
-import { ILLUSTRATIONS, EVENT_ILLUSTRATIONS, getIllustrationForEvent } from '../data/illustrations.js';
+import { ILLUSTRATIONS, EVENT_ILLUSTRATIONS, getIllustrationForEvent, getIllustrationForTourStep } from '../data/illustrations.js';
 import { ALL_EVENTS, CO_PRESENCE } from '../js/atlas-selectors.js';
 import { MAX_MAP_ZOOM } from '../js/map.js';
 
@@ -262,4 +262,82 @@ test('block 14: 85 chars, 20 tours, 110 Doré plates, zero dead rules, Paul cove
   assert.equal(illOf('jonatas', 'Aliança'), 'david_jonathan');
   assert.equal(illOf('paulo', 'Éfeso'), 'paul_ephesus');
   assert.equal(illOf('pedro', 'Porta Formosa'), 'peter_john_gate');
+});
+
+test('event and tour step illustrations never contradict the event subplace', () => {
+  const PLACE_TOKENS = {
+    manre: ['hebrom', 'jerusalem'],
+    sodoma: ['sodoma'],
+    berseba: ['berseba'],
+    'moriá': ['jerusalem'],
+    'harã': ['hara'],
+    betel: ['betel'],
+    jaboque: ['jaboque'],
+    'dotã': ['dota', 'siquem'],
+    egito: ['gosen', 'menfis', 'egito_refugio', 'tafnes'],
+    nilo: ['gosen', 'menfis'],
+    'mar vermelho': ['mar_vermelho'],
+    sinai: ['monte_sinai'],
+    horebe: ['monte_sinai', 'cades', 'midia'],
+    'jericó': ['jerico'],
+    'belém': ['belem'],
+    gaza: ['gaza'],
+    gilboa: ['jezreel'],
+    sarepta: ['sarepta'],
+    carmelo: ['carmelo'],
+    'susã': ['susa'],
+    'nínive': ['ninive'],
+    'nazaré': ['nazare'],
+    'jordão': ['jordao'],
+    'caná': ['cana'],
+    'mar da galileia': ['cafarnaum', 'betsaida', 'gadara', 'magdala', 'tiberiades'],
+    'betânia': ['betania'],
+    'cenáculo': ['cenaculo', 'jerusalem'],
+    'getsêmani': ['getsemani'],
+    'gólgota': ['golgota'],
+    'calvário': ['via_dolorosa', 'golgota'],
+    'emaús': ['emaus'],
+    'monte das oliveiras': ['monte_oliveiras'],
+    damasco: ['damasco'],
+    cesareia: ['cesareia'],
+    malta: ['malta'],
+    roma: ['roma'],
+    patmos: ['patmos'],
+    'éfeso': ['efeso'],
+    'babilônia': ['babilonia'],
+    fornalha: ['babilonia'],
+    'cova dos leões': ['babilonia'],
+    'porta formosa': ['jerusalem'],
+    'judá': ['jerusalem', 'hebrom', 'belem']
+  };
+
+  const checkTitle = (subplace, illTitle) => {
+    const tl = String(illTitle || '').toLowerCase();
+    for (const [tok, allowed] of Object.entries(PLACE_TOKENS)) {
+      if (tok === 'babilônia' && tl.includes('visão profética')) continue;
+      if (tl.includes(tok) && !allowed.includes(subplace)) return tok;
+    }
+    if (tl.includes('jerusalém') && !tl.includes('nova jerusalém') && !['jerusalem', 'cenaculo', 'golgota', 'getsemani', 'pretorio', 'via_dolorosa', 'monte_oliveiras'].includes(subplace)) return 'jerusalém';
+    if (tl.includes('templo') && !tl.includes('templo de dagom') && subplace !== 'jerusalem') return 'templo';
+    return null;
+  };
+
+  const conflicts = [];
+  for (const ch of CHARACTERS) {
+    for (const ev of ch.events) {
+      const ill = getIllustrationForEvent({ ...ev, charId: ch.id });
+      if (!ill) continue;
+      const bad = checkTitle(ev.subplace, ill.title);
+      if (bad) conflicts.push(`${ch.id}/${ev.subplace}/${ev.title} -> ${ill.id} (${bad})`);
+    }
+  }
+  for (const tour of TOURS) {
+    tour.steps.forEach((st, idx) => {
+      const ill = getIllustrationForTourStep(tour, idx);
+      if (!ill) return;
+      const bad = checkTitle(st.subplace, ill.title);
+      if (bad) conflicts.push(`${tour.id}#${idx + 1}/${st.subplace}/${st.title} -> ${ill.id} (${bad})`);
+    });
+  }
+  assert.deepEqual(conflicts, [], `location mismatches: ${conflicts.join('; ')}`);
 });

@@ -5,6 +5,7 @@ import { CHARACTERS, TOURS } from '../data/characters.js';
 import { WORLD_EVENTS } from '../data/geography.js';
 import {
   ILLUSTRATIONS,
+  getIllustrationForCharacter,
   getIllustrationForTour,
   getIllustrationForEvent,
   getIllustrationForTourStep,
@@ -23,8 +24,8 @@ test('every illustration points to a real compact WebP asset with complete metad
   }
 });
 
-test('all 18 guided tours resolve to a valid Gustave Doré engraving', () => {
-  assert.equal(TOURS.length, 18);
+test('all 20 guided tours resolve to a valid Gustave Doré engraving', () => {
+  assert.equal(TOURS.length, 20);
   for (const tour of TOURS) {
     const ill = getIllustrationForTour(tour.id);
     assert.ok(ill && ill.artist === 'Gustave Doré', `missing illustration for tour ${tour.id}`);
@@ -101,9 +102,14 @@ test('iconic events resolve to their dedicated engraving', () => {
   assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_acts_church'), 7)?.id, 'paul_shipwreck');
 });
 
-test('all 82 characters have a Gustave Doré illustration across their events', () => {
+test('all 85 characters have a Gustave Doré profile illustration and events avoid cross-location fallbacks', () => {
+  assert.equal(CHARACTERS.length, 85);
   for (const ch of CHARACTERS) {
-    const covered = ch.events.some(ev => getIllustrationForEvent({ charId: ch.id, title: ev.title }));
-    assert.ok(covered, `character ${ch.id} has no Doré illustration`);
+    assert.ok(getIllustrationForCharacter(ch.id), `character ${ch.id} has no Doré profile illustration`);
   }
+  // Events without a location-accurate engraving return null instead of a wrong city
+  assert.equal(getIllustrationForEvent({ charId: 'jose', title: 'Nascimento em Padã-Arã (Harã)' }), null);
+  assert.equal(getIllustrationForEvent({ charId: 'sara', title: 'Partida de Ur' }), null);
+  assert.equal(getIllustrationForEvent({ charId: 'lucas', title: 'Igreja em Filipos' }), null);
+  assert.equal(getIllustrationForEvent({ charId: 'filipe', title: 'Estrada de Gaza: o eunuco etíope' }), null);
 });

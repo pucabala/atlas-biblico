@@ -52,7 +52,7 @@ export const ILLUSTRATIONS = {
   ezra_law:              DORE('ezra_law',              'Esdras lê a Lei ao povo em Jerusalém',                 '109.Ezra Reads the Law to the People.jpg', '30%'),
   esther_king:           DORE('esther_king',           'Ester diante do rei Assuero em Susã',                  '115.Esther Before the King.jpg', '32%'),
   job_friends:           DORE('job_friends',           'Jó conversa com seus amigos na Terra de Uz',           '119.Job Speaks with His Friends.jpg', '28%'),
-  isaiah_vision:         DORE('isaiah_vision',         'Visão de Isaías sobre a queda da Babilônia',           "121.Isaiah's Vision of the Destruction of Babylon.jpg", '42%'),
+  isaiah_vision:         DORE('isaiah_vision',         'Visão profética de Isaías sobre a Babilônia',        "121.Isaiah's Vision of the Destruction of Babylon.jpg", '42%'),
   baruch_jeremiah:       DORE('baruch_jeremiah',       'Baruque escreve as profecias de Jeremias',             "123.Baruch Writes Jeremiah's Prophecies.jpg", '28%'),
   jeremiah_prophet:      DORE('jeremiah_prophet',      'O profeta Jeremias em Judá',                           '123.The Prophet Jeremiah.jpg', '28%'),
   ezekiel_prophet:       DORE('ezekiel_prophet',       'O profeta Ezequiel junto aos exilados',                '126.The Prophet Ezekiel.jpg', '26%'),
@@ -167,15 +167,12 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'abraao', match: 'Manre', id: 'abraham_angels' },
   { charId: 'abraao', match: 'Melquisedeque', id: 'abraham_angels' },
   { charId: 'sara', match: 'Manre', id: 'abraham_angels' },
-  { charId: 'hagar_ismael', match: 'Ismael', id: 'hagar_ishmael' },
   { charId: 'hagar_ismael', match: 'Berseba', id: 'hagar_ishmael' },
   { charId: 'lo', match: 'Sodoma', id: 'lot_sodom' },
   { charId: 'abraao', match: 'Moriá', id: 'isaac_moriah' },
   { charId: 'isaque', match: 'Moriá', id: 'isaac_moriah' },
-  { charId: 'isaque', match: 'Rebeca', id: 'rebekah_eliezer' },
   { charId: 'rebeca', match: 'poço', id: 'rebekah_eliezer' },
-  { charId: 'rebeca', match: 'Casamento', id: 'rebekah_eliezer' },
-  { charId: 'jaco', match: 'Betel', id: 'jacob_ladder' },
+  { charId: 'jaco', match: 'Escada de Jacó', id: 'jacob_ladder' },
   { charId: 'jaco', match: 'Jaboque', id: 'jacob_wrestling' },
   { charId: 'jaco', match: 'Esaú', id: 'jacob_esau' },
   { charId: 'jaco', match: 'Reencontro com José', id: 'joseph_egypt' },
@@ -211,7 +208,6 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'debora', match: 'Palmeira', id: 'deborah_jael' },
   { charId: 'gideao', match: '300', id: 'gideon_300' },
   { charId: 'gideao', match: 'Ofra', id: 'gideon_300' },
-  { charId: 'sansao', match: 'Dalila', id: 'samson_gaza' },
   { charId: 'sansao', match: 'Dagom', id: 'samson_death' },
   { charId: 'samuel', match: 'Arca', id: 'ark_covenant' },
   { charId: 'samuel', match: 'unção de Saul', id: 'samuel_saul' },
@@ -238,9 +234,6 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'elias', match: 'Arrebatamento', id: 'elijah_chariot' },
   { charId: 'elias', match: 'Chamado de Eliseu', id: 'elijah_chariot' },
   { charId: 'eliseu', match: 'Porção dobrada', id: 'elijah_chariot' },
-  { charId: 'eliseu', match: 'Suném', id: 'elijah_widow' },
-  { charId: 'eliseu', match: 'Naamã', id: 'elijah_widow' },
-  { charId: 'naama', match: 'Jordão', id: 'elijah_widow' },
   { charId: 'jonas', match: 'Jope', id: 'jonah_whale' },
   { charId: 'jonas', match: 'Nínive', id: 'jonah_nineveh' },
   { charId: 'miqueias', match: 'Moresete', id: 'prophets_repentance' },
@@ -258,10 +251,10 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'sadraque_mesaque_abedenego', match: 'Fornalha', id: 'fiery_furnace' },
   { charId: 'daniel', match: 'Escrita na parede', id: 'daniel_writing_wall' },
   { charId: 'daniel', match: 'cova dos leões', id: 'daniel_lions' },
+  { charId: 'daniel', match: 'Fidelidade no auge da Babilônia', id: 'daniel_lions' },
   { charId: 'ester', match: 'banquete', id: 'esther_haman' },
   { charId: 'ester', match: 'Purim', id: 'esther_king' },
   { charId: 'josias', match: 'Livro da Lei', id: 'ezra_law' },
-  { charId: 'zacarias_isabel', match: 'Gabriel', id: 'annunciation' },
   { charId: 'jesus', match: 'Siro-Fenícia', id: 'jesus_healing_sick' },
   { charId: 'jesus', match: 'Betesda', id: 'jesus_healing_sick' },
   { charId: 'maria_madalena', match: 'Aos pés da cruz', id: 'crucifixion' },
@@ -270,9 +263,9 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'esdras', match: 'Leitura pública', id: 'ezra_law' },
   { charId: 'neemias', match: 'Muros reconstruídos', id: 'nehemiah_walls' },
   { charId: 'maria', match: 'Anunciação', id: 'annunciation' },
-  { charId: 'maria', match: 'Visita a Isabel', id: 'annunciation' },
   { charId: 'maria', match: '12 anos no Templo', id: 'jesus_temple_12' },
   { charId: 'maria', match: 'Aos pés da cruz', id: 'crucifixion' },
+  { charId: 'maria', match: 'Pentecostes', id: 'pentecost_spirit' },
   { charId: 'maria', match: 'Nascimento de Jesus', id: 'nativity_bethlehem' },
   { charId: 'maria', match: 'Egito', id: 'flight_egypt' },
   { charId: 'jose_nazare', match: 'Belém', id: 'nativity_bethlehem' },
@@ -282,7 +275,7 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'jesus', match: 'Magos', id: 'wise_men_star' },
   { charId: 'jesus', match: 'Egito', id: 'flight_egypt' },
   { charId: 'jesus', match: 'Infância em Nazaré', id: 'jesus_children' },
-  { charId: 'jesus', match: 'Anos silenciosos', id: 'jesus_temple_12' },
+  { charId: 'jesus', match: 'Anos silenciosos', id: 'jesus_children' },
   { charId: 'jesus', match: '12 anos no Templo', id: 'jesus_temple_12' },
   { charId: 'joao_batista', match: 'deserto', id: 'john_baptist_wilderness' },
   { charId: 'jesus', match: 'Batismo', id: 'baptism_jordan' },
@@ -510,15 +503,20 @@ export function getIllustrationForWorldEvent(worldEventId) {
   return id ? (ILLUSTRATIONS[id] || null) : null;
 }
 
-export function getIllustrationForEvent(ev) {
+export function getIllustrationForCharacter(charId) {
+  const id = CHAR_ILLUSTRATIONS[charId];
+  return id ? (ILLUSTRATIONS[id] || null) : null;
+}
+
+export function getIllustrationForEvent(ev, { allowCharFallback = false } = {}) {
   if (!ev) return null;
   const titleLower = String(ev.title || '').toLowerCase();
   const specific = EVENT_ILLUSTRATIONS.find(
     rule => rule.charId === ev.charId && titleLower.includes(rule.match.toLowerCase())
   );
   if (specific && ILLUSTRATIONS[specific.id]) return ILLUSTRATIONS[specific.id];
-  const fallbackId = CHAR_ILLUSTRATIONS[ev.charId];
-  return fallbackId ? (ILLUSTRATIONS[fallbackId] || null) : null;
+  if (allowCharFallback) return getIllustrationForCharacter(ev.charId);
+  return null;
 }
 
 export function getIllustrationForTourStep(tour, stepIdx) {
@@ -528,9 +526,13 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('nascimento em belém')) return ILLUSTRATIONS.nativity_bethlehem;
   if (stepTitle.includes('magos')) return ILLUSTRATIONS.wise_men_star;
   if (stepTitle.includes('fuga para o egito')) return ILLUSTRATIONS.flight_egypt;
+  if (stepTitle.includes('retorno a nazaré')) return ILLUSTRATIONS.jesus_children;
   if (stepTitle.includes('aliança após o dilúvio')) return ILLUSTRATIONS.noah_ark;
-  if (stepTitle.includes('promessa a abraão')) return ILLUSTRATIONS.abraham_canaan;
-  if (stepTitle.includes('trono e promessa a davi')) return ILLUSTRATIONS.david_goliath;
+  if (stepTitle.includes('partida de ur') || stepTitle.includes('promessa em harã') || stepTitle.includes('promessa a abraão')) return ILLUSTRATIONS.abraham_canaan;
+  if (stepTitle.includes('carvalhos de manre') || stepTitle.includes('sara em hebrom')) return ILLUSTRATIONS.abraham_angels;
+  if (stepTitle.includes('casamento de isaque e rebeca')) return null;
+  if (stepTitle.includes('trono e promessa a davi') || stepTitle.includes('unção secreta em belém')) return ILLUSTRATIONS.david_goliath;
+  if (stepTitle.includes('templo de salomão')) return ILLUSTRATIONS.solomon_temple;
   if (stepTitle.includes('exílio e esperança')) return ILLUSTRATIONS.daniel_lions;
   if (stepTitle.includes('messias nasce em belém')) return ILLUSTRATIONS.nativity_bethlehem;
   if (stepTitle.includes('cruz e ressurreição')) return ILLUSTRATIONS.resurrection_tomb;
@@ -539,12 +541,27 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('reconciliação com esaú')) return ILLUSTRATIONS.jacob_esau;
   if (stepTitle.includes('escada de jacó')) return ILLUSTRATIONS.jacob_ladder;
   if (stepTitle.includes('reencontro de jacó e josé')) return ILLUSTRATIONS.joseph_egypt;
-  if (stepTitle.includes('eliseu e naamã')) return ILLUSTRATIONS.elijah_widow;
+  if (stepTitle.includes('eliseu e naamã')) return null;
+  if (stepTitle.includes('jonas prega em nínive')) return ILLUSTRATIONS.jonah_nineveh;
+  if (stepTitle.includes('isaías no cerco de senaqueribe')) return ILLUSTRATIONS.sennacherib_destroyed;
+  if (stepTitle.includes('jeremias e a crise')) return ILLUSTRATIONS.baruch_jeremiah;
   if (stepTitle.includes('vale de ossos secos')) return ILLUSTRATIONS.ezekiel_dry_bones;
   if (stepTitle.includes('segundo templo')) return ILLUSTRATIONS.zechariah_vision;
-  if (stepTitle.includes('tiago e judas')) return ILLUSTRATIONS.early_church_jerusalem;
+  if (stepTitle.includes('ester em susã')) return ILLUSTRATIONS.esther_king;
+  if (stepTitle.includes('maria em nazaré')) return ILLUSTRATIONS.annunciation;
+  if (stepTitle.includes('lídia em filipos') || stepTitle.includes('filipos e lídia') || stepTitle.includes('travessia para a europa')) return ILLUSTRATIONS.paul_preaching;
+  if (stepTitle.includes('priscila & áquila em éfeso') || stepTitle.includes('três anos em éfeso')) return ILLUSTRATIONS.paul_ephesus;
+  if (stepTitle.includes('concílio de jerusalém') || stepTitle.includes('tiago e judas')) return ILLUSTRATIONS.early_church_jerusalem;
+  if (stepTitle.includes('saída de gósen')) return ILLUSTRATIONS.moses_pharaoh;
+  if (stepTitle.includes('monte nebo')) return null;
+  if (stepTitle.includes('corinto → roma')) return ILLUSTRATIONS.paul_preaching;
   if (stepTitle.includes('gálatas') || stepTitle.includes('tessalonicenses') || stepTitle.includes('1–2 coríntios') || stepTitle.includes('tito e 1–2 timóteo')) return ILLUSTRATIONS.paul_preaching;
   if (stepTitle.includes('romanos') || stepTitle.includes('cartas da prisão') || stepTitle.includes('colossos')) return ILLUSTRATIONS.paul_in_prison;
+  if (tour.id === 'tour_seven_churches') {
+    if (step.subplace === 'patmos') return ILLUSTRATIONS.patmos_vision;
+    if (step.subplace === 'efeso') return ILLUSTRATIONS.paul_ephesus;
+    return null;
+  }
   if (stepTitle.includes('patmos')) return ILLUSTRATIONS.patmos_vision;
   if (stepTitle.includes('parábolas') || stepTitle.includes('ensino no mar da galileia')) return ILLUSTRATIONS.galilee_sea;
   if (stepTitle.includes('sermão da montanha')) return ILLUSTRATIONS.sermon_mount;
@@ -555,6 +572,7 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('unção em betânia')) return ILLUSTRATIONS.mary_martha;
   if (stepTitle.includes('vendilhões')) return ILLUSTRATIONS.jesus_money_changers;
   if (stepTitle.includes('emaús')) return ILLUSTRATIONS.disciples_emmaus;
+  if (stepTitle.includes('última ceia') || stepTitle.includes('santa ceia')) return ILLUSTRATIONS.last_supper;
   if (stepTitle.includes('getsêmani')) return ILLUSTRATIONS.gethsemane_kiss;
   if (stepTitle.includes('julgamento no pretório') || stepTitle.includes('julgamento diante de pilatos')) return ILLUSTRATIONS.ecce_homo;
   if (stepTitle.includes('descida da cruz') || stepTitle.includes('sepultamento')) return ILLUSTRATIONS.burial_nicodemus;
@@ -570,13 +588,11 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('betsaida') || stepTitle.includes('multiplicação')) return ILLUSTRATIONS.feeding_multitude;
   if (stepTitle.includes('cruz') || stepTitle.includes('via dolorosa') || stepTitle.includes('quedas')) return ILLUSTRATIONS.via_sacra_cross;
   if (stepTitle.includes('crucifica')) return ILLUSTRATIONS.crucifixion;
-  if (stepTitle.includes('última ceia') || stepTitle.includes('santa ceia')) return ILLUSTRATIONS.last_supper;
   if (stepTitle.includes('entrada triunfal')) return ILLUSTRATIONS.entry_jerusalem;
-  if (stepTitle.includes('túmulo vazio')) return ILLUSTRATIONS.resurrection_tomb;
   if (stepTitle.includes('maria madalena')) return ILLUSTRATIONS.mary_magdalene;
   if (stepTitle.includes('caná')) return ILLUSTRATIONS.cana_galilee;
   if (stepTitle.includes('ararate')) return ILLUSTRATIONS.noah_ark;
-  if (stepTitle.includes('sarça')) return ILLUSTRATIONS.moses_sinai;
+  if (stepTitle.includes('sarça')) return null;
   if (stepTitle.includes('mar vermelho')) return ILLUSTRATIONS.exodus_red_sea;
   if (stepTitle.includes('sinai')) return ILLUSTRATIONS.moses_sinai;
   if (stepTitle.includes('jericó')) return ILLUSTRATIONS.joshua_jericho;
@@ -585,7 +601,7 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('cova dos leões')) return ILLUSTRATIONS.daniel_lions;
   if (stepTitle.includes('rebeca')) return ILLUSTRATIONS.rebekah_eliezer;
   if (stepTitle.includes('hagar')) return ILLUSTRATIONS.hagar_ishmael;
-  if (stepTitle.includes('ana em siló')) return ILLUSTRATIONS.ark_covenant;
+  if (stepTitle.includes('ana em siló') || stepTitle.includes('captura em asdode') || stepTitle.includes('quiriate-jearim') || stepTitle.includes('siló')) return ILLUSTRATIONS.ark_covenant;
   if (stepTitle.includes('débora')) return ILLUSTRATIONS.deborah_jael;
   if (stepTitle.includes('en-gedi') || stepTitle.includes('caverna')) return ILLUSTRATIONS.david_spares_saul;
   if (stepTitle.includes('anunciação')) return ILLUSTRATIONS.annunciation;
@@ -595,7 +611,6 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('malta')) return ILLUSTRATIONS.paul_shipwreck;
   if (stepTitle.includes('damasco')) return ILLUSTRATIONS.paul_conversion;
   if (stepTitle.includes('prisão e testemunho em roma') || stepTitle.includes('testemunho em roma')) return ILLUSTRATIONS.paul_in_prison;
-  if (stepTitle.includes('retorno a nazaré')) return ILLUSTRATIONS.jesus_temple_12;
   if (stepTitle.includes('monte moriá')) return ILLUSTRATIONS.isaac_moriah;
   if (stepTitle.includes('miqueias 5:2')) return ILLUSTRATIONS.prophets_repentance;
   if (stepTitle.includes('zacarias 9:9')) return ILLUSTRATIONS.zechariah_vision;
@@ -603,5 +618,8 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('oséias 11:1')) return ILLUSTRATIONS.flight_egypt;
   if (stepTitle.includes('isaías 9:1-2')) return ILLUSTRATIONS.galilee_sea;
   if (stepTitle.includes('isaías 53')) return ILLUSTRATIONS.resurrection_tomb;
-  return getIllustrationForTour(tour.id);
+  if (stepTitle.includes('rute em belém')) return ILLUSTRATIONS.ruth_boaz;
+  if (stepTitle.includes('conquista de jerusalém')) return null;
+  if (stepTitle.includes('filipe e o eunuco') || stepTitle.includes('base missionária em antioquia')) return null;
+  return null;
 }
