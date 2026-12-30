@@ -1268,6 +1268,35 @@
         'Guia das 7 Festas Bíblicas filtra peregrinação, linka YouVersion e salta para Pentecostes no mapa'
       );
 
+      // 37) Encontros UX: aba Encontros mostra todos os 13 membros da Santa Ceia e clique ativa todos
+      const encFrame = document.createElement('iframe');
+      encFrame.style.width = '1280px';
+      encFrame.style.height = '800px';
+      encFrame.src = '../index.html';
+      document.body.appendChild(encFrame);
+      await loadFrame(encFrame);
+      await waitMs(250);
+      const encDoc = encFrame.contentDocument;
+      encDoc.querySelector('#testament-seg [data-val="nt"]').click();
+      await waitMs(150);
+      encDoc.querySelector('[data-tab="encounters"]').click();
+      await waitMs(150);
+      const ceiaBtn = encDoc.querySelector('[data-enc-id="enc_santa_ceia_30"]');
+      const ceiaCardText = ceiaBtn?.textContent || '';
+      const showsHiddenHint = ceiaCardText.includes('/13 no mapa') && ceiaCardText.includes('clique para exibir todos');
+      const listsAllApostles = ceiaCardText.includes('Judas Isc.') && ceiaCardText.includes('André') && ceiaCardText.includes('Bartolomeu');
+      ceiaBtn?.click();
+      await waitMs(250);
+      const encDetailText = encDoc.querySelector('#panel-body')?.textContent || '';
+      encDoc.querySelector('#btn-filters').click();
+      await waitMs(100);
+      const selectedAfterClick = encDoc.querySelectorAll('#char-chips .chip.is-active').length;
+      check(
+        Boolean(ceiaBtn) && showsHiddenHint && listsAllApostles &&
+        selectedAfterClick >= 13 && encDetailText.includes('Santa Ceia'),
+        'Aba Encontros exibe todos os 13 participantes da Santa Ceia e clique ativa todos no mapa e mantém detalhes'
+      );
+
       output.dataset.status = 'passed';
       output.textContent = results.join('\n');
     }

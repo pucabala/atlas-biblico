@@ -872,15 +872,22 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
   // Aba Encontros
   body.innerHTML = `
     <div class="section-mini-title">Encontros históricos visíveis (${visibleEncounters.length})</div>
-    ${visibleEncounters.length ? visibleEncounters.map(enc => `
+    ${visibleEncounters.length ? visibleEncounters.map(enc => {
+      const allNames = enc.chars.map(id => CHAR_MAP[id]?.short).filter(Boolean).join(', ');
+      const missingCount = Math.max(0, enc.chars.length - enc.activeCount);
+      const countBadge = missingCount > 0
+        ? `${enc.activeCount}/${enc.chars.length} no mapa · clique para exibir todos`
+        : `${enc.chars.length} presentes`;
+      return `
       <button type="button" class="list-item" data-enc-id="${escapeHtml(enc.id)}">
         <div class="list-item-top">
           <span>${escapeHtml(enc.title)}</span>
           <span>${formatYear(enc.year)}</span>
         </div>
-        <div class="list-item-sub">${escapeHtml(SUBPLACES[enc.subplace]?.name || '')} · ${enc.activeMembers.map(id => CHAR_MAP[id]?.short).join(', ')}</div>
-      </button>
-    `).join('') : '<p class="detail-desc">Ative mais personagens ou amplie o recorte para visualizar cruzamentos históricos.</p>'}
+        <div class="list-item-sub">${escapeHtml(SUBPLACES[enc.subplace]?.name || '')} · ${escapeHtml(countBadge)}</div>
+        <div class="list-item-sub" style="margin-top:2px;opacity:.9;">${escapeHtml(allNames)}</div>
+      </button>`;
+    }).join('') : '<p class="detail-desc">Ative mais personagens ou amplie o recorte para visualizar cruzamentos históricos.</p>'}
   `;
   body.querySelectorAll('[data-enc-id]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -943,16 +950,59 @@ function stepEvent(delta) {
 }
 
 function focusEncounter(enc) {
+  if (state.testament !== 'all' && state.testament !== enc.testament) {
+    setTestament('all', true);
+  }
+  state.spotlightCharId = null;
+  state.roleFilter = '';
+  state.corpusFilter = '';
+  if (state.bookFilter) {
+    state.bookFilter = '';
+    syncBookSelect();
+  }
+  if (state.connectionCharId) {
+    state.connectionCharId = '';
+    $('connection-select').value = '';
+  }
+  if (state.placeFilter && state.placeFilter !== enc.place) {
+    state.placeFilter = '';
+  }
+  if (state.regionFilter && PLACE_MAP[enc.place]?.region !== state.regionFilter) {
+    state.regionFilter = '';
+  }
+  if (enc.year < state.domainMin || enc.year > state.domainMax) {
+    const baseEra = ERAS[state.testament][0];
+    state.eraId = baseEra.id;
+    state.domainMin = baseEra.start;
+    state.domainMax = baseEra.end;
+    timelineView.resetZoom();
+    renderEraButtons();
+  }
+  for (const cid of enc.chars) {
+    state.selectedChars.add(cid);
+  }
+  const matchEv = ALL_EVENTS.find(e => e.charId === enc.chars[0] && e.subplace === enc.subplace && Math.abs(e.year - enc.year) <= 1)
+    || ALL_EVENTS.find(e => enc.chars.includes(e.charId) && e.subplace === enc.subplace && Math.abs(e.year - enc.year) <= 1)
+    || ALL_EVENTS.find(e => enc.chars.includes(e.charId) && e.place === enc.place && Math.abs(e.year - enc.year) <= 2);
+  const needsTradition = (matchEv && (matchEv.source === 'tradition' || matchEv.dashed))
+    || enc.chars.some(cid => ALL_EVENTS.some(e => e.charId === cid && e.subplace === enc.subplace && Math.abs(e.year - enc.year) <= 1 && (e.source === 'tradition' || e.dashed)));
+  if (needsTradition && !state.includeTradition) {
+    state.includeTradition = true;
+    $('tradition-toggle').checked = true;
+  }
   state.currentYear = enc.year;
   state.panelTab = 'details';
   state.selectedWorldEventId = null;
-  const matchEv = ALL_EVENTS.find(e => enc.chars.includes(e.charId) && e.subplace === enc.subplace && e.year === enc.year)
-    || ALL_EVENTS.find(e => enc.chars.includes(e.charId) && e.place === enc.place && Math.abs(e.year - enc.year) <= 2);
   if (matchEv) state.selectedEventKey = matchEv.key;
+  if (window.innerWidth <= 900 && state.sheetMode === 'collapsed') {
+    setSheetMode('peek');
+  }
+  refreshDrawerChips();
   syncTabButtons();
   renderAll();
   timelineView.centerOnYear(enc.year);
   mapView.panToSubplaceKeepZoom(enc.subplace);
+  updateUrlHash();
 }
 
 function triggerPulse(key) {

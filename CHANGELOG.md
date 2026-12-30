@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-29 — Encontros Bíblicos Completos (`56`) & Correção de UX na Aba Encontros
+
+- **UX da aba Encontros (`js/app.js`)**: cada cartão agora lista **todos os participantes** do encontro (não apenas os já selecionados) e sinaliza quando há membros ocultos (ex.: `3/13 no mapa · clique para exibir todos`). Ao clicar em um encontro, `focusEncounter(enc)` expande automaticamente o testamento/recorte/filtros conflitantes, ativa **todos os `enc.chars`** no mapa e na linha do tempo e preserva os detalhes selecionados.
+- **Lacunas fechadas em `data/characters.js` (`33 → 56` encontros)**:
+  - **Paradas individuais**: **Miriã** em Gósen (`-1446`, Páscoa), **André** e **Pedro** no Jordão (`27`, `Jo 1:35-42`), **João** no Gólgota (`30`, `Jo 19:25-27`) e os 6 apóstolos restantes (**André, Filipe, Mateus, Tiago de Alfeu, Tadeu e Simão Zelote**) na Grande Comissão na Galileia (`30`, `Mt 28:16-20`).
+  - **Deduplicação e expansão**: `enc_filipos_lidia` mesclado em `enc_filipos_50` (`5` membros com Lídia); `enc_jerusalem_30` expandido para `15` fiéis (11 apóstolos), `enc_galileia_comissao` para `12` (`Jesus + 11`), `enc_exilio_605` (+`Habacuque`), `enc_visita_maria_isabel` (+`João Batista`) e `enc_jordao_jesus` (+`André` e `Pedro`).
+  - **24 novos encontros bíblicos (12 NT + 12 AT)**: *Partida de Ur*, *Manre*, *Nascimento de Isaque*, *Miriã e Moisés no Nilo*, *Páscoa no Egito*, *Cades-Barneia*, *Moabe (Josué)*, *Davi e Golias*, *En-Gedi*, *Sucessão de Salomão*, *Chamado de Eliseu*, *Ezequias e Miqueias*, *Fuga para o Egito*, *Templo aos 12 anos*, *Bodas de Caná*, *Cesareia de Filipe*, *Getsêmani*, *Crucificação no Gólgota*, *Samaria*, *Libertação de Pedro*, *Chipre*, *Paulo e Tiago*, *Cesareia (Filipe e Lucas)* e *Naufrágio em Malta*.
+- **Gravuras & Blindagem**: associações em `data/illustrations.js` para as novas cenas; teste automatizado de unicidade `(subplace, year)`, coerência de `place` e contagem de participantes em `test/atlas-credibility.test.js`; check #37 em `test/browser-smoke.html`; páginas SEO regeneradas (`195` URLs); `sw.js` em `2026-12-29-22`.
+
 ## 2026-12-29 — Sincronização Completa de Trilhas Compartilhadas (`33` encontros)
 
 - **Simetria de trilhas bíblicas (`data/characters.js`)**: fechadas lacunas onde um episódio aparecia em apenas um dos participantes em **24 personagens** nos 5 grupos: *Patriarcas* (**Sara** em Siquém, **Ló** em Ur e Egito, **Rebeca** em Macpela), *Êxodo* (**Miriã** e **Calebe** no Sinai, **Moisés** em Moabe), *Profetas & Monarquia* (**Elias** chamando Eliseu em Jezreel, **Josias** coroado em 640 a.C.), *Sagrada Família* (**Maria** na Visitação, aos 12 anos no Templo e no Gólgota), *Jesus & Apóstolos* (**Pedro** em Cesareia de Filipe, **Pedro/Tiago/João** na Transfiguração e Getsêmani, **Tiago/Tomé/Bartolomeu** em João 21, e os 11 apóstolos fiéis em Atos 1–2) e *Equipe de Paulo* (**Paulo** em Antioquia 49, Trôade 50, Filipos 57 e separado em Jerusalém/Cesareia 58; **Silas** e **Timóteo** em Trôade 50; **João Marcos** em Antioquia 45).
