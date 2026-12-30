@@ -26,8 +26,20 @@ const PLATE = (id, title, { artist, year, collection = '', sourceTitle = '', foc
   focalY
 });
 
+const ORIGINAL = (id, title, focalY = '35%') => ({
+  id,
+  file: `./assets/illustrations/${id}.webp`,
+  title,
+  artist: 'Atlas Bíblico',
+  year: 2026,
+  style: 'original',
+  license: 'Arte Original',
+  focalY
+});
+
 export function formatIllustrationCredit(ill, { short = false } = {}) {
   if (!ill) return '';
+  if (ill.style === 'original') return 'Atlas Bíblico · Arte Original';
   return short
     ? `${ill.artist}, ${ill.year}`
     : `${ill.artist} (${ill.year}) · ${ill.license}`;
@@ -93,7 +105,7 @@ export const ILLUSTRATIONS = {
   john_baptist_wilderness: DORE('john_baptist_wilderness', 'João Batista prega no deserto da Judeia',             'DoreJohntheBaptistPreachingintheWilderness.jpg', '30%'),
   baptism_jordan:         DORE('baptism_jordan',         'Batismo de Jesus no Rio Jordão',                       'Gustave Dore - John the Baptist baptizes Jesus.jpg', '28%'),
   jesus_temptation:       DORE('jesus_temptation',       'A Tentação de Jesus no deserto',                       'The Bible panorama (1891) — Temptation of Jesus', '30%'),
-  sermon_mount:           DORE('sermon_mount',           'O Sermão da Montanha',                                 'Dore Bible Sermon on the Mount.jpg', '30%'),
+  sermon_mount:           ORIGINAL('sermon_mount',        'O Sermão da Montanha',                                 '32%'),
   samaritan_woman:        DORE('samaritan_woman',        'Jesus e a Mulher Samaritana junto ao poço',            'Jesus asks the Samaritan woman for a draft from the well.jpg', '28%'),
   good_samaritan:         DORE('good_samaritan',         'A Parábola do Bom Samaritano',                         'The Bible panorama (1891) — The Good Samaritan', '34%'),
   cana_galilee:           DORE('cana_galilee',           'As bodas de Caná da Galileia',                         'Marriage at Cana engraving by Gustave Doré.jpg', '36%'),

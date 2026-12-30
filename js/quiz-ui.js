@@ -277,7 +277,7 @@ export function createQuizController({
     const fbIll = (q.charId && q.eventTitle) ? getIllustrationForEvent({ charId: q.charId, title: q.eventTitle }) : null;
     fb.innerHTML = `
       <div class="quiz-fb-row">
-        ${fbIll ? `<img class="quiz-fb-plate" src="${escapeHtml(fbIll.file)}" alt="${escapeHtml(fbIll.title)}" loading="lazy" />` : ''}
+        ${fbIll ? `<img class="quiz-fb-plate${fbIll.style === 'original' ? ' is-original-art' : ''}" src="${escapeHtml(fbIll.file)}" alt="${escapeHtml(fbIll.title)}" loading="lazy" />` : ''}
         <div class="quiz-fb-copy">
           <p><strong>${ok ? 'Correto.' : 'Quase lá.'}</strong> ${escapeHtml(q.explanation)}</p>
           <div class="quiz-fb-actions">

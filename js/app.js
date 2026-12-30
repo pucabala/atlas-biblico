@@ -89,10 +89,12 @@ let projectionQrHidden = false;
 function renderIllustrationPlate(ill, contextLabel = '') {
   if (!ill) return '';
   const alt = escapeHtml(ill.title || contextLabel);
+  const cls = ill.style === 'original' ? ' class="is-original-art"' : '';
+  const tip = ill.style === 'original' ? 'Clique para ampliar a ilustração' : 'Clique para ampliar a gravura';
   return `
-    <button type="button" class="detail-plate" data-open-ill="${escapeHtml(ill.id)}" title="Clique para ampliar a gravura">
+    <button type="button" class="detail-plate" data-open-ill="${escapeHtml(ill.id)}" title="${tip}">
       <div class="detail-plate-media">
-        <img src="${escapeHtml(ill.file)}" alt="${alt}" style="object-position:center ${escapeHtml(ill.focalY || '30%')}" />
+        <img${cls} src="${escapeHtml(ill.file)}" alt="${alt}" style="object-position:center ${escapeHtml(ill.focalY || '30%')}" />
       </div>
       <div class="detail-plate-cap">
         <em>${escapeHtml(ill.title)}</em>
@@ -108,6 +110,7 @@ function openIllustrationLightbox(ill, contextLabel = '', returnFocus = document
   if (img) {
     img.src = ill.file;
     img.alt = ill.title || contextLabel;
+    img.classList.toggle('is-original-art', ill.style === 'original');
   }
   const titleEl = $('illustration-modal-title');
   if (titleEl) titleEl.textContent = contextLabel || ill.title;
@@ -138,7 +141,7 @@ function applyTheme(theme, persist = false) {
     btn.setAttribute('aria-label', isDark ? 'Alternar para tema claro' : 'Alternar para tema escuro');
   }
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.setAttribute('content', isDark ? '#1f1a15' : '#7a3b1f');
+  if (meta) meta.setAttribute('content', isDark ? '#0C1320' : '#0F5C6E');
   if (persist) {
     try { localStorage.setItem('atlas_theme', isDark ? 'dark' : 'light'); } catch (_) {}
   }
@@ -156,8 +159,8 @@ function renderProjectionQr() {
   const isDark = document.documentElement.dataset.theme === 'dark';
   target.innerHTML = renderQrSvg(window.location.href, {
     pixelSize: 140,
-    fg: isDark ? '#f3ebdd' : '#251f18',
-    bg: isDark ? '#211c16' : '#fbf7ef'
+    fg: isDark ? '#F1F5F9' : '#141E2B',
+    bg: isDark ? '#131D2E' : '#FFFFFF'
   });
 }
 
@@ -243,7 +246,8 @@ function openComparisonCard(res) {
     illustrationTitle: ill?.title || '',
     illustrationCredit: formatIllustrationCredit(ill, { short: true }),
     illustrationFocalY: ill?.focalY || '30%',
-    accentColor: res.charA.color || '#9a3412'
+    illustrationStyle: ill?.style || 'engraving',
+    accentColor: res.charA.color || '#0F5C6E'
   };
   const illSeg = $('card-ill-seg');
   if (illSeg) illSeg.hidden = !currentCardPayload.illustrationUrl;
@@ -2069,7 +2073,8 @@ function openCardModal(ev, distanceText = '') {
       illustrationTitle: ill?.title || '',
       illustrationCredit: formatIllustrationCredit(ill, { short: true }),
       illustrationFocalY: ill?.focalY || '30%',
-      accentColor: ch ? ch.color : '#9a3412'
+      illustrationStyle: ill?.style || 'engraving',
+      accentColor: ch ? ch.color : '#0F5C6E'
     };
   } else if (state.activeTour) {
     const step = state.activeTour.tour.steps[state.activeTour.stepIdx];
@@ -2088,7 +2093,8 @@ function openCardModal(ev, distanceText = '') {
       illustrationTitle: ill?.title || '',
       illustrationCredit: formatIllustrationCredit(ill, { short: true }),
       illustrationFocalY: ill?.focalY || '30%',
-      accentColor: '#9a3412'
+      illustrationStyle: ill?.style || 'engraving',
+      accentColor: '#0F5C6E'
     };
   } else {
     const worldEv = state.selectedWorldEventId ? WORLD_EVENTS.find(w => w.id === state.selectedWorldEventId) : null;
@@ -2106,7 +2112,8 @@ function openCardModal(ev, distanceText = '') {
       illustrationTitle: ill?.title || '',
       illustrationCredit: formatIllustrationCredit(ill, { short: true }),
       illustrationFocalY: ill?.focalY || '30%',
-      accentColor: '#9a3412'
+      illustrationStyle: ill?.style || 'engraving',
+      accentColor: '#0F5C6E'
     };
   }
   const illSeg = $('card-ill-seg');
@@ -2452,7 +2459,7 @@ function bindEvents() {
     list.innerHTML = TOURS.map(t => {
       const ill = getIllustrationForTour(t.id);
       const thumbHtml = ill
-        ? `<div class="tour-thumb-wrap"><img class="tour-thumb" src="${escapeHtml(ill.file)}" alt="" loading="lazy" decoding="async" style="object-position:center ${escapeHtml(ill.focalY || '30%')}" /></div>`
+        ? `<div class="tour-thumb-wrap"><img class="tour-thumb${ill.style === 'original' ? ' is-original-art' : ''}" src="${escapeHtml(ill.file)}" alt="" loading="lazy" decoding="async" style="object-position:center ${escapeHtml(ill.focalY || '30%')}" /></div>`
         : '';
       return `
         <button type="button" class="tour-choice ${ill ? 'has-thumb' : ''}" data-tour-id="${t.id}">

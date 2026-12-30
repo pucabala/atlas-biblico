@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-30 — Tema **Estúdio Editorial** & Suporte a Arte Original (`style: 'original'`)
+
+- **Nova identidade visual em todo o app (`styles.css`, `js/map.js`, `js/timeline.js`, `icon.svg`, `index.html`, `manifest.webmanifest`)**:
+  - **Tema claro (*Estúdio Editorial*)**: off-white `#F7F8FA`, superfícies `#FFFFFF`, azul-petróleo `#0F5C6E`, âmbar `#D97706` e mapa cartográfico suave (`#DFEEF3` / `#F5F2EA` / `#CBDCC7`).
+  - **Tema escuro (*Azul-Ardósia*)**: fundo `#0C1320`, superfícies `#131D2E`, turquesa `#22A6B8` e âmbar `#F59E0B`.
+- **Cards PNG (`js/share-card.js`)**: `CARD_THEMES.light` e `CARD_THEMES.dark` atualizados com a nova paleta + suporte a `illustrationStyle: 'original'` (renderização colorida plena sem filtro sépia).
+- **Infraestrutura híbrida (`data/illustrations.js`, `js/app.js`, `js/quiz-ui.js`, `js/print-ebd.js`, `roteiros/roteiros.css`)**: adicionada fábrica `ORIGINAL()`, classe `.is-original-art` (cores plenas para futuras artes autorais enquanto as 181 gravuras atuais permanecem em sépia) e crédito dinâmico `Atlas Bíblico · Arte Original`.
+- **SEO & PWA**: `200` páginas estáticas regeneradas no tema Estúdio Editorial; `sw.js` em `2026-12-30-28`.
+
 ## 2026-12-30 — Adequação Evangélica: 13 Gravuras Bíblicas/Topográficas + Caminho da Cruz 100% Bíblico
 
 - **13 gravuras substituídas (`data/illustrations.js`, mantendo `181` pranchas e `110` Doré intactas)**: removidas todas as imagens com nicho de altar, auréolas ou inscrições `"SS."` / latinas (`apostle_andrew`, `apostle_james_great`, `apostle_philip`, `apostle_bartholomew`, `apostle_james_less`, `apostle_thaddaeus`, `apostle_simon_zealot`, `evangelist_luke`, `evangelist_mark`, `james_jerusalem`, `aquila_priscilla`, `titus_crete` e `lydia_philippi`), substituídas por cenas narrativas de **Julius Schnorr von Carolsfeld (1860)** e vistas históricas limpas (**David Roberts**, **Stackelberg**, Creta e rio de Filipos).

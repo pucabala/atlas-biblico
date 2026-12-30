@@ -297,7 +297,7 @@ export class TimelineView {
     el('rect', { x: this.margin.left, y: this.margin.top - 26, width: plotW, height: plotH + 34 }, clip);
 
     const pat = el('pattern', { id: 'intertest-hatch', width: 8, height: 8, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' }, defs);
-    el('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: '#b8a890', 'stroke-width': 1.4, 'stroke-opacity': 0.45 }, pat);
+    el('line', { x1: 0, y1: 0, x2: 0, y2: 8, stroke: '#94A3B8', 'stroke-width': 1.4, 'stroke-opacity': 0.40 }, pat);
 
     const mapper = this._buildYearMapper(scaleMode, domainMin, domainMax, visibleEvents);
     this.yearMapper = mapper;
@@ -353,7 +353,7 @@ export class TimelineView {
       if (ix2 - ix1 > 4) {
         el('rect', {
           x: ix1, y: this.margin.top, width: ix2 - ix1, height: plotH,
-          fill: 'url(#intertest-hatch)', stroke: '#c7b89f', 'stroke-dasharray': '4 3', 'stroke-width': 1
+          fill: 'url(#intertest-hatch)', stroke: '#94A3B8', 'stroke-dasharray': '4 3', 'stroke-width': 1
         }, gPlot);
         if (ix2 - ix1 > 58) {
           const itLbl = el('text', {
@@ -412,11 +412,11 @@ export class TimelineView {
       const cx = xOf(currentYear);
       el('line', {
         x1: cx, y1: this.margin.top - 1, x2: cx, y2: this.margin.top + plotH + 2,
-        stroke: '#8c2f14', 'stroke-width': 1.5, 'stroke-dasharray': '3 3', 'stroke-opacity': 0.82
+        stroke: '#0F5C6E', 'stroke-width': 1.5, 'stroke-dasharray': '3 3', 'stroke-opacity': 0.85
       }, gPlot);
       el('polygon', {
         points: `${cx - 4.5},${this.margin.top - 6.5} ${cx + 4.5},${this.margin.top - 6.5} ${cx},${this.margin.top}`,
-        fill: '#8c2f14'
+        fill: '#0F5C6E'
       }, gPlot);
     }
 

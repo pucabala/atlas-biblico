@@ -36,7 +36,7 @@
       check(app.document.title.includes('Atlas'), 'Aplicação carregou');
       check(doc.querySelector('#startup-error')?.getAttribute('role') === 'alert', 'Diagnóstico de inicialização está acessível');
       check(doc.querySelector('link[rel="manifest"]')?.getAttribute('href') === './manifest.webmanifest', 'Manifesto PWA está instalado');
-      check(['#7a3b1f', '#1f1a15'].includes(doc.querySelector('meta[name="theme-color"]')?.content), 'Tema da aplicação está configurado');
+      check(['#0f5c6e', '#0c1320'].includes((doc.querySelector('meta[name="theme-color"]')?.content || '').toLowerCase()), 'Tema da aplicação está configurado');
       check(doc.querySelector('meta[name="apple-mobile-web-app-capable"]')?.content === 'yes', 'Meta tag iOS standalone configurada');
       check(doc.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href') === './apple-touch-icon.png', 'Ícone Apple Touch PNG configurado');
       check(Boolean(doc.querySelector('#btn-install')?.hidden), 'Botão de instalação PWA presente e inicialmente oculto');
@@ -463,7 +463,7 @@
       themeBtn.click();
       check(
         regDoc.documentElement.dataset.theme !== initialTheme &&
-        regDoc.querySelector('meta[name="theme-color"]').content === (regDoc.documentElement.dataset.theme === 'dark' ? '#1f1a15' : '#7a3b1f'),
+        regDoc.querySelector('meta[name="theme-color"]').content.toLowerCase() === (regDoc.documentElement.dataset.theme === 'dark' ? '#0c1320' : '#0f5c6e'),
         'Botão de tema alterna entre claro e escuro e atualiza theme-color'
       );
       if (regDoc.documentElement.dataset.theme === 'dark') {
@@ -472,8 +472,8 @@
       themeBtn.click();
       check(
         regDoc.documentElement.dataset.theme === 'dark' &&
-        regDoc.querySelector('meta[name="theme-color"]').content === '#1f1a15',
-        'Tema escuro devocional aplica data-theme=dark e theme-color #1f1a15'
+        regDoc.querySelector('meta[name="theme-color"]').content.toLowerCase() === '#0c1320',
+        'Tema escuro devocional aplica data-theme=dark e theme-color #0C1320'
       );
       themeBtn.click();
 

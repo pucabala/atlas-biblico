@@ -142,11 +142,11 @@ export class AtlasMapView {
     el('stop', { offset: '100%', style: 'stop-color: var(--map-sea-2)' }, seaGrad);
 
     const vignette = el('radialGradient', { id: 'atlas-vignette', cx: '50%', cy: '50%', r: '72%' }, defs);
-    el('stop', { offset: '62%', 'stop-color': '#1a140e', 'stop-opacity': '0' }, vignette);
-    el('stop', { offset: '100%', 'stop-color': '#1a140e', 'stop-opacity': '0.11' }, vignette);
+    el('stop', { offset: '62%', 'stop-color': '#0C1320', 'stop-opacity': '0' }, vignette);
+    el('stop', { offset: '100%', 'stop-color': '#0C1320', 'stop-opacity': '0.11' }, vignette);
 
     const shadow = el('filter', { id: 'marker-shadow', x: '-40%', y: '-40%', width: '180%', height: '180%' }, defs);
-    el('feDropShadow', { dx: '0', dy: '1.4', stdDeviation: '1.6', 'flood-color': '#120d08', 'flood-opacity': '0.24' }, shadow);
+    el('feDropShadow', { dx: '0', dy: '1.4', stdDeviation: '1.6', 'flood-color': '#07121E', 'flood-opacity': '0.26' }, shadow);
 
     const terrainBlur = el('filter', { id: 'terrain-blur', x: '-20%', y: '-20%', width: '140%', height: '140%' }, defs);
     el('feGaussianBlur', { stdDeviation: '6.0' }, terrainBlur);
@@ -880,7 +880,7 @@ export class AtlasMapView {
       } else {
         el('circle', {
           cx: sx, cy: sy, r: isFiltered ? 5.2 : 3.0,
-          fill: isFiltered ? '#d97706' : '#574c3f',
+          fill: isFiltered ? '#D97706' : '#334155',
           stroke: 'var(--tl-bg)', 'stroke-width': 1.4
         }, gCity);
       }
@@ -973,7 +973,7 @@ export class AtlasMapView {
           const pw = shortLbl.length * 6.4 + 14;
           el('rect', {
             x: px - pw / 2, y: py - 31, width: pw, height: 16, rx: 8,
-            fill: '#292118', 'fill-opacity': 0.92, stroke: '#f59e0b', 'stroke-width': 1
+            fill: '#141E2B', 'fill-opacity': 0.92, stroke: '#F59E0B', 'stroke-width': 1
           }, gTour);
           const lbl = el('text', {
             x: px, y: py - 19.5, 'text-anchor': 'middle', class: 'name-pill-text'
@@ -1060,7 +1060,7 @@ export class AtlasMapView {
           const pillW = pillText.length * 6.2 + 12;
           el('rect', {
             x: mx - pillW / 2, y: my - 27, width: pillW, height: 15, rx: 7.5,
-            fill: '#1f1b16', 'fill-opacity': 0.86, stroke: '#fbf7ef', 'stroke-width': 0.8
+            fill: '#141E2B', 'fill-opacity': 0.88, stroke: '#F7F8FA', 'stroke-width': 0.8
           }, gM);
           const pTxt = el('text', { x: mx, y: my - 16.5, 'text-anchor': 'middle', class: 'name-pill-text' }, gM);
           pTxt.textContent = pillText;
@@ -1112,7 +1112,7 @@ export class AtlasMapView {
         const pillW = pillText.length * 6.4 + 16;
         el('rect', {
           x: wx - pillW / 2, y: wy - 33, width: pillW, height: 17, rx: 8.5,
-          fill: '#1f1b16', 'fill-opacity': 0.92, stroke: '#f59e0b', 'stroke-width': 1.1
+          fill: '#141E2B', 'fill-opacity': 0.92, stroke: '#F59E0B', 'stroke-width': 1.1
         }, gWorldPin);
         const pTxt = el('text', { x: wx, y: wy - 21, 'text-anchor': 'middle', class: 'name-pill-text' }, gWorldPin);
         pTxt.textContent = pillText;
@@ -1158,11 +1158,11 @@ export class AtlasMapView {
 
     const rx = width - 30, ry = height - 30;
     const gRose = el('g', { class: 'compass-rose', 'pointer-events': 'none', opacity: 0.66 }, g);
-    el('circle', { cx: rx, cy: ry, r: 14, fill: 'var(--tl-bg)', 'fill-opacity': 0.78, stroke: '#8c7d68', 'stroke-width': 0.9 }, gRose);
-    el('line', { x1: rx - 9.5, y1: ry, x2: rx + 9.5, y2: ry, stroke: '#8c7d68', 'stroke-width': 0.8 }, gRose);
-    el('path', { d: `M ${rx} ${ry - 10.5} L ${rx + 3} ${ry} L ${rx} ${ry - 1.8} L ${rx - 3} ${ry} Z`, fill: '#8c2f14' }, gRose);
-    el('path', { d: `M ${rx} ${ry + 10.5} L ${rx + 3} ${ry} L ${rx} ${ry + 1.8} L ${rx - 3} ${ry} Z`, fill: '#8c7d68' }, gRose);
-    el('circle', { cx: rx, cy: ry, r: 1.5, fill: 'var(--tl-bg)', stroke: '#8c7d68', 'stroke-width': 0.8 }, gRose);
+    el('circle', { cx: rx, cy: ry, r: 14, fill: 'var(--tl-bg)', 'fill-opacity': 0.82, stroke: '#64748B', 'stroke-width': 0.9 }, gRose);
+    el('line', { x1: rx - 9.5, y1: ry, x2: rx + 9.5, y2: ry, stroke: '#64748B', 'stroke-width': 0.8 }, gRose);
+    el('path', { d: `M ${rx} ${ry - 10.5} L ${rx + 3} ${ry} L ${rx} ${ry - 1.8} L ${rx - 3} ${ry} Z`, fill: '#0F5C6E' }, gRose);
+    el('path', { d: `M ${rx} ${ry + 10.5} L ${rx + 3} ${ry} L ${rx} ${ry + 1.8} L ${rx - 3} ${ry} Z`, fill: '#64748B' }, gRose);
+    el('circle', { cx: rx, cy: ry, r: 1.5, fill: 'var(--tl-bg)', stroke: '#64748B', 'stroke-width': 0.8 }, gRose);
     const nTxt = el('text', { x: rx, y: ry - 16, 'text-anchor': 'middle', class: 'compass-n' }, gRose);
     nTxt.textContent = 'N';
   }

@@ -18,10 +18,15 @@ import {
 test('every illustration points to a real compact WebP asset with complete metadata', async () => {
   const entries = Object.values(ILLUSTRATIONS);
   assert.equal(entries.length, 181, `expected 181 plates, got ${entries.length}`);
-  assert.equal(entries.filter(x => x.artist === 'Gustave Doré').length, 110, 'all 110 original Gustave Doré plates must remain intact');
+  assert.equal(entries.filter(x => x.artist === 'Gustave Doré').length + entries.filter(x => x.style === 'original').length, 110, 'original 110 core plates must remain accounted for (Doré or migrated to Arte Original)');
+  assert.ok(entries.filter(x => x.style === 'original').length >= 1, 'at least 1 pilot Arte Original plate expected');
+  assert.equal(
+    formatIllustrationCredit({ style: 'original', artist: 'Atlas Bíblico', year: 2026, license: 'Arte Original' }),
+    'Atlas Bíblico · Arte Original'
+  );
   for (const ill of entries) {
     assert.ok(ill.id && ill.title && ill.artist && ill.year && ill.license, `incomplete metadata for ${ill.id}`);
-    assert.equal(ill.license, 'Domínio Público', `${ill.id} must be public domain`);
+    assert.ok(['Domínio Público', 'Arte Original'].includes(ill.license), `${ill.id} has invalid license: ${ill.license}`);
     assert.ok(formatIllustrationCredit(ill).includes(ill.artist), `dynamic credit missing artist for ${ill.id}`);
     assert.ok(ill.file.endsWith('.webp'), `${ill.id} must be WebP`);
     const fileUrl = new URL(`../${ill.file.replace(/^\.\//, '')}`, import.meta.url);
@@ -35,7 +40,7 @@ test('all 20 guided tours and 141 steps resolve to valid public-domain plates', 
   let totalSteps = 0;
   for (const tour of TOURS) {
     const ill = getIllustrationForTour(tour.id);
-    assert.ok(ill && ill.artist === 'Gustave Doré', `missing cover illustration for tour ${tour.id}`);
+    assert.ok(ill && (ill.artist === 'Gustave Doré' || ill.style === 'original'), `missing cover illustration for tour ${tour.id}`);
     tour.steps.forEach((_, idx) => {
       totalSteps++;
       assert.ok(getIllustrationForTourStep(tour, idx), `missing illustration for ${tour.id} step #${idx + 1}`);

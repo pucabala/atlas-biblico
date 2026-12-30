@@ -37,7 +37,7 @@ export function buildTourHandoutHtml({
           <span>${escapeHtml(formatYear(step.year))} · ${escapeHtml(locName)}</span>
         </div>
         <div class="print-step-body">
-          ${stepIll ? `<img class="print-step-thumb" src="${escapeHtml(stepIll.file)}" alt="${escapeHtml(stepIll.title)}" />` : ''}
+          ${stepIll ? `<img class="print-step-thumb${stepIll.style === 'original' ? ' is-original-art' : ''}" src="${escapeHtml(stepIll.file)}" alt="${escapeHtml(stepIll.title)}" />` : ''}
           <p>${escapeHtml(step.text)}</p>
         </div>
       </li>
@@ -61,8 +61,8 @@ export function buildTourHandoutHtml({
       </header>
       ${coverIll ? `
         <figure class="print-cover">
-          <img src="${escapeHtml(coverIll.file)}" alt="${escapeHtml(coverIll.title)}" />
-          <figcaption>${escapeHtml(coverIll.title)} — ${escapeHtml(coverIll.artist)}, ${coverIll.year} (Domínio Público)</figcaption>
+          <img${coverIll.style === 'original' ? ' class="is-original-art"' : ''} src="${escapeHtml(coverIll.file)}" alt="${escapeHtml(coverIll.title)}" />
+          <figcaption>${escapeHtml(coverIll.title)} — ${coverIll.style === 'original' ? 'Atlas Bíblico · Arte Original' : `${escapeHtml(coverIll.artist)}, ${coverIll.year} (${escapeHtml(coverIll.license || 'Domínio Público')})`}</figcaption>
         </figure>
       ` : ''}
       <section class="print-section">
@@ -117,8 +117,8 @@ export function buildEventHandoutHtml({
       </header>
       ${ill ? `
         <figure class="print-cover">
-          <img src="${escapeHtml(ill.file)}" alt="${escapeHtml(ill.title)}" />
-          <figcaption>${escapeHtml(ill.title)} — ${escapeHtml(ill.artist)}, ${ill.year} (Domínio Público)</figcaption>
+          <img${ill.style === 'original' ? ' class="is-original-art"' : ''} src="${escapeHtml(ill.file)}" alt="${escapeHtml(ill.title)}" />
+          <figcaption>${escapeHtml(ill.title)} — ${ill.style === 'original' ? 'Atlas Bíblico · Arte Original' : `${escapeHtml(ill.artist)}, ${ill.year} (${escapeHtml(ill.license || 'Domínio Público')})`}</figcaption>
         </figure>
       ` : ''}
       <section class="print-section">
