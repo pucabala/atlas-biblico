@@ -434,7 +434,7 @@ export async function renderShareCardCanvas({
     ctx.font = '600 15px "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
     ctx.textAlign = 'right';
     ctx.textBaseline = 'bottom';
-    ctx.fillText(illustrationCredit || 'Gustave Doré, 1866', ix + ib.w - 14, iy + ib.h - 10, ib.w - 28);
+    ctx.fillText(illustrationCredit || 'Gravura Clássica · Domínio Público', ix + ib.w - 14, iy + ib.h - 10, ib.w - 28);
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     ctx.restore();

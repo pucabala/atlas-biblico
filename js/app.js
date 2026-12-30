@@ -36,7 +36,7 @@ import { renderQrSvg } from './qr-svg.js';
 import { iconSvg } from './icons.js';
 import {
   getIllustrationForEvent, getIllustrationForTour, getIllustrationForTourStep,
-  getIllustrationForWorldEvent
+  getIllustrationForWorldEvent, formatIllustrationCredit
 } from '../data/illustrations.js';
 
 const BADGE_ICON_MAP = {
@@ -96,7 +96,7 @@ function renderIllustrationPlate(ill, contextLabel = '') {
       </div>
       <div class="detail-plate-cap">
         <em>${escapeHtml(ill.title)}</em>
-        <span>${escapeHtml(ill.artist)}, ${ill.year}</span>
+        <span>${escapeHtml(formatIllustrationCredit(ill, { short: true }))}</span>
       </div>
     </button>
   `;
@@ -114,7 +114,7 @@ function openIllustrationLightbox(ill, contextLabel = '', returnFocus = document
   const capEl = $('illustration-modal-caption');
   if (capEl) capEl.textContent = ill.title;
   const creditEl = $('illustration-modal-credit');
-  if (creditEl) creditEl.textContent = `${ill.artist} (${ill.year}) · ${ill.license}`;
+  if (creditEl) creditEl.textContent = formatIllustrationCredit(ill);
   showOverlay('illustration-modal', '#btn-close-illustration', returnFocus);
 }
 
@@ -241,7 +241,7 @@ function openComparisonCard(res) {
     distanceText: res.distanceBrazil?.summary || res.maxDistanceBrazil?.summary || '',
     illustrationUrl: ill?.file || '',
     illustrationTitle: ill?.title || '',
-    illustrationCredit: ill ? `${ill.artist}, ${ill.year}` : '',
+    illustrationCredit: formatIllustrationCredit(ill, { short: true }),
     illustrationFocalY: ill?.focalY || '30%',
     accentColor: res.charA.color || '#9a3412'
   };
@@ -762,7 +762,8 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
       }
     }
 
-    const evIll = getIllustrationForEvent(ev);
+    const evIll = (state.activeTour ? getIllustrationForTourStep(state.activeTour.tour, state.activeTour.stepIdx) : null)
+      || getIllustrationForEvent(ev);
     const charSlug = ch.id.replace(/_/g, '-');
     body.innerHTML = `
       ${renderIllustrationPlate(evIll, ev.title)}
@@ -1085,7 +1086,7 @@ function setTestament(val, keepChars = false) {
   syncSegmented('testament-seg', val);
   renderEraButtons();
   refreshDrawerChips();
-  mapView.setCamera(state.activeCamera, true);
+  mapView.setCamera(state.activeCamera, false);
   syncCameraButtons();
   renderAll();
   updateUrlHash();
@@ -1122,7 +1123,7 @@ function applyPreset(preset) {
   }
   if (preset.camera) {
     state.activeCamera = preset.camera;
-    mapView.setCamera(preset.camera, true);
+    mapView.setCamera(preset.camera, false);
     syncCameraButtons();
   }
   // Ajustar scrubber para o fim do recorte do preset para exibir todos os personagens no mapa
@@ -1708,7 +1709,7 @@ function applyTourStep(idx) {
   } else {
     const ev = (step.eventTitle && ALL_EVENTS.find(e => e.charId === step.char && e.year === step.year && e.title === step.eventTitle))
       || ALL_EVENTS.find(e => e.charId === step.char && e.year === step.year && e.subplace === step.subplace)
-      || ALL_EVENTS.find(e => e.charId === step.char && e.year === step.year);
+      || (!step.subplace ? ALL_EVENTS.find(e => e.charId === step.char && e.year === step.year) : null);
     state.selectedEventKey = ev ? ev.key : null;
   }
 
@@ -1755,7 +1756,7 @@ function exitTour() {
   syncSegmented('view-seg', snap.viewMode);
   renderEraButtons();
   refreshDrawerChips();
-  mapView.setCamera(snap.activeCamera, true);
+  mapView.setCamera(snap.activeCamera, false);
   syncCameraButtons();
   renderAll();
   updateUrlHash();
@@ -2066,7 +2067,7 @@ function openCardModal(ev, distanceText = '') {
       distanceText,
       illustrationUrl: ill?.file || '',
       illustrationTitle: ill?.title || '',
-      illustrationCredit: ill ? `${ill.artist}, ${ill.year}` : '',
+      illustrationCredit: formatIllustrationCredit(ill, { short: true }),
       illustrationFocalY: ill?.focalY || '30%',
       accentColor: ch ? ch.color : '#9a3412'
     };
@@ -2085,7 +2086,7 @@ function openCardModal(ev, distanceText = '') {
       distanceText: '',
       illustrationUrl: ill?.file || '',
       illustrationTitle: ill?.title || '',
-      illustrationCredit: ill ? `${ill.artist}, ${ill.year}` : '',
+      illustrationCredit: formatIllustrationCredit(ill, { short: true }),
       illustrationFocalY: ill?.focalY || '30%',
       accentColor: '#9a3412'
     };
@@ -2094,7 +2095,7 @@ function openCardModal(ev, distanceText = '') {
     const ill = worldEv ? getIllustrationForWorldEvent(worldEv.id) : null;
     currentCardPayload = {
       title: worldEv ? worldEv.title : 'Atlas Cronológico & Geográfico da Bíblia',
-      charName: worldEv ? 'Contexto Histórico Mundial' : '73 personagens · 17 roteiros',
+      charName: worldEv ? 'Contexto Histórico Mundial' : '85 personagens · 20 roteiros',
       yearLabel: worldEv ? `${worldEv.approx ? 'c. ' : ''}${formatYear(worldEv.year)}` : formatYear(state.currentYear),
       empire: getEmpireForYear(worldEv ? worldEv.year : state.currentYear),
       placeName: worldEv ? worldEv.region : (CAMERAS[state.activeCamera]?.label || 'Mapa Bíblico'),
@@ -2103,7 +2104,7 @@ function openCardModal(ev, distanceText = '') {
       distanceText: '',
       illustrationUrl: ill?.file || '',
       illustrationTitle: ill?.title || '',
-      illustrationCredit: ill ? `${ill.artist}, ${ill.year}` : '',
+      illustrationCredit: formatIllustrationCredit(ill, { short: true }),
       illustrationFocalY: ill?.focalY || '30%',
       accentColor: '#9a3412'
     };

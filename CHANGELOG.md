@@ -2,6 +2,25 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-30 — Adequação Evangélica: 13 Gravuras Bíblicas/Topográficas + Caminho da Cruz 100% Bíblico
+
+- **13 gravuras substituídas (`data/illustrations.js`, mantendo `181` pranchas e `110` Doré intactas)**: removidas todas as imagens com nicho de altar, auréolas ou inscrições `"SS."` / latinas (`apostle_andrew`, `apostle_james_great`, `apostle_philip`, `apostle_bartholomew`, `apostle_james_less`, `apostle_thaddaeus`, `apostle_simon_zealot`, `evangelist_luke`, `evangelist_mark`, `james_jerusalem`, `aquila_priscilla`, `titus_crete` e `lydia_philippi`), substituídas por cenas narrativas de **Julius Schnorr von Carolsfeld (1860)** e vistas históricas limpas (**David Roberts**, **Stackelberg**, Creta e rio de Filipos).
+- **Textos e nomenclatura 100% bíblicos**:
+  - `tour_via_sacra` (`data/characters.js`): etapa 4 (*Quedas e Verônica*) substituída e desdobrada em dois episódios registrados nos 4 Evangelhos (*4. Simão de Cirene ajuda a carregar a cruz* e *5. Jesus consola as mulheres de Jerusalém*).
+  - `data/geography.js`: sublocal `golgota` renomeado de *Gólgota / Santo Sepulcro* para **`Gólgota (Calvário)`**.
+  - `maria` e `tour_christmas`: termo *Anunciação* suavizado para ***O Anúncio do Anjo Gabriel em Nazaré*** e tradição de Éfeso explicitada como pós-bíblica.
+  - `js/progress.js`: referência *Via Sacra* atualizada para *O Caminho da Cruz*.
+  - `sw.js` em `2026-12-30-27`; 200 páginas SEO regeneradas.
+
+## 2026-12-30 — Cobertura Visual 100% em Domínio Público (Fases 1, 2 e 3 · `181` gravuras)
+
+- **+71 novas gravuras e vistas históricas em Domínio Público (`110 → 181`)**, mantendo intactas todas as **110 pranchas originais de Gustave Doré (1866)**:
+  - **Cenas bíblicas**: **Julius Schnorr von Carolsfeld** (*Die Bibel in Bildern*, 1860 — Sarça Ardente, Monte Nebo, Davi em Jerusalém, Arca a Jerusalém, Isaque e Rebeca, Filipe e o Eunuco, Zacarias, Tomé, Miriã, Calebe, Samuel, Ana, Eliseu, Josias, Paulo e Barnabé em Listra, Rute em Moabe, Sansão e Dalila).
+  - **Profetas, Apóstolos e Evangelistas**: coleções unificadas de museu em Domínio Público — Rijksmuseum (*Icones Prophetarum Veteris Testamenti*, 1613; *Apostolische Oudheden*, 1698; *Lydia Purpuraria*; *Naamã*; *Mateus*; *Judas*), Metropolitan Museum of Art (*The Four Evangelists*, 1539; *Habacuque*; *Joel*; *Priscila & Áquila*; *Zaqueu*) e British Museum (*Paulo e Silas em Filipos*).
+  - **Lugares, 7 Igrejas e Contexto Mundial**: **Thomas Allom / Robert Walsh** (1836 — todas as 6 Igrejas restantes do Apocalipse e Vale do Lico/Colossos), **W. H. Bartlett / John Carne** (1836 — Antioquia e Tarso), **David Roberts** (1846–1855 — Alexandria, Pirâmides de Gizé, Filístia e Galileia/Magdala), **Giovanni Battista Piranesi** (Fórum Romano e Arco de Tito), **Austen Henry Layard** (Nínive), **Choiseul-Gouffier** (Trôade), **Matson Photo Collection** (Tafnes e Gate-Héfer) e registros históricos de Hamurabi, Cades, Olímpia, Ciro, Alexandre, Júlio César, Edessa e Tessalônica.
+- **100% em todas as métricas**: `85/85` personagens com evento ilustrado e **capa exclusiva própria** (`0` duplicadas), `20/20` roteiros e `141/141` etapas, `12/12` marcos mundiais, `24/24` polos (`PLACE_ILLUSTRATIONS` + `getIllustrationForPlace()`), `89/89` sublocais, `0` regras mortas e `0` conflitos geográficos.
+- **Créditos dinâmicos e harmonia visual**: `formatIllustrationCredit()` aplicado em `js/app.js`, lightbox, `js/share-card.js` e 200 páginas SEO (corrigido também o total dinâmico `48 AT + 37 NT`); `grayscale(1)` reforçado antes de `sepia(...)` em `styles.css`; todas as `181` WebPs otimizadas `< 200 KB` (máx. `184,6 KB`, `0 KB` no carregamento inicial); `sw.js` em `2026-12-30-26`.
+
 ## 2026-12-30 — Correção Geral dos Filtros de Era, Grupo, Corpus, Região, Conexões e Presets
 
 - **Causa-raiz corrigida (`js/app.js` + `data/geography.js`)**: no modo padrão `trail` (*Trilha*), clicar em Eras usava o meio geométrico do período (ex.: `2115 a.C.`, `1450 a.C.`, `1077 a.C.`), deixando personagens ocultos no mapa e mantendo só as 8 âncoras; já os filtros de *Grupo/Papel*, *Corpus*, *Região* e *Conexões* não avançavam o `currentYear` nem expandiam o recorte (ex.: `Grupo: Profetas` e `Exílio & Retorno` no AT mostravam `0` pinos no mapa em `1003 a.C.`).

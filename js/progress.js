@@ -20,7 +20,7 @@ export const BADGES = [
     id: 'twelve_apostles',
     icon: '🍞',
     title: 'Círculo dos Doze',
-    desc: 'Explore 6 dos 12 Apóstolos ou conclua Semana da Paixão / Via Sacra.',
+    desc: 'Explore 6 dos 12 Apóstolos ou conclua Semana da Paixão / O Caminho da Cruz.',
     check: (d) =>
       d.chars.filter(id => TWELVE_APOSTLE_IDS.has(id)).length >= 6 ||
       d.tours.includes('tour_passion_week') ||

@@ -233,10 +233,11 @@ test('encounters have unique subplace/year pairs, valid place mapping, and compl
   assert.ok(!byId.enc_filipos_lidia, 'duplicate enc_filipos_lidia removed');
 });
 
-test('block 14: 85 chars, 20 tours, 110 Doré plates, zero dead rules, Paul covers Athens & Thessalonica', () => {
+test('block 14 + visual 100%: 85 chars, 20 tours, 181 plates (110 Doré intact), zero dead rules, Paul covers Athens & Thessalonica', () => {
   assert.equal(CHARACTERS.length, 85, 'expected 85 characters');
   assert.equal(TOURS.length, 20, 'expected 20 tours');
-  assert.equal(Object.keys(ILLUSTRATIONS).length, 110, 'expected 110 Doré plates');
+  assert.equal(Object.keys(ILLUSTRATIONS).length, 181, 'expected 181 plates');
+  assert.equal(Object.values(ILLUSTRATIONS).filter(p => p.artist === 'Gustave Doré').length, 110, 'expected 110 original Doré plates');
 
   // Zero dead rules in EVENT_ILLUSTRATIONS
   const dead = EVENT_ILLUSTRATIONS.filter(r => {
@@ -308,13 +309,35 @@ test('event and tour step illustrations never contradict the event subplace', ()
     fornalha: ['babilonia'],
     'cova dos leões': ['babilonia'],
     'porta formosa': ['jerusalem'],
-    'judá': ['jerusalem', 'hebrom', 'belem']
+    'judá': ['jerusalem', 'hebrom', 'belem'],
+    antioquia: ['antioquia'],
+    chipre: ['chipre'],
+    tarso: ['tarso'],
+    esmirna: ['esmirna'],
+    'pérgamo': ['pergamo'],
+    tiatira: ['tiatira'],
+    sardes: ['sardes'],
+    'filadélfia': ['filadelfia'],
+    laodiceia: ['laodiceia'],
+    filipos: ['filipos'],
+    samaria: ['samaria'],
+    alexandria: ['alexandria'],
+    colossos: ['colossos'],
+    listra: ['listra'],
+    'trôade': ['troade'],
+    'monte nebo': ['nebo'],
+    tafnes: ['tafnes'],
+    magdala: ['magdala'],
+    'zorá': ['zora'],
+    edessa: ['edessa']
   };
 
   const checkTitle = (subplace, illTitle) => {
     const tl = String(illTitle || '').toLowerCase();
     for (const [tok, allowed] of Object.entries(PLACE_TOKENS)) {
       if (tok === 'babilônia' && tl.includes('visão profética')) continue;
+      if (tok === 'alexandria' && tl.includes('alexandria-trôade')) continue;
+      if (tok === 'tiatira' && tl.includes('comerciante de púrpura')) continue;
       if (tl.includes(tok) && !allowed.includes(subplace)) return tok;
     }
     if (tl.includes('jerusalém') && !tl.includes('nova jerusalém') && !['jerusalem', 'cenaculo', 'golgota', 'getsemani', 'pretorio', 'via_dolorosa', 'monte_oliveiras'].includes(subplace)) return 'jerusalém';

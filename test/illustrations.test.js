@@ -2,21 +2,27 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { stat } from 'node:fs/promises';
 import { CHARACTERS, TOURS } from '../data/characters.js';
-import { WORLD_EVENTS } from '../data/geography.js';
+import { PLACES, SUBPLACES, WORLD_EVENTS } from '../data/geography.js';
 import {
   ILLUSTRATIONS,
+  PLACE_ILLUSTRATIONS,
   getIllustrationForCharacter,
   getIllustrationForTour,
   getIllustrationForEvent,
   getIllustrationForTourStep,
-  getIllustrationForWorldEvent
+  getIllustrationForWorldEvent,
+  getIllustrationForPlace,
+  formatIllustrationCredit
 } from '../data/illustrations.js';
 
 test('every illustration points to a real compact WebP asset with complete metadata', async () => {
   const entries = Object.values(ILLUSTRATIONS);
-  assert.ok(entries.length >= 90, `expected >= 90 plates, got ${entries.length}`);
+  assert.equal(entries.length, 181, `expected 181 plates, got ${entries.length}`);
+  assert.equal(entries.filter(x => x.artist === 'Gustave Doré').length, 110, 'all 110 original Gustave Doré plates must remain intact');
   for (const ill of entries) {
     assert.ok(ill.id && ill.title && ill.artist && ill.year && ill.license, `incomplete metadata for ${ill.id}`);
+    assert.equal(ill.license, 'Domínio Público', `${ill.id} must be public domain`);
+    assert.ok(formatIllustrationCredit(ill).includes(ill.artist), `dynamic credit missing artist for ${ill.id}`);
     assert.ok(ill.file.endsWith('.webp'), `${ill.id} must be WebP`);
     const fileUrl = new URL(`../${ill.file.replace(/^\.\//, '')}`, import.meta.url);
     const info = await stat(fileUrl);
@@ -24,20 +30,28 @@ test('every illustration points to a real compact WebP asset with complete metad
   }
 });
 
-test('all 20 guided tours resolve to a valid Gustave Doré engraving', () => {
+test('all 20 guided tours and 141 steps resolve to valid public-domain plates', () => {
   assert.equal(TOURS.length, 20);
+  let totalSteps = 0;
   for (const tour of TOURS) {
     const ill = getIllustrationForTour(tour.id);
-    assert.ok(ill && ill.artist === 'Gustave Doré', `missing illustration for tour ${tour.id}`);
-    assert.ok(getIllustrationForTourStep(tour, 0), `missing step illustration for tour ${tour.id}`);
+    assert.ok(ill && ill.artist === 'Gustave Doré', `missing cover illustration for tour ${tour.id}`);
+    tour.steps.forEach((_, idx) => {
+      totalSteps++;
+      assert.ok(getIllustrationForTourStep(tour, idx), `missing illustration for ${tour.id} step #${idx + 1}`);
+    });
   }
+  assert.equal(totalSteps, 141);
 });
 
-test('world context milestones expose Doré engravings where curated', () => {
-  assert.ok(WORLD_EVENTS.some(w => w.id === 'we_babel'));
-  assert.ok(WORLD_EVENTS.some(w => w.id === 'we_maccabees'));
+test('all 12 world context milestones resolve to valid plates', () => {
+  assert.equal(WORLD_EVENTS.length, 12);
+  for (const w of WORLD_EVENTS) {
+    assert.ok(getIllustrationForWorldEvent(w.id), `missing world event illustration for ${w.id}`);
+  }
   assert.equal(getIllustrationForWorldEvent('we_babel')?.id, 'tower_babel');
   assert.equal(getIllustrationForWorldEvent('we_maccabees')?.id, 'maccabean_revolt');
+  assert.equal(getIllustrationForWorldEvent('we_pyramids')?.id, 'world_pyramids');
 });
 
 test('iconic events resolve to their dedicated engraving', () => {
@@ -84,13 +98,14 @@ test('iconic events resolve to their dedicated engraving', () => {
   assert.equal(getIllustrationForEvent({ charId: 'sadraque_mesaque_abedenego', title: 'Livramento na Fornalha Ardente' })?.id, 'fiery_furnace');
   assert.equal(getIllustrationForEvent({ charId: 'rebeca', title: 'Encontro no poço em Harã (Padã-Arã)' })?.id, 'rebekah_eliezer');
   assert.equal(getIllustrationForEvent({ charId: 'hagar_ismael', title: 'Livramento no deserto de Berseba' })?.id, 'hagar_ishmael');
-  assert.equal(getIllustrationForEvent({ charId: 'ana', title: 'Dedicação de Samuel e cântico em Siló' })?.id, 'ark_covenant');
+  assert.equal(getIllustrationForEvent({ charId: 'ana', title: 'Dedicação de Samuel e cântico em Siló' })?.id, 'hannah_samuel');
   assert.equal(getIllustrationForEvent({ charId: 'miqueias', title: 'Profeta de Moresete e a promessa de Belém' })?.id, 'prophets_repentance');
   assert.equal(getIllustrationForEvent({ charId: 'ageu_zacarias', title: 'Reconstrução do Segundo Templo (Ageu e Zacarias)' })?.id, 'zechariah_vision');
   assert.equal(getIllustrationForEvent({ charId: 'davi', title: 'Davi e Golias no Vale de Elá' })?.id, 'david_goliath');
   assert.equal(getIllustrationForEvent({ charId: 'salomao', title: 'Visita da Rainha de Sabá' })?.id, 'solomon_temple');
-  assert.equal(getIllustrationForEvent({ charId: 'josias', title: 'Redescoberta do Livro da Lei e reforma' })?.id, 'ezra_law');
-  assert.equal(getIllustrationForEvent({ charId: 'tito', title: 'Liderança pastoral na Ilha de Creta' })?.id, 'paul_preaching');
+  assert.equal(getIllustrationForEvent({ charId: 'josias', title: 'Redescoberta do Livro da Lei e reforma' })?.id, 'king_josiah_law');
+  assert.equal(getIllustrationForEvent({ charId: 'tito', title: 'Liderança pastoral na Ilha de Creta' })?.id, 'titus_crete');
+  assert.equal(getIllustrationForEvent({ charId: 'filipe', title: 'Estrada de Gaza: o eunuco etíope' })?.id, 'philip_eunuch');
   assert.equal(getIllustrationForEvent({ charId: 'onesimo_filemom', title: 'Conversão de Onésimo com Paulo em Roma' })?.id, 'paul_in_prison');
   assert.equal(getIllustrationForEvent({ charId: 'jose_nazare', title: 'Fuga para o Egito' })?.id, 'flight_egypt');
   assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_via_sacra'), 1)?.id, 'ecce_homo');
@@ -102,14 +117,31 @@ test('iconic events resolve to their dedicated engraving', () => {
   assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_acts_church'), 7)?.id, 'paul_shipwreck');
 });
 
-test('all 85 characters have a Gustave Doré profile illustration and events avoid cross-location fallbacks', () => {
+test('100% coverage: 85 exclusive character covers, 85 event-illustrated chars, 24 poles, 89 subplaces and strict event lookup', () => {
   assert.equal(CHARACTERS.length, 85);
+  const coverIds = new Set();
   for (const ch of CHARACTERS) {
-    assert.ok(getIllustrationForCharacter(ch.id), `character ${ch.id} has no Doré profile illustration`);
+    const cover = getIllustrationForCharacter(ch.id);
+    assert.ok(cover, `character ${ch.id} has no profile illustration`);
+    assert.ok(!coverIds.has(cover.id), `duplicate profile illustration ${cover.id} on ${ch.id}`);
+    coverIds.add(cover.id);
+    assert.ok(ch.events.some(ev => getIllustrationForEvent({ ...ev, charId: ch.id })), `character ${ch.id} has no illustrated event`);
   }
-  // Events without a location-accurate engraving return null instead of a wrong city
+  assert.equal(coverIds.size, 85);
+
+  assert.equal(PLACES.length, 24);
+  for (const pl of PLACES) {
+    assert.ok(getIllustrationForPlace(pl.id), `place ${pl.id} has no PLACE_ILLUSTRATIONS entry`);
+  }
+  for (const sid of Object.keys(SUBPLACES)) {
+    const byEv = CHARACTERS.some(ch => ch.events.some(ev => ev.subplace === sid && getIllustrationForEvent({ ...ev, charId: ch.id })));
+    const byStep = TOURS.some(t => t.steps.some((st, idx) => st.subplace === sid && getIllustrationForTourStep(t, idx)));
+    const byPlace = Boolean(PLACE_ILLUSTRATIONS[sid]);
+    assert.ok(byEv || byStep || byPlace, `subplace ${sid} has no illustration anywhere`);
+  }
+
+  // Events without a location-accurate engraving still return null instead of a wrong city
   assert.equal(getIllustrationForEvent({ charId: 'jose', title: 'Nascimento em Padã-Arã (Harã)' }), null);
   assert.equal(getIllustrationForEvent({ charId: 'sara', title: 'Partida de Ur' }), null);
   assert.equal(getIllustrationForEvent({ charId: 'lucas', title: 'Igreja em Filipos' }), null);
-  assert.equal(getIllustrationForEvent({ charId: 'filipe', title: 'Estrada de Gaza: o eunuco etíope' }), null);
 });

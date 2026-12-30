@@ -350,7 +350,7 @@
       check(regDoc.querySelector('#tour-step-badge').textContent === '1 / 12', 'Roteiro Mulheres da Bíblia inicia corretamente');
       regDoc.querySelector('#tour-exit').click();
 
-      // 6b) Evento dedicado da Santa Ceia (Omnibox) e Roteiro da Via Sacra
+      // 6b) Evento dedicado da Santa Ceia (Omnibox) e Roteiro O Caminho da Cruz
       regDoc.querySelector('#btn-filters').click();
       const omniCeia = regDoc.querySelector('#omnibox-input');
       omniCeia.value = 'Santa Ceia';
@@ -368,16 +368,16 @@
       check(
         regDoc.querySelector('#tour-step-badge').textContent === '1 / 8' &&
         Boolean(regDoc.querySelector('#map-tour-overlay')),
-        'Roteiro Via Sacra inicia em 1 / 8 com trilha no mapa'
+        'Roteiro O Caminho da Cruz inicia em 1 / 8 com trilha no mapa'
       );
       regDoc.querySelector('#tour-next').click();
       regDoc.querySelector('#tour-next').click();
       regDoc.querySelector('#tour-next').click();
       check(
         regDoc.querySelector('#tour-step-badge').textContent === '4 / 8' &&
-        regDoc.querySelector('#tour-text').textContent.includes('tradição devocional') &&
-        regDoc.querySelector('#panel-body').textContent.includes('Quedas e Verônica'),
-        'Passo 4 do Caminho da Cruz exibe nota editorial de tradição devocional'
+        regDoc.querySelector('#tour-text').textContent.includes('Simão de Cirene') &&
+        regDoc.querySelector('#panel-body').textContent.includes('Simão de Cirene'),
+        'Passo 4 do Caminho da Cruz exibe episódio bíblico de Simão de Cirene'
       );
       regDoc.querySelector('#tour-next').click();
       regDoc.querySelector('#tour-next').click();
@@ -1400,6 +1400,54 @@
       check(
         allHasProphets && otEraResults.every(r => r.ok) && roleOk && regionOk && febeConnOk && esterBookOk,
         'Todos os filtros (Eras AT + Profetas em Completa, Grupo, Região, Conexão Febe e Livro Ester) exibem eventos e pinos no mapa'
+      );
+
+      // 40) Cobertura visual 100% + créditos dinâmicos não-Doré (7 Igrejas Allom/Walsh, Pirâmides Roberts e SEO Antioquia)
+      const smyrnaFrame = document.createElement('iframe');
+      smyrnaFrame.style.width = '1280px';
+      smyrnaFrame.style.height = '800px';
+      smyrnaFrame.src = '../index.html#tour=tour_seven_churches&tourStep=2';
+      document.body.appendChild(smyrnaFrame);
+      await loadFrame(smyrnaFrame);
+      const smyrnaDoc = smyrnaFrame.contentDocument;
+      const smyrnaImg = await waitImgLoaded(smyrnaDoc, '#panel-body .detail-plate img', 'church_smyrna.webp');
+      const smyrnaCap = smyrnaDoc.querySelector('#panel-body .detail-plate-cap')?.textContent || '';
+      const smyrnaCreditOk = smyrnaCap.includes('Thomas Allom') && !smyrnaCap.includes('Gustave Doré');
+      smyrnaDoc.querySelector('#panel-body .detail-plate')?.click();
+      await waitMs(30);
+      const smyrnaLbCredit = smyrnaDoc.querySelector('#illustration-modal-credit')?.textContent || '';
+      const smyrnaLbOk = !smyrnaDoc.querySelector('#illustration-modal').hidden && smyrnaLbCredit.includes('Thomas Allom');
+      smyrnaDoc.querySelector('#btn-close-illustration')?.click();
+      smyrnaDoc.querySelector('#tour-exit')?.click();
+      await waitMs(40);
+      smyrnaDoc.querySelector('#testament-seg [data-val="all"]').click();
+      await waitMs(40);
+      smyrnaDoc.querySelector('#world-context-toggle').checked = true;
+      smyrnaDoc.querySelector('#world-context-toggle').dispatchEvent(new smyrnaFrame.contentWindow.Event('change', { bubbles: true }));
+      await waitMs(80);
+      const pyrPin = smyrnaDoc.querySelector('#tl-world-events .tl-world-node[data-world-id="we_pyramids"]');
+      if (pyrPin) {
+        pyrPin.dispatchEvent(new smyrnaFrame.contentWindow.MouseEvent('click', { bubbles: true }));
+      }
+      const pyrImg = await waitImgLoaded(smyrnaDoc, '#panel-body .detail-plate img', 'world_pyramids.webp');
+      const pyrCap = smyrnaDoc.querySelector('#panel-body .detail-plate-cap')?.textContent || '';
+      const pyrOk = Boolean(pyrPin && pyrImg && pyrImg.complete && pyrImg.naturalWidth > 0 && pyrCap.includes('David Roberts'));
+      smyrnaFrame.remove();
+
+      const antSeoFrame = document.createElement('iframe');
+      antSeoFrame.style.width = '1280px';
+      antSeoFrame.style.height = '800px';
+      antSeoFrame.src = '../lugares/antioquia-da-siria/index.html';
+      document.body.appendChild(antSeoFrame);
+      await loadFrame(antSeoFrame);
+      const antImg = await waitImgLoaded(antSeoFrame.contentDocument, '.hero-plate img', 'antioch_syria.webp');
+      const antCap = antSeoFrame.contentDocument.querySelector('.hero-plate figcaption')?.textContent || '';
+      const antOk = Boolean(antImg && antImg.complete && antImg.naturalWidth > 0 && antCap.includes('Bartlett'));
+      antSeoFrame.remove();
+
+      check(
+        Boolean(smyrnaImg && smyrnaImg.complete && smyrnaImg.naturalWidth > 0) && smyrnaCreditOk && smyrnaLbOk && antOk && pyrOk,
+        'Cobertura visual 100%: Esmirna (Allom/Walsh), Pirâmides (Roberts) e SEO Antioquia (Bartlett) exibem créditos dinâmicos'
       );
 
       output.dataset.status = 'passed';

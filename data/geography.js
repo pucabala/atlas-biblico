@@ -143,7 +143,7 @@ export const SUBPLACES = {
   getsemani: { name: 'Getsêmani (Monte das Oliveiras)', place: 'jerusalem', lat: 31.782, lng: 35.248, priority: 3 },
   pretorio: { name: 'Pretório / Fortaleza Antônia', place: 'jerusalem', lat: 31.786, lng: 35.232, priority: 3 },
   via_dolorosa: { name: 'Via Dolorosa (Caminho do Calvário)', place: 'jerusalem', lat: 31.783, lng: 35.224, priority: 3 },
-  golgota: { name: 'Gólgota / Santo Sepulcro', place: 'jerusalem', lat: 31.778, lng: 35.216, priority: 3 },
+  golgota: { name: 'Gólgota (Calvário)', place: 'jerusalem', lat: 31.778, lng: 35.216, priority: 3 },
   // Arca da Aliança, Juízes, Origens, Exílio & NT
   asdode: { name: 'Asdode (Filístia)', place: 'neguebe', lat: 31.79, lng: 34.65, priority: 3 },
   gaza: { name: 'Gaza (Filístia)', place: 'neguebe', lat: 31.50, lng: 34.47, priority: 2 },

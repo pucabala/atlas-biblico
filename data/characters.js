@@ -754,9 +754,9 @@ export const CHARACTERS = [
     id: 'maria', name: 'Maria (mãe de Jesus)', short: 'Maria', initials: 'MR', testament: 'nt',
     role: 'evangelho', icon: 'star', color: '#0284c7', anchor: false,
     corpus: ['evangelhos', 'atos'],
-    bio: 'Mãe de Jesus; presente desde a Anunciação em Nazaré até o Cenáculo em Jerusalém no Pentecostes.',
+    bio: 'Mãe de Jesus; presente desde o anúncio do anjo Gabriel em Nazaré até o Cenáculo em Jerusalém no Pentecostes.',
     events: [
-      { year: -6, approx: true, place: 'nazare', subplace: 'nazare', title: 'Anunciação em Nazaré', desc: 'Recebe a visita do anjo Gabriel na Galileia.', ref: 'Lucas 1:26-38', source: 'bible' },
+      { year: -6, approx: true, place: 'nazare', subplace: 'nazare', title: 'O Anúncio do Anjo Gabriel em Nazaré', desc: 'Recebe a visita do anjo Gabriel na Galileia.', ref: 'Lucas 1:26-38', source: 'bible' },
       { year: -5, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Visita a Isabel e cântico Magnificat', desc: 'Viaja às montanhas da Judeia para visitar Isabel e entoa o hino “A minha alma engrandece ao Senhor”.', ref: 'Lucas 1:39-56', source: 'bible' },
       { year: -5, approx: true, place: 'hebrom_belem', subplace: 'belem', title: 'Nascimento de Jesus em Belém', desc: 'Dá à luz em Belém e recebe os pastores.', ref: 'Lucas 2:4-19', source: 'bible' },
       { year: -4, approx: true, place: 'egito', subplace: 'egito_refugio', title: 'Refúgio no Egito', desc: 'Foge com José e o menino Jesus até a morte de Herodes.', ref: 'Mateus 2:13-21', source: 'bible' },
@@ -765,7 +765,7 @@ export const CHARACTERS = [
       { year: 28, approx: true, place: 'galileia', subplace: 'cana', title: 'Bodas de Caná e Galileia', desc: 'Presente no primeiro sinal de Jesus na Galileia.', ref: 'João 2:1-12', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'golgota', title: 'Aos pés da cruz no Gólgota', desc: 'Permanece junto à cruz com João e Maria Madalena, sendo confiada por Jesus aos cuidados do discípulo amado.', ref: 'João 19:25-27', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Oração no Cenáculo e Pentecostes', desc: 'Permanece em oração unânime com os apóstolos no Cenáculo em Jerusalém após a Ascensão.', ref: 'Atos 1:14; 2:1-4', source: 'bible' },
-      { year: 48, approx: true, place: 'efeso', subplace: 'efeso', title: 'Tradição de estadia em Éfeso', desc: 'Tradição antiga associa seus últimos anos à companhia do apóstolo João em Éfeso.', ref: 'Tradição histórica (Éfeso)', source: 'tradition', dashed: true }
+      { year: 48, approx: true, place: 'efeso', subplace: 'efeso', title: 'Tradição de estadia em Éfeso', desc: 'Segundo tradição antiga pós-bíblica (não registrada nas Escrituras), seus últimos anos teriam ocorrido sob os cuidados do apóstolo João em Éfeso.', ref: 'Tradição histórica pós-bíblica (Éfeso)', source: 'tradition', dashed: true }
     ]
   },
   {
@@ -1375,8 +1375,8 @@ export const TOURS = [
       { year: 30, place: 'jerusalem', subplace: 'getsemani', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Agonia no Getsêmani e Prisão', title: '1. Agonia no Getsêmani e Prisão', text: 'Confirmação bíblica: após a Santa Ceia, Jesus ora em angústia no Monte das Oliveiras e é preso (Lucas 22:39-53; Marcos 14:32-50).' },
       { year: 30, place: 'jerusalem', subplace: 'pretorio', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Julgamento diante de Pilatos no Pretório', title: '2. Julgamento diante de Pilatos', text: 'Confirmação bíblica: diante de Pilatos na Fortaleza Antônia, Jesus é flagelado e condenado à cruz (João 19:1-16; Mateus 27:24-31).' },
       { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Caminho do Calvário (Carregando a Cruz)', title: '3. Jesus carrega a cruz', text: 'Confirmação bíblica: carregando sua própria cruz, sai da fortaleza rumo ao lugar chamado Gólgota (João 19:17).' },
-      { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'maria', narrativeOnly: true, title: '4. Quedas e Verônica (Tradição Devocional)', text: 'Nota histórica: as quedas no trajeto e o episódio de Verônica pertencem à tradição devocional medieval da Via Sacra e não são registrados nos quatro Evangelhos; os demais passos deste roteiro seguem diretamente o texto bíblico.' },
-      { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Caminho do Calvário (Carregando a Cruz)', title: '5. Simão de Cirene e as Mulheres', text: 'Confirmação bíblica: os soldados obrigam Simão de Cirene a carregar a cruz e Jesus consola as mulheres de Jerusalém (Lucas 23:26-31).' },
+      { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Caminho do Calvário (Carregando a Cruz)', title: '4. Simão de Cirene ajuda a carregar a cruz', text: 'Confirmação bíblica: os soldados obrigam Simão de Cirene, que vinha do campo, a carregar a cruz atrás de Jesus (Mateus 27:32; Marcos 15:21; Lucas 23:26).' },
+      { year: 30, place: 'jerusalem', subplace: 'via_dolorosa', camera: 'jerusalem_passion', char: 'maria', narrativeOnly: true, title: '5. Jesus consola as mulheres de Jerusalém', text: 'Confirmação bíblica: uma grande multidão e mulheres lamentavam por Jesus; voltando-se a elas, Ele profere palavras de consolo e alerta sobre Jerusalém (Lucas 23:27-31).' },
       { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Crucificação no Gólgota', title: '6. Crucificação no Gólgota', text: 'Confirmação bíblica: crucificado entre dois malfeitores, perdoa seus algozes e exclama “Está consumado!” (Lucas 23:33-46; João 19:25-30).' },
       { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Descida da Cruz e Sepultamento', title: '7. Descida da Cruz e Sepultamento', text: 'Confirmação bíblica: José de Arimateia e Nicodemos retiram o corpo de Jesus e o depositam em um sepulcro novo (João 19:38-42).' },
       { year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'jerusalem_passion', char: 'jesus', eventTitle: 'Ressurreição e Túmulo Vazio', title: '8. A Vitória do Túmulo Vazio', text: 'Confirmação bíblica: na madrugada do primeiro dia da semana, o sepulcro é encontrado vazio e Maria Madalena anuncia o Cristo ressurreto (Mateus 28:1-10; João 20:1-18).' }
@@ -1390,7 +1390,7 @@ export const TOURS = [
     testament: 'nt',
     chars: ['jesus', 'maria', 'jose_nazare'],
     steps: [
-      { year: -6, place: 'nazare', subplace: 'nazare', camera: 'holy_land', char: 'maria', title: '1. Anunciação em Nazaré', text: 'O anjo Gabriel visita Maria na Galileia e anuncia o nascimento do Salvador prometido (Lucas 1:26-38).' },
+      { year: -6, place: 'nazare', subplace: 'nazare', camera: 'holy_land', char: 'maria', title: '1. O Anúncio do Anjo Gabriel em Nazaré', text: 'O anjo Gabriel visita Maria na Galileia e anuncia o nascimento do Salvador prometido (Lucas 1:26-38).' },
       { year: -5, place: 'hebrom_belem', subplace: 'belem', camera: 'holy_land', char: 'jesus', eventTitle: 'Nascimento em Belém', title: '2. Nascimento em Belém', text: 'Por causa do censo imperial, Jesus nasce na cidade de Davi e é visitado pelos pastores (Lucas 2:1-19).' },
       { year: -5, place: 'hebrom_belem', subplace: 'belem', camera: 'holy_land', char: 'jesus', eventTitle: 'Visita dos Magos do Oriente', title: '3. Os Magos do Oriente', text: 'Guiados pela estrela até Belém, magos do Oriente adoram o Rei recém-nascido com ouro, incenso e mirra (Mateus 2:1-12).' },
       { year: -4, place: 'egito', subplace: 'egito_refugio', camera: 'fertile', char: 'jose_nazare', title: '4. Fuga para o Egito', text: 'Avisado em sonho, José conduz Maria e o menino Jesus ao Egito até o fim do reinado de Herodes (Mateus 2:13-15).' },

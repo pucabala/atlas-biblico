@@ -1959,7 +1959,7 @@ body.is-projection .projection-qr { display: flex; }
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: sepia(0.24) contrast(1.04);
+  filter: grayscale(1) sepia(0.24) contrast(1.04);
   mix-blend-mode: multiply;
 }
 .tour-choice-body { min-width: 0; }
@@ -1991,7 +1991,7 @@ body.is-projection .projection-qr { display: flex; }
   height: 100%;
   object-fit: cover;
   display: block;
-  filter: sepia(0.26) contrast(1.05);
+  filter: grayscale(1) sepia(0.26) contrast(1.05);
   mix-blend-mode: multiply;
 }
 .detail-plate-cap {
@@ -2034,7 +2034,7 @@ body.is-projection .projection-qr { display: flex; }
   height: auto;
   display: block;
   object-fit: contain;
-  filter: sepia(0.22) contrast(1.04);
+  filter: grayscale(1) sepia(0.22) contrast(1.04);
   mix-blend-mode: multiply;
 }
 .illustration-meta {
@@ -2063,7 +2063,7 @@ body.is-projection .projection-qr { display: flex; }
 :root[data-theme="dark"] .tour-thumb,
 :root[data-theme="dark"] .detail-plate-media img,
 :root[data-theme="dark"] .illustration-stage img {
-  filter: sepia(0.32) brightness(0.84) contrast(1.06);
+  filter: grayscale(1) sepia(0.32) brightness(0.84) contrast(1.06);
   mix-blend-mode: normal;
 }
 

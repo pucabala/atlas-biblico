@@ -1,7 +1,7 @@
 // data/illustrations.js — Catálogo desacoplado de gravuras clássicas em Domínio Público
-// Coleção única: Gustave Doré — La Grande Bible de Tours (1866), preservando unidade estética editorial.
+// Base principal: Gustave Doré — La Grande Bible de Tours (1866), complementada por Julius Schnorr von Carolsfeld (1860) e gravuras topográficas do séc. XIX.
 
-export const ILLUSTRATION_CREDIT = 'Gustave Doré (1866) · Domínio Público';
+export const ILLUSTRATION_CREDIT = 'Gravuras Clássicas (Domínio Público)';
 
 const DORE = (id, title, sourceTitle, focalY = '30%') => ({
   id,
@@ -13,6 +13,25 @@ const DORE = (id, title, sourceTitle, focalY = '30%') => ({
   sourceTitle,
   focalY
 });
+
+const PLATE = (id, title, { artist, year, collection = '', sourceTitle = '', focalY = '30%' }) => ({
+  id,
+  file: `./assets/illustrations/${id}.webp`,
+  title,
+  artist,
+  year,
+  ...(collection ? { collection } : {}),
+  license: 'Domínio Público',
+  sourceTitle,
+  focalY
+});
+
+export function formatIllustrationCredit(ill, { short = false } = {}) {
+  if (!ill) return '';
+  return short
+    ? `${ill.artist}, ${ill.year}`
+    : `${ill.artist} (${ill.year}) · ${ill.license}`;
+}
 
 export const ILLUSTRATIONS = {
   noah_ark:              DORE('noah_ark',              'A pomba enviada da Arca',                              '008.A Dove Is Sent Forth from the Ark.jpg', '22%'),
@@ -65,7 +84,7 @@ export const ILLUSTRATIONS = {
   prophets_repentance:    DORE('prophets_repentance',    'Miqueias exorta Israel ao arrependimento',             '139.Micah Exhorts the Israelites to Repent.jpg', '30%'),
   zechariah_vision:       DORE('zechariah_vision',       'Visão profética dos quatro carros',                    "140.Zechariah's Vision of Four Chariots.jpg", '36%'),
   maccabean_revolt:       DORE('maccabean_revolt',       'Judas Macabeu diante do exército de Nicanor',          '145.Judas Maccabeus before the Army of Nicanor.jpg', '42%'),
-  annunciation:           DORE('annunciation',           'A Anunciação a Maria em Nazaré',                       'Gustave Dore - The Annunciation.jpg', '34%'),
+  annunciation:           DORE('annunciation',           'O anjo Gabriel anuncia o nascimento de Jesus a Maria em Nazaré', 'Gustave Dore - The Annunciation.jpg', '34%'),
   nativity_bethlehem:     DORE('nativity_bethlehem',     'O nascimento de Jesus em Belém',                       'The Birth of Jesus.jpg', '36%'),
   wise_men_star:          DORE('wise_men_star',          'Os Magos do Oriente guiados pela estrela',             'The Bible panorama (1891) — Wise Men Follow the Star', '34%'),
   flight_egypt:           DORE('flight_egypt',           'A fuga para o Egito',                                  'The Bible panorama (1891) — Flight into Egypt', '34%'),
@@ -124,7 +143,84 @@ export const ILLUSTRATIONS = {
   esther_haman:          DORE('esther_haman',          'Ester denuncia Hamã diante do rei Assuero',            '117.Esther Accuses Haman.jpg', '32%'),
   peter_john_gate:       DORE('peter_john_gate',       'Pedro e João curam o coxo na Porta Formosa',           'The Bible panorama (1891) — Peter and John at the Beautiful Gate', '32%'),
   paul_ephesus:          DORE('paul_ephesus',          'Ministério de Paulo em Éfeso',                         'The Bible panorama (1891) — St. Paul at Ephesus', '34%'),
-  new_jerusalem:         DORE('new_jerusalem',         'A visão da Nova Jerusalém',                            'Dore nwe jeruzalem grt.jpg', '36%')
+  new_jerusalem:         DORE('new_jerusalem',         'A visão da Nova Jerusalém',                            'Dore nwe jeruzalem grt.jpg', '36%'),
+
+  // ==================== FASE 1 — ZERAR VAZIOS (34 pranchas em Domínio Público) ====================
+  elisha_naaman:          PLATE('elisha_naaman',          'Eliseu e a cura do general Naamã',                     { artist: 'Rijksmuseum (gravura clássica)', year: 1700, collection: 'Rijksmuseum', sourceTitle: 'Genezing van Naäman, RP-P-1898-A-19980.jpg', focalY: '34%' }),
+  prophet_amos:           PLATE('prophet_amos',           'O profeta Amós',                                       { artist: 'Cornelis Galle I / Stradanus', year: 1613, collection: 'Icones Prophetarum Veteris Testamenti', sourceTitle: 'Amos, RP-P-1963-216.jpg', focalY: '26%' }),
+  prophet_hosea:          PLATE('prophet_hosea',          'O profeta Oséias',                                     { artist: 'Cornelis Galle I / Stradanus', year: 1613, collection: 'Icones Prophetarum Veteris Testamenti', sourceTitle: 'Hosea, RP-P-1963-214.jpg', focalY: '26%' }),
+  prophet_habakkuk:       PLATE('prophet_habakkuk',       'O profeta Habacuque',                                  { artist: 'Francesco Rosselli (atrib.)', year: 1485, collection: 'Metropolitan Museum of Art', sourceTitle: 'The Prophet Habakkuk, MET DP835428.jpg', focalY: '26%' }),
+  prophet_joel:           PLATE('prophet_joel',           'O profeta Joel',                                       { artist: 'Giorgio Ghisi (após Michelangelo)', year: 1550, collection: 'Metropolitan Museum of Art', sourceTitle: 'The Prophet Joel, MET DP821553.jpg', focalY: '26%' }),
+  prophet_malachi:        PLATE('prophet_malachi',        'O profeta Malaquias',                                  { artist: 'Cornelis Galle I / Stradanus', year: 1613, collection: 'Icones Prophetarum Veteris Testamenti', sourceTitle: 'Maleachi, RP-P-1963-225.jpg', focalY: '26%' }),
+  zacharias_angel:        PLATE('zacharias_angel',        'O anjo Gabriel anuncia a Zacarias',                    { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 161.png', focalY: '30%' }),
+  alexandria_view:        PLATE('alexandria_view',        'Vista histórica de Alexandria',                        { artist: 'David Roberts', year: 1846, collection: 'Egypt & Nubia', sourceTitle: 'Alexandria - David Roberts, LCCN2002718706.jpg', focalY: '48%' }),
+  lydia_philippi:         PLATE('lydia_philippi',         'Margens do rio em Filipos (conversão de Lídia)',       { artist: 'Arquivo histórico (Domínio Público)', year: 1930, collection: 'Domínio Público', sourceTitle: 'Philippi - Site of baptism of Lydia 1.jpg', focalY: '45%' }),
+  antioch_syria:          PLATE('antioch_syria',          'Muralhas históricas de Antioquia da Síria',            { artist: 'W. H. Bartlett / John Carne', year: 1836, collection: 'Syria, the Holy Land, Asia Minor', sourceTitle: 'Part of the Walls of Antioch, over a Ravine - Carne John - 1836.jpg', focalY: '42%' }),
+  cyprus_paphos:          PLATE('cyprus_paphos',          'Paulo diante de Sérgio Paulo em Pafos (Chipre)',       { artist: 'Clément-Pierre Marillier', year: 1795, collection: 'Bowyer Bible', sourceTitle: 'Elymas is struck blind Acts 13 11 Marillier.jpg', focalY: '34%' }),
+  tarsus_cilicia:         PLATE('tarsus_cilicia',         'Vista histórica de Tarso da Cilícia',                  { artist: 'W. H. Bartlett / John Carne', year: 1836, collection: 'Syria, the Holy Land, Asia Minor', sourceTitle: 'Tarsus - Carne John - 1836.jpg', focalY: '45%' }),
+  church_smyrna:          PLATE('church_smyrna',          'Esmirna vista do porto (Ásia Menor)',                 { artist: 'Thomas Allom / Robert Walsh', year: 1836, collection: 'Seven Churches of Asia Minor', sourceTitle: 'Smyrna, from the harbour - Walsh & Allom - 1836.jpg', focalY: '45%' }),
+  church_pergamon:        PLATE('church_pergamon',        'A Acrópole de Pérgamo (Ásia Menor)',                   { artist: 'Thomas Allom / Robert Walsh', year: 1836, collection: 'Seven Churches of Asia Minor', sourceTitle: 'The Acropolis of Pergamus - Walsh & Allom - 1836.jpg', focalY: '42%' }),
+  church_thyatira:        PLATE('church_thyatira',        'Vista de Tiatira (Ásia Menor)',                        { artist: 'Thomas Allom / Robert Walsh', year: 1836, collection: 'Seven Churches of Asia Minor', sourceTitle: 'The City of Thyatira Asia Minor - Walsh & Allom - 1836.jpg', focalY: '45%' }),
+  church_sardis:          PLATE('church_sardis',          'Ruínas de Sardes (Ásia Menor)',                        { artist: 'Thomas Allom / Robert Walsh', year: 1836, collection: 'Seven Churches of Asia Minor', sourceTitle: 'Sardis - Walsh & Allom - 1836.jpg', focalY: '45%' }),
+  church_philadelphia:    PLATE('church_philadelphia',    'Vista de Filadélfia (Ásia Menor)',                     { artist: 'Thomas Allom / Robert Walsh', year: 1836, collection: 'Seven Churches of Asia Minor', sourceTitle: 'Philadelphia - Walsh & Allom - 1836.jpg', focalY: '45%' }),
+  church_laodicea:        PLATE('church_laodicea',        'Ruínas de Laodiceia (Ásia Menor)',                     { artist: 'Thomas Allom / Robert Walsh', year: 1836, collection: 'Seven Churches of Asia Minor', sourceTitle: 'The Ruins of Laodicea Asia Minor - Walsh & Allom - 1836.jpg', focalY: '45%' }),
+  burning_bush:           PLATE('burning_bush',           'Moisés diante da Sarça Ardente no Horebe',             { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 047.png', focalY: '30%' }),
+  moses_nebo:             PLATE('moses_nebo',             'Moisés contempla a Terra Prometida no Monte Nebo',    { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 064.png', focalY: '32%' }),
+  david_jerusalem:        PLATE('david_jerusalem',        'O rei Davi em Jerusalém (Sião)',                       { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 134.png', focalY: '28%' }),
+  ark_jerusalem:          PLATE('ark_jerusalem',          'Davi conduz a Arca da Aliança a Jerusalém',            { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 100.png', focalY: '34%' }),
+  isaac_rebekah_marriage: PLATE('isaac_rebekah_marriage', 'Encontro e casamento de Isaque e Rebeca',              { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 030.png', focalY: '32%' }),
+  philip_eunuch:          PLATE('philip_eunuch',          'Filipe evangeliza e batiza o eunuco etíope',           { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 229.png', focalY: '32%' }),
+  world_pyramids:         PLATE('world_pyramids',         'As Grandes Pirâmides de Gizé',                         { artist: 'David Roberts', year: 1846, collection: 'Egypt & Nubia', sourceTitle: 'Pyramids of Geezeh - David Roberts, LCCN2002718684.jpg', focalY: '48%' }),
+  world_hammurabi:        PLATE('world_hammurabi',        'Estela do Código de Hamurabi (relevo superior)',       { artist: 'Museu do Louvre (Domínio Público)', year: -1750, collection: 'Arte Mesopotâmica', sourceTitle: 'Code of Hammurabi relief', focalY: '28%' }),
+  world_kadesh:           PLATE('world_kadesh',           'Relevo histórico da Batalha de Cades',                 { artist: 'James Henry Breasted (registro histórico)', year: 1903, collection: 'Domínio Público', sourceTitle: 'Relief Kadesh Breasted.jpg', focalY: '40%' }),
+  world_olympia:          PLATE('world_olympia',          'Paisagem histórica de Olímpia (Grécia)',               { artist: 'Carl Rottmann', year: 1835, collection: 'Österreichische Galerie Belvedere', sourceTitle: 'Carl Rottmann - Olympia.jpg', focalY: '45%' }),
+  world_rome_forum:       PLATE('world_rome_forum',       'O Fórum Romano (Campo Vaccino)',                       { artist: 'Giovanni Battista Piranesi', year: 1775, collection: 'Vedute di Roma', sourceTitle: 'Piranesi Campo Vaccino.jpg', focalY: '45%' }),
+  world_nineveh:          PLATE('world_nineveh',          'Palácio e relevos de Nínive (Assíria)',                { artist: 'Austen Henry Layard', year: 1849, collection: 'Monuments of Nineveh', sourceTitle: 'Layard Nineveh.jpg', focalY: '40%' }),
+  world_cyrus:            PLATE('world_cyrus',            'O Cilindro de Ciro (Pérsia)',                          { artist: 'Museu Britânico (Domínio Público)', year: -539, collection: 'Domínio Público', sourceTitle: 'Cyrus Cylinder.jpg', focalY: '50%' }),
+  world_alexander:        PLATE('world_alexander',        'Alexandre, o Grande',                                  { artist: 'Benoît Audran (após Le Sueur)', year: 1700, collection: 'Wellcome Collection', sourceTitle: 'Alexander the Great Wellcome L0005411.jpg', focalY: '26%' }),
+  world_caesar:           PLATE('world_caesar',           'Busto histórico de Júlio César (Túsculo)',             { artist: 'Escultura Romana (Domínio Público)', year: -44, collection: 'Museu de Antiguidades de Turim', sourceTitle: 'Head of Julius Caesar from Tusculum.jpg', focalY: '26%' }),
+  world_temple_70:        PLATE('world_temple_70',        'Arco de Tito (memorial da queda de Jerusalém, 70 d.C.)', { artist: 'Giovanni Battista Piranesi', year: 1748, collection: 'National Gallery of Art', sourceTitle: 'Piranesi, Arco di Tito, 1748, NGA 125664.jpg', focalY: '42%' }),
+
+  // ==================== FASE 2 — 28 CAPAS EXCLUSIVAS (85/85 PERSONAGENS) ====================
+  apostle_philip:         PLATE('apostle_philip',         'Filipe e a multiplicação dos pães',                    { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 193.png', focalY: '30%' }),
+  apostle_bartholomew:    PLATE('apostle_bartholomew',    'Bartolomeu (Natanael) e o sinal em Caná',              { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 179.png', focalY: '30%' }),
+  calling_matthew:        PLATE('calling_matthew',        'O chamado de Mateus na coletoria',                     { artist: 'Rijksmuseum (gravura clássica)', year: 1700, collection: 'Rijksmuseum', sourceTitle: 'Roeping van Matteüs, RP-P-1890-A-15962.jpg', focalY: '32%' }),
+  doubting_thomas:        PLATE('doubting_thomas',        'Tomé diante de Cristo Ressurreto',                     { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 223.png', focalY: '30%' }),
+  apostle_james_less:     PLATE('apostle_james_less',     'Envio dos Doze Apóstolos em missão',                   { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 192.png', focalY: '30%' }),
+  apostle_thaddaeus:      PLATE('apostle_thaddaeus',      'Jesus lava os pés dos discípulos',                     { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 206.png', focalY: '32%' }),
+  apostle_simon_zealot:   PLATE('apostle_simon_zealot',   'Jesus ensina os discípulos sobre o Reino',             { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 203.png', focalY: '30%' }),
+  judas_silver:           PLATE('judas_silver',           'Judas Iscariotes recebe as trinta moedas de prata',    { artist: 'Rijksmuseum (gravura clássica)', year: 1600, collection: 'Rijksmuseum', sourceTitle: 'Judas ontvangt zilverstukken, RP-P-OB-51.810.jpg', focalY: '32%' }),
+  titus_crete:            PLATE('titus_crete',            'Paisagem histórica da Ilha de Creta',                  { artist: 'Arquivo histórico (Domínio Público)', year: 1890, collection: 'Domínio Público', sourceTitle: 'Crete - Sfakia.jpg', focalY: '45%' }),
+  timothy_scriptures:     PLATE('timothy_scriptures',     'Timóteo instruído nas Sagradas Escrituras',            { artist: 'Henry Le Jeune', year: 1860, collection: 'Domínio Público', sourceTitle: 'The Early Days of Timothy.JPG', focalY: '28%' }),
+  paul_silas_prison:      PLATE('paul_silas_prison',      'Paulo e Silas na prisão em Filipos',                   { artist: 'British Museum (gravura clássica)', year: 1600, collection: 'Acta Apostolorum', sourceTitle: 'Acta Apostolorum BM 1859,0514.265.jpg', focalY: '32%' }),
+  aquila_priscilla:       PLATE('aquila_priscilla',       'Golfo de Corinto (oficina de tendas com Paulo)',       { artist: 'Otto Magnus von Stackelberg', year: 1834, collection: 'Domínio Público', sourceTitle: 'Entrée du golfe de Corinthe - 1834.jpg', focalY: '45%' }),
+  colossae_philemon:      PLATE('colossae_philemon',      'Vale do Lico (região de Colossos)',                    { artist: 'Thomas Allom / Robert Walsh', year: 1836, collection: 'Seven Churches of Asia Minor', sourceTitle: 'The Ruins of Hierapolis - Walsh & Allom - 1836.jpg', focalY: '45%' }),
+  evangelist_luke:        PLATE('evangelist_luke',        'O relato de Lucas: o caminho de Emaús',                { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 222.png', focalY: '30%' }),
+  phoebe_cenchreae:       PLATE('phoebe_cenchreae',       'Corinto e o porto de Cencreia',                        { artist: 'Christopher Wordsworth', year: 1882, collection: 'Greece: Pictorial, Descriptive and Historical', sourceTitle: 'The City of Corinth - Wordsworth - 1882.jpg', focalY: '45%' }),
+  miriam_timbrel:         PLATE('miriam_timbrel',         'Cântico de vitória de Miriã após o Mar Vermelho',      { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 051.png', focalY: '32%' }),
+  caleb_spies:            PLATE('caleb_spies',            'Calebe e os espias trazem os frutos de Canaã',         { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 058.png', focalY: '32%' }),
+  calling_samuel:         PLATE('calling_samuel',         'O chamado do menino Samuel em Siló',                   { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 087.png', focalY: '32%' }),
+  hannah_samuel:          PLATE('hannah_samuel',          'A oração de Ana',                                      { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 086.png', focalY: '30%' }),
+  elisha_shunammite:      PLATE('elisha_shunammite',      'Eliseu e a família da sunamita',                       { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 120.png', focalY: '30%' }),
+  prophet_nahum:          PLATE('prophet_nahum',          'O profeta Naum',                                       { artist: 'Cornelis Galle I / Stradanus', year: 1613, collection: 'Icones Prophetarum Veteris Testamenti', sourceTitle: 'Nahum, RP-P-1963-220.jpg', focalY: '26%' }),
+  king_josiah_law:        PLATE('king_josiah_law',        'O rei Josias ouve o Livro da Lei',                     { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 123.png', focalY: '30%' }),
+  apostle_andrew:         PLATE('apostle_andrew',         'André e os primeiros discípulos seguem Jesus',         { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 178.png', focalY: '30%' }),
+  apostle_james_great:    PLATE('apostle_james_great',    'Tiago e os discípulos na pesca junto a Jesus',         { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 224.png', focalY: '30%' }),
+  paul_barnabe_lystra:    PLATE('paul_barnabe_lystra',    'Paulo e Barnabé pregam em Listra',                     { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 232.png', focalY: '32%' }),
+  james_jerusalem:        PLATE('james_jerusalem',        'Jerusalém (sede da igreja primitiva e do Concílio)',   { artist: 'David Roberts', year: 1841, collection: 'The Holy Land', sourceTitle: 'Citadel of Jerusalem April 19 1841 LCCN2002717472.jpg', focalY: '45%' }),
+  zacchaeus_sycamore:     PLATE('zacchaeus_sycamore',     'Zaqueu no sicômoro em Jericó',                         { artist: 'Metropolitan Museum of Art (gravura)', year: 1735, collection: 'Metropolitan Museum of Art', sourceTitle: 'Conversion of Zacchaeus, MET DP883323.jpg', focalY: '30%' }),
+  evangelist_mark:        PLATE('evangelist_mark',        'O relato de Marcos: a cura do paralítico',             { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 183.png', focalY: '30%' }),
+
+  // ==================== FASE 3 — SUBLOCAIS REMANESCENTES (9 pranchas) ====================
+  moab_ruth:              PLATE('moab_ruth',              'Rute e Noemi nas planícies de Moabe',                  { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 084.png', focalY: '32%' }),
+  tahpanhes_egypt:        PLATE('tahpanhes_egypt',        'Ruínas do Delta oriental (região de Tafnes, Egito)',   { artist: 'Matson Photo Collection', year: 1930, collection: 'Library of Congress (DP)', sourceTitle: 'Tanis, obelisk LOC matpc.07401.jpg', focalY: '48%' }),
+  ziklag_philistia:       PLATE('ziklag_philistia',       'Paisagem histórica da Filístia',                       { artist: 'David Roberts', year: 1846, collection: 'The Holy Land', sourceTitle: 'Gaza (1842-1849).jpg', focalY: '45%' }),
+  gath_hepher_galilee:    PLATE('gath_hepher_galilee',    'Colinas da Galileia (região de Gate-Héfer)',           { artist: 'Matson Photo Collection', year: 1930, collection: 'Library of Congress (DP)', sourceTitle: 'Galilee & Hermon LOC matpc.12545.jpg', focalY: '45%' }),
+  magdala_galilee:        PLATE('magdala_galilee',        'Margem ocidental da Galileia (região de Magdala)',     { artist: 'David Roberts', year: 1855, collection: 'The Holy Land', sourceTitle: 'The lake of Tiberias. David Roberts. 1855.jpg', focalY: '45%' }),
+  troas_vision:           PLATE('troas_vision',           'Ruínas antigas de Alexandria-Trôade',                  { artist: 'Choiseul-Gouffier', year: 1822, collection: 'Voyage pittoresque de la Grèce', sourceTitle: 'Vue du Grand Monument d Alexandria-Troas - 1822.jpg', focalY: '45%' }),
+  samson_delilah:         PLATE('samson_delilah',         'Sansão e Dalila na região de Zorá',                    { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 081.png', focalY: '32%' }),
+  edessa_mesopotamia:     PLATE('edessa_mesopotamia',     'Vista histórica de Edessa (Alta Mesopotâmia)',         { artist: 'Arquivo histórico (Domínio Público)', year: 1908, collection: 'Domínio Público', sourceTitle: 'Edessa, 1908.jpg', focalY: '45%' }),
+  macedonia_thessalonica: PLATE('macedonia_thessalonica', 'Arco histórico na Macedônia (Tessalônica)',            { artist: 'Gravura clássica séc. XIX', year: 1860, collection: 'Domínio Público', sourceTitle: 'Thessaloniki Galerius arch Serrieu.jpg', focalY: '45%' })
 };
 
 // Capa de gravura para cada um dos 20 Roteiros Guiados
@@ -151,14 +247,96 @@ export const TOUR_ILLUSTRATIONS = {
   tour_prophets:           'elijah_carmel'
 };
 
-// Gravuras para marcos do Contexto Histórico Mundial
+// Gravuras para todos os 12 marcos do Contexto Histórico Mundial
 export const WORLD_ILLUSTRATIONS = {
-  we_babel:     'tower_babel',
-  we_maccabees: 'maccabean_revolt'
+  we_pyramids:     'world_pyramids',
+  we_babel:        'tower_babel',
+  we_hammurabi:    'world_hammurabi',
+  we_kadesh:       'world_kadesh',
+  we_olympics:     'world_olympia',
+  we_rome_founded: 'world_rome_forum',
+  we_nineveh_fall: 'world_nineveh',
+  we_cyrus_edict:  'world_cyrus',
+  we_alexander:    'world_alexander',
+  we_maccabees:    'maccabean_revolt',
+  we_julius_caesar:'world_caesar',
+  we_temple_70:    'world_temple_70'
 };
 
 // Associação por (charId + trecho do título) para manter resiliência mesmo se eventos mudarem de ordem
 export const EVENT_ILLUSTRATIONS = [
+  { charId: 'isaque', match: 'Casamento com Rebeca', id: 'isaac_rebekah_marriage' },
+  { charId: 'rebeca', match: 'Casamento com Isaque', id: 'isaac_rebekah_marriage' },
+  { charId: 'moises', match: 'Sarça Ardente', id: 'burning_bush' },
+  { charId: 'moises', match: 'Monte Nebo', id: 'moses_nebo' },
+  { charId: 'moises', match: 'planícies de Moabe', id: 'moab_ruth' },
+  { charId: 'josue', match: 'Comissionado por Moisés', id: 'moab_ruth' },
+  { charId: 'calebe', match: 'Relatório fiel em Cades', id: 'caleb_spies' },
+  { charId: 'miria', match: 'Mar Vermelho', id: 'miriam_timbrel' },
+  { charId: 'sansao', match: 'Dalila', id: 'samson_delilah' },
+  { charId: 'sansao', match: 'Zorá', id: 'samson_delilah' },
+  { charId: 'rute', match: 'Moabe', id: 'moab_ruth' },
+  { charId: 'samuel', match: 'Chamado infantil em Siló', id: 'calling_samuel' },
+  { charId: 'ana', match: 'Oração e voto', id: 'hannah_samuel' },
+  { charId: 'ana', match: 'Siló', id: 'hannah_samuel' },
+  { charId: 'davi', match: 'Ziclague', id: 'ziklag_philistia' },
+  { charId: 'davi', match: 'Conquista de Jerusalém', id: 'david_jerusalem' },
+  { charId: 'davi', match: 'Chegada da Arca', id: 'ark_jerusalem' },
+  { charId: 'eliseu', match: 'sunamita', id: 'elisha_shunammite' },
+  { charId: 'eliseu', match: 'Naamã', id: 'elisha_naaman' },
+  { charId: 'naama', match: 'Eliseu', id: 'elisha_naaman' },
+  { charId: 'naama', match: 'Cura nas águas', id: 'elisha_naaman' },
+  { charId: 'jonas', match: 'Gate-Héfer', id: 'gath_hepher_galilee' },
+  { charId: 'amos', match: 'Tecoa', id: 'prophet_amos' },
+  { charId: 'amos', match: 'Betel', id: 'prophet_amos' },
+  { charId: 'oseias', match: 'Jezreel', id: 'prophet_hosea' },
+  { charId: 'oseias', match: 'queda', id: 'prophet_hosea' },
+  { charId: 'naum_sofonias', match: 'Naum', id: 'prophet_nahum' },
+  { charId: 'josias', match: 'Livro da Lei', id: 'king_josiah_law' },
+  { charId: 'jeremias', match: 'Tafnes', id: 'tahpanhes_egypt' },
+  { charId: 'habacuque', match: 'caldeus', id: 'prophet_habakkuk' },
+  { charId: 'habacuque', match: 'confiança', id: 'prophet_habakkuk' },
+  { charId: 'joel_obadias', match: 'Joel', id: 'prophet_joel' },
+  { charId: 'malaquias', match: 'Segundo Templo', id: 'prophet_malachi' },
+  { charId: 'malaquias', match: 'Mensageiro', id: 'prophet_malachi' },
+  { charId: 'zacarias_isabel', match: 'Gabriel', id: 'zacharias_angel' },
+  { charId: 'maria_madalena', match: 'discípula na Galileia', id: 'magdala_galilee' },
+  { charId: 'zaqueu', match: 'sicômoro', id: 'zacchaeus_sycamore' },
+  { charId: 'mateus', match: 'coletoria', id: 'calling_matthew' },
+  { charId: 'tome', match: 'Senhor meu', id: 'doubting_thomas' },
+  { charId: 'tome', match: 'Oriente', id: 'edessa_mesopotamia' },
+  { charId: 'bartolomeu', match: 'oriental', id: 'edessa_mesopotamia' },
+  { charId: 'tadeu', match: 'Edessa', id: 'edessa_mesopotamia' },
+  { charId: 'filipe_apostolo', match: 'Hierápolis', id: 'church_laodicea' },
+  { charId: 'judas_iscariotes', match: 'unção em Betânia', id: 'judas_silver' },
+  { charId: 'filipe', match: 'eunuco', id: 'philip_eunuch' },
+  { charId: 'pedro', match: 'Antioquia', id: 'antioch_syria' },
+  { charId: 'barnabe', match: 'Antioquia', id: 'antioch_syria' },
+  { charId: 'barnabe', match: 'Chipre', id: 'cyprus_paphos' },
+  { charId: 'barnabe', match: 'Galácia', id: 'paul_barnabe_lystra' },
+  { charId: 'joao_marcos', match: 'Antioquia', id: 'antioch_syria' },
+  { charId: 'joao_marcos', match: 'Chipre', id: 'cyprus_paphos' },
+  { charId: 'paulo', match: 'Tarso', id: 'tarsus_cilicia' },
+  { charId: 'paulo', match: 'Antioquia', id: 'antioch_syria' },
+  { charId: 'paulo', match: 'Chipre', id: 'cyprus_paphos' },
+  { charId: 'paulo', match: 'Listra', id: 'paul_barnabe_lystra' },
+  { charId: 'paulo', match: 'Trôade', id: 'troas_vision' },
+  { charId: 'paulo', match: 'Filipos', id: 'paul_silas_prison' },
+  { charId: 'paulo', match: 'naufrágios anteriores', id: 'macedonia_thessalonica' },
+  { charId: 'silas', match: 'Antioquia', id: 'antioch_syria' },
+  { charId: 'silas', match: 'Trôade', id: 'troas_vision' },
+  { charId: 'silas', match: 'Filipos', id: 'paul_silas_prison' },
+  { charId: 'lucas', match: 'Trôade', id: 'troas_vision' },
+  { charId: 'timoteo', match: 'Listra', id: 'timothy_scriptures' },
+  { charId: 'timoteo', match: 'Trôade', id: 'troas_vision' },
+  { charId: 'lidia', match: 'Tiatira', id: 'church_thyatira' },
+  { charId: 'lidia', match: 'Primeira convertida', id: 'lydia_philippi' },
+  { charId: 'apolo', match: 'Alexandria', id: 'alexandria_view' },
+  { charId: 'priscila_aquila', match: 'Oficina de tendas', id: 'aquila_priscilla' },
+  { charId: 'febe', match: 'Cencreia', id: 'phoebe_cenchreae' },
+  { charId: 'onesimo_filemom', match: 'Colossos', id: 'colossae_philemon' },
+  { charId: 'tito', match: 'Creta', id: 'titus_crete' },
+  { charId: 'tiago', match: 'Concílio', id: 'james_jerusalem' },
   { charId: 'noe', match: 'Construção da Arca', id: 'noah_deluge' },
   { charId: 'noe', match: 'Ararate', id: 'noah_ark' },
   { charId: 'jo', match: 'Uz', id: 'job_friends' },
@@ -186,7 +364,6 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'moises', match: 'Dez Pragas', id: 'moses_pharaoh' },
   { charId: 'arao', match: 'Faraó', id: 'moses_pharaoh' },
   { charId: 'moises', match: 'Mar Vermelho', id: 'exodus_red_sea' },
-  { charId: 'miria', match: 'Mar Vermelho', id: 'exodus_red_sea' },
   { charId: 'arao', match: 'Mar Vermelho', id: 'exodus_red_sea' },
   { charId: 'josue', match: 'Saída do Egito', id: 'moses_pharaoh' },
   { charId: 'josue', match: 'Mar Vermelho', id: 'exodus_red_sea' },
@@ -212,10 +389,8 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'samuel', match: 'Arca', id: 'ark_covenant' },
   { charId: 'samuel', match: 'unção de Saul', id: 'samuel_saul' },
   { charId: 'rute', match: 'Belém', id: 'ruth_boaz' },
-  { charId: 'ana', match: 'Siló', id: 'ark_covenant' },
   { charId: 'davi', match: 'Elá', id: 'david_goliath' },
   { charId: 'davi', match: 'corte de Saul', id: 'david_jonathan' },
-  { charId: 'davi', match: 'Arca', id: 'ark_covenant' },
   { charId: 'davi', match: 'Natã', id: 'david_spares_saul' },
   { charId: 'saul', match: 'Coroação', id: 'samuel_saul' },
   { charId: 'saul', match: 'Elá', id: 'david_goliath' },
@@ -238,7 +413,6 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'jonas', match: 'Nínive', id: 'jonah_nineveh' },
   { charId: 'miqueias', match: 'Moresete', id: 'prophets_repentance' },
   { charId: 'miqueias', match: 'Ezequias', id: 'prophets_repentance' },
-  { charId: 'naum_sofonias', match: 'Nínive', id: 'jonah_nineveh' },
   { charId: 'ageu_zacarias', match: 'Segundo Templo', id: 'zechariah_vision' },
   { charId: 'ageu_zacarias', match: 'Visões de Zacarias', id: 'zechariah_vision' },
   { charId: 'isaias', match: 'Visão', id: 'isaiah_vision' },
@@ -254,15 +428,12 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'daniel', match: 'Fidelidade no auge da Babilônia', id: 'daniel_lions' },
   { charId: 'ester', match: 'banquete', id: 'esther_haman' },
   { charId: 'ester', match: 'Purim', id: 'esther_king' },
-  { charId: 'josias', match: 'Livro da Lei', id: 'ezra_law' },
   { charId: 'jesus', match: 'Siro-Fenícia', id: 'jesus_healing_sick' },
   { charId: 'jesus', match: 'Betesda', id: 'jesus_healing_sick' },
   { charId: 'maria_madalena', match: 'Aos pés da cruz', id: 'crucifixion' },
-  { charId: 'tito', match: 'Creta', id: 'paul_preaching' },
-  { charId: 'onesimo_filemom', match: 'Roma', id: 'paul_in_prison' },
   { charId: 'esdras', match: 'Leitura pública', id: 'ezra_law' },
   { charId: 'neemias', match: 'Muros reconstruídos', id: 'nehemiah_walls' },
-  { charId: 'maria', match: 'Anunciação', id: 'annunciation' },
+  { charId: 'maria', match: 'Anúncio do Anjo', id: 'annunciation' },
   { charId: 'maria', match: '12 anos no Templo', id: 'jesus_temple_12' },
   { charId: 'maria', match: 'Aos pés da cruz', id: 'crucifixion' },
   { charId: 'maria', match: 'Pentecostes', id: 'pentecost_spirit' },
@@ -301,7 +472,6 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'tiago_zebedeu', match: 'Pesca no Mar da Galileia', id: 'miraculous_catch' },
   { charId: 'tiago_zebedeu', match: 'Pentecostes', id: 'pentecost_spirit' },
   { charId: 'tome', match: 'Santa Ceia', id: 'last_supper' },
-  { charId: 'tome', match: 'Senhor meu', id: 'resurrection_tomb' },
   { charId: 'tome', match: 'Pesca no Mar da Galileia', id: 'miraculous_catch' },
   { charId: 'tome', match: 'Pentecostes', id: 'pentecost_spirit' },
   { charId: 'bartolomeu', match: 'Santa Ceia', id: 'last_supper' },
@@ -354,7 +524,6 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'jesus', match: 'Betânia', id: 'mary_martha' },
   { charId: 'marta_maria_lazaro', match: 'Lázaro', id: 'raising_lazarus' },
   { charId: 'marta_maria_lazaro', match: 'Betânia', id: 'mary_martha' },
-  { charId: 'zaqueu', match: 'Jericó', id: 'publican_prayer' },
   { charId: 'zaqueu', match: 'casa', id: 'prodigal_son' },
   { charId: 'nicodemos', match: 'Sepultamento', id: 'burial_nicodemus' },
   { charId: 'jesus', match: 'Entrada Triunfal', id: 'entry_jerusalem' },
@@ -382,7 +551,6 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'paulo', match: 'Tessalônica', id: 'paul_preaching' },
   { charId: 'paulo', match: 'Atenas', id: 'paul_preaching' },
   { charId: 'paulo', match: 'Éfeso', id: 'paul_ephesus' },
-  { charId: 'febe', match: 'Cencreia', id: 'paul_preaching' },
   { charId: 'febe', match: 'Roma', id: 'paul_in_prison' },
   { charId: 'paulo', match: 'prisão em Jerusalém', id: 'paul_arrest_jerusalem' },
   { charId: 'paulo', match: 'Malta', id: 'paul_shipwreck' },
@@ -404,7 +572,7 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'joao_apostolo', match: 'Patmos', id: 'patmos_vision' }
 ];
 
-// Gravura de assinatura para personagens principais (evita painéis sem ilustração em cenas-chave)
+// Gravura de assinatura exclusiva para cada um dos 85 personagens (85/85 únicas)
 export const CHAR_ILLUSTRATIONS = {
   noe: 'noah_ark',
   jo: 'job_friends',
@@ -418,80 +586,137 @@ export const CHAR_ILLUSTRATIONS = {
   jose: 'joseph_egypt',
   moises: 'moses_sinai',
   arao: 'moses_pharaoh',
-  miria: 'exodus_red_sea',
+  miria: 'miriam_timbrel',
   josue: 'joshua_jericho',
-  calebe: 'exodus_red_sea',
+  calebe: 'caleb_spies',
   raabe: 'rahab_jericho',
   debora: 'deborah_jael',
   gideao: 'gideon_300',
   sansao: 'samson_gaza',
-  samuel: 'ark_covenant',
+  samuel: 'calling_samuel',
   rute: 'ruth_boaz',
-  ana: 'ark_covenant',
+  ana: 'hannah_samuel',
   saul: 'samuel_saul',
   jonatas: 'david_jonathan',
   davi: 'david_goliath',
   salomao: 'solomon_temple',
   elias: 'elijah_chariot',
-  eliseu: 'elijah_chariot',
-  naama: 'elijah_widow',
+  eliseu: 'elisha_shunammite',
+  naama: 'elisha_naaman',
   jonas: 'jonah_nineveh',
-  amos: 'prophets_repentance',
-  oseias: 'prophets_repentance',
+  amos: 'prophet_amos',
+  oseias: 'prophet_hosea',
   miqueias: 'prophets_repentance',
   isaias: 'isaiah_vision',
   ezequias: 'sennacherib_destroyed',
-  naum_sofonias: 'jonah_nineveh',
-  josias: 'ezra_law',
-  zacarias_isabel: 'annunciation',
-  tito: 'paul_preaching',
-  onesimo_filemom: 'paul_in_prison',
-  habacuque: 'zechariah_vision',
+  naum_sofonias: 'prophet_nahum',
+  josias: 'king_josiah_law',
+  zacarias_isabel: 'zacharias_angel',
+  tito: 'titus_crete',
+  onesimo_filemom: 'colossae_philemon',
+  habacuque: 'prophet_habakkuk',
   jeremias: 'jeremiah_prophet',
   ezequiel: 'ezekiel_dry_bones',
   daniel: 'daniel_lions',
   sadraque_mesaque_abedenego: 'fiery_furnace',
-  joel_obadias: 'jeremiah_prophet',
+  joel_obadias: 'prophet_joel',
   ester: 'esther_king',
   ageu_zacarias: 'zechariah_vision',
   esdras: 'ezra_law',
   neemias: 'nehemiah_walls',
-  malaquias: 'zechariah_vision',
+  malaquias: 'prophet_malachi',
   jesus: 'sermon_mount',
   maria: 'annunciation',
   jose_nazare: 'flight_egypt',
   joao_batista: 'john_baptist_wilderness',
   marta_maria_lazaro: 'mary_martha',
   nicodemos: 'burial_nicodemus',
-  zaqueu: 'publican_prayer',
+  zaqueu: 'zacchaeus_sycamore',
   maria_madalena: 'mary_magdalene',
   estevao: 'stephen_martyrdom',
-  barnabe: 'early_church_jerusalem',
-  tiago: 'early_church_jerusalem',
-  filipe: 'peter_cornelius',
-  lucas: 'paul_in_prison',
-  timoteo: 'paul_preaching',
-  silas: 'paul_preaching',
-  apolo: 'paul_preaching',
-  lidia: 'paul_preaching',
-  priscila_aquila: 'paul_preaching',
-  febe: 'paul_in_prison',
-  joao_marcos: 'peter_prison_escape',
+  barnabe: 'paul_barnabe_lystra',
+  tiago: 'james_jerusalem',
+  filipe: 'philip_eunuch',
+  lucas: 'evangelist_luke',
+  timoteo: 'timothy_scriptures',
+  silas: 'paul_silas_prison',
+  apolo: 'alexandria_view',
+  lidia: 'lydia_philippi',
+  priscila_aquila: 'aquila_priscilla',
+  febe: 'phoebe_cenchreae',
+  joao_marcos: 'evangelist_mark',
   pedro: 'miraculous_catch',
-  andre: 'miraculous_catch',
-  tiago_zebedeu: 'miraculous_catch',
-  filipe_apostolo: 'last_supper',
-  bartolomeu: 'last_supper',
-  mateus: 'last_supper',
-  tome: 'last_supper',
-  tiago_alfeu: 'last_supper',
-  tadeu: 'last_supper',
-  simao_zelote: 'last_supper',
-  judas_iscariotes: 'last_supper',
+  andre: 'apostle_andrew',
+  tiago_zebedeu: 'apostle_james_great',
+  filipe_apostolo: 'apostle_philip',
+  bartolomeu: 'apostle_bartholomew',
+  mateus: 'calling_matthew',
+  tome: 'doubting_thomas',
+  tiago_alfeu: 'apostle_james_less',
+  tadeu: 'apostle_thaddaeus',
+  simao_zelote: 'apostle_simon_zealot',
+  judas_iscariotes: 'judas_silver',
   joao_apostolo: 'patmos_vision',
   paulo: 'paul_preaching',
   cornelio: 'peter_cornelius'
 };
+
+// Gravuras topográficas dedicadas para os 24 polos canônicos e sublocais históricos
+export const PLACE_ILLUSTRATIONS = {
+  // 24 polos canônicos
+  egito: 'world_pyramids',
+  sinai: 'moses_sinai',
+  moabe: 'moab_ruth',
+  neguebe: 'ziklag_philistia',
+  hebrom_belem: 'nativity_bethlehem',
+  deserto_judeia: 'joshua_jericho',
+  jerusalem: 'entry_jerusalem',
+  benjamim_efraim: 'jacob_ladder',
+  samaria_cesareia: 'samaritan_woman',
+  nazare: 'annunciation',
+  galileia: 'galilee_sea',
+  fenicia_damasco: 'paul_conversion',
+  antioquia: 'antioch_syria',
+  chipre: 'cyprus_paphos',
+  hara: 'rebekah_eliezer',
+  ninive: 'world_nineveh',
+  ur_babilonia: 'tower_babel',
+  susa: 'esther_king',
+  asia_menor: 'tarsus_cilicia',
+  efeso: 'paul_ephesus',
+  patmos: 'patmos_vision',
+  grecia: 'phoebe_cenchreae',
+  malta: 'paul_shipwreck',
+  roma: 'world_rome_forum',
+  // Sublocais topográficos / vistas dedicadas
+  esmirna: 'church_smyrna',
+  pergamo: 'church_pergamon',
+  tiatira: 'church_thyatira',
+  sardes: 'church_sardis',
+  filadelfia: 'church_philadelphia',
+  laodiceia: 'church_laodicea',
+  tarso: 'tarsus_cilicia',
+  colossos: 'colossae_philemon',
+  alexandria: 'alexandria_view',
+  tafnes: 'tahpanhes_egypt',
+  ziclague: 'ziklag_philistia',
+  gath_hepher: 'gath_hepher_galilee',
+  magdala: 'magdala_galilee',
+  troade: 'troas_vision',
+  edessa: 'edessa_mesopotamia',
+  macedonia: 'macedonia_thessalonica',
+  filipos: 'paul_silas_prison',
+  listra: 'paul_barnabe_lystra',
+  samaria: 'elisha_naaman',
+  midia: 'burning_bush',
+  nebo: 'moses_nebo',
+  zora: 'samson_delilah'
+};
+
+export function getIllustrationForPlace(placeId, subplaceId = '') {
+  const id = (subplaceId && PLACE_ILLUSTRATIONS[subplaceId]) || PLACE_ILLUSTRATIONS[placeId];
+  return id ? (ILLUSTRATIONS[id] || null) : null;
+}
 
 export function getIllustrationForTour(tourId) {
   const id = TOUR_ILLUSTRATIONS[tourId];
@@ -530,7 +755,7 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('aliança após o dilúvio')) return ILLUSTRATIONS.noah_ark;
   if (stepTitle.includes('partida de ur') || stepTitle.includes('promessa em harã') || stepTitle.includes('promessa a abraão')) return ILLUSTRATIONS.abraham_canaan;
   if (stepTitle.includes('carvalhos de manre') || stepTitle.includes('sara em hebrom')) return ILLUSTRATIONS.abraham_angels;
-  if (stepTitle.includes('casamento de isaque e rebeca')) return null;
+  if (stepTitle.includes('casamento de isaque e rebeca')) return ILLUSTRATIONS.isaac_rebekah_marriage;
   if (stepTitle.includes('trono e promessa a davi') || stepTitle.includes('unção secreta em belém')) return ILLUSTRATIONS.david_goliath;
   if (stepTitle.includes('templo de salomão')) return ILLUSTRATIONS.solomon_temple;
   if (stepTitle.includes('exílio e esperança')) return ILLUSTRATIONS.daniel_lions;
@@ -541,7 +766,7 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('reconciliação com esaú')) return ILLUSTRATIONS.jacob_esau;
   if (stepTitle.includes('escada de jacó')) return ILLUSTRATIONS.jacob_ladder;
   if (stepTitle.includes('reencontro de jacó e josé')) return ILLUSTRATIONS.joseph_egypt;
-  if (stepTitle.includes('eliseu e naamã')) return null;
+  if (stepTitle.includes('eliseu e naamã')) return ILLUSTRATIONS.elisha_naaman;
   if (stepTitle.includes('jonas prega em nínive')) return ILLUSTRATIONS.jonah_nineveh;
   if (stepTitle.includes('isaías no cerco de senaqueribe')) return ILLUSTRATIONS.sennacherib_destroyed;
   if (stepTitle.includes('jeremias e a crise')) return ILLUSTRATIONS.baruch_jeremiah;
@@ -549,17 +774,24 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('segundo templo')) return ILLUSTRATIONS.zechariah_vision;
   if (stepTitle.includes('ester em susã')) return ILLUSTRATIONS.esther_king;
   if (stepTitle.includes('maria em nazaré')) return ILLUSTRATIONS.annunciation;
-  if (stepTitle.includes('lídia em filipos') || stepTitle.includes('filipos e lídia') || stepTitle.includes('travessia para a europa')) return ILLUSTRATIONS.paul_preaching;
+  if (stepTitle.includes('lídia em filipos') || stepTitle.includes('filipos e lídia')) return ILLUSTRATIONS.lydia_philippi;
+  if (stepTitle.includes('travessia para a europa')) return ILLUSTRATIONS.paul_silas_prison;
   if (stepTitle.includes('priscila & áquila em éfeso') || stepTitle.includes('três anos em éfeso')) return ILLUSTRATIONS.paul_ephesus;
   if (stepTitle.includes('concílio de jerusalém') || stepTitle.includes('tiago e judas')) return ILLUSTRATIONS.early_church_jerusalem;
   if (stepTitle.includes('saída de gósen')) return ILLUSTRATIONS.moses_pharaoh;
-  if (stepTitle.includes('monte nebo')) return null;
+  if (stepTitle.includes('monte nebo')) return ILLUSTRATIONS.moses_nebo;
   if (stepTitle.includes('corinto → roma')) return ILLUSTRATIONS.paul_preaching;
   if (stepTitle.includes('gálatas') || stepTitle.includes('tessalonicenses') || stepTitle.includes('1–2 coríntios') || stepTitle.includes('tito e 1–2 timóteo')) return ILLUSTRATIONS.paul_preaching;
   if (stepTitle.includes('romanos') || stepTitle.includes('cartas da prisão') || stepTitle.includes('colossos')) return ILLUSTRATIONS.paul_in_prison;
   if (tour.id === 'tour_seven_churches') {
     if (step.subplace === 'patmos') return ILLUSTRATIONS.patmos_vision;
     if (step.subplace === 'efeso') return ILLUSTRATIONS.paul_ephesus;
+    if (step.subplace === 'esmirna') return ILLUSTRATIONS.church_smyrna;
+    if (step.subplace === 'pergamo') return ILLUSTRATIONS.church_pergamon;
+    if (step.subplace === 'tiatira') return ILLUSTRATIONS.church_thyatira;
+    if (step.subplace === 'sardes') return ILLUSTRATIONS.church_sardis;
+    if (step.subplace === 'filadelfia') return ILLUSTRATIONS.church_philadelphia;
+    if (step.subplace === 'laodiceia') return ILLUSTRATIONS.church_laodicea;
     return null;
   }
   if (stepTitle.includes('patmos')) return ILLUSTRATIONS.patmos_vision;
@@ -586,13 +818,13 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('jonas')) return ILLUSTRATIONS.jonah_whale;
   if (stepTitle.includes('gadara') || stepTitle.includes('tempestade')) return ILLUSTRATIONS.calming_tempest;
   if (stepTitle.includes('betsaida') || stepTitle.includes('multiplicação')) return ILLUSTRATIONS.feeding_multitude;
-  if (stepTitle.includes('cruz') || stepTitle.includes('via dolorosa') || stepTitle.includes('quedas')) return ILLUSTRATIONS.via_sacra_cross;
+  if (stepTitle.includes('cruz') || stepTitle.includes('via dolorosa') || stepTitle.includes('mulheres de jerusalém') || stepTitle.includes('simão de cirene')) return ILLUSTRATIONS.via_sacra_cross;
   if (stepTitle.includes('crucifica')) return ILLUSTRATIONS.crucifixion;
   if (stepTitle.includes('entrada triunfal')) return ILLUSTRATIONS.entry_jerusalem;
   if (stepTitle.includes('maria madalena')) return ILLUSTRATIONS.mary_magdalene;
   if (stepTitle.includes('caná')) return ILLUSTRATIONS.cana_galilee;
   if (stepTitle.includes('ararate')) return ILLUSTRATIONS.noah_ark;
-  if (stepTitle.includes('sarça')) return null;
+  if (stepTitle.includes('sarça')) return ILLUSTRATIONS.burning_bush;
   if (stepTitle.includes('mar vermelho')) return ILLUSTRATIONS.exodus_red_sea;
   if (stepTitle.includes('sinai')) return ILLUSTRATIONS.moses_sinai;
   if (stepTitle.includes('jericó')) return ILLUSTRATIONS.joshua_jericho;
@@ -604,7 +836,7 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('ana em siló') || stepTitle.includes('captura em asdode') || stepTitle.includes('quiriate-jearim') || stepTitle.includes('siló')) return ILLUSTRATIONS.ark_covenant;
   if (stepTitle.includes('débora')) return ILLUSTRATIONS.deborah_jael;
   if (stepTitle.includes('en-gedi') || stepTitle.includes('caverna')) return ILLUSTRATIONS.david_spares_saul;
-  if (stepTitle.includes('anunciação')) return ILLUSTRATIONS.annunciation;
+  if (stepTitle.includes('anúncio do anjo') || stepTitle.includes('anunciação')) return ILLUSTRATIONS.annunciation;
   if (stepTitle.includes('pentecostes')) return ILLUSTRATIONS.pentecost_spirit;
   if (stepTitle.includes('estêvão')) return ILLUSTRATIONS.stephen_martyrdom;
   if (stepTitle.includes('cornélio')) return ILLUSTRATIONS.peter_cornelius;
@@ -619,7 +851,9 @@ export function getIllustrationForTourStep(tour, stepIdx) {
   if (stepTitle.includes('isaías 9:1-2')) return ILLUSTRATIONS.galilee_sea;
   if (stepTitle.includes('isaías 53')) return ILLUSTRATIONS.resurrection_tomb;
   if (stepTitle.includes('rute em belém')) return ILLUSTRATIONS.ruth_boaz;
-  if (stepTitle.includes('conquista de jerusalém')) return null;
-  if (stepTitle.includes('filipe e o eunuco') || stepTitle.includes('base missionária em antioquia')) return null;
+  if (stepTitle.includes('conquista de jerusalém')) return ILLUSTRATIONS.david_jerusalem;
+  if (stepTitle.includes('6. jerusalém (sião)') && tour.id === 'tour_ark') return ILLUSTRATIONS.ark_jerusalem;
+  if (stepTitle.includes('filipe e o eunuco')) return ILLUSTRATIONS.philip_eunuch;
+  if (stepTitle.includes('base missionária em antioquia')) return ILLUSTRATIONS.antioch_syria;
   return null;
 }
