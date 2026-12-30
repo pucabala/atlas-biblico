@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CHARACTERS, CHAR_MAP, ENCOUNTERS, TOURS } from '../data/characters.js';
 import { CAMERAS, SUBPLACES } from '../data/geography.js';
+import { ILLUSTRATIONS, EVENT_ILLUSTRATIONS, getIllustrationForEvent } from '../data/illustrations.js';
 import { ALL_EVENTS, CO_PRESENCE } from '../js/atlas-selectors.js';
 import { MAX_MAP_ZOOM } from '../js/map.js';
 
@@ -212,7 +213,7 @@ test('shared biblical trails stay symmetric across companions and subplaces', ()
 test('encounters have unique subplace/year pairs, valid place mapping, and complete participants', () => {
   const keys = ENCOUNTERS.map(e => `${e.subplace}|${e.year}`);
   assert.equal(new Set(keys).size, ENCOUNTERS.length, 'no duplicate (subplace, year) encounters');
-  assert.equal(ENCOUNTERS.length, 56, 'expected 56 encounters');
+  assert.equal(ENCOUNTERS.length, 65, 'expected 65 encounters');
 
   for (const enc of ENCOUNTERS) {
     assert.ok(SUBPLACES[enc.subplace], `${enc.id}: subplace exists`);
@@ -230,4 +231,35 @@ test('encounters have unique subplace/year pairs, valid place mapping, and compl
   assert.equal(byId.enc_pascoa_egito.chars.length, 5);
   assert.ok(byId.enc_filipos_50.chars.includes('lidia'), 'enc_filipos_50 includes lidia');
   assert.ok(!byId.enc_filipos_lidia, 'duplicate enc_filipos_lidia removed');
+});
+
+test('block 14: 85 chars, 20 tours, 110 Doré plates, zero dead rules, Paul covers Athens & Thessalonica', () => {
+  assert.equal(CHARACTERS.length, 85, 'expected 85 characters');
+  assert.equal(TOURS.length, 20, 'expected 20 tours');
+  assert.equal(Object.keys(ILLUSTRATIONS).length, 110, 'expected 110 Doré plates');
+
+  // Zero dead rules in EVENT_ILLUSTRATIONS
+  const dead = EVENT_ILLUSTRATIONS.filter(r => {
+    const ch = CHAR_MAP[r.charId];
+    return !ch?.events.some(ev => String(ev.title || '').toLowerCase().includes(r.match.toLowerCase()));
+  });
+  assert.deepEqual(dead, [], `dead EVENT_ILLUSTRATIONS rules: ${JSON.stringify(dead)}`);
+
+  // Orphan subplaces closed
+  assert.ok(CHAR_MAP.paulo.events.some(ev => ev.subplace === 'atenas'), 'paulo visits atenas');
+  assert.ok(CHAR_MAP.paulo.events.some(ev => ev.subplace === 'tessalonica'), 'paulo visits tessalonica');
+
+  // Key visual accuracy checks
+  const illOf = (charId, titlePart) => {
+    const ev = CHAR_MAP[charId].events.find(e => e.title.includes(titlePart));
+    assert.ok(ev, `${charId} missing event containing "${titlePart}"`);
+    return getIllustrationForEvent({ ...ev, charId })?.id;
+  };
+  assert.equal(illOf('pedro', 'Santa Ceia'), 'last_supper');
+  assert.equal(illOf('joao_apostolo', 'Santa Ceia'), 'last_supper');
+  assert.equal(illOf('judas_iscariotes', 'Getsêmani'), 'gethsemane_kiss');
+  assert.equal(illOf('saul', 'Coroação'), 'samuel_saul');
+  assert.equal(illOf('jonatas', 'Aliança'), 'david_jonathan');
+  assert.equal(illOf('paulo', 'Éfeso'), 'paul_ephesus');
+  assert.equal(illOf('pedro', 'Porta Formosa'), 'peter_john_gate');
 });

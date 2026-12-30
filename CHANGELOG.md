@@ -2,6 +2,15 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-30 — Bloco 14: Precisão Visual Doré (`110` gravuras), Lacunas Bíblicas, 2 Roteiros do AT e 3 Novos Personagens (`85` · `200` URLs)
+
+- **+11 pranchas autênticas de Gustave Doré (1866 · `99 → 110`)**: `noah_deluge`, `jacob_esau`, `moses_rock_horeb`, `samson_death`, `samuel_saul`, `david_jonathan`, `elijah_angel`, `esther_haman`, `peter_john_gate`, `paul_ephesus` e `new_jerusalem` (otimizadas em WebP P&B lazy, `0 KB` na abertura).
+- **Precisão visual (`data/illustrations.js`)**: removidas/corrigidas as **4 regras mortas** (`noe`, `arao`, `joao_batista`, `paulo`) e corrigidos ~35 fallbacks destoantes (Santa Ceia → `last_supper` em todos os apóstolos; Getsêmani de Judas → `gethsemane_kiss`; Tomé/João → `resurrection_tomb`; Êxodo alinhado entre Moisés/Arão/Miriã/Josué/Calebe; Saul → `samuel_saul`; Jacó em Gósen → `joseph_egypt` e com Esaú → `jacob_esau`; Paulo em Éfeso → `paul_ephesus` e Tessalônica → `paul_preaching`; passo final do *Fio da Aliança* → `new_jerusalem`).
+- **Lacunas em personagens existentes (`data/characters.js`)**: fechados os 2 sublocais órfãos de **Paulo** (`tessalonica` e **Areópago em `atenas`**, com **Silas** e **Timóteo** em Tessalônica); adicionados *Porta Formosa* (**Pedro** e **João**, `At 3–4`), *Reconciliação com Esaú* (**Jacó**), *Dalila* (**Sansão**), *Chegada da Arca e Aliança Davídica* (**Davi**), *Cura de Naamã em Samaria* (**Eliseu**, corrigindo `2 Rs 5:3, 9`) e *Jejum e banquete de Hamã* (**Ester**).
+- **3 novos personagens (`82 → 85` · `48 AT + 37 NT`)**: **Jônatas**, **Naamã** e **Febe** (portadora de Romanos).
+- **+9 encontros (`56 → 65`)** e **+2 roteiros guiados do AT (`18 → 20`)**: **A Jornada dos Patriarcas: De Ur ao Egito** (`/roteiros/jornada-dos-patriarcas/`) e **Os Profetas de Israel e Judá: Do Carmelo ao Retorno** (`/roteiros/profetas-israel-juda/`), além de 2 novas curiosidades (*Areópago* e *Febe*).
+- **SEO, Capa & Blindagem**: `sitemap.xml` em **200 URLs**; `og-cover.png` atualizada; `sw.js` em `2026-12-29-23`; trava anti-regressão de **0 regras mortas** em `test/atlas-credibility.test.js` e check #38 em `test/browser-smoke.html`.
+
 ## 2026-12-29 — Encontros Bíblicos Completos (`56`) & Correção de UX na Aba Encontros
 
 - **UX da aba Encontros (`js/app.js`)**: cada cartão agora lista **todos os participantes** do encontro (não apenas os já selecionados) e sinaliza quando há membros ocultos (ex.: `3/13 no mapa · clique para exibir todos`). Ao clicar em um encontro, `focusEncounter(enc)` expande automaticamente o testamento/recorte/filtros conflitantes, ativa **todos os `enc.chars`** no mapa e na linha do tempo e preserva os detalhes selecionados.

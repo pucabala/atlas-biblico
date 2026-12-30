@@ -216,7 +216,8 @@ export const CHARACTERS = [
       { year: -1906, approx: true, place: 'neguebe', subplace: 'berseba', title: 'Juventude em Berseba', desc: 'Cresce nas tendas de Isaque e Rebeca.', ref: 'Gênesis 25:27', source: 'bible' },
       { year: -1830, approx: true, place: 'benjamim_efraim', subplace: 'betel', title: 'Escada de Jacó em Betel', desc: 'Fugindo de Esaú, tem a visão da escada que toca o céu.', ref: 'Gênesis 28:10-19', source: 'bible' },
       { year: -1828, approx: true, place: 'hara', subplace: 'hara', title: '20 anos em Harã com Labão', desc: 'Casa-se com Lia e Raquel; nascem quase todos os seus filhos.', ref: 'Gênesis 29:1-30', source: 'bible' },
-      { year: -1808, approx: true, place: 'moabe', subplace: 'jaboque', title: 'Luta no vau de Jaboque (Peniel)', desc: 'Recebe o novo nome de Israel e reconcilia-se com Esaú.', ref: 'Gênesis 32:22-30', source: 'bible' },
+      { year: -1808, approx: true, place: 'moabe', subplace: 'jaboque', title: 'Luta no vau de Jaboque (Peniel)', desc: 'Recebe o novo nome de Israel após lutar com o anjo até o romper da alva.', ref: 'Gênesis 32:22-30', source: 'bible' },
+      { year: -1808, approx: true, place: 'moabe', subplace: 'jaboque', title: 'Reconciliação com Esaú', desc: 'Após a noite em Peniel, reencontra seu irmão Esaú em abraço de perdão e paz.', ref: 'Gênesis 33:1-11', source: 'bible' },
       { year: -1805, approx: true, place: 'samaria_cesareia', subplace: 'siquem', title: 'Retorno a Siquém e Betel', desc: 'Estabelece-se em Canaã e retorna a Hebrom com sua família.', ref: 'Gênesis 33:18; 35:6', source: 'bible' },
       { year: -1795, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Hebrom e perda de José', desc: 'Mora no vale de Hebrom; lamenta o desaparecimento de José.', ref: 'Gênesis 37:14, 34', source: 'bible' },
       { year: -1770, approx: true, place: 'egito', subplace: 'gosen', title: 'Reencontro com José em Gósen', desc: 'Desce ao Egito com toda a família de 70 pessoas e abençoa as 12 tribos.', ref: 'Gênesis 46:28-30; 49', source: 'bible' }
@@ -352,7 +353,8 @@ export const CHARACTERS = [
     bio: 'Nazireu da tribo de Dã conhecido por sua força extraordinária nos conflitos contra os filisteus.',
     events: [
       { year: -1100, approx: true, place: 'neguebe', subplace: 'zora', title: 'Nascimento e chamado em Zorá', desc: 'Consagrado nazireu antes do nascimento para começar a livrar Israel da Filístia.', ref: 'Juízes 13:2-25', source: 'bible' },
-      { year: -1075, approx: true, place: 'neguebe', subplace: 'gaza', title: 'Confronto e fim em Gaza', desc: 'Cego e cativo em Gaza, ora pela última vez e derruba as colunas do templo de Dagom.', ref: 'Juízes 16:21-30', source: 'bible' }
+      { year: -1078, approx: true, place: 'neguebe', subplace: 'zora', title: 'Dalila e a perda da força', desc: 'No vale de Soreque, revela o segredo do seu voto nazireu e é capturado pelos filisteus.', ref: 'Juízes 16:4-21', source: 'bible' },
+      { year: -1075, approx: true, place: 'neguebe', subplace: 'gaza', title: 'Queda do templo de Dagom em Gaza', desc: 'Cego e cativo em Gaza, ora pela última vez e derruba as colunas do templo de Dagom.', ref: 'Juízes 16:21-30', source: 'bible' }
     ]
   },
   {
@@ -403,6 +405,17 @@ export const CHARACTERS = [
     ]
   },
   {
+    id: 'jonatas', name: 'Jônatas', short: 'Jônatas', initials: 'JÔ', testament: 'ot',
+    role: 'juiz_rei', icon: 'crown', color: '#0d9488', anchor: false,
+    corpus: ['historicos'],
+    bio: 'Filho primogênito do rei Saul; guerreiro valente e amigo leal que firmou aliança de fidelidade com Davi.',
+    events: [
+      { year: -1020, approx: true, place: 'benjamim_efraim', subplace: 'gibea', title: 'Aliança de amizade com Davi em Gibea', desc: 'Reconhece o chamado de Deus sobre Davi, entrega-lhe sua túnica e armas e o protege da fúria de Saul.', ref: '1 Samuel 18:1-4; 20:1-42', source: 'bible' },
+      { year: -1016, approx: true, place: 'deserto_judeia', subplace: 'adulao', title: 'Fortalece Davi em Hores (Deserto de Zife)', desc: 'Vai ao encontro de Davi no deserto da Judeia e “lhe fortaleceu a confiança em Deus”.', ref: '1 Samuel 23:16-18', source: 'bible' },
+      { year: -1010, approx: true, place: 'galileia', subplace: 'jezreel', title: 'Morte ao lado de Saul no Monte Gilboa', desc: 'Tomba com seu pai na batalha contra os filisteus; Davi entoa por ele o Cântico do Arco.', ref: '1 Samuel 31:1-6; 2 Samuel 1:17-27', source: 'bible' }
+    ]
+  },
+  {
     id: 'davi', name: 'Davi', short: 'Davi', initials: 'DV', testament: 'ot',
     role: 'juiz_rei', icon: 'crown', color: '#b45309', anchor: true,
     corpus: ['historicos', 'poeticos'],
@@ -414,7 +427,8 @@ export const CHARACTERS = [
       { year: -1016, approx: true, place: 'deserto_judeia', subplace: 'adulao', title: 'Fugitivo em Adulão e En-Gedi', desc: 'Refugia-se nas cavernas da Judeia e poupa a vida de Saul.', ref: '1 Samuel 22–24', source: 'bible', books: ['Salmos (caverna)'] },
       { year: -1012, approx: true, place: 'neguebe', subplace: 'ziclague', title: 'Exílio em Ziclague (Filístia)', desc: 'Abriga seus 600 homens na fronteira sul até a morte de Saul.', ref: '1 Samuel 27:5-7', source: 'bible' },
       { year: -1010, approx: true, place: 'hebrom_belem', subplace: 'hebrom', title: 'Rei de Judá em Hebrom', desc: 'Reina 7 anos e meio em Hebrom antes de unificar todas as tribos.', ref: '2 Samuel 2:1-4', source: 'bible' },
-      { year: -1003, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Conquista de Jerusalém (Sião)', desc: 'Toma a fortaleza de Jebus, traz a Arca e recebe a Aliança Davídica.', ref: '2 Samuel 5–7; 1 Crônicas 15–17', source: 'bible', books: ['Salmos de Sião'] },
+      { year: -1003, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Conquista de Jerusalém (Sião)', desc: 'Toma a fortaleza de Jebus e estabelece Jerusalém como capital do reino unido.', ref: '2 Samuel 5:1-12', source: 'bible', books: ['Salmos de Sião'] },
+      { year: -1000, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Chegada da Arca e Aliança Davídica', desc: 'Conduz a Arca da Aliança a Jerusalém em júbilo e recebe de Deus a promessa de um trono eterno.', ref: '2 Samuel 6:12-19; 7:1-17; 1 Crônicas 15–17', source: 'bible' },
       { year: -995, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Profeta Natã, arrependimento e Salmo 51', desc: 'Confrontado pelo profeta Natã após pecar contra Urias e Bate-Seba, Davi se arrepende e compõe o Salmo 51 (“Cria em mim, ó Deus, um coração puro”).', ref: '2 Samuel 12:1-13; Salmos 51:1-12', source: 'bible' },
       { year: -970, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Sucessão a Salomão', desc: 'Consagra Salomão rei e prepara os planos do Templo em Jerusalém.', ref: '1 Reis 1–2; 1 Crônicas 28–29', source: 'bible' }
     ]
@@ -457,9 +471,21 @@ export const CHARACTERS = [
     events: [
       { year: -865, approx: true, place: 'galileia', subplace: 'jezreel', title: 'Chamado enquanto arava', desc: 'Elias lança o manto sobre Eliseu em Abel-Meolá.', ref: '1 Reis 19:19-21', source: 'bible' },
       { year: -852, approx: true, place: 'deserto_judeia', subplace: 'jordao', title: 'Porção dobrada junto ao Jordão', desc: 'Recebe o manto de Elias e abre as águas do Jordão.', ref: '2 Reis 2:9-15', source: 'bible' },
-      { year: -848, approx: true, place: 'galileia', subplace: 'jezreel', title: 'Suném e cura de Naamã', desc: 'Atende a sunamita e orienta o general sírio Naamã a banhar-se no Jordão.', ref: '2 Reis 4–5', source: 'bible' },
+      { year: -848, approx: true, place: 'galileia', subplace: 'jezreel', title: 'A mulher sunamita em Suném', desc: 'Hospedado em Suném no vale de Jezreel, promete um filho à sunamita e depois o devolve à vida.', ref: '2 Reis 4:8-37', source: 'bible' },
+      { year: -848, approx: true, place: 'samaria_cesareia', subplace: 'samaria', title: 'Cura do general Naamã', desc: 'De sua casa em Samaria, orienta o comandante sírio Naamã a banhar-se sete vezes no Rio Jordão.', ref: '2 Reis 5:1-19', source: 'bible' },
       { year: -842, approx: true, place: 'fenicia_damasco', subplace: 'damasco', title: 'Visita profética a Damasco', desc: 'Anuncia a Hazael seu reinado sobre a Síria.', ref: '2 Reis 8:7-15', source: 'bible' },
       { year: -798, approx: true, place: 'samaria_cesareia', subplace: 'samaria', title: 'Ministério final em Samaria', desc: 'Aconselha reis de Israel e morre em idade avançada.', ref: '2 Reis 13:14-20', source: 'bible', dashed: true }
+    ]
+  },
+  {
+    id: 'naama', name: 'Naamã', short: 'Naamã', initials: 'NA', testament: 'ot',
+    role: 'profeta', icon: 'shield', color: '#0891b2', anchor: false,
+    corpus: ['historicos'],
+    bio: 'Comandante do exército da Síria curado da lepra no Rio Jordão pela palavra do profeta Eliseu, passando a confessar o Deus de Israel.',
+    events: [
+      { year: -848, approx: true, place: 'fenicia_damasco', subplace: 'damasco', title: 'Comandante da Síria e a jovem israelita', desc: 'Em Damasco, ouve de uma menina cativa de Israel que há um profeta em Samaria capaz de curá-lo.', ref: '2 Reis 5:1-5', source: 'bible' },
+      { year: -848, approx: true, place: 'samaria_cesareia', subplace: 'samaria', title: 'Diante da casa de Eliseu em Samaria', desc: 'Chega com carros e presentes à porta de Eliseu e recebe a ordem humilde de mergulhar no Jordão.', ref: '2 Reis 5:6-12', source: 'bible' },
+      { year: -848, approx: true, place: 'deserto_judeia', subplace: 'jordao', title: 'Cura nas águas do Rio Jordão', desc: 'Mergulha sete vezes no Jordão, tem a pele restaurada como a de uma criança e confessa que só há Deus em Israel.', ref: '2 Reis 5:13-19', source: 'bible' }
     ]
   },
   {
@@ -627,7 +653,8 @@ export const CHARACTERS = [
     nameNote: 'Seu nome hebraico original era Hadassa (Ester 2:7).',
     events: [
       { year: -479, approx: false, place: 'susa', subplace: 'susa', title: 'Coroada rainha na cidadela de Susã', desc: 'Sob orientação de Mardoqueu, é escolhida pelo rei Assuero (Xerxes I).', ref: 'Ester 2:16-18', source: 'bible' },
-      { year: -474, approx: false, place: 'susa', subplace: 'susa', title: 'Intercessão e livramento de Purim', desc: '“Se perecer, pereci”; desmascara Hamã e garante a sobrevivência dos judeus.', ref: 'Ester 4–9', source: 'bible' }
+      { year: -474, approx: false, place: 'susa', subplace: 'susa', title: 'Jejum e banquete diante de Assuero e Hamã', desc: 'Convoca três dias de jejum (“Se perecer, pereci”) e expõe a trama de Hamã no banquete real.', ref: 'Ester 4:14-16; 7:1-6', source: 'bible' },
+      { year: -474, approx: false, place: 'susa', subplace: 'susa', title: 'Intercessão e livramento de Purim', desc: 'Garante o decreto real de defesa e institui a celebração de Purim pela sobrevivência dos judeus.', ref: 'Ester 8–9', source: 'bible' }
     ]
   },
   {
@@ -792,6 +819,7 @@ export const CHARACTERS = [
       { year: 30, approx: true, place: 'jerusalem', subplace: 'getsemani', title: 'Getsêmani e negação no pátio', desc: 'Vigia com Jesus no Getsêmani, saca a espada na prisão do Mestre e chora amargamente após negá-lo.', ref: 'Mateus 26:36-46, 69-75; João 18:10', source: 'bible' },
       { year: 30, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Restauração no Mar da Galileia', desc: 'Após a ressurreição, Jesus reencontra os discípulos na pesca e restaura Pedro três vezes: “Apascenta as minhas ovelhas”.', ref: 'João 21:1-19', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Pentecostes e liderança em Jerusalém', desc: 'Prega no Pentecostes (3.000 conversões) e lidera a comunidade inicial.', ref: 'Atos 2–5; Joel 2:28-32', source: 'bible' },
+      { year: 31, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Cura do coxo na Porta Formosa', desc: 'Ao lado de João no Templo, cura o coxo de nascença em nome de Jesus e prega com ousadia diante do Sinédrio.', ref: 'Atos 3:1-16; 4:1-20', source: 'bible' },
       { year: 36, approx: true, place: 'samaria_cesareia', subplace: 'samaria', title: 'Missão em Samaria', desc: 'Confirma a obra de Filipe em Samaria ao lado de João.', ref: 'Atos 8:14-17', source: 'bible' },
       { year: 40, approx: true, place: 'samaria_cesareia', subplace: 'cesareia', title: 'Casa de Cornélio em Cesareia', desc: 'Após a visão em Jope, abre oficialmente a fé aos gentios.', ref: 'Atos 10:1-48', source: 'bible' },
       { year: 44, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Libertação da prisão de Herodes', desc: 'Libertado milagrosamente da prisão em Jerusalém.', ref: 'Atos 12:1-17', source: 'bible' },
@@ -818,6 +846,8 @@ export const CHARACTERS = [
       { year: 49, approx: false, place: 'antioquia', subplace: 'antioquia', title: 'Retorno a Antioquia, debate com Pedro e escolha de Silas', desc: 'De volta a Antioquia após o Concílio, defende a coerência do Evangelho diante de Pedro e escolhe Silas para a 2ª viagem.', ref: 'Atos 15:30-40; Gálatas 2:11-14', source: 'bible' },
       { year: 50, approx: false, place: 'asia_menor', subplace: 'troade', title: 'Visão do homem macedônio em Trôade', desc: 'Em Trôade, Lucas se junta à equipe missionária e Paulo recebe a visão chamando-os para a Macedônia.', ref: 'Atos 16:8-11', source: 'bible' },
       { year: 50, approx: false, place: 'grecia', subplace: 'filipos', title: '2ª Viagem: Macedônia (Filipos)', desc: 'Leva o Evangelho à Europa com Silas, Timóteo e Lucas.', ref: 'Atos 16:11-40', source: 'bible' },
+      { year: 50, approx: false, place: 'grecia', subplace: 'tessalonica', title: 'Tessalônica e Bereia (2ª Viagem)', desc: 'Prega nas sinagogas de Tessalônica e encontra em Bereia ouvintes nobres que examinam diariamente as Escrituras.', ref: 'Atos 17:1-15', source: 'bible' },
+      { year: 51, approx: false, place: 'grecia', subplace: 'atenas', title: 'Discurso no Areópago em Atenas', desc: 'Diante dos filósofos gregos, anuncia o “Deus Desconhecido” — Criador de tudo e juiz ressurreto.', ref: 'Atos 17:16-34', source: 'bible' },
       { year: 51, approx: false, place: 'grecia', subplace: 'corinto', title: '18 meses em Corinto', desc: 'Trabalha com Priscila e Áquila e escreve às igrejas de Tessalônica.', ref: 'Atos 18:1-18', source: 'bible', books: ['1 Tessalonicenses', '2 Tessalonicenses'] },
       { year: 54, approx: false, place: 'efeso', subplace: 'efeso', title: '3ª Viagem: 3 anos em Éfeso', desc: 'Centro de ensino na escola de Tirano; escreve aos Coríntios.', ref: 'Atos 19:1-41', source: 'bible', books: ['1 Coríntios', '2 Coríntios'] },
       { year: 56, approx: true, place: 'grecia', subplace: 'macedonia', title: 'Relata três naufrágios anteriores', desc: 'Paulo afirma que já havia sofrido três naufrágios. As datas e os locais desses episódios não são informados; este marco aproxima o contexto da carta na Macedônia e não localiza os naufrágios.', ref: '2 Coríntios 2:13; 7:5; 11:25', source: 'bible', locationNote: 'contexto aproximado da carta; naufrágios sem local conhecido' },
@@ -843,6 +873,7 @@ export const CHARACTERS = [
       { year: 30, approx: false, place: 'jerusalem', subplace: 'golgota', title: 'Aos pés da cruz com Maria', desc: 'Único apóstolo registrado junto à cruz no Gólgota, recebe de Jesus o cuidado de Maria.', ref: 'João 19:25-27', source: 'bible' },
       { year: 30, approx: true, place: 'galileia', subplace: 'cafarnaum', title: 'Reencontro com Jesus na Galileia', desc: 'Reconhece o Senhor na margem do Mar da Galileia (“É o Senhor!”) e testemunha a restauração de Pedro e a Grande Comissão.', ref: 'João 21:1-24; Mateus 28:16-20', source: 'bible' },
       { year: 30, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Túmulo vazio e Igreja inicial em Jerusalém', desc: 'Corre ao túmulo vazio com Pedro, testemunha o Pentecostes e cura o coxo no Templo.', ref: 'João 20:1-10; Atos 3', source: 'bible' },
+      { year: 31, approx: true, place: 'jerusalem', subplace: 'jerusalem', title: 'Com Pedro na Porta Formosa e diante do Sinédrio', desc: 'Testemunha a cura do coxo no Templo e declara com Pedro que não podem deixar de falar do que viram e ouviram.', ref: 'Atos 3:1-11; 4:13-20', source: 'bible' },
       { year: 36, approx: true, place: 'samaria_cesareia', subplace: 'samaria', title: 'Missão em Samaria com Pedro', desc: 'Ora para que os samaritanos recebam o Espírito Santo.', ref: 'Atos 8:14-17', source: 'bible' },
       { year: 49, approx: false, place: 'jerusalem', subplace: 'jerusalem', title: 'Coluna da Igreja em Jerusalém', desc: 'Reconhecido por Paulo como uma das colunas ao lado de Tiago e Pedro.', ref: 'Gálatas 2:9', source: 'bible' },
       { year: 70, approx: true, place: 'efeso', subplace: 'efeso', title: 'Ministério pastoral em Éfeso', desc: 'Tradição histórica situa sua liderança das igrejas da Ásia e redação do Evangelho em Éfeso.', ref: 'Tradição (Irineu / Eusébio)', source: 'tradition', dashed: true, books: ['Evangelho de João', '1-3 João'] },
@@ -1060,6 +1091,7 @@ export const CHARACTERS = [
       { year: 49, approx: false, place: 'asia_menor', subplace: 'listra', title: 'Chamado em Listra', desc: 'De excelente testemunho, une-se à 2ª viagem missionária de Paulo.', ref: 'Atos 16:1-3', source: 'bible' },
       { year: 50, approx: false, place: 'asia_menor', subplace: 'troade', title: 'Passagem por Trôade rumo à Europa', desc: 'Com Paulo, Silas e Lucas em Trôade, embarcam rumo à Macedônia após a visão do homem macedônio.', ref: 'Atos 16:8-11', source: 'bible' },
       { year: 50, approx: false, place: 'grecia', subplace: 'filipos', title: 'Missão na Macedônia e Corinto', desc: 'Apoia Filipos, Tessalônica e Corinto como enviado de confiança de Paulo.', ref: 'Atos 17–18; 1 Ts 3:2', source: 'bible' },
+      { year: 50, approx: false, place: 'grecia', subplace: 'tessalonica', title: 'Missão em Tessalônica e Bereia', desc: 'Acompanha Paulo na pregação na Macedônia e permanece em Bereia para fortalecer os novos discípulos.', ref: 'Atos 17:1-15', source: 'bible' },
       { year: 51, approx: false, place: 'grecia', subplace: 'corinto', title: 'Reencontro com Paulo em Corinto', desc: 'Chega da Macedônia com Silas para apoiar Paulo e coassina as cartas aos Tessalonicenses.', ref: 'Atos 18:5; 1 Tessalonicenses 1:1', source: 'bible' },
       { year: 55, approx: false, place: 'efeso', subplace: 'efeso', title: 'Ministério com Paulo em Éfeso', desc: 'Serve na Ásia e viaja entre Éfeso e a Grécia.', ref: 'Atos 19:22', source: 'bible' },
       { year: 61, approx: false, place: 'roma', subplace: 'roma', title: 'Coautor das Cartas da Prisão', desc: 'Ao lado de Paulo em Roma (Filipenses, Colossenses, Filemom).', ref: 'Filipenses 1:1; Colossenses 1:1', source: 'bible' },
@@ -1078,6 +1110,7 @@ export const CHARACTERS = [
       { year: 49, approx: false, place: 'antioquia', subplace: 'antioquia', title: 'Parceria com Paulo em Antioquia', desc: 'Escolhido por Paulo para a 2ª viagem missionária.', ref: 'Atos 15:40', source: 'bible' },
       { year: 50, approx: false, place: 'asia_menor', subplace: 'troade', title: 'Passagem por Trôade rumo à Europa', desc: 'Com Paulo e Lucas em Trôade, embarcam rumo à Macedônia após a visão do homem macedônio.', ref: 'Atos 16:8-11', source: 'bible' },
       { year: 50, approx: false, place: 'grecia', subplace: 'filipos', title: 'Louvor na prisão em Filipos', desc: 'Canta hinos à meia-noite com Paulo; terremoto e conversão do carcereiro.', ref: 'Atos 16:25-34', source: 'bible' },
+      { year: 50, approx: false, place: 'grecia', subplace: 'tessalonica', title: 'Missão em Tessalônica e Bereia', desc: 'Acompanha Paulo na pregação na Macedônia e permanece em Bereia para fortalecer os novos discípulos.', ref: 'Atos 17:1-15', source: 'bible' },
       { year: 51, approx: false, place: 'grecia', subplace: 'corinto', title: 'Ensino em Corinto', desc: 'Reencontra Paulo em Corinto e assina 1 e 2 Tessalonicenses.', ref: 'Atos 18:5; 1 Ts 1:1', source: 'bible' },
       { year: 63, approx: true, place: 'roma', subplace: 'roma', title: 'Secretário de 1 Pedro', desc: 'Identificado como Silvano, portador/escrevente da 1ª carta de Pedro.', ref: '1 Pedro 5:12', source: 'tradition', dashed: true }
     ]
@@ -1208,6 +1241,16 @@ export const CHARACTERS = [
       { year: 61, approx: true, place: 'roma', subplace: 'roma', title: 'Conversão de Onésimo com Paulo em Roma', desc: 'Ao encontrar Paulo preso em Roma, Onésimo crê no Evangelho e torna-se “filho gerado nas prisões”.', ref: 'Filemom 1:10-16', source: 'bible' },
       { year: 62, approx: true, place: 'asia_menor', subplace: 'colossos', title: 'Retorno e reconciliação em Colossos', desc: 'Onésimo volta levando a carta de Paulo a Filemom para ser recebido “não mais como servo, mas como irmão amado”.', ref: 'Filemom 1:15-21; Colossenses 4:9', source: 'bible', books: ['Filemom'] }
     ]
+  },
+  {
+    id: 'febe', name: 'Febe', short: 'Febe', initials: 'FB', testament: 'nt',
+    role: 'missao', icon: 'scroll', color: '#a21caf', anchor: false,
+    corpus: ['epistolas'],
+    bio: 'Diaconisa da igreja em Cencreia (porto de Corinto), recomendada por Paulo como portadora da Carta aos Romanos.',
+    events: [
+      { year: 57, approx: false, place: 'grecia', subplace: 'corinto', title: 'Diaconisa em Cencreia (porto de Corinto)', desc: 'Líder e benfeitora de muitos irmãos, confiada por Paulo para levar sua carta à igreja em Roma.', ref: 'Romanos 16:1-2', source: 'bible' },
+      { year: 57, approx: false, place: 'roma', subplace: 'roma', title: 'Portadora da Carta aos Romanos até Roma', desc: 'Entrega a carta de Paulo às comunidades domésticas de Roma, entre elas a casa de Priscila e Áquila.', ref: 'Romanos 16:1-5', source: 'bible' }
+    ]
   }
 ];
 
@@ -1271,10 +1314,19 @@ export const ENCOUNTERS = [
   { id: 'enc_paulo_tiago_58', year: 58, place: 'jerusalem', subplace: 'jerusalem', testament: 'nt', title: 'Paulo relata a missão a Tiago', desc: 'Ao retornar com a coleta a Jerusalém, Paulo é recebido por Tiago e pelos presbíteros antes de sua prisão no Templo.', ref: 'Atos 21:17-26', chars: ['paulo', 'tiago'] },
   { id: 'enc_cesareia_58', year: 58, place: 'samaria_cesareia', subplace: 'cesareia', testament: 'nt', title: 'Hospedagem com Filipe e custódia em Cesareia', desc: 'Filipe recebe Paulo e Lucas em Cesareia Marítima, onde Paulo fica detido por dois anos antes de partir para Roma.', ref: 'Atos 21:8-14; 24:27', chars: ['paulo', 'lucas', 'filipe'] },
   { id: 'enc_malta_60', year: 60, place: 'malta', subplace: 'malta', testament: 'nt', title: 'Naufrágio em Malta com Paulo e Lucas', desc: 'Rumo a Roma, Paulo e Lucas escapam ilesos do naufrágio na ilha de Malta (Melite) e ali ministram curas.', ref: 'Atos 27:27-44; 28:1-10', chars: ['paulo', 'lucas'] },
-  { id: 'enc_roma_61', year: 61, place: 'roma', subplace: 'roma', testament: 'nt', title: 'Rede apostólica em Roma', desc: 'Paulo em prisão domiciliar ao lado de Lucas, Timóteo, João Marcos e Onésimo (Pedro e Silas chegam nos anos seguintes, ~63–64 d.C.).', ref: 'Atos 28; Colossenses 4:10-14', chars: ['paulo', 'lucas', 'timoteo', 'joao_marcos', 'onesimo_filemom'] }
+  { id: 'enc_roma_61', year: 61, place: 'roma', subplace: 'roma', testament: 'nt', title: 'Rede apostólica em Roma', desc: 'Paulo em prisão domiciliar ao lado de Lucas, Timóteo, João Marcos e Onésimo (Pedro e Silas chegam nos anos seguintes, ~63–64 d.C.).', ref: 'Atos 28; Colossenses 4:10-14', chars: ['paulo', 'lucas', 'timoteo', 'joao_marcos', 'onesimo_filemom'] },
+  { id: 'enc_davi_jonatas', year: -1020, place: 'benjamim_efraim', subplace: 'gibea', testament: 'ot', title: 'Aliança de amizade entre Davi e Jônatas', desc: 'Em Gibea, o príncipe Jônatas firma aliança leal com Davi e o protege diante do rei Saul.', ref: '1 Samuel 18:1-4; 20:1-42', chars: ['davi', 'jonatas'] },
+  { id: 'enc_gilboa_1010', year: -1010, place: 'galileia', subplace: 'jezreel', testament: 'ot', title: 'Queda de Saul e Jônatas no Monte Gilboa', desc: 'Pai e filho tombam lado a lado na batalha contra os filisteus; Davi entoa o Cântico do Arco.', ref: '1 Samuel 31:1-6', chars: ['saul', 'jonatas'] },
+  { id: 'enc_eliseu_naama', year: -848, place: 'samaria_cesareia', subplace: 'samaria', testament: 'ot', title: 'Eliseu e Naamã em Samaria', desc: 'Diante da casa do profeta Eliseu, o comandante sírio Naamã recebe a palavra que o conduz à cura no Jordão.', ref: '2 Reis 5:8-15', chars: ['eliseu', 'naama'] },
+  { id: 'enc_nazare_infancia', year: -2, place: 'nazare', subplace: 'nazare', testament: 'nt', title: 'Infância de Jesus em Nazaré', desc: 'Após o retorno do Egito, José e Maria estabelecem o lar em Nazaré, onde o menino cresce em sabedoria e graça.', ref: 'Mateus 2:23; Lucas 2:39-40', chars: ['jesus', 'maria', 'jose_nazare'] },
+  { id: 'enc_porta_formosa_31', year: 31, place: 'jerusalem', subplace: 'jerusalem', testament: 'nt', title: 'Pedro e João na Porta Formosa', desc: 'Na entrada do Templo, Pedro e João curam o coxo em nome de Jesus e testemunham com ousadia diante do Sinédrio.', ref: 'Atos 3:1-16; 4:13-20', chars: ['pedro', 'joao_apostolo'] },
+  { id: 'enc_antioquia_44', year: 44, place: 'antioquia', subplace: 'antioquia', testament: 'nt', title: 'Paulo e Barnabé ensinam em Antioquia', desc: 'Durante um ano inteiro, consolidam a primeira igreja gentílica, onde os discípulos são chamados cristãos pela primeira vez.', ref: 'Atos 11:25-26', chars: ['paulo', 'barnabe'] },
+  { id: 'enc_tessalonica_50', year: 50, place: 'grecia', subplace: 'tessalonica', testament: 'nt', title: 'Missão em Tessalônica e Bereia', desc: 'Paulo, Silas e Timóteo pregam na Macedônia e firmam discípulos que examinam diariamente as Escrituras.', ref: 'Atos 17:1-15', chars: ['paulo', 'silas', 'timoteo'] },
+  { id: 'enc_febe_corinto_57', year: 57, place: 'grecia', subplace: 'corinto', testament: 'nt', title: 'Paulo confia a Carta aos Romanos a Febe', desc: 'Em Cencreia (porto de Corinto), Paulo recomenda a diaconisa Febe como portadora de sua carta à igreja em Roma.', ref: 'Romanos 16:1-2', chars: ['paulo', 'febe'] },
+  { id: 'enc_febe_roma_57', year: 57, place: 'roma', subplace: 'roma', testament: 'nt', title: 'Febe entrega Romanos em Roma', desc: 'Chegando à capital do Império, Febe entrega a epístola às igrejas domésticas, incluindo a casa de Priscila e Áquila.', ref: 'Romanos 16:1-5', chars: ['febe', 'priscila_aquila'] }
 ];
 
-// 17 Roteiros Guiados (sazonais, temáticos e narrativos)
+// 20 Roteiros Guiados (sazonais, temáticos e narrativos)
 /** @type {AtlasTour[]} */
 export const TOURS = [
   {
@@ -1581,6 +1633,42 @@ export const TOURS = [
       { char: 'jesus', year: 28, place: 'galileia', subplace: 'cafarnaum', camera: 'galilee', eventTitle: 'Ministério na Galileia', title: '6. Isaías 9:1-2: Luz na Galileia dos gentios', text: 'Ao fixar seu ministério em Cafarnaum, Jesus leva luz às terras de Zebulom e Naftali anunciadas por Isaías (Mateus 4:13-16).' },
       { char: 'jesus', year: 30, place: 'jerusalem', subplace: 'golgota', camera: 'jerusalem_passion', eventTitle: 'Ressurreição e Túmulo Vazio', title: '7. Isaías 53 e Salmo 22: Cruz e Ressurreição', text: 'O Servo Sofredor de Isaías 53 e o Salmo 22 culminam na vitória do túmulo vazio em Jerusalém.' }
     ]
+  },
+  {
+    id: 'tour_patriarchs',
+    tag: 'Gênesis',
+    title: 'A Jornada dos Patriarcas: De Ur ao Egito',
+    subtitle: '8 passos · Abraão, Isaque, Jacó e José da Mesopotâmia a Gósen (~2000–1770 a.C.)',
+    testament: 'ot',
+    chars: ['abraao', 'sara', 'isaque', 'rebeca', 'jaco', 'jose'],
+    steps: [
+      { char: 'abraao', year: -2000, place: 'ur_babilonia', subplace: 'ur', camera: 'fertile', title: '1. Partida de Ur dos Caldeus', text: 'Obedecendo ao chamado de Deus, Abrão deixa a próspera Ur com Sarai e Ló rumo à terra que ainda não conhecia (Gênesis 11:31; 12:1-5).' },
+      { char: 'abraao', year: -1990, place: 'hara', subplace: 'hara', camera: 'fertile', title: '2. A Promessa em Harã', text: 'Em Harã, Deus confirma a aliança: “Em ti serão benditas todas as famílias da terra” (Gênesis 12:1-4).' },
+      { char: 'abraao', year: -1975, place: 'hebrom_belem', subplace: 'hebrom', camera: 'holy_land', title: '3. Carvalhos de Manre (Hebrom)', text: 'Estabelecido em Hebrom, Abraão recebe os três visitantes que confirmam o nascimento de Isaque para Sara (Gênesis 18).' },
+      { char: 'abraao', year: -1950, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', eventTitle: 'Sacrifício no Monte Moriá', title: '4. Monte Moriá: “Deus proverá”', text: 'Na prova suprema de fé, Abraão confia na promessa com Isaque no mesmo monte onde depois seria erguido o Templo (Gênesis 22).' },
+      { char: 'rebeca', year: -1926, place: 'neguebe', subplace: 'berseba', camera: 'holy_land', title: '5. Casamento de Isaque e Rebeca', text: 'Vinda de Harã após o encontro com Eliezer junto ao poço, Rebeca encontra Isaque no Neguebe (Gênesis 24).' },
+      { char: 'jaco', year: -1830, place: 'benjamim_efraim', subplace: 'betel', camera: 'holy_land', title: '6. A Escada de Jacó em Betel', text: 'Fugindo para Harã, Jacó sonha com a escada entre o céu e a terra e ouve a renovação da promessa patriarcal (Gênesis 28).' },
+      { char: 'jaco', year: -1808, place: 'moabe', subplace: 'jaboque', camera: 'holy_land', eventTitle: 'Reconciliação com Esaú', title: '7. Jaboque e Reconciliação com Esaú', text: 'Transformado em Israel junto ao vau de Jaboque, Jacó reencontra o irmão Esaú em abraço de perdão (Gênesis 32–33).' },
+      { char: 'jose', year: -1770, place: 'egito', subplace: 'gosen', camera: 'fertile', title: '8. Reencontro de Jacó e José em Gósen', text: 'Vendido por irmãos e exaltado como governador do Egito, José acolhe Jacó e toda a família em Gósen (Gênesis 46).' }
+    ]
+  },
+  {
+    id: 'tour_prophets',
+    tag: 'Profetas',
+    title: 'Os Profetas de Israel e Judá: Do Carmelo ao Retorno',
+    subtitle: '8 passos · A linha cronológica dos profetas do século IX ao V a.C. (~867–520 a.C.)',
+    testament: 'ot',
+    chars: ['elias', 'eliseu', 'jonas', 'isaias', 'jeremias', 'ezequiel', 'daniel', 'ageu_zacarias'],
+    steps: [
+      { char: 'elias', year: -867, place: 'galileia', subplace: 'carmelo', camera: 'holy_land', title: '1. Fogo no Monte Carmelo (Elias)', text: 'Diante de Acabe e dos profetas de Baal, Elias clama e fogo cai do céu encerrando três anos de seca (1 Reis 18).' },
+      { char: 'eliseu', year: -848, place: 'samaria_cesareia', subplace: 'samaria', camera: 'holy_land', eventTitle: 'Cura do general Naamã', title: '2. Eliseu e Naamã em Samaria', text: 'Sucessor de Elias, Eliseu anuncia a cura do comandante sírio Naamã no Rio Jordão (2 Reis 5).' },
+      { char: 'jonas', year: -760, place: 'ninive', subplace: 'ninive', camera: 'fertile', title: '3. Jonas prega em Nínive', text: 'Enviado à capital da Assíria, Jonas testemunha a misericórdia divina alcançando uma nação estrangeira (Jonas 3).' },
+      { char: 'isaias', year: -701, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', title: '4. Isaías no cerco de Senaqueribe', text: 'Enquanto a Assíria cerca Jerusalém, Isaías conforta Ezequias com a promessa de livramento (Isaías 36–37).' },
+      { char: 'jeremias', year: -605, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', title: '5. Jeremias e a crise de 605 a.C.', text: 'Em lágrimas, Jeremias anuncia os setenta anos de cativeiro e a esperança da Nova Aliança (Jeremias 25; 31).' },
+      { char: 'ezequiel', year: -571, place: 'ur_babilonia', subplace: 'babilonia', camera: 'fertile', title: '6. Vale de ossos secos (Ezequiel)', text: 'Entre os exilados na Babilônia, Ezequiel contempla a restauração de Israel pela força do Espírito (Ezequiel 37).' },
+      { char: 'daniel', year: -539, place: 'ur_babilonia', subplace: 'babilonia', camera: 'fertile', title: '7. Daniel na cova dos leões', text: 'Sob o domínio medo-persa, Daniel permanece fiel em oração e testemunha que o reino de Deus nunca passa (Daniel 6).' },
+      { char: 'ageu_zacarias', year: -520, place: 'jerusalem', subplace: 'jerusalem', camera: 'holy_land', title: '8. Ageu e Zacarias no Segundo Templo', text: 'De volta do exílio, os profetas reacendem a reconstrução do Templo em Jerusalém e renovam a esperança messiânica.' }
+    ]
   }
 ];
 
@@ -1830,5 +1918,27 @@ export const DID_YOU_KNOW = [
     camera: 'holy_land',
     selectChar: 'josias',
     selectYear: -622
+  },
+  {
+    id: 'dyk_paulo_atenas',
+    text: 'No Areópago de Atenas (51 d.C.), Paulo dialogou com filósofos estoicos e epicureus usando o altar “Ao Deus Desconhecido” para anunciar a ressurreição (Atos 17).',
+    testament: 'nt',
+    chars: ['paulo'],
+    year: 51,
+    camera: 'mediterranean',
+    selectChar: 'paulo',
+    selectYear: 51,
+    selectTitle: 'Discurso no Areópago em Atenas'
+  },
+  {
+    id: 'dyk_febe_romanos',
+    text: 'A maior carta teológica de Paulo — Romanos — percorreu cerca de 1.000 km pelo Mediterrâneo confiada à diaconisa Febe, de Cencreia até Roma (Romanos 16:1-2).',
+    testament: 'nt',
+    chars: ['paulo', 'febe', 'priscila_aquila'],
+    year: 57,
+    camera: 'mediterranean',
+    selectChar: 'febe',
+    selectYear: 57,
+    selectTitle: 'Portadora da Carta aos Romanos até Roma'
   }
 ];

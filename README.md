@@ -1,6 +1,6 @@
 # Atlas Cronológico & Geográfico da Bíblia
 
-Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem dependências em produção) com **82 personagens** do Antigo (`46`) e Novo Testamento (`36`), incluindo os 12 Apóstolos, linha do tempo espaço-temporal, camada opcional de **Contexto Histórico Mundial**, **18 roteiros guiados**, **todos os 66 livros da Bíblia (`39/39` AT + `27/27` NT com YouVersion + BibleProject PT-BR)**, cartografia vetorial **Natural Earth 1:10m** e **99 gravuras clássicas de Gustave Doré (1866 · Domínio Público)**.
+Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem dependências em produção) com **85 personagens** do Antigo (`48`) e Novo Testamento (`37`), incluindo os 12 Apóstolos, linha do tempo espaço-temporal, camada opcional de **Contexto Histórico Mundial**, **20 roteiros guiados**, **todos os 66 livros da Bíblia (`39/39` AT + `27/27` NT com YouVersion + BibleProject PT-BR)**, cartografia vetorial **Natural Earth 1:10m** e **110 gravuras clássicas de Gustave Doré (1866 · Domínio Público)**.
 
 ## Estrutura modular
 
@@ -11,16 +11,16 @@ Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem depend�
 ├── package.json          # Scripts de validação e testes (sem dependências npm)
 ├── .nojekyll             # Desativa processamento Jekyll no GitHub Pages
 ├── assets/
-│   ├── illustrations/    # 99 gravuras WebP de Gustave Doré (carregamento sob demanda, 82/82 personagens)
+│   ├── illustrations/    # 110 gravuras WebP de Gustave Doré (carregamento sob demanda, 85/85 personagens)
 │   └── screenshots/      # Capturas desktop/mobile para instalação PWA rica
 ├── data/
 │   ├── geography.js      # 24 polos canônicos, sublocais reais, impérios, marcos mundiais e presets
 │   ├── world-map.js      # Costas, lagos, rios, relevo e estradas antigas (Natural Earth 1:10m)
-│   ├── characters.js     # 82 personagens (46 AT + 36 NT), 56 encontros, 18 roteiros e curiosidades
+│   ├── characters.js     # 85 personagens (48 AT + 37 NT), 65 encontros, 20 roteiros e curiosidades
 │   ├── book-guides.js    # Resumos autorais, blocos literários, rotas de epístolas e links BibleProject PT-BR (66/66 livros)
 │   ├── territories.js    # 3 camadas territoriais opcionais (Províncias NT, Reino Dividido e 12 Tribos)
 │   ├── feasts.js         # Guia das 7 Festas Bíblicas de Levítico 23 conectadas ao NT e ao mapa
-│   └── illustrations.js  # Catálogo e associação das 99 gravuras a eventos, roteiros e contexto mundial
+│   └── illustrations.js  # Catálogo e associação das 110 gravuras a eventos, roteiros e contexto mundial
 ├── js/
 │   ├── timeline.js       # Linha do tempo em SVG, escalas, faixa de impérios e hit-area 44px
 │   ├── map.js            # Mapa vetorial em pixels reais (#map-geo / #map-overlay), curvas Bézier e ResizeObserver
@@ -45,10 +45,10 @@ Dashboard interativo 100% estático (HTML5 + CSS + ES Modules puros, sem depend�
 ├── scripts/              # Executor dos smoke tests no Chrome headless
 ├── sw.js                 # Cache versionado (app shell + Google Fonts offline)
 ├── robots.txt            # Diretivas para indexadores de busca
-├── sitemap.xml           # Mapa XML com home, /roteiros/ (18), /lugares/ (24), /personagens/ (82), /livros/ (66) e 4 hubs — 195 URLs
-├── roteiros/             # Hub + 18 páginas HTML indexáveis e imprimíveis para EBD
+├── sitemap.xml           # Mapa XML com home, /roteiros/ (20), /lugares/ (24), /personagens/ (85), /livros/ (66) e 4 hubs — 200 URLs
+├── roteiros/             # Hub + 20 páginas HTML indexáveis e imprimíveis para EBD
 ├── lugares/              # Hub + 24 páginas HTML de polos geográficos bíblicos
-├── personagens/          # Hub + 82 páginas HTML de personagens bíblicos (Person JSON-LD)
+├── personagens/          # Hub + 85 páginas HTML de personagens bíblicos (Person JSON-LD)
 ├── livros/               # Hub + 66 páginas HTML por livro (39/39 AT + 27/27 NT · YouVersion + BibleProject PT-BR)
 ├── docs/                 # Kit de divulgação pronto para WhatsApp, EBD, células e Reels
 ├── manifest.webmanifest  # Metadados e screenshots de instalação PWA
@@ -78,7 +78,7 @@ O teste de navegador requer o Google Chrome instalado. GitHub Actions executa as
 
 ## Offline e instalação
 
-Após a primeira visita por HTTP(S), o Service Worker instala o shell da aplicação, dados e cache dedicado para tipografia editorial (`Newsreader` e `Plus Jakarta Sans`). As 99 gravuras WebP carregam sob demanda e ficam em cache após a primeira visualização. A versão do cache está centralizada em `sw.js`.
+Após a primeira visita por HTTP(S), o Service Worker instala o shell da aplicação, dados e cache dedicado para tipografia editorial (`Newsreader` e `Plus Jakarta Sans`). As 110 gravuras WebP carregam sob demanda e ficam em cache após a primeira visualização. A versão do cache está centralizada em `sw.js`.
 
 ## Metodologia histórica
 

@@ -116,7 +116,7 @@
       doc.querySelector('#btn-close-card').click();
       doc.querySelector('#btn-share').click();
       const sharedScene = new URLSearchParams(app.location.hash.slice(1));
-      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 82, 'Botão de compartilhar inclui a seleção atual');
+      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 85, 'Botão de compartilhar inclui a seleção atual');
       check(sharedScene.has('scale') && sharedScene.has('min') && sharedScene.has('max'), 'Link compartilhado inclui escala e período');
 
       doc.querySelector('#tab-details').focus();
@@ -333,7 +333,7 @@
       regDoc.querySelector('#btn-close-audit').click();
       regDoc.querySelector('#btn-close-drawer').click();
       regDoc.querySelector('#btn-tours').click();
-      check(regDoc.querySelectorAll('#tours-list .tour-choice').length === 18, 'Modal exibe 18 roteiros guiados');
+      check(regDoc.querySelectorAll('#tours-list .tour-choice').length === 20, 'Modal exibe 20 roteiros guiados');
       regDoc.querySelector('[data-tour-id="tour_seven_churches"]').click();
       regDoc.querySelector('#tour-next').click();
       regDoc.querySelector('#tour-next').click();
@@ -577,7 +577,7 @@
       sdDoc.querySelector('#btn-tours').click();
       await waitMs(350);
       const tourThumbs = Array.from(sdDoc.querySelectorAll('#tours-list .tour-thumb'));
-      check(tourThumbs.length === 18 && tourThumbs.every(img => img.complete && img.naturalWidth > 0), 'Capas de gravura Doré carregaram nos 18 roteiros');
+      check(tourThumbs.length === 20 && tourThumbs.every(img => img.complete && img.naturalWidth > 0), 'Capas de gravura Doré carregaram nos 20 roteiros');
       sdDoc.querySelector('#btn-close-tours').click();
 
       sdDoc.querySelector('#btn-filters').click();
@@ -1295,6 +1295,47 @@
         Boolean(ceiaBtn) && showsHiddenHint && listsAllApostles &&
         selectedAfterClick >= 13 && encDetailText.includes('Santa Ceia'),
         'Aba Encontros exibe todos os 13 participantes da Santa Ceia e clique ativa todos no mapa e mantém detalhes'
+      );
+
+      // 38) Bloco 14: 2 novos roteiros do AT (Patriarcas e Profetas), Atenas/Areópago, Jônatas, Naamã, Febe e novas gravuras
+      const b14Frame = document.createElement('iframe');
+      b14Frame.style.width = '1280px';
+      b14Frame.style.height = '800px';
+      b14Frame.src = '../index.html#tour=tour_patriarchs&tourStep=6';
+      document.body.appendChild(b14Frame);
+      await loadFrame(b14Frame);
+      await waitMs(300);
+      const b14Doc = b14Frame.contentDocument;
+      const b14Badge = b14Doc.querySelector('#tour-step-badge')?.textContent || '';
+      const b14StepText = b14Doc.querySelector('#panel-body')?.textContent || '';
+      b14Doc.querySelector('#tour-exit')?.click();
+      await waitMs(150);
+
+      b14Doc.querySelector('#btn-tours').click();
+      await waitMs(150);
+      const hasProphets = Array.from(b14Doc.querySelectorAll('#tours-list .tour-choice')).some(b => b.textContent.includes('Profetas de Israel e Judá'));
+      b14Doc.querySelector('#btn-close-tours').click();
+
+      b14Doc.querySelector('#btn-filters').click();
+      const b14Omni = b14Doc.querySelector('#omnibox-input');
+      const findOmni = (q, match) => {
+        b14Omni.value = q;
+        b14Omni.dispatchEvent(new b14Frame.contentWindow.Event('input', { bubbles: true }));
+        return Array.from(b14Doc.querySelectorAll('[data-omni-ev], [data-omni-char]')).find(b => b.textContent.includes(match));
+      };
+      const hasAtenas = Boolean(findOmni('Areópago', 'Atenas'));
+      const hasNaama = Boolean(findOmni('Naamã', 'Naamã'));
+      const hasFebe = Boolean(findOmni('Febe', 'Febe'));
+      const jonBtn = findOmni('Aliança de amizade', 'Aliança de amizade');
+      jonBtn?.click();
+      await waitMs(350);
+      const jonImg = b14Doc.querySelector('#panel-body .detail-plate img');
+      const jonOk = Boolean(jonImg && jonImg.complete && jonImg.naturalWidth > 0 && jonImg.getAttribute('src')?.includes('david_jonathan.webp'));
+
+      check(
+        b14Badge === '7 / 8' && b14StepText.includes('Esaú') && hasProphets &&
+        hasAtenas && hasNaama && hasFebe && jonOk,
+        'Bloco 14: roteiros Patriarcas/Profetas, Atenas, Jônatas, Naamã, Febe e gravura david_jonathan.webp funcionam'
       );
 
       output.dataset.status = 'passed';
