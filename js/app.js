@@ -1211,7 +1211,11 @@ function syncFilterViewport({ expandDomain = true, adjustCamera = false } = {}) 
     }
     if (adjustCamera) {
       const coords = visibleEvents.map(e => SUBPLACES[e.subplace]).filter(Boolean);
-      if (coords.length) {
+      const curCam = CAMERAS[state.activeCamera];
+      const anyOutside = curCam && coords.some(c =>
+        c.lng < curCam.minLng || c.lng > curCam.maxLng || c.lat < curCam.minLat || c.lat > curCam.maxLat
+      );
+      if (coords.length && anyOutside) {
         const lngs = coords.map(c => c.lng);
         const lats = coords.map(c => c.lat);
         const minLng = Math.min(...lngs);
@@ -1223,8 +1227,7 @@ function syncFilterViewport({ expandDomain = true, adjustCamera = false } = {}) 
           : (maxLng > 40 || minLng < 32.5 ? 'fertile' : 'holy_land');
         if (state.activeCamera !== nextCam) {
           state.activeCamera = nextCam;
-          const animateCam = !navigator.webdriver && !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-          mapView.setCamera(nextCam, animateCam);
+          mapView.setCamera(nextCam, false);
           syncCameraButtons();
         }
       }
@@ -1271,9 +1274,7 @@ function renderEraButtons() {
           state.selectedChars = new Set(PRESETS[state.testament][0].chars);
         }
       } else {
-        const matchEvs = (ev) =>
-          (state.testament === 'all' || ev.testament === state.testament) &&
-          ev.year >= era.start && ev.year <= era.end;
+        const matchEvs = (ev) => ev.year >= era.start && ev.year <= era.end;
         let eraIds = pool
           .filter(c => c.events.some(ev => matchEvs(ev) && (state.includeTradition || (ev.source !== 'tradition' && !ev.dashed))))
           .map(c => c.id);

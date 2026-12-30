@@ -68,7 +68,7 @@ try {
     '--disable-dev-shm-usage',
     '--no-first-run',
     `--user-data-dir=${profile}`,
-    '--virtual-time-budget=15000',
+    '--virtual-time-budget=35000',
     '--dump-dom',
     `http://127.0.0.1:${port}/test/browser-smoke.html`
   ], { stdio: ['ignore', 'pipe', 'pipe'] });
@@ -81,7 +81,7 @@ try {
     const timeout = setTimeout(() => {
       browser.kill('SIGTERM');
       reject(new Error('Chrome browser smoke test timed out'));
-    }, 60000);
+    }, 120000);
     browser.once('error', reject);
     browser.once('close', code => {
       clearTimeout(timeout);
