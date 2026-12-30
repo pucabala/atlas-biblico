@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-30 — Correção Geral dos Filtros de Era, Grupo, Corpus, Região, Conexões e Presets
+
+- **Causa-raiz corrigida (`js/app.js` + `data/geography.js`)**: no modo padrão `trail` (*Trilha*), clicar em Eras usava o meio geométrico do período (ex.: `2115 a.C.`, `1450 a.C.`, `1077 a.C.`), deixando personagens ocultos no mapa e mantendo só as 8 âncoras; já os filtros de *Grupo/Papel*, *Corpus*, *Região* e *Conexões* não avançavam o `currentYear` nem expandiam o recorte (ex.: `Grupo: Profetas` e `Exílio & Retorno` no AT mostravam `0` pinos no mapa em `1003 a.C.`).
+- **Novo `syncFilterViewport()`**: todos os filtros (*Eras*, *Grupo*, *Corpus*, *Região*, *Conexões* e *Cenas prontas*) agora posicionam o scrubber no fim dos eventos filtrados, enquadram a câmera no mapa, expandem o recorte quando necessário e sincronizam o hash da URL.
+- **Era `Profetas` em `Completa`**: adicionada entre `Monarquia` e `Exílio & Retorno` em `ERAS.all` (`data/geography.js`), igualando o modo `Antigo`.
+- **Blindagem**: check #39 em `test/browser-smoke.html` validando todas as 5 eras do AT, `Grupo: Profetas`, `Grupo: Exílio & Retorno`, `Região: Grécia & Roma`, `Conexão: Febe` e `Livro: Ester` com pinos visíveis no mapa; `sw.js` em `2026-12-29-25`.
+
 ## 2026-12-30 — Rigor Geográfico nas Gravuras (Opção A) & Otimização `< 200 KB`
 
 - **Fim das inconsistências local da gravura × local do fato (`data/illustrations.js`)**: `getIllustrationForEvent()` agora retorna apenas gravuras daquela cena/local exato (sem fallback geográfico enganoso de `CHAR_ILLUSTRATIONS`, exposto via `getIllustrationForCharacter()` para capas de `/personagens/`), e `getIllustrationForTourStep()` não reaproveita mais capas de outras cidades.

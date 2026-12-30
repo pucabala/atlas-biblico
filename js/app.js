@@ -536,6 +536,7 @@ function renderActiveTags() {
       t.clear();
       refreshDrawerChips();
       renderAll();
+      updateUrlHash();
     });
     list.appendChild(span);
   });
@@ -1124,13 +1125,14 @@ function applyPreset(preset) {
     mapView.setCamera(preset.camera, true);
     syncCameraButtons();
   }
-  // Ajustar scrubber para um ponto representativo do preset
-  const evs = ALL_EVENTS.filter(e => state.selectedChars.has(e.charId) && e.year >= state.domainMin && e.year <= state.domainMax);
-  if (evs.length) state.currentYear = evs[Math.floor(evs.length / 2)].year;
+  // Ajustar scrubber para o fim do recorte do preset para exibir todos os personagens no mapa
+  const evs = ALL_EVENTS.filter(e => state.selectedChars.has(e.charId) && e.year >= state.domainMin && e.year <= state.domainMax).sort((a, b) => a.year - b.year);
+  if (evs.length) state.currentYear = evs[evs.length - 1].year;
   timelineView.resetZoom();
   renderEraButtons();
   refreshDrawerChips();
   renderAll();
+  updateUrlHash();
 }
 
 function clearAllFilters() {
@@ -1170,6 +1172,65 @@ function clearAllFilters() {
 }
 
 // ======================== GAVETA DE FILTROS & OMNIBOX ========================
+function syncFilterViewport({ expandDomain = true, adjustCamera = false } = {}) {
+  let { visibleChars, visibleEvents } = getFilteredData(state);
+  if (expandDomain && visibleEvents.length === 0) {
+    const baseEra = ERAS[state.testament][0];
+    if (state.domainMin !== baseEra.start || state.domainMax !== baseEra.end) {
+      const prevEra = state.eraId;
+      const prevMin = state.domainMin;
+      const prevMax = state.domainMax;
+      state.eraId = baseEra.id;
+      state.domainMin = baseEra.start;
+      state.domainMax = baseEra.end;
+      const expanded = getFilteredData(state);
+      if (expanded.visibleEvents.length > 0) {
+        visibleChars = expanded.visibleChars;
+        visibleEvents = expanded.visibleEvents;
+        timelineView.resetZoom();
+        renderEraButtons();
+      } else {
+        state.eraId = prevEra;
+        state.domainMin = prevMin;
+        state.domainMax = prevMax;
+      }
+    }
+  }
+  if (visibleEvents.length > 0) {
+    const minEvYear = visibleEvents[0].year;
+    const maxEvYear = visibleEvents[visibleEvents.length - 1].year;
+    const activeAtCurrentYear = new Set(
+      visibleEvents.filter(e => e.year <= state.currentYear).map(e => e.charId)
+    ).size;
+    if (
+      state.currentYear < minEvYear ||
+      state.currentYear > state.domainMax ||
+      activeAtCurrentYear < Math.ceil(visibleChars.length * 0.6)
+    ) {
+      state.currentYear = Math.max(state.domainMin, Math.min(state.domainMax, maxEvYear));
+    }
+    if (adjustCamera) {
+      const coords = visibleEvents.map(e => SUBPLACES[e.subplace]).filter(Boolean);
+      if (coords.length) {
+        const lngs = coords.map(c => c.lng);
+        const lats = coords.map(c => c.lat);
+        const minLng = Math.min(...lngs);
+        const maxLng = Math.max(...lngs);
+        const spanLng = maxLng - minLng;
+        const spanLat = Math.max(...lats) - Math.min(...lats);
+        const nextCam = (spanLng > 18 || spanLat > 10)
+          ? 'mediterranean'
+          : (maxLng > 40 || minLng < 32.5 ? 'fertile' : 'holy_land');
+        if (state.activeCamera !== nextCam) {
+          state.activeCamera = nextCam;
+          mapView.setCamera(nextCam, true);
+          syncCameraButtons();
+        }
+      }
+    }
+  }
+}
+
 function renderEraButtons() {
   const wrap = $('era-buttons');
   wrap.innerHTML = '';
@@ -1183,12 +1244,50 @@ function renderEraButtons() {
       state.eraId = era.id;
       state.domainMin = era.start;
       state.domainMax = era.end;
-      if (state.currentYear < era.start || state.currentYear > era.end) {
-        state.currentYear = Math.round((era.start + era.end) / 2);
+      state.roleFilter = '';
+      state.corpusFilter = '';
+      state.placeFilter = '';
+      state.regionFilter = '';
+      state.connectionCharId = '';
+      state.spotlightCharId = null;
+      state.selectedEventKey = null;
+      if (state.bookFilter) {
+        state.bookFilter = '';
+        syncBookSelect();
       }
+      const connEl = $('connection-select');
+      if (connEl) connEl.value = '';
+
+      const pool = testamentChars(state.testament);
+      const isFullSpan = era.id === 'all_ot' || era.id === 'all_nt' || era.id === 'all_bible';
+      if (isFullSpan) {
+        const hasVisible = ALL_EVENTS.some(e =>
+          state.selectedChars.has(e.charId) &&
+          (state.testament === 'all' || e.testament === state.testament) &&
+          e.year >= era.start && e.year <= era.end
+        );
+        if (state.selectedChars.size === 0 || !hasVisible) {
+          state.selectedChars = new Set(PRESETS[state.testament][0].chars);
+        }
+      } else {
+        const matchEvs = (ev) =>
+          (state.testament === 'all' || ev.testament === state.testament) &&
+          ev.year >= era.start && ev.year <= era.end;
+        let eraIds = pool
+          .filter(c => c.events.some(ev => matchEvs(ev) && (state.includeTradition || (ev.source !== 'tradition' && !ev.dashed))))
+          .map(c => c.id);
+        if (!eraIds.length) {
+          eraIds = pool.filter(c => c.events.some(matchEvs)).map(c => c.id);
+        }
+        if (eraIds.length) state.selectedChars = new Set(eraIds);
+      }
+
       timelineView.resetZoom();
       renderEraButtons();
+      refreshDrawerChips();
+      syncFilterViewport({ expandDomain: false, adjustCamera: true });
       renderAll();
+      updateUrlHash();
     });
     wrap.appendChild(btn);
   }
@@ -1260,11 +1359,12 @@ function refreshDrawerChips() {
     btn.addEventListener('click', () => {
       state.roleFilter = state.roleFilter === r.id ? '' : r.id;
       if (state.roleFilter) {
-        // Garante que personagens daquele papel estejam marcados
         testamentChars(state.testament).filter(c => c.role === state.roleFilter).forEach(c => state.selectedChars.add(c.id));
+        syncFilterViewport({ expandDomain: true, adjustCamera: true });
       }
       refreshDrawerChips();
       renderAll();
+      updateUrlHash();
     });
     roleWrap.appendChild(btn);
   }
@@ -1283,9 +1383,11 @@ function refreshDrawerChips() {
       state.corpusFilter = state.corpusFilter === cp.id ? '' : cp.id;
       if (state.corpusFilter) {
         testamentChars(state.testament).filter(c => c.corpus.includes(state.corpusFilter)).forEach(c => state.selectedChars.add(c.id));
+        syncFilterViewport({ expandDomain: true, adjustCamera: true });
       }
       refreshDrawerChips();
       renderAll();
+      updateUrlHash();
     });
     corpusWrap.appendChild(btn);
   }
@@ -1301,8 +1403,21 @@ function refreshDrawerChips() {
     btn.textContent = rg.name;
     btn.addEventListener('click', () => {
       state.regionFilter = state.regionFilter === rg.id ? '' : rg.id;
+      if (state.regionFilter) {
+        const pool = testamentChars(state.testament);
+        const currentInRegion = pool.filter(c =>
+          state.selectedChars.has(c.id) &&
+          c.events.some(ev => PLACE_MAP[ev.place]?.region === state.regionFilter)
+        );
+        if (currentInRegion.length < 2) {
+          pool.filter(c => c.events.some(ev => PLACE_MAP[ev.place]?.region === state.regionFilter))
+            .forEach(c => state.selectedChars.add(c.id));
+        }
+        syncFilterViewport({ expandDomain: true, adjustCamera: true });
+      }
       refreshDrawerChips();
       renderAll();
+      updateUrlHash();
     });
     regWrap.appendChild(btn);
   }
@@ -2260,9 +2375,11 @@ function bindEvents() {
       // Selecionar automaticamente os personagens conectados para a rede ficar visível de imediato
       state.selectedChars.add(state.connectionCharId);
       CO_PRESENCE.get(state.connectionCharId)?.forEach(id => state.selectedChars.add(id));
+      syncFilterViewport({ expandDomain: true, adjustCamera: true });
       refreshDrawerChips();
     }
     renderAll();
+    updateUrlHash();
   });
 
   $('btn-chars-anchors').addEventListener('click', () => {

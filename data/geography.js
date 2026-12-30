@@ -228,7 +228,8 @@ export const ERAS = {
     { id: 'patriarchs', label: 'Origens & Patriarcas', start: -2600, end: -1630 },
     { id: 'exodus', label: 'Êxodo', start: -1530, end: -1370 },
     { id: 'monarchy', label: 'Monarquia', start: -1230, end: -925 },
-    { id: 'exile', label: 'Exílio', start: -630, end: -415 },
+    { id: 'prophets', label: 'Profetas', start: -880, end: -680 },
+    { id: 'exile', label: 'Exílio & Retorno', start: -630, end: -415 },
     { id: 'nt_zoom', label: 'Novo Testamento', start: -6, end: 98 }
   ]
 };
