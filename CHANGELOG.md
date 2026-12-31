@@ -2,6 +2,11 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-31 — Lote Agendado: 10 Capas Autorais de Roteiros (`20/181` Arte Original)
+
+- **10 novas capas autorais (`720×450` WebP, `Atlas Bíblico · Arte Original`)**: `resurrection_tomb.webp` (`78,3 KB`), `pentecost_spirit.webp` (`74,2 KB`), `patmos_vision.webp` (`56,5 KB`), `exodus_red_sea.webp` (`73,0 KB`), `ark_covenant.webp` (`80,3 KB`), `ruth_boaz.webp` (`70,1 KB`), `david_goliath.webp` (`68,1 KB`), `elijah_carmel.webp` (`71,2 KB`), `fiery_furnace.webp` (`73,0 KB`) e `paul_conversion.webp` (`83,9 KB`).
+- **Progresso visual**: **`20` Arte Original + `161` Domínio Público** (`181` pranchas totais; **19/20 roteiros** já com capa autoral — resta apenas `paul_in_prison` para fechar 20/20!); `200` páginas SEO regeneradas; `sw.js` em `2026-12-31-31`.
+
 ## 2026-12-30 — Onda 1A (parte 2): 3 Novas Capas Autorais dos Evangelhos (`10` Arte Original)
 
 - **3 novas capas autorais (`720×450` WebP, `Atlas Bíblico · Arte Original`)**: `samaritan_woman.webp` (`71,8 KB`), `last_supper.webp` (`63,9 KB`, 12 discípulos + Jesus ao centro) e `via_sacra_cross.webp` (`77,9 KB`, Simão de Cirene ajudando a carregar a cruz, sem iconografia não bíblica).
