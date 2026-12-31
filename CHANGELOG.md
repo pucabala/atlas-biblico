@@ -2,6 +2,11 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2026-12-31 — 20/20 Roteiros em Arte Original + Torre de Babel (`22/181`)
+
+- **2 novas artes autorais (`720×450` WebP, `Atlas Bíblico · Arte Original`)**: `paul_in_prison.webp` (`62,8 KB`, concluindo **100% — 20/20 capas de roteiros** em Arte Original!) e `tower_babel.webp` (`73,0 KB`, marco mundial da Torre de Babel).
+- **Progresso visual**: **`22` Arte Original + `159` Domínio Público** (`181` pranchas totais); `200` páginas SEO regeneradas; `sw.js` em `2026-12-31-32`. (*Observação:* `world_hammurabi` atingiu a cota `HTTP 429` do modelo — reset em ~2h58m; o agendamento segue ativo para retomar automaticamente.)
+
 ## 2026-12-31 — Lote Agendado: 10 Capas Autorais de Roteiros (`20/181` Arte Original)
 
 - **10 novas capas autorais (`720×450` WebP, `Atlas Bíblico · Arte Original`)**: `resurrection_tomb.webp` (`78,3 KB`), `pentecost_spirit.webp` (`74,2 KB`), `patmos_vision.webp` (`56,5 KB`), `exodus_red_sea.webp` (`73,0 KB`), `ark_covenant.webp` (`80,3 KB`), `ruth_boaz.webp` (`70,1 KB`), `david_goliath.webp` (`68,1 KB`), `elijah_carmel.webp` (`71,2 KB`), `fiery_furnace.webp` (`73,0 KB`) e `paul_conversion.webp` (`83,9 KB`).

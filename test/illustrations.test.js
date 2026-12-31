@@ -18,7 +18,7 @@ import {
 test('every illustration points to a real compact WebP asset with complete metadata', async () => {
   const entries = Object.values(ILLUSTRATIONS);
   assert.equal(entries.length, 181, `expected 181 plates, got ${entries.length}`);
-  assert.ok(entries.filter(x => x.style === 'original').length >= 20, 'at least 20 Arte Original plates expected');
+  assert.ok(entries.filter(x => x.style === 'original').length >= 22, 'at least 22 Arte Original plates expected');
   assert.equal(
     formatIllustrationCredit({ style: 'original', artist: 'Atlas Bíblico', year: 2026, license: 'Arte Original' }),
     'Atlas Bíblico · Arte Original'

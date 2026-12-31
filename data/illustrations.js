@@ -47,7 +47,7 @@ export function formatIllustrationCredit(ill, { short = false } = {}) {
 
 export const ILLUSTRATIONS = {
   noah_ark:              DORE('noah_ark',              'A pomba enviada da Arca',                              '008.A Dove Is Sent Forth from the Ark.jpg', '22%'),
-  tower_babel:           DORE('tower_babel',           'A Torre de Babel',                                     '010.The Tower of Babel.jpg', '34%'),
+  tower_babel:           ORIGINAL('tower_babel',           'A Torre de Babel',                                     '34%'),
   abraham_canaan:        ORIGINAL('abraham_canaan',        'Abraão parte rumo à terra de Canaã',                   '42%'),
   abraham_angels:        DORE('abraham_angels',        'Abraão e os três visitantes em Manre',                 '012.Abraham and the Three Angels.jpg', '30%'),
   lot_sodom:             DORE('lot_sodom',             'Ló foge da destruição de Sodoma e Gomorra',            '013.Lot Flees as Sodom and Gomorrah Burn.jpg', '32%'),
@@ -143,7 +143,7 @@ export const ILLUSTRATIONS = {
   paul_preaching:        DORE('paul_preaching',        'Paulo prega nas cidades do Mediterrâneo',              'DoreStPaulPreachingtotheThessalonians.jpg', '34%'),
   paul_arrest_jerusalem: DORE('paul_arrest_jerusalem', 'Paulo discursa à multidão após ser preso',             'Paul Addresses the Crowd After His Arrest by Gustave Doré.jpg', '32%'),
   paul_shipwreck:        DORE('paul_shipwreck',        'Naufrágio de Paulo junto à ilha de Malta',             'The Bible panorama (1891) — Shipwreck at Melita', '38%'),
-  paul_in_prison:        DORE('paul_in_prison',        'Paulo escreve cartas da prisão em Roma',               'St Paul in prison.jpg', '34%'),
+  paul_in_prison:        ORIGINAL('paul_in_prison',        'Paulo escreve cartas da prisão em Roma',               '34%'),
   patmos_vision:         ORIGINAL('patmos_vision',         'João exilado na Ilha de Patmos',                       '26%'),
   noah_deluge:           DORE('noah_deluge',           'O Dilúvio nos dias de Noé',                            'Gustave Doré - The Holy Bible - Plate I, The Deluge.jpg', '42%'),
   jacob_esau:            DORE('jacob_esau',            'O reencontro e reconciliação de Jacó e Esaú',          'The Bible panorama (1891) — Meeting of Jacob and Esau', '34%'),
