@@ -1111,6 +1111,10 @@ function setTestament(val, keepChars = false) {
   state.regionFilter = '';
   state.connectionCharId = '';
   state.spotlightCharId = null;
+  if (state.bookFilter && val !== 'all' && BIBLE_BOOK_MAP[state.bookFilter]?.testament !== val) {
+    state.bookFilter = '';
+    syncBookSelect();
+  }
 
   const eras = ERAS[val];
   state.eraId = eras[0].id;
@@ -1678,7 +1682,15 @@ function renderDyk() {
 
 function applyDyk() {
   const item = DID_YOU_KNOW[state.dykIdx % DID_YOU_KNOW.length];
+  if (state.activeTour) {
+    state.activeTour = null;
+    $('tour-bar').hidden = true;
+  }
   if (state.viewMode === 'timeline') setViewMode('split');
+  state.bookFilter = '';
+  syncBookSelect();
+  state.selectedWorldEventId = null;
+  state.spotlightCharId = null;
   setTestament(item.testament, true);
   state.selectedChars = new Set(item.chars);
   state.currentYear = item.year;

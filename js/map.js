@@ -843,6 +843,51 @@ export class AtlasMapView {
       placedBoxes.push({ x1: hx - padR, y1: hy - padR, x2: hx + padR, y2: hy + padR });
     }
 
+    // 2b) Referência topográfica local de Jerusalém em zoom extremo (ex.: Via Dolorosa / Paixão)
+    if (this.k >= 25) {
+      const [jx, jy] = this.lonLatToScreen(35.23, 31.78);
+      if (jx >= -120 && jx <= width + 120 && jy >= -120 && jy <= height + 120) {
+        const gJer = el('g', { id: 'map-jerusalem-local', 'pointer-events': 'none' }, g);
+        const wallCoords = [
+          [35.224, 31.785], [35.237, 31.785], [35.237, 31.773], [35.226, 31.772], [35.224, 31.785]
+        ].map(([lng, lat]) => this.lonLatToScreen(lng, lat));
+        const wallD = wallCoords.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt[0].toFixed(1)} ${pt[1].toFixed(1)}`).join(' ') + ' Z';
+        el('path', {
+          d: wallD, fill: 'var(--map-road)', 'fill-opacity': 0.08,
+          stroke: 'var(--map-road)', 'stroke-width': 1.4,
+          'stroke-dasharray': '4 3', 'stroke-opacity': 0.55
+        }, gJer);
+
+        const kidronCoords = [
+          [35.241, 31.792], [35.239, 31.783], [35.239, 31.775], [35.242, 31.766]
+        ].map(([lng, lat]) => this.lonLatToScreen(lng, lat));
+        const kidronD = kidronCoords.map((pt, i) => `${i === 0 ? 'M' : 'L'} ${pt[0].toFixed(1)} ${pt[1].toFixed(1)}`).join(' ');
+        el('path', {
+          d: kidronD, fill: 'none',
+          stroke: 'var(--map-river)', 'stroke-width': 1.8,
+          'stroke-dasharray': '3 3', 'stroke-opacity': 0.52, 'stroke-linecap': 'round'
+        }, gJer);
+
+        const localLabels = [
+          { text: 'CIDADE ANTIGA · JERUSALÉM', lng: 35.2305, lat: 31.779, size: 10, opacity: 0.72 },
+          { text: 'VALE DO CEDROM', lng: 35.240, lat: 31.771, size: 8.5, opacity: 0.65 },
+          { text: 'MONTE DAS OLIVEIRAS', lng: 35.249, lat: 31.789, size: 9, opacity: 0.70 },
+          { text: 'BETÂNIA (~4 km)', lng: 35.260, lat: 31.764, size: 8.5, opacity: 0.68 }
+        ];
+        for (const ll of localLabels) {
+          const [lx, ly] = this.lonLatToScreen(ll.lng, ll.lat);
+          if (lx < -80 || lx > width + 80 || ly < 16 || ly > height - 16) continue;
+          const lbl = el('text', {
+            x: lx.toFixed(1), y: ly.toFixed(1),
+            'text-anchor': 'middle',
+            class: 'region-label',
+            style: `font-size:${ll.size}px;opacity:${ll.opacity};fill:var(--map-region-ink);letter-spacing:0.08em;`
+          }, gJer);
+          lbl.textContent = ll.text;
+        }
+      }
+    }
+
     // 3) Cidades com filtro anti-colisão de rótulos (em pixels reais, evitando marcadores ativos)
     const gCities = el('g', { id: 'map-cities' }, g);
     const subplaceEntries = Array.from(usedSubplaces)

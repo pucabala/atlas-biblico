@@ -90,13 +90,19 @@ test('world context events have unique IDs, valid coordinates and metadata', () 
 
 test('DID_YOU_KNOW cards resolve to a real event inside their target camera', () => {
   for (const item of DID_YOU_KNOW) {
-    const ev = CHAR_MAP[item.selectChar]?.events.find(e =>
-      e.year === item.selectYear && (!item.selectTitle || e.title === item.selectTitle)
-    );
+    const yearMatches = (CHAR_MAP[item.selectChar]?.events || []).filter(e => e.year === item.selectYear);
+    if (yearMatches.length > 1) {
+      assert.ok(item.selectTitle, `${item.id} has multiple events in ${item.selectYear} and must specify selectTitle`);
+    }
+    const ev = yearMatches.find(e => !item.selectTitle || e.title === item.selectTitle);
     assert.ok(ev, `${item.id} must resolve to an exact event`);
     const sp = SUBPLACES[ev.subplace];
     const cam = CAMERAS[item.camera];
     assert.ok(sp && cam, `${item.id} must reference valid subplace and camera`);
+    assert.ok(
+      cam.maxLng - cam.minLng >= 0.5,
+      `${item.id}: camera ${item.camera} is too narrow for a standalone Nota Histórica`
+    );
     assert.ok(
       sp.lng >= cam.minLng && sp.lng <= cam.maxLng && sp.lat >= cam.minLat && sp.lat <= cam.maxLat,
       `${item.id}: ${ev.subplace} outside camera ${item.camera}`

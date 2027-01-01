@@ -2,6 +2,14 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2027-01-01 — Correção de Notas Históricas (`DID_YOU_KNOW`) & Contexto Local de Jerusalém
+
+- **Câmera regional nas Notas Históricas**: `dyk_marta_betania` e `dyk_santa_ceia` passaram de `jerusalem_passion` (zoom extremo sem costas/rios/rótulos) para `holy_land`, exibindo Jerusalém, Betânia, Mar Morto, Jordão e a Judeia.
+- **Limpeza de filtro de livro ao abrir Nota Histórica**: `applyDyk()` agora encerra eventual roteiro aberto e limpa `state.bookFilter` (e `setTestament()` limpa livro incompatível com o novo testamento), impedindo que o evento selecionado suma deixando o painel sem descrição.
+- **Desambiguação exata de eventos**: adicionado `selectTitle` em `dyk_concilio`, `dyk_miria_exodo`, `dyk_ester_susa`, `dyk_filipos_europa` e `dyk_marta_betania`.
+- **Contexto topográfico local em zoom extremo (`this.k >= 25`)**: `js/map.js` agora desenha discretamente o contorno da **Cidade Antiga · Jerusalém**, o **Vale do Cedrom**, **Monte das Oliveiras** e **Betânia (~4 km)** no zoom `jerusalem_passion`.
+- **Testes & PWA**: validação anti-regressão em `test/atlas-data.test.js` e `test/browser-smoke.html`; `sw.js` em `2027-01-01-37`.
+
 ## 2027-01-01 — Entrada Editorial de Boas-Vindas, Tour Guiado (4 passos) & Painel Inicial
 
 - **Boas-vindas editorial na 1ª visita** (`#welcome-modal` em `index.html`, `js/onboarding.js`): banner com ilustração autoral (`sermon_mount.webp`), selo `Gratuito · Offline · 66 livros` e 3 caminhos em 1 clique (**Começar Jornada Guiada**, **Fazer Tour Rápido**, **Escolher livro que estou lendo**). Persiste em `localStorage` (`atlas_onboarding_v1`) e nunca interrompe links compartilhados ou salas de quiz.

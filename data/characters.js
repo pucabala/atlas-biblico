@@ -1835,7 +1835,8 @@ export const DID_YOU_KNOW = [
     year: 49,
     camera: 'holy_land',
     selectChar: 'paulo',
-    selectYear: 49
+    selectYear: 49,
+    selectTitle: 'Concílio de Jerusalém'
   },
   {
     id: 'dyk_santa_ceia',
@@ -1843,7 +1844,7 @@ export const DID_YOU_KNOW = [
     testament: 'nt',
     chars: ['jesus', 'pedro', 'andre', 'tiago_zebedeu', 'joao_apostolo', 'filipe_apostolo', 'bartolomeu', 'mateus', 'tome', 'tiago_alfeu', 'tadeu', 'simao_zelote', 'judas_iscariotes'],
     year: 30,
-    camera: 'jerusalem_passion',
+    camera: 'holy_land',
     selectChar: 'jesus',
     selectYear: 30,
     selectTitle: 'Santa Ceia (Última Ceia no Cenáculo)'
@@ -1886,7 +1887,8 @@ export const DID_YOU_KNOW = [
     year: -1446,
     camera: 'fertile',
     selectChar: 'miria',
-    selectYear: -1446
+    selectYear: -1446,
+    selectTitle: 'Cântico no Mar Vermelho'
   },
   {
     id: 'dyk_debora_tabor',
@@ -1926,7 +1928,8 @@ export const DID_YOU_KNOW = [
     year: -474,
     camera: 'fertile',
     selectChar: 'ester',
-    selectYear: -474
+    selectYear: -474,
+    selectTitle: 'Intercessão e livramento de Purim'
   },
   {
     id: 'dyk_esdras_neemias',
@@ -1987,7 +1990,8 @@ export const DID_YOU_KNOW = [
     year: 50,
     camera: 'mediterranean',
     selectChar: 'paulo',
-    selectYear: 50
+    selectYear: 50,
+    selectTitle: '2ª Viagem: Macedônia (Filipos)'
   },
   {
     id: 'dyk_patmos_apocalipse',
@@ -2005,9 +2009,10 @@ export const DID_YOU_KNOW = [
     testament: 'nt',
     chars: ['jesus', 'marta_maria_lazaro', 'judas_iscariotes'],
     year: 30,
-    camera: 'jerusalem_passion',
+    camera: 'holy_land',
     selectChar: 'marta_maria_lazaro',
-    selectYear: 30
+    selectYear: 30,
+    selectTitle: 'Ressurreição de Lázaro'
   },
   {
     id: 'dyk_fornalha',

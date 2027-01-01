@@ -113,6 +113,25 @@
       check(doc.querySelector('#empty-state').hidden, 'Eventos voltam ao restaurar os personagens');
       doc.querySelector('#btn-close-drawer').click();
 
+      // Nota Histórica ("Ver no mapa →") limpa filtro de livro e exibe evento + descrição + pino no mapa
+      doc.querySelector('#btn-filters').click();
+      const smokeBookSel = doc.querySelector('#book-filter-select');
+      smokeBookSel.value = 'GEN';
+      smokeBookSel.dispatchEvent(new app.Event('change', { bubbles: true }));
+      doc.querySelector('#btn-close-drawer').click();
+      doc.querySelector('#dyk-bar').hidden = false;
+      doc.querySelector('#dyk-go').click();
+      check(
+        !doc.querySelector('#active-tags').textContent.includes('Livro:') &&
+        Boolean(doc.querySelector('#panel-body .detail-desc')?.textContent.trim()) &&
+        doc.querySelectorAll('#map-svg .map-marker').length >= 1,
+        'Nota Histórica limpa filtro de livro e exibe descrição e pino no mapa'
+      );
+      doc.querySelector('#testament-seg [data-val="all"]').click();
+      doc.querySelector('#btn-filters').click();
+      doc.querySelector('#btn-chars-all').click();
+      doc.querySelector('#btn-close-drawer').click();
+
       const firstNode = doc.querySelector('#timeline-svg .tl-node');
       firstNode.focus();
       firstNode.dispatchEvent(new app.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
