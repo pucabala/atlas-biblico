@@ -32,7 +32,7 @@ export function createAtlasAudit(document) {
   const isEmptyVisible = Boolean(emptyState && !emptyState.hidden);
 
   const checks = [
-    { id: 1, name: '85 personagens íntegros (48 AT + 37 NT)', pass: CHARACTERS.length === 85 && otCount === 48 && ntCount === 37, detail: `${CHARACTERS.length} total (${otCount} AT, ${ntCount} NT)` },
+    { id: 1, name: '90 personagens íntegros (51 AT + 39 NT)', pass: CHARACTERS.length === 90 && otCount === 51 && ntCount === 39, detail: `${CHARACTERS.length} total (${otCount} AT, ${ntCount} NT)` },
     { id: 2, name: '24 polos geográficos + sublocais com coordenadas reais', pass: PLACES.length === 24 && allSubplacesValid, detail: `${PLACES.length} polos, ${Object.keys(SUBPLACES).length} sublocais` },
     { id: 3, name: 'Todos os filtros combináveis conectados', pass: Boolean(document.getElementById('omnibox-input') && document.getElementById('tradition-toggle') && document.getElementById('role-chips') && document.getElementById('corpus-chips') && document.getElementById('region-chips') && document.getElementById('connection-select') && document.getElementById('active-tags-bar')), detail: 'Omnibox, Tradição, Grupo, Corpus, Região, Conexões, Tags' },
     { id: 4, name: 'Projeção em pixels reais (#map-geo vs #map-overlay)', pass: Boolean(mapGeo && mapOverlay && overlayHasNoScale), detail: 'Base escalada separada de overlay sem distorção' },

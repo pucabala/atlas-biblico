@@ -116,7 +116,7 @@
       doc.querySelector('#btn-close-card').click();
       doc.querySelector('#btn-share').click();
       const sharedScene = new URLSearchParams(app.location.hash.slice(1));
-      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 85, 'Botão de compartilhar inclui a seleção atual');
+      check(sharedScene.get('t') === 'all' && sharedScene.get('c')?.split(',').length === 90, 'Botão de compartilhar inclui a seleção atual');
       check(sharedScene.has('scale') && sharedScene.has('min') && sharedScene.has('max'), 'Link compartilhado inclui escala e período');
 
       doc.querySelector('#tab-details').focus();

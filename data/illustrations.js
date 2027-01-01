@@ -323,12 +323,14 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'judas_iscariotes', match: 'unção em Betânia', id: 'judas_silver' },
   { charId: 'filipe', match: 'eunuco', id: 'philip_eunuch' },
   { charId: 'pedro', match: 'Antioquia', id: 'antioch_syria' },
+  { charId: 'barnabe', match: 'Antioquia da Pisídia', id: 'paul_preaching' },
   { charId: 'barnabe', match: 'Antioquia', id: 'antioch_syria' },
   { charId: 'barnabe', match: 'Chipre', id: 'cyprus_paphos' },
   { charId: 'barnabe', match: 'Galácia', id: 'paul_barnabe_lystra' },
   { charId: 'joao_marcos', match: 'Antioquia', id: 'antioch_syria' },
   { charId: 'joao_marcos', match: 'Chipre', id: 'cyprus_paphos' },
   { charId: 'paulo', match: 'Tarso', id: 'tarsus_cilicia' },
+  { charId: 'paulo', match: 'Antioquia da Pisídia', id: 'paul_preaching' },
   { charId: 'paulo', match: 'Antioquia', id: 'antioch_syria' },
   { charId: 'paulo', match: 'Chipre', id: 'cyprus_paphos' },
   { charId: 'paulo', match: 'Listra', id: 'paul_barnabe_lystra' },
@@ -562,6 +564,7 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'joao_marcos', match: 'Casa de oração', id: 'peter_prison_escape' },
   { charId: 'paulo', match: 'Tessalônica', id: 'paul_preaching' },
   { charId: 'paulo', match: 'Atenas', id: 'paul_preaching' },
+  { charId: 'paulo', match: 'Mileto', id: 'paul_preaching' },
   { charId: 'paulo', match: 'Éfeso', id: 'paul_ephesus' },
   { charId: 'febe', match: 'Roma', id: 'paul_in_prison' },
   { charId: 'paulo', match: 'prisão em Jerusalém', id: 'paul_arrest_jerusalem' },
@@ -581,10 +584,25 @@ export const EVENT_ILLUSTRATIONS = [
   { charId: 'silas', match: 'Secretário', id: 'paul_in_prison' },
   { charId: 'priscila_aquila', match: 'Éfeso', id: 'paul_ephesus' },
   { charId: 'priscila_aquila', match: 'igreja doméstica em Roma', id: 'paul_in_prison' },
-  { charId: 'joao_apostolo', match: 'Patmos', id: 'patmos_vision' }
+  { charId: 'joao_apostolo', match: 'Patmos', id: 'patmos_vision' },
+  { charId: 'esau', match: 'Jaboque', id: 'jacob_esau' },
+  { charId: 'nata', match: 'Davi', id: 'david_jerusalem' },
+  { charId: 'zorobabel', match: 'Ciro', id: 'world_cyrus' },
+  { charId: 'zorobabel', match: 'Segundo Templo', id: 'zechariah_vision' },
+  { charId: 'jose_arimateia', match: 'Sepultamento', id: 'burial_nicodemus' },
+  { charId: 'jose_arimateia', match: 'Pilatos', id: 'ecce_homo' },
+  { charId: 'ananias_damasco', match: 'Saulo', id: 'paul_conversion' },
+  { charId: 'moises', match: 'Água da rocha', id: 'moses_rock_horeb' },
+  { charId: 'daniel', match: 'cova dos leões', id: 'daniel_lions' },
+  { charId: 'pedro', match: 'águas', id: 'jesus_walking_sea' },
+  { charId: 'pedro', match: 'Betsaida', id: 'feeding_multitude' },
+  { charId: 'andre', match: 'pães', id: 'feeding_multitude' },
+  { charId: 'filipe_apostolo', match: 'pães', id: 'feeding_multitude' },
+  { charId: 'paulo', match: 'Creta', id: 'titus_crete' },
+  { charId: 'paulo', match: 'Bereia', id: 'paul_preaching' }
 ];
 
-// Gravura de assinatura exclusiva para cada um dos 85 personagens (85/85 únicas)
+// Gravura de assinatura exclusiva para cada um dos 90 personagens (90/90 únicas)
 export const CHAR_ILLUSTRATIONS = {
   noe: 'noah_ark',
   jo: 'job_friends',
@@ -670,7 +688,12 @@ export const CHAR_ILLUSTRATIONS = {
   judas_iscariotes: 'judas_silver',
   joao_apostolo: 'patmos_vision',
   paulo: 'paul_preaching',
-  cornelio: 'peter_cornelius'
+  cornelio: 'peter_cornelius',
+  esau: 'jacob_esau',
+  nata: 'david_jerusalem',
+  zorobabel: 'world_cyrus',
+  jose_arimateia: 'resurrection_tomb',
+  ananias_damasco: 'paul_conversion'
 };
 
 // Gravuras topográficas dedicadas para os 24 polos canônicos e sublocais históricos
@@ -722,7 +745,22 @@ export const PLACE_ILLUSTRATIONS = {
   samaria: 'elisha_naaman',
   midia: 'burning_bush',
   nebo: 'moses_nebo',
-  zora: 'samson_delilah'
+  zora: 'samson_delilah',
+  dota: 'joseph_sold',
+  vale_ela: 'david_goliath',
+  tecoa: 'prophet_amos',
+  gibeom: 'judgment_solomon',
+  megido: 'king_josiah_law',
+  maquero: 'john_baptist_wilderness',
+  querite: 'elijah_chariot',
+  maanaim: 'david_spares_saul',
+  edom_seir: 'jacob_esau',
+  lida: 'jesus_healing_sick',
+  arimateia: 'burial_nicodemus',
+  bereia: 'paul_preaching',
+  antioquia_pisidia: 'paul_preaching',
+  perge: 'paul_preaching',
+  mileto: 'paul_preaching'
 };
 
 export function getIllustrationForPlace(placeId, subplaceId = '') {

@@ -121,8 +121,8 @@ test('iconic events resolve to their dedicated engraving', () => {
   assert.equal(getIllustrationForTourStep(TOURS.find(t => t.id === 'tour_acts_church'), 7)?.id, 'paul_shipwreck');
 });
 
-test('100% coverage: 85 exclusive character covers, 85 event-illustrated chars, 24 poles, 89 subplaces and strict event lookup', () => {
-  assert.equal(CHARACTERS.length, 85);
+test('100% coverage: 90 exclusive character covers, 90 event-illustrated chars, 24 poles, 104 subplaces and strict event lookup', () => {
+  assert.equal(CHARACTERS.length, 90);
   const coverIds = new Set();
   for (const ch of CHARACTERS) {
     const cover = getIllustrationForCharacter(ch.id);
@@ -131,7 +131,7 @@ test('100% coverage: 85 exclusive character covers, 85 event-illustrated chars, 
     coverIds.add(cover.id);
     assert.ok(ch.events.some(ev => getIllustrationForEvent({ ...ev, charId: ch.id })), `character ${ch.id} has no illustrated event`);
   }
-  assert.equal(coverIds.size, 85);
+  assert.equal(coverIds.size, 90);
 
   assert.equal(PLACES.length, 24);
   for (const pl of PLACES) {

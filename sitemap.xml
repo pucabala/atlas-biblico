@@ -286,6 +286,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://pucabala.github.io/atlas-biblico/personagens/esau/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://pucabala.github.io/atlas-biblico/personagens/jaco/</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
@@ -367,6 +372,11 @@
   </url>
   <url>
     <loc>https://pucabala.github.io/atlas-biblico/personagens/davi/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/personagens/nata/</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>
@@ -462,6 +472,11 @@
   </url>
   <url>
     <loc>https://pucabala.github.io/atlas-biblico/personagens/ester/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/personagens/zorobabel/</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>
@@ -636,7 +651,17 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://pucabala.github.io/atlas-biblico/personagens/jose-arimateia/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://pucabala.github.io/atlas-biblico/personagens/zaqueu/</loc>
+    <lastmod>2026-12-30</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://pucabala.github.io/atlas-biblico/personagens/ananias-damasco/</loc>
     <lastmod>2026-12-30</lastmod>
     <priority>0.7</priority>
   </url>

@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2027-01-01 — Blocos A & B: 15 Sublocais Reais, 26 Novos Encontros e 5 Personagens (`90` total)
+
+- **15 novos sublocais bíblicos reais (`89 → 104`)** em `data/geography.js`: **Dotã**, **Vale de Elá**, **Tecoa**, **Gibeom**, **Megido**, **Maquero**, **Riacho de Querite**, **Maanaim**, **Monte Seir / Edom**, **Lida**, **Arimateia**, **Bereia**, **Antioquia da Pisídia**, **Perge** e **Mileto** — com realocação precisa dos eventos que antes caiam em cidades vizinhas.
+- **5 novos personagens geograficamente ancorados (`85 → 90`: `51 AT + 39 NT`)**: **Esaú**, **Natã (Profeta)**, **Zorobabel**, **José de Arimateia** e **Ananias de Damasco** (mantendo rigor geográfico sem incluir Adão & Eva).
+- **Novos eventos icônicos e +26 encontros (`65 → 91`)**: Apresentação de Jesus no Templo, multiplicação dos pães (Pedro/André/Filipe), Pedro em Lida e Jope, fuga no cesto/Arábia, Barnabé apresentando Saulo em Jerusalém, Perge, Antioquia da Pisídia, Bereia, Mileto, Creta (Bons Portos), Água da rocha em Horebe, Serpente de bronze, Ai/Monte Ebal, Gibeom, Querite, Maanaim, Dotã (Eliseu), reforma de Josias (`-622`), Daniel 1/5/6 separados, e 3 encontros enriquecidos (`enc_engedi_1016`, `enc_sucessao_salomao`, `enc_crucificacao_30`).
+- **Cobertura visual & SEO**: `90/90` capas exclusivas, `104/104` sublocais ilustrados, `0` regras mortas, `205` páginas SEO regeneradas, `og-cover.png` atualizado para `90 personagens`, `sw.js` em `2027-01-01-35`.
+
 ## 2027-01-01 — **Onda 1 100% Concluída**: Júlio César & Arco de Tito (`32/181` Arte Original)
 
 - **2 novos marcos mundiais autorais (`720×450` WebP, `Atlas Bíblico · Arte Original`)**: `world_caesar.webp` (`77,5 KB`, Júlio César no Senado romano) e `world_temple_70.webp` (`67,5 KB`, Arco de Tito sem inscrições).

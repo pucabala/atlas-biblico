@@ -213,7 +213,7 @@ test('shared biblical trails stay symmetric across companions and subplaces', ()
 test('encounters have unique subplace/year pairs, valid place mapping, and complete participants', () => {
   const keys = ENCOUNTERS.map(e => `${e.subplace}|${e.year}`);
   assert.equal(new Set(keys).size, ENCOUNTERS.length, 'no duplicate (subplace, year) encounters');
-  assert.equal(ENCOUNTERS.length, 65, 'expected 65 encounters');
+  assert.equal(ENCOUNTERS.length, 91, 'expected 91 encounters');
 
   for (const enc of ENCOUNTERS) {
     assert.ok(SUBPLACES[enc.subplace], `${enc.id}: subplace exists`);
@@ -225,7 +225,7 @@ test('encounters have unique subplace/year pairs, valid place mapping, and compl
   assert.equal(byId.enc_santa_ceia_30.chars.length, 13);
   assert.equal(byId.enc_jerusalem_30.chars.length, 15);
   assert.equal(byId.enc_galileia_comissao.chars.length, 12);
-  assert.equal(byId.enc_crucificacao_30.chars.length, 5);
+  assert.equal(byId.enc_crucificacao_30.chars.length, 6);
   assert.equal(byId.enc_getsemani_30.chars.length, 5);
   assert.equal(byId.enc_filipos_50.chars.length, 5);
   assert.equal(byId.enc_pascoa_egito.chars.length, 5);
@@ -233,8 +233,8 @@ test('encounters have unique subplace/year pairs, valid place mapping, and compl
   assert.ok(!byId.enc_filipos_lidia, 'duplicate enc_filipos_lidia removed');
 });
 
-test('block 14 + visual 100%: 85 chars, 20 tours, 181 plates (110 Doré intact), zero dead rules, Paul covers Athens & Thessalonica', () => {
-  assert.equal(CHARACTERS.length, 85, 'expected 85 characters');
+test('block 14 + visual 100% + Blocks A/B: 90 chars, 20 tours, 181 plates, zero dead rules, Paul covers Athens, Thessalonica, Berea & Pisidia', () => {
+  assert.equal(CHARACTERS.length, 90, 'expected 90 characters');
   assert.equal(TOURS.length, 20, 'expected 20 tours');
   assert.equal(Object.keys(ILLUSTRATIONS).length, 181, 'expected 181 plates');
   assert.ok(Object.values(ILLUSTRATIONS).filter(p => p.style === 'original').length >= 32, 'expected >= 32 Arte Original plates');

@@ -2101,7 +2101,7 @@ function openCardModal(ev, distanceText = '') {
     const ill = worldEv ? getIllustrationForWorldEvent(worldEv.id) : null;
     currentCardPayload = {
       title: worldEv ? worldEv.title : 'Atlas Cronológico & Geográfico da Bíblia',
-      charName: worldEv ? 'Contexto Histórico Mundial' : '85 personagens · 20 roteiros',
+      charName: worldEv ? 'Contexto Histórico Mundial' : '90 personagens · 20 roteiros',
       yearLabel: worldEv ? `${worldEv.approx ? 'c. ' : ''}${formatYear(worldEv.year)}` : formatYear(state.currentYear),
       empire: getEmpireForYear(worldEv ? worldEv.year : state.currentYear),
       placeName: worldEv ? worldEv.region : (CAMERAS[state.activeCamera]?.label || 'Mapa Bíblico'),
