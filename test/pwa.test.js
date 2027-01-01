@@ -8,7 +8,7 @@ test('PWA manifest uses the application icon and install metadata', async () => 
   assert.equal(manifest.name, 'Atlas Cronológico & Geográfico da Bíblia');
   assert.equal(manifest.start_url, './');
   assert.equal(manifest.display, 'standalone');
-  assert.equal(manifest.theme_color, '#7a3b1f');
+  assert.equal(manifest.theme_color, '#0F5C6E');
   assert.ok(manifest.icons.some(icon =>
     icon.src === './icon.svg' && icon.purpose.includes('maskable')
   ));

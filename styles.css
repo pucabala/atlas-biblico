@@ -1,6 +1,7 @@
 /* styles.css — Estúdio Editorial (claro off-white + azul-petróleo/âmbar; escuro azul-ardósia + turquesa/âmbar) */
 
 :root {
+  color-scheme: light;
   --bg: #F7F8FA;
   --surface: #FFFFFF;
   --surface-2: #EEF1F5;
@@ -47,6 +48,7 @@
 }
 
 :root[data-theme="dark"] {
+  color-scheme: dark;
   --bg: #0C1320;
   --surface: #131D2E;
   --surface-2: #1B283E;
@@ -422,7 +424,7 @@ html, body {
 .btn:hover { background: var(--surface-2); }
 .btn:disabled { opacity: 0.42; cursor: not-allowed; }
 .btn-accent { background: var(--accent); color: #fff8eb; border-color: var(--accent); }
-.btn-accent:hover { background: #7c2d12; }
+.btn-accent:hover { background: #0B4654; }
 .btn-ghost { border-color: transparent; background: transparent; }
 .btn-ghost:hover { background: var(--surface-2); }
 .btn-xs { padding: 4px 8px; font-size: 11.5px; border-radius: 6px; }

@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2027-01-01 — Tema Claro Editorial Padrão na 1ª Visita & Correções de Conflito
+
+- **Primeira visita sempre no Tema Claro Editorial**: `index.html` inicia com `data-theme="light"` e um micro-script inline no `<head>` restaura `dark` (e `theme-color #0C1320`) antes da primeira pintura apenas se o usuário tiver salvo `atlas_theme = 'dark'` em `localStorage`.
+- **Zero conflito com `prefers-color-scheme`**: `getPreferredTheme()` em `js/app.js` não troca mais o tema automaticamente após o carregamento inicial.
+- **Controles nativos & paleta atualizada**: adicionado `color-scheme: light` / `color-scheme: dark` em `styles.css`, corrigido hover de `.btn-accent` (`#7c2d12` → `#0B4654`) e atualizado `test/pwa.test.js` (`#7a3b1f` → `#0F5C6E`).
+- **Testes & PWA**: novo check em `test/browser-smoke.html` (`186` checks) e `sw.js` em `2027-01-01-38`.
+
 ## 2027-01-01 — Correção de Notas Históricas (`DID_YOU_KNOW`) & Contexto Local de Jerusalém
 
 - **Câmera regional nas Notas Históricas**: `dyk_marta_betania` e `dyk_santa_ceia` passaram de `jerusalem_passion` (zoom extremo sem costas/rios/rótulos) para `holy_land`, exibindo Jerusalém, Betânia, Mar Morto, Jordão e a Judeia.

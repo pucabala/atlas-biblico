@@ -127,7 +127,6 @@ function getPreferredTheme() {
     const saved = localStorage.getItem('atlas_theme');
     if (saved === 'dark' || saved === 'light') return saved;
   } catch (_) {}
-  if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) return 'dark';
   return 'light';
 }
 

@@ -37,6 +37,7 @@
       check(doc.querySelector('#startup-error')?.getAttribute('role') === 'alert', 'Diagnóstico de inicialização está acessível');
       check(doc.querySelector('link[rel="manifest"]')?.getAttribute('href') === './manifest.webmanifest', 'Manifesto PWA está instalado');
       check(['#0f5c6e', '#0c1320'].includes((doc.querySelector('meta[name="theme-color"]')?.content || '').toLowerCase()), 'Tema da aplicação está configurado');
+      check(doc.documentElement.dataset.theme === 'light' && (doc.querySelector('meta[name="theme-color"]')?.content || '').toUpperCase() === '#0F5C6E', 'Primeira visita inicia sempre no tema claro editorial sem conflito');
       check(doc.querySelector('meta[name="apple-mobile-web-app-capable"]')?.content === 'yes', 'Meta tag iOS standalone configurada');
       check(doc.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href') === './apple-touch-icon.png', 'Ícone Apple Touch PNG configurado');
       check(Boolean(doc.querySelector('#btn-install')?.hidden), 'Botão de instalação PWA presente e inicialmente oculto');
