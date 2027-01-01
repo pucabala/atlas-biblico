@@ -2,6 +2,11 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2027-01-01 — Lote Agendado: 8 Marcos Mundiais Autorais (`30/181` Arte Original)
+
+- **8 novos marcos mundiais autorais (`720×450` WebP, `Atlas Bíblico · Arte Original`)**: `world_hammurabi.webp` (`72,4 KB`), `world_kadesh.webp` (`70,5 KB`), `world_olympia.webp` (`68,1 KB`), `world_rome_forum.webp` (`68,6 KB`), `world_nineveh.webp` (`62,5 KB`), `world_cyrus.webp` (`66,8 KB`), `world_alexander.webp` (`66,5 KB`) e `maccabean_revolt.webp` (`65,1 KB`).
+- **Progresso visual**: **`30` Arte Original + `151` Domínio Público** (`181` pranchas totais; **20/20 roteiros** e **10/12 marcos mundiais** concluídos — restam `world_caesar` e `world_temple_70` para fechar a Onda 1!); `200` páginas SEO regeneradas; `sw.js` em `2027-01-01-33`. (*Observação:* `world_caesar` atingiu a cota `HTTP 429` — reset em ~4h21m; o agendamento segue ativo.)
+
 ## 2026-12-31 — 20/20 Roteiros em Arte Original + Torre de Babel (`22/181`)
 
 - **2 novas artes autorais (`720×450` WebP, `Atlas Bíblico · Arte Original`)**: `paul_in_prison.webp` (`62,8 KB`, concluindo **100% — 20/20 capas de roteiros** em Arte Original!) e `tower_babel.webp` (`73,0 KB`, marco mundial da Torre de Babel).
