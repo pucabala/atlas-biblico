@@ -190,8 +190,8 @@ export const ILLUSTRATIONS = {
   world_nineveh:          ORIGINAL('world_nineveh',          'Palácio e relevos de Nínive (Assíria)',                '40%'),
   world_cyrus:            ORIGINAL('world_cyrus',            'O Cilindro de Ciro (Pérsia)',                          '50%'),
   world_alexander:        ORIGINAL('world_alexander',        'Alexandre, o Grande',                                  '26%'),
-  world_caesar:           PLATE('world_caesar',           'Busto histórico de Júlio César (Túsculo)',             { artist: 'Escultura Romana (Domínio Público)', year: -44, collection: 'Museu de Antiguidades de Turim', sourceTitle: 'Head of Julius Caesar from Tusculum.jpg', focalY: '26%' }),
-  world_temple_70:        PLATE('world_temple_70',        'Arco de Tito (memorial da queda de Jerusalém, 70 d.C.)', { artist: 'Giovanni Battista Piranesi', year: 1748, collection: 'National Gallery of Art', sourceTitle: 'Piranesi, Arco di Tito, 1748, NGA 125664.jpg', focalY: '42%' }),
+  world_caesar:           ORIGINAL('world_caesar',           'Busto histórico de Júlio César (Túsculo)',             '26%'),
+  world_temple_70:        ORIGINAL('world_temple_70',        'Arco de Tito (memorial da queda de Jerusalém, 70 d.C.)', '42%'),
 
   // ==================== FASE 2 — 28 CAPAS EXCLUSIVAS (85/85 PERSONAGENS) ====================
   apostle_philip:         PLATE('apostle_philip',         'Filipe e a multiplicação dos pães',                    { artist: 'Julius Schnorr von Carolsfeld', year: 1860, collection: 'Die Bibel in Bildern', sourceTitle: 'Bibel in Bildern 1860 193.png', focalY: '30%' }),

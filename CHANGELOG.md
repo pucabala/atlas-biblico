@@ -2,6 +2,12 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2027-01-01 — **Onda 1 100% Concluída**: Júlio César & Arco de Tito (`32/181` Arte Original)
+
+- **2 novos marcos mundiais autorais (`720×450` WebP, `Atlas Bíblico · Arte Original`)**: `world_caesar.webp` (`77,5 KB`, Júlio César no Senado romano) e `world_temple_70.webp` (`67,5 KB`, Arco de Tito sem inscrições).
+- **Marco histórico da Onda 1 (100%)**: novo `og-cover.png` Estúdio Editorial + **`20/20` capas de roteiros** + **`12/12` marcos mundiais** concluídos (**`32` Arte Original + `149` Domínio Público** = `181` pranchas). Próxima etapa: **Onda 2** (capas exclusivas dos personagens).
+- `200` páginas SEO regeneradas; `sw.js` em `2027-01-01-34`.
+
 ## 2027-01-01 — Lote Agendado: 8 Marcos Mundiais Autorais (`30/181` Arte Original)
 
 - **8 novos marcos mundiais autorais (`720×450` WebP, `Atlas Bíblico · Arte Original`)**: `world_hammurabi.webp` (`72,4 KB`), `world_kadesh.webp` (`70,5 KB`), `world_olympia.webp` (`68,1 KB`), `world_rome_forum.webp` (`68,6 KB`), `world_nineveh.webp` (`62,5 KB`), `world_cyrus.webp` (`66,8 KB`), `world_alexander.webp` (`66,5 KB`) e `maccabean_revolt.webp` (`65,1 KB`).
