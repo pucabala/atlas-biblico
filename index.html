@@ -413,8 +413,10 @@
       <li><span class="leg-kbd">← →</span> <span><strong>Atalhos:</strong> setas avançam eventos, <code>Espaço</code> dá Play/Pause, <code>/</code> abre filtros e <code>Esc</code> fecha camadas.</span></li>
       <li><span><strong>Metodologia geográfica:</strong> <span data-methodology-text>As datas são aproximações editoriais e não substituem cronologias acadêmicas. Polos representam regiões canônicas; sublocais são posições ilustrativas definidas para leitura do mapa.</span></span></li>
     </ul>
-    <div style="margin-top:8px;">
+    <div class="legend-actions">
       <button type="button" class="btn btn-xs" id="btn-open-feasts-legend">Guia das 7 Festas Bíblicas (Lv 23) →</button>
+      <button type="button" class="btn btn-xs" id="btn-start-onboarding-tour">Tour rápido (4 passos)</button>
+      <button type="button" class="btn btn-xs" id="btn-reopen-welcome">Rever boas-vindas</button>
     </div>
   </div>
 
@@ -538,6 +540,57 @@
       <div class="illustration-meta">
         <p id="illustration-modal-caption"></p>
         <span id="illustration-modal-credit"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE BOAS-VINDAS EDITORIAL (1ª VISITA) -->
+  <div class="modal-wrap welcome-modal-wrap" id="welcome-modal" hidden>
+    <div class="modal-card welcome-modal-card" role="dialog" aria-modal="true" aria-labelledby="welcome-modal-title">
+      <div class="welcome-hero">
+        <img src="./assets/illustrations/sermon_mount.webp" alt="Ilustração editorial do Sermão da Montanha na Galileia" class="welcome-hero-img is-original-art" width="720" height="450" decoding="async" />
+        <span class="welcome-hero-badge">Gratuito · Offline · 66 livros</span>
+        <button type="button" class="btn btn-xs welcome-close-btn" id="btn-close-welcome" aria-label="Fechar boas-vindas">×</button>
+      </div>
+      <div class="welcome-body">
+        <div class="welcome-eyebrow">Atlas Cronológico &amp; Geográfico</div>
+        <h2 class="welcome-title" id="welcome-modal-title">Veja a Bíblia acontecer no tempo e no mapa</h2>
+        <p class="welcome-sub">Acompanhe 90 personagens, 20 roteiros guiados e os 66 livros da Bíblia sincronizados no mapa histórico e na linha do tempo.</p>
+        <div class="welcome-actions">
+          <button type="button" class="btn btn-accent welcome-action-btn" id="btn-welcome-tour">
+            <span class="welcome-action-title">Começar Jornada Guiada</span>
+            <span class="welcome-action-desc">O Fio da Aliança: Do Gênesis ao Apocalipse</span>
+          </button>
+          <button type="button" class="btn welcome-action-btn" id="btn-welcome-guided">
+            <span class="welcome-action-title">Fazer Tour Rápido (4 passos)</span>
+            <span class="welcome-action-desc">Conheça o mapa, a linha do tempo e os filtros em 20s</span>
+          </button>
+          <button type="button" class="btn welcome-action-btn" id="btn-welcome-book">
+            <span class="welcome-action-title">Escolher livro que estou lendo</span>
+            <span class="welcome-action-desc">Filtre qualquer um dos 66 livros da Bíblia</span>
+          </button>
+        </div>
+        <div class="welcome-foot">
+          <button type="button" class="link-btn" id="btn-welcome-explore">Explorar o mapa livremente →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PASSO A PASSO GUIADO INTERATIVO (SPOTLIGHT DE 4 PASSOS) -->
+  <div class="onboarding-tour-layer" id="onboarding-tour-layer" hidden>
+    <div class="onboarding-spotlight" id="onboarding-spotlight" aria-hidden="true"></div>
+    <div class="onboarding-card" id="onboarding-card" role="dialog" aria-modal="true" aria-labelledby="onboarding-title" tabindex="-1">
+      <div class="onboarding-card-head">
+        <span class="onboarding-step-badge" id="onboarding-step-badge" aria-live="polite" aria-atomic="true">1 / 4</span>
+        <div class="onboarding-dots" id="onboarding-dots" aria-hidden="true"></div>
+        <button type="button" class="btn btn-xs btn-ghost" id="onboarding-skip">Pular</button>
+      </div>
+      <h3 class="onboarding-title" id="onboarding-title"></h3>
+      <p class="onboarding-body" id="onboarding-body"></p>
+      <div class="onboarding-card-foot">
+        <button type="button" class="btn btn-xs" id="onboarding-prev">← Anterior</button>
+        <button type="button" class="btn btn-xs btn-accent" id="onboarding-next">Próximo →</button>
       </div>
     </div>
   </div>

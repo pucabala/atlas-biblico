@@ -2,6 +2,13 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2027-01-01 — Entrada Editorial de Boas-Vindas, Tour Guiado (4 passos) & Painel Inicial
+
+- **Boas-vindas editorial na 1ª visita** (`#welcome-modal` em `index.html`, `js/onboarding.js`): banner com ilustração autoral (`sermon_mount.webp`), selo `Gratuito · Offline · 66 livros` e 3 caminhos em 1 clique (**Começar Jornada Guiada**, **Fazer Tour Rápido**, **Escolher livro que estou lendo**). Persiste em `localStorage` (`atlas_onboarding_v1`) e nunca interrompe links compartilhados ou salas de quiz.
+- **Passo a passo guiado interativo (Spotlight de 4 passos)**: destaca **Controle do Tempo & Play**, **Mapa & Linha do Tempo**, **20 Roteiros Guiados** e **Filtros & 66 Livros** com posicionamento responsivo, suporte a `prefers-reduced-motion`, foco acessível e `Escape`. Reabrível pelo botão **`?`**.
+- **Painel inicial enriquecido** (`scene-intro-card`): miniatura autoral contextual (`abraham_canaan.webp` no AT; `sermon_mount.webp` no NT / Completa) e atalhos rápidos (**Fio da Aliança**, **66 Livros**, **Tour rápido**).
+- **Testes & PWA**: novo `test/onboarding.test.js`, 7 novos checks em `test/browser-smoke.html`, `js/onboarding.js` incluído no `APP_SHELL` de `sw.js` (`2027-01-01-36`).
+
 ## 2027-01-01 — Blocos A & B: 15 Sublocais Reais, 26 Novos Encontros e 5 Personagens (`90` total)
 
 - **15 novos sublocais bíblicos reais (`89 → 104`)** em `data/geography.js`: **Dotã**, **Vale de Elá**, **Tecoa**, **Gibeom**, **Megido**, **Maquero**, **Riacho de Querite**, **Maanaim**, **Monte Seir / Edom**, **Lida**, **Arimateia**, **Bereia**, **Antioquia da Pisídia**, **Perge** e **Mileto** — com realocação precisa dos eventos que antes caiam em cidades vizinhas.

@@ -55,6 +55,22 @@
       check(doc.querySelector('#tab-details').getAttribute('aria-selected') === 'true', 'Aba ativa expõe seleção ARIA');
       check(doc.querySelectorAll('#map-cameras').length === 1, 'Controles de câmera têm um único identificador');
 
+      check(!doc.querySelector('#welcome-modal').hidden, 'Boas-vindas editorial abre automaticamente na primeira visita');
+      doc.querySelector('#btn-welcome-guided').click();
+      check(doc.querySelector('#welcome-modal').hidden && !doc.querySelector('#onboarding-tour-layer').hidden, 'Tour guiado de 4 passos abre a partir das boas-vindas');
+      check(doc.querySelector('#onboarding-step-badge').textContent.trim() === '1 / 4', 'Tour guiado inicia na etapa 1/4');
+      doc.querySelector('#onboarding-next').click();
+      doc.querySelector('#onboarding-next').click();
+      doc.querySelector('#onboarding-next').click();
+      doc.querySelector('#onboarding-next').click();
+      check(doc.querySelector('#onboarding-tour-layer').hidden && app.localStorage.getItem('atlas_onboarding_v1') === 'done', 'Tour guiado conclui 4/4 e persiste visita em localStorage');
+      check(Boolean(doc.querySelector('#panel-body .scene-intro-thumb')) && Boolean(doc.querySelector('#btn-intro-covenant')), 'Painel inicial exibe arte editorial e atalho rápido');
+      doc.querySelector('#btn-legend').click();
+      doc.querySelector('#btn-reopen-welcome').click();
+      check(!doc.querySelector('#welcome-modal').hidden, 'Boas-vindas pode ser reaberto pelo botão de ajuda');
+      doc.defaultView.dispatchEvent(new app.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      check(doc.querySelector('#welcome-modal').hidden, 'Escape fecha o modal de boas-vindas');
+
       const initialCount = doc.querySelectorAll('#timeline-svg .tl-node').length;
       doc.querySelector('#testament-seg [data-val="ot"]').click();
       const oldTestamentCount = doc.querySelectorAll('#timeline-svg .tl-node').length;

@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'atlas-biblico';
-const CACHE_VERSION = '2027-01-01-35';
+const CACHE_VERSION = '2027-01-01-36';
 const CACHE_NAME = `${CACHE_PREFIX}-${CACHE_VERSION}`;
 const FONTS_CACHE = 'atlas-biblico-fonts-v1';
 
@@ -33,6 +33,7 @@ const APP_SHELL = [
   './js/distance-compare.js',
   './js/icons.js',
   './js/map.js',
+  './js/onboarding.js',
   './js/print-ebd.js',
   './js/progress.js',
   './js/pwa.js',

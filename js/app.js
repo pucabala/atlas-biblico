@@ -31,6 +31,7 @@ import { createQuizStore, parseQuizRoomFromHash } from './daily-quiz.js';
 import { createProgressStore } from './progress.js';
 import { createCompareController } from './compare-ui.js';
 import { createQuizController } from './quiz-ui.js';
+import { createOnboardingController } from './onboarding.js';
 import { buildTourHandoutHtml, buildEventHandoutHtml, printHandoutInContainer } from './print-ebd.js';
 import { renderQrSvg } from './qr-svg.js';
 import { iconSvg } from './icons.js';
@@ -301,6 +302,24 @@ const quizCtrl = createQuizController({
   hideOverlay,
   notifyNewBadges,
   showToast
+});
+
+const openBookFilterDrawer = () => {
+  openDrawer();
+  setTimeout(() => {
+    const sel = $('book-filter-select');
+    sel?.scrollIntoView?.({ block: 'center' });
+    sel?.focus();
+  }, 60);
+};
+
+const onboardingCtrl = createOnboardingController({
+  getEl: $,
+  showOverlay,
+  hideOverlay,
+  storage: safeStorage,
+  startCovenantTour: () => startTour('tour_covenant_thread', 0),
+  openBookFilter: openBookFilterDrawer
 });
 
 function printCurrentTourHandout() {
@@ -685,8 +704,23 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
       const terrNoteHtml = activeTerr
         ? `<p class="book-guide-summary"><strong>${escapeHtml(activeTerr.label)} (${escapeHtml(activeTerr.period)}):</strong> ${escapeHtml(activeTerr.note)}</p>`
         : '';
+      const introHeroFile = state.testament === 'ot'
+        ? './assets/illustrations/abraham_canaan.webp'
+        : './assets/illustrations/sermon_mount.webp';
+      const introHeroAlt = state.testament === 'ot'
+        ? 'Abraão partindo rumo à terra de Canaã'
+        : 'Sermão da Montanha na Galileia';
+      const introHeroHtml = bookInfo ? '' : `
+          <div class="scene-intro-hero">
+            <img src="${introHeroFile}" alt="${escapeHtml(introHeroAlt)}" class="scene-intro-thumb is-original-art" width="720" height="450" decoding="async" />
+          </div>`;
+      const introQuickActionsHtml = bookInfo ? '' : `
+            <button type="button" class="btn btn-xs btn-accent" id="btn-intro-covenant">Fio da Aliança</button>
+            <button type="button" class="btn btn-xs" id="btn-intro-book">66 Livros</button>
+            <button type="button" class="btn btn-xs" id="btn-intro-tour">Tour rápido</button>`;
       body.innerHTML = `
         <div class="scene-intro-card${bookInfo ? ' book-guide-card' : ''}">
+          ${introHeroHtml}
           <div class="scene-intro-eyebrow">${escapeHtml(testamentLabel)}</div>
           <h3 class="scene-intro-title">${escapeHtml(sceneTitle)}</h3>
           <p class="scene-intro-meta">${escapeHtml(formatYear(state.currentYear))} · ${escapeHtml(getEmpireForYear(state.currentYear))} · ${visibleChars.length} personagens · ${visibleEvents.length} marcos</p>
@@ -694,6 +728,7 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
           ${terrNoteHtml}
           <div class="scene-intro-actions">
             ${bookActionsHtml}
+            ${introQuickActionsHtml}
             <button type="button" class="btn btn-xs" id="btn-open-card">${iconSvg('image', 13)}<span>Criar imagem</span></button>
           </div>
         </div>
@@ -709,6 +744,9 @@ function renderPanelBody({ visibleChars, visibleEvents, visibleEncounters }) {
         `).join('')}
       `;
       $('btn-open-card')?.addEventListener('click', () => openCardModal(null));
+      $('btn-intro-covenant')?.addEventListener('click', () => startTour('tour_covenant_thread', 0));
+      $('btn-intro-book')?.addEventListener('click', openBookFilterDrawer);
+      $('btn-intro-tour')?.addEventListener('click', () => onboardingCtrl.startGuidedTour($('btn-intro-tour')));
       body.querySelectorAll('[data-jump-ev]').forEach(btn => {
         btn.addEventListener('click', () => selectEventByKey(btn.dataset.jumpEv, true));
       });
@@ -2522,6 +2560,15 @@ function bindEvents() {
     closeLegend();
     openFeastsModal(e.currentTarget);
   });
+  $('btn-start-onboarding-tour')?.addEventListener('click', () => {
+    hideOverlay('legend-popover', false);
+    onboardingCtrl.startGuidedTour($('btn-legend'));
+  });
+  $('btn-reopen-welcome')?.addEventListener('click', () => {
+    hideOverlay('legend-popover', false);
+    onboardingCtrl.openWelcome($('btn-legend'));
+  });
+  onboardingCtrl.bind();
   $('btn-close-feasts')?.addEventListener('click', () => hideOverlay('feasts-modal'));
   $('feasts-modal')?.addEventListener('click', (e) => {
     if (e.target === $('feasts-modal')) hideOverlay('feasts-modal');
@@ -2610,6 +2657,8 @@ function bindEvents() {
   // Atalhos de teclado (← →, Espaço, /, Esc em camadas)
   window.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      if (onboardingCtrl.isTourOpen()) { onboardingCtrl.endGuidedTour(true, true); return; }
+      if (onboardingCtrl.isWelcomeOpen()) { onboardingCtrl.closeWelcome(true, true); return; }
       if (!$('illustration-modal').hidden) { hideOverlay('illustration-modal'); return; }
       if (!$('compare-modal').hidden) { hideOverlay('compare-modal'); return; }
       if (!$('feasts-modal').hidden) { hideOverlay('feasts-modal'); return; }
@@ -2754,6 +2803,14 @@ function init() {
 
     // Executar autoauditoria anti-regressão 9/9 após primeira renderização
     runAtlasSelfAudit();
+
+    // Boas-vindas editorial apenas na 1ª visita (nunca em deep-links ou salas de quiz)
+    onboardingCtrl.maybeAutoOpen({
+      hasRestoredScene: restored,
+      hasQuizRoom: Boolean(quizRoom),
+      hash: window.location.hash,
+      search: window.location.search
+    });
   } catch (err) {
     console.error('Erro na inicialização do Atlas Bíblico:', err);
     recordStartupError(err);
