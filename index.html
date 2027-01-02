@@ -44,7 +44,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" /></noscript>
-  <script>try{if(localStorage.getItem('atlas_theme')==='dark'){document.documentElement.dataset.theme='dark';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#0C1320');}}catch(_){}</script>
+  <script>try{if(localStorage.getItem('atlas_theme')==='dark'){document.documentElement.dataset.theme='dark';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#0C1320');}if(localStorage.getItem('atlas_text_size')==='large'){document.documentElement.dataset.textSize='large';}}catch(_){}</script>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -82,11 +82,14 @@
         <div class="topbar-actions">
           <button type="button" class="btn" id="btn-quiz" title="Desafio Diário Bíblico">Desafio</button>
           <button type="button" class="btn btn-accent" id="btn-tours" title="Histórias guiadas passo a passo">Roteiros</button>
-          <button type="button" class="btn" id="btn-filters" title="Abrir filtros (atalho /)">
-            Filtros <span class="badge" id="filter-badge" hidden>0</span>
+          <button type="button" class="btn" id="btn-filters" title="Buscar personagem, livro, cidade ou filtrar (atalho /)">
+            <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+            <span>Buscar</span>
+            <span class="badge" id="filter-badge" hidden>0</span>
           </button>
           <span class="topbar-divider" aria-hidden="true"></span>
           <div class="topbar-utils">
+            <button type="button" class="btn btn-icon btn-ghost-icon btn-text-size" id="btn-text-size" title="Aumentar tamanho da letra (Modo Leitura Confortável)" aria-label="Ativar letra grande" aria-pressed="false">A+</button>
             <button type="button" class="btn btn-icon btn-ghost-icon" id="btn-theme" title="Tema escuro devocional" aria-label="Alternar tema escuro" aria-pressed="false">
               <svg class="ui-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.3A8.2 8.2 0 1 1 9.7 3.8a6.6 6.6 0 0 0 10.5 10.5z"/></svg>
             </button>
@@ -107,15 +110,9 @@
       </div>
     </header>
 
-    <!-- BARRA DE ERAS, ESCALA E TAGS ATIVAS -->
+    <!-- BARRA DE ERAS & TAGS ATIVAS -->
     <div class="context-bar">
       <div class="era-strip" id="era-buttons" role="group" aria-label="Eras rápidas"></div>
-      <div class="context-right">
-        <div class="seg seg-sm" id="scale-seg" role="group" aria-label="Escala temporal">
-          <button type="button" data-val="events" class="is-active" title="Expande períodos densos em eventos">Eventos</button>
-          <button type="button" data-val="chrono" title="Escala proporcional em anos reais">Anos reais</button>
-        </div>
-      </div>
     </div>
 
     <!-- FAIXA DE TAGS DE FILTROS ATIVOS (aparece apenas quando há filtros) -->
@@ -146,7 +143,7 @@
       </div>
       <p class="tour-text" id="tour-text"></p>
       <div class="tour-actions">
-        <button type="button" class="btn btn-xs" id="btn-tour-card" title="Gerar card visual desta etapa">Card PNG</button>
+        <button type="button" class="btn btn-xs" id="btn-tour-card" title="Gerar imagem desta etapa para compartilhar">Salvar imagem</button>
         <button type="button" class="btn btn-xs" id="btn-tour-print" title="Imprimir ou salvar PDF para EBD">Imprimir EBD</button>
         <button type="button" class="btn btn-xs" id="tour-prev">← Anterior</button>
         <button type="button" class="btn btn-xs btn-accent" id="tour-next">Próximo →</button>
@@ -163,7 +160,7 @@
             <button type="button" class="glass-btn is-spotlight" id="tl-spotlight-clear" hidden>Limpar foco ×</button>
             <button type="button" class="glass-btn" id="tl-zoom-in" title="Ampliar linha do tempo" aria-label="Ampliar linha do tempo">+</button>
             <button type="button" class="glass-btn" id="tl-zoom-out" title="Reduzir linha do tempo" aria-label="Reduzir linha do tempo">−</button>
-            <button type="button" class="glass-btn" id="tl-zoom-reset" title="Resetar zoom" aria-label="Resetar zoom da linha do tempo">1:1</button>
+            <button type="button" class="glass-btn" id="tl-zoom-reset" title="Ajustar zoom da linha do tempo" aria-label="Ajustar zoom da linha do tempo">Ajustar</button>
           </div>
           <svg id="timeline-svg" role="group" aria-label="Linha do tempo interativa. Use Tab para percorrer eventos e Enter para selecionar."></svg>
           <div class="empty-state" id="empty-state" role="status" aria-live="polite" hidden>
@@ -188,14 +185,33 @@
           </div>
 
           <div class="stage-float top-right map-modes">
-            <div class="glass-seg" id="marker-seg" role="group" aria-label="Estilo dos marcadores">
-              <button type="button" data-val="icons" class="is-active">Ícones</button>
-              <button type="button" data-val="initials">Iniciais</button>
-              <button type="button" data-val="dots">Pontos</button>
-            </div>
-            <div class="glass-seg" id="route-seg" role="group" aria-label="Modo de rotas">
-              <button type="button" data-val="trail" class="is-active" title="Mostra trajeto até o ano atual">Trilha</button>
-              <button type="button" data-val="full" title="Mostra todo o percurso do personagem">Completa</button>
+            <button type="button" class="glass-btn map-options-btn" id="btn-map-options" aria-expanded="false" aria-controls="map-options-popover" title="Opções de visualização do mapa e linha do tempo">
+              <svg class="ui-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span>Opções</span>
+            </button>
+            <div class="map-options-popover" id="map-options-popover" role="dialog" aria-label="Opções do mapa e linha do tempo" hidden>
+              <div class="map-opt-row">
+                <span class="map-opt-label">Marcadores no mapa</span>
+                <div class="glass-seg" id="marker-seg" role="group" aria-label="Estilo dos marcadores">
+                  <button type="button" data-val="icons" class="is-active">Ícones</button>
+                  <button type="button" data-val="initials">Iniciais</button>
+                  <button type="button" data-val="dots">Pontos</button>
+                </div>
+              </div>
+              <div class="map-opt-row">
+                <span class="map-opt-label">Trajeto dos personagens</span>
+                <div class="glass-seg" id="route-seg" role="group" aria-label="Modo de rotas">
+                  <button type="button" data-val="trail" class="is-active" title="Mostra trajeto até o ano atual">Até o ano</button>
+                  <button type="button" data-val="full" title="Mostra todo o percurso do personagem">Rota inteira</button>
+                </div>
+              </div>
+              <div class="map-opt-row">
+                <span class="map-opt-label">Escala da linha do tempo</span>
+                <div class="seg seg-sm" id="scale-seg" role="group" aria-label="Escala temporal">
+                  <button type="button" data-val="events" class="is-active" title="Expande períodos densos em eventos">Por eventos</button>
+                  <button type="button" data-val="chrono" title="Escala proporcional em anos reais">Anos reais</button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -229,7 +245,7 @@
       <aside class="detail-panel is-peek" id="detail-panel" aria-label="Painel de inspeção">
         <button type="button" class="sheet-handle" id="sheet-handle" aria-label="Expandir ou recolher painel de detalhes" aria-controls="panel-body" aria-expanded="false">
           <span class="sheet-pill"></span>
-          <span class="sheet-summary" id="sheet-summary">Detalhes · toque ou arraste</span>
+          <span class="sheet-summary" id="sheet-summary">▲ Ler explicação e destaques</span>
         </button>
 
         <!-- BARRA FIXA DE NAVEGAÇÃO DE EVENTOS (ANTERIOR / PRÓXIMO) -->
@@ -250,7 +266,7 @@
 
         <div class="panel-tabs" id="panel-tabs" role="tablist" aria-label="Informações do evento">
           <button type="button" id="tab-details" data-tab="details" class="is-active" role="tab" aria-selected="true" aria-controls="panel-body" tabindex="0">Detalhes</button>
-          <button type="button" id="tab-radar" data-tab="radar" role="tab" aria-selected="false" aria-controls="panel-body" tabindex="-1">Radar do Ano</button>
+          <button type="button" id="tab-radar" data-tab="radar" role="tab" aria-selected="false" aria-controls="panel-body" tabindex="-1">Nesta época</button>
           <button type="button" id="tab-encounters" data-tab="encounters" role="tab" aria-selected="false" aria-controls="panel-body" tabindex="-1">Encontros</button>
         </div>
 
@@ -343,7 +359,7 @@
         <div class="acc-body">
           <input type="search" id="char-filter-input" class="input input-sm" placeholder="Filtrar os 90 personagens..." aria-label="Filtrar lista de personagens" autocomplete="off" />
           <div class="quick-row">
-            <button type="button" class="btn btn-xs" id="btn-chars-anchors">Âncoras</button>
+            <button type="button" class="btn btn-xs" id="btn-chars-anchors">Principais</button>
             <button type="button" class="btn btn-xs" id="btn-chars-all">Mostrar Todos</button>
             <button type="button" class="btn btn-xs" id="btn-chars-none">Nenhum</button>
           </div>
@@ -353,12 +369,12 @@
 
       <!-- Acordeão 4: Grupo / Papel & Corpus -->
       <details class="acc">
-        <summary>Grupo / Papel &amp; Corpus Bíblico</summary>
+        <summary>Grupo / Papel &amp; Seção da Bíblia</summary>
         <div class="acc-body">
           <div class="field-label">Grupo / Papel</div>
           <div class="chip-grid" id="role-chips" role="group" aria-label="Filtrar por papel"></div>
-          <div class="field-label">Corpus Bíblico</div>
-          <div class="chip-grid" id="corpus-chips" role="group" aria-label="Filtrar por corpus bíblico"></div>
+          <div class="field-label">Seção da Bíblia</div>
+          <div class="chip-grid" id="corpus-chips" role="group" aria-label="Filtrar por seção da Bíblia"></div>
         </div>
       </details>
 
@@ -403,6 +419,7 @@
       <strong>Legenda Rápida</strong>
       <button type="button" class="btn btn-xs btn-ghost" id="btn-close-legend" aria-label="Fechar legenda">×</button>
     </div>
+    <p class="legend-quick-tip"><strong>Dica rápida:</strong> clique em <strong>Buscar</strong> para achar um nome ou livro, em <strong>Roteiros</strong> para ler histórias guiadas, ou em <strong>A+</strong> no topo para aumentar a letra.</p>
     <ul class="legend-list">
       <li><span class="leg-line solid"></span> <span><strong>Linha contínua:</strong> presença explicitamente registrada no texto bíblico.</span></li>
       <li><span class="leg-line dashed"></span> <span><strong>Linha tracejada:</strong> anos silenciosos ou tradição histórica pós-bíblica.</span></li>
@@ -572,6 +589,8 @@
           </button>
         </div>
         <div class="welcome-foot">
+          <button type="button" class="link-btn" id="btn-welcome-text-size">Ativar letra grande (A+)</button>
+          <span aria-hidden="true" class="welcome-foot-dot">·</span>
           <button type="button" class="link-btn" id="btn-welcome-explore">Explorar o mapa livremente →</button>
         </div>
       </div>

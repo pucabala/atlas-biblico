@@ -2,6 +2,14 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2027-01-02 — Acessibilidade & Simplicidade (Modo Letra Grande `A+`, Popover `Opções` e Toque Confortável)
+
+- **Modo Leitura Confortável (`A+`)**: novo botão no topo (`#btn-text-size`) e atalho nas Boas-Vindas que amplia texto (`.detail-desc` `13,5px → 17px`), botões, rótulos do mapa/linha do tempo e largura do painel, com persistência em `localStorage` (`atlas_text_size`) sem FOUC.
+- **Mapa mais limpo (`Opções`)**: controles `Ícones/Iniciais/Pontos`, `Até o ano/Rota inteira` e `Por eventos/Anos reais` reunidos no popover `#map-options-popover` (`Esc` ou clique fora fecha), liberando espaço na faixa de eras e no mapa.
+- **Linguagem do dia a dia & busca visível**: `Filtros` → **`Buscar`** (com ícone de lupa), `1:1` → **`Ajustar`**, `Card PNG` → **`Salvar imagem`**, `Radar do Ano` → **`Nesta época`**, `Âncoras` → **`Principais`**, `Corpus Bíblico` → **`Seção da Bíblia`**, e aviso recolhido no celular → **`▲ Ler explicação e destaques`**.
+- **Conforto de toque no celular**: alvos de `36–42px`, alça do slider de `22px` (`26px` em `A+`) e barra recolhida de `52px` com destaque visual.
+- **Testes & PWA**: 5 novos checks em `test/browser-smoke.html` (`191` checks) e `sw.js` em `2027-01-02-40`.
+
 ## 2027-01-02 — Lote Agendado Onda 2 (parte 1): 10 Capas de Patriarcas & Êxodo (`42/181` Arte Original)
 
 - **10 novas capas exclusivas autorais (`720×450` WebP, `Atlas Bíblico · Arte Original`)**: `noah_ark.webp`, `job_friends.webp`, `abraham_angels.webp`, `hagar_ishmael.webp`, `lot_sodom.webp`, `isaac_moriah.webp`, `rebekah_eliezer.webp`, `jacob_ladder.webp`, `joseph_egypt.webp` e `moses_sinai.webp`.

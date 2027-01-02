@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'atlas-biblico';
-const CACHE_VERSION = '2027-01-02-39';
+const CACHE_VERSION = '2027-01-02-40';
 const CACHE_NAME = `${CACHE_PREFIX}-${CACHE_VERSION}`;
 const FONTS_CACHE = 'atlas-biblico-fonts-v1';
 

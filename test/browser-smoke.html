@@ -72,6 +72,35 @@
       doc.defaultView.dispatchEvent(new app.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
       check(doc.querySelector('#welcome-modal').hidden, 'Escape fecha o modal de boas-vindas');
 
+      check(
+        doc.querySelector('#btn-filters').textContent.includes('Buscar') &&
+        doc.querySelector('#tl-zoom-reset').textContent.trim() === 'Ajustar',
+        'Rótulos principais usam linguagem simples (Buscar e Ajustar)'
+      );
+      doc.querySelector('#btn-text-size').click();
+      check(
+        doc.documentElement.dataset.textSize === 'large' &&
+        app.localStorage.getItem('atlas_text_size') === 'large' &&
+        doc.querySelector('#btn-text-size').getAttribute('aria-pressed') === 'true',
+        'Modo Letra Grande (A+) ativa e persiste em localStorage'
+      );
+      doc.querySelector('#btn-text-size').click();
+      check(
+        doc.documentElement.dataset.textSize !== 'large' &&
+        app.localStorage.getItem('atlas_text_size') === 'normal',
+        'Modo Letra Grande (A+) desativa corretamente'
+      );
+      doc.querySelector('#btn-map-options').click();
+      check(
+        !doc.querySelector('#map-options-popover').hidden &&
+        Boolean(doc.querySelector('#map-options-popover #marker-seg')) &&
+        Boolean(doc.querySelector('#map-options-popover #route-seg')) &&
+        Boolean(doc.querySelector('#map-options-popover #scale-seg')),
+        'Popover Opções abre contendo marcadores, trajeto e escala'
+      );
+      doc.defaultView.dispatchEvent(new app.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      check(doc.querySelector('#map-options-popover').hidden, 'Escape fecha o popover Opções');
+
       const initialCount = doc.querySelectorAll('#timeline-svg .tl-node').length;
       doc.querySelector('#testament-seg [data-val="ot"]').click();
       const oldTestamentCount = doc.querySelectorAll('#timeline-svg .tl-node').length;

@@ -149,6 +149,59 @@ function applyTheme(theme, persist = false) {
   if (!$('card-modal')?.hidden) renderCurrentCardPreview();
 }
 
+function getPreferredTextSize() {
+  try {
+    return localStorage.getItem('atlas_text_size') === 'large' ? 'large' : 'normal';
+  } catch (_) {
+    return 'normal';
+  }
+}
+
+function applyTextSize(mode, persist = false) {
+  const isLarge = mode === 'large';
+  if (isLarge) document.documentElement.dataset.textSize = 'large';
+  else delete document.documentElement.dataset.textSize;
+  const btn = $('btn-text-size');
+  if (btn) {
+    btn.classList.toggle('is-active', isLarge);
+    btn.setAttribute('aria-pressed', String(isLarge));
+    btn.title = isLarge ? 'Voltar ao tamanho normal de letra' : 'Aumentar tamanho da letra (Modo Leitura Confortável)';
+    btn.setAttribute('aria-label', isLarge ? 'Desativar letra grande' : 'Ativar letra grande');
+  }
+  const welcomeBtn = $('btn-welcome-text-size');
+  if (welcomeBtn) {
+    welcomeBtn.textContent = isLarge ? 'Letra grande ativada ✓' : 'Ativar letra grande (A+)';
+    welcomeBtn.setAttribute('aria-pressed', String(isLarge));
+  }
+  if (persist) {
+    try { localStorage.setItem('atlas_text_size', isLarge ? 'large' : 'normal'); } catch (_) {}
+  }
+  if (mapView) {
+    requestAnimationFrame(() => {
+      mapView?.syncViewport(state.activeCamera);
+      renderAll();
+    });
+  }
+}
+
+function closeMapOptions(restoreFocus = false) {
+  const pop = $('map-options-popover');
+  const btn = $('btn-map-options');
+  if (!pop || pop.hidden) return;
+  pop.hidden = true;
+  btn?.setAttribute('aria-expanded', 'false');
+  if (restoreFocus) btn?.focus?.();
+}
+
+function toggleMapOptions() {
+  const pop = $('map-options-popover');
+  const btn = $('btn-map-options');
+  if (!pop) return;
+  const willOpen = pop.hidden;
+  pop.hidden = !willOpen;
+  btn?.setAttribute('aria-expanded', String(willOpen));
+}
+
 function renderProjectionQr() {
   const box = $('projection-qr');
   const target = $('projection-qr-svg');
@@ -469,15 +522,15 @@ function renderSheetSummary(visibleEvents) {
   if (state.selectedWorldEventId && state.showWorldContext) {
     const we = WORLD_EVENTS.find(item => item.id === state.selectedWorldEventId);
     if (we) {
-      el.textContent = `História mundial: ${we.title} (${formatYear(we.year)})`;
+      el.textContent = `▲ Ler: ${we.title} (${formatYear(we.year)})`;
       return;
     }
   }
   const ev = visibleEvents.find(e => e.key === state.selectedEventKey);
   if (ev) {
-    el.textContent = `${ev.charShort}: ${ev.title} (${formatYear(ev.year)})`;
+    el.textContent = `▲ Ler: ${ev.charShort}: ${ev.title} (${formatYear(ev.year)})`;
   } else {
-    el.textContent = `Detalhes · ${visibleEvents.length} marcos · toque ou arraste`;
+    el.textContent = `▲ Ler explicação e destaques (${visibleEvents.length})`;
   }
 }
 
@@ -2553,6 +2606,26 @@ function bindEvents() {
     applyTheme(next, true);
   });
 
+  // Modo Leitura Confortável / Letra Grande (A+)
+  const toggleTextSize = () => {
+    const next = document.documentElement.dataset.textSize === 'large' ? 'normal' : 'large';
+    applyTextSize(next, true);
+  };
+  $('btn-text-size')?.addEventListener('click', toggleTextSize);
+  $('btn-welcome-text-size')?.addEventListener('click', toggleTextSize);
+
+  // Menu recolhível de Opções do Mapa e Linha do Tempo
+  $('btn-map-options')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toggleMapOptions();
+  });
+  document.addEventListener('click', (e) => {
+    const pop = $('map-options-popover');
+    if (!pop || pop.hidden) return;
+    if (e.target.closest?.('#map-options-popover') || e.target.closest?.('#btn-map-options')) return;
+    closeMapOptions(false);
+  });
+
   // Modo Projeção / Telão (EBD & Culto)
   $('btn-projection')?.addEventListener('click', () => {
     setProjectionMode(!document.body.classList.contains('is-projection'));
@@ -2677,6 +2750,7 @@ function bindEvents() {
       if (!$('card-modal').hidden) { hideOverlay('card-modal'); return; }
       if (!$('audit-modal').hidden) { hideOverlay('audit-modal'); return; }
       if (!$('tours-modal').hidden) { hideOverlay('tours-modal'); return; }
+      if ($('map-options-popover') && !$('map-options-popover').hidden) { closeMapOptions(true); return; }
       if (!$('legend-popover').hidden) { closeLegend(); return; }
       if (!$('filter-drawer').hidden) { closeDrawer(); return; }
       if (document.body.classList.contains('is-projection')) { setProjectionMode(false); return; }
@@ -2763,6 +2837,7 @@ function init() {
 
     bindEvents();
     applyTheme(getPreferredTheme(), false);
+    applyTextSize(getPreferredTextSize(), false);
     const methodologyEl = document.querySelector('[data-methodology-text]');
     if (methodologyEl) methodologyEl.textContent = getMethodologyText();
     state.dykIdx = getDailyDykIndex();
