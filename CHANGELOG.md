@@ -2,6 +2,11 @@
 
 Todas as mudanças relevantes deste projeto seguem este arquivo.
 
+## 2027-01-02 — Lote Agendado Onda 2 (parte 1): 10 Capas de Patriarcas & Êxodo (`42/181` Arte Original)
+
+- **10 novas capas exclusivas autorais (`720×450` WebP, `Atlas Bíblico · Arte Original`)**: `noah_ark.webp`, `job_friends.webp`, `abraham_angels.webp`, `hagar_ishmael.webp`, `lot_sodom.webp`, `isaac_moriah.webp`, `rebekah_eliezer.webp`, `jacob_ladder.webp`, `joseph_egypt.webp` e `moses_sinai.webp`.
+- **Progresso visual**: **`42` Arte Original + `139` Domínio Público** (`181` pranchas totais); `205` páginas SEO regeneradas; `sw.js` em `2027-01-02-39`.
+
 ## 2027-01-01 — Tema Claro Editorial Padrão na 1ª Visita & Correções de Conflito
 
 - **Primeira visita sempre no Tema Claro Editorial**: `index.html` inicia com `data-theme="light"` e um micro-script inline no `<head>` restaura `dark` (e `theme-color #0C1320`) antes da primeira pintura apenas se o usuário tiver salvo `atlas_theme = 'dark'` em `localStorage`.

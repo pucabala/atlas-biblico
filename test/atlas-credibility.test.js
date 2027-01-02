@@ -237,7 +237,7 @@ test('block 14 + visual 100% + Blocks A/B: 90 chars, 20 tours, 181 plates, zero 
   assert.equal(CHARACTERS.length, 90, 'expected 90 characters');
   assert.equal(TOURS.length, 20, 'expected 20 tours');
   assert.equal(Object.keys(ILLUSTRATIONS).length, 181, 'expected 181 plates');
-  assert.ok(Object.values(ILLUSTRATIONS).filter(p => p.style === 'original').length >= 32, 'expected >= 32 Arte Original plates');
+  assert.ok(Object.values(ILLUSTRATIONS).filter(p => p.style === 'original').length >= 42, 'expected >= 42 Arte Original plates');
 
   // Zero dead rules in EVENT_ILLUSTRATIONS
   const dead = EVENT_ILLUSTRATIONS.filter(r => {
